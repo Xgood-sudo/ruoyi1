@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.WsMngProjectMapper">
+    
+    <resultMap type="WsMngProject" id="WsMngProjectResult">
+        <result property="id"    column="id"    />
+        <result property="gmtCreate"    column="gmt_create"    />
+        <result property="gmtModified"    column="gmt_modified"    />
+        <result property="creatorId"    column="creator_id"    />
+        <result property="creatorName"    column="creator_name"    />
+        <result property="modifierId"    column="modifier_id"    />
+        <result property="modifierName"    column="modifier_name"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="projectNo"    column="project_no"    />
+        <result property="projectStage"    column="project_stage"    />
+        <result property="unitNo"    column="unit_no"    />
+        <result property="unitName"    column="unit_name"    />
+        <result property="projectType"    column="project_type"    />
+        <result property="monomerNo"    column="monomer_no"    />
+        <result property="monomerName"    column="monomer_name"    />
+        <result property="ownerId"    column="owner_id"    />
+        <result property="ownerName"    column="owner_name"    />
+        <result property="ownerWorkday"    column="owner_workday"    />
+        <result property="mapMakerId"    column="map_maker_id"    />
+        <result property="mapMakerName"    column="map_maker_name"    />
+        <result property="mapMakerWorkday"    column="map_maker_workday"    />
+        <result property="designerId"    column="designer_id"    />
+        <result property="designerName"    column="designer_name"    />
+        <result property="designerWorkday"    column="designer_workday"    />
+        <result property="proofReaderId"    column="proof_reader_id"    />
+        <result property="proofReaderName"    column="proof_reader_name"    />
+        <result property="proofReaderWorkday"    column="proof_reader_workday"    />
+        <result property="reviewerId"    column="reviewer_id"    />
+        <result property="reviewerName"    column="reviewer_name"    />
+        <result property="reviewerWorkday"    column="reviewer_workday"    />
+        <result property="totalWorkday"    column="total_workday"    />
+        <result property="arrangeStaffTime"    column="arrange_staff_time"    />
+        <result property="qualityInspectDate"    column="quality_inspect_date"    />
+        <result property="designProductOne"    column="design_product_one"    />
+        <result property="designProductTwo"    column="design_product_two"    />
+        <result property="designFile"    column="design_file"    />
+        <result property="acceptCommissionOne"    column="accept_commission_one"    />
+        <result property="acceptCommissionTwo"    column="accept_commission_two"    />
+        <result property="submitCommissionOne"    column="submit_commission_one"    />
+        <result property="submitCommissionTwo"    column="submit_commission_two"    />
+        <result property="whiteDrawing"    column="white_drawing"    />
+        <result property="status"    column="status"    />
+    </resultMap>
+
+    <sql id="selectWsMngProjectVo">
+        select id, gmt_create, gmt_modified, creator_id, creator_name, modifier_id, modifier_name, project_name, project_no, project_stage, unit_no, unit_name, project_type, monomer_no, monomer_name, owner_id, owner_name, owner_workday, map_maker_id, map_maker_name, map_maker_workday, designer_id, designer_name, designer_workday, proof_reader_id, proof_reader_name, proof_reader_workday, reviewer_id, reviewer_name, reviewer_workday, total_workday, arrange_staff_time, quality_inspect_date, design_product_one, design_product_two, design_file, accept_commission_one, accept_commission_two, submit_commission_one, submit_commission_two, white_drawing, status from ws_mng_project
+    </sql>
+
+    <select id="selectWsMngProjectList" parameterType="WsMngProject" resultMap="WsMngProjectResult">
+        <include refid="selectWsMngProjectVo"/>
+        <where>  
+            <if test="gmtCreate != null "> and gmt_create = #{gmtCreate}</if>
+            <if test="gmtModified != null "> and gmt_modified = #{gmtModified}</if>
+            <if test="creatorId != null  and creatorId != ''"> and creator_id = #{creatorId}</if>
+            <if test="creatorName != null  and creatorName != ''"> and creator_name like concat('%', #{creatorName}, '%')</if>
+            <if test="modifierId != null  and modifierId != ''"> and modifier_id = #{modifierId}</if>
+            <if test="modifierName != null  and modifierName != ''"> and modifier_name like concat('%', #{modifierName}, '%')</if>
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="projectNo != null  and projectNo != ''"> and project_no = #{projectNo}</if>
+            <if test="projectStage != null  and projectStage != ''"> and project_stage = #{projectStage}</if>
+            <if test="unitNo != null  and unitNo != ''"> and unit_no = #{unitNo}</if>
+            <if test="unitName != null  and unitName != ''"> and unit_name like concat('%', #{unitName}, '%')</if>
+            <if test="projectType != null  and projectType != ''"> and project_type = #{projectType}</if>
+            <if test="monomerNo != null  and monomerNo != ''"> and monomer_no = #{monomerNo}</if>
+            <if test="monomerName != null  and monomerName != ''"> and monomer_name like concat('%', #{monomerName}, '%')</if>
+            <if test="ownerId != null  and ownerId != ''"> and owner_id = #{ownerId}</if>
+            <if test="ownerName != null  and ownerName != ''"> and owner_name like concat('%', #{ownerName}, '%')</if>
+            <if test="ownerWorkday != null "> and owner_workday = #{ownerWorkday}</if>
+            <if test="mapMakerId != null  and mapMakerId != ''"> and map_maker_id = #{mapMakerId}</if>
+            <if test="mapMakerName != null  and mapMakerName != ''"> and map_maker_name like concat('%', #{mapMakerName}, '%')</if>
+            <if test="mapMakerWorkday != null "> and map_maker_workday = #{mapMakerWorkday}</if>
+            <if test="designerId != null  and designerId != ''"> and designer_id = #{designerId}</if>
+            <if test="designerName != null  and designerName != ''"> and designer_name like concat('%', #{designerName}, '%')</if>
+            <if test="designerWorkday != null "> and designer_workday = #{designerWorkday}</if>
+            <if test="proofReaderId != null  and proofReaderId != ''"> and proof_reader_id = #{proofReaderId}</if>
+            <if test="proofReaderName != null  and proofReaderName != ''"> and proof_reader_name like concat('%', #{proofReaderName}, '%')</if>
+            <if test="proofReaderWorkday != null "> and proof_reader_workday = #{proofReaderWorkday}</if>
+            <if test="reviewerId != null  and reviewerId != ''"> and reviewer_id = #{reviewerId}</if>
+            <if test="reviewerName != null  and reviewerName != ''"> and reviewer_name like concat('%', #{reviewerName}, '%')</if>
+            <if test="reviewerWorkday != null "> and reviewer_workday = #{reviewerWorkday}</if>
+            <if test="totalWorkday != null "> and total_workday = #{totalWorkday}</if>
+            <if test="arrangeStaffTime != null "> and arrange_staff_time = #{arrangeStaffTime}</if>
+            <if test="qualityInspectDate != null  and qualityInspectDate != ''"> and quality_inspect_date = #{qualityInspectDate}</if>
+            <if test="designProductOne != null  and designProductOne != ''"> and design_product_one = #{designProductOne}</if>
+            <if test="designProductTwo != null  and designProductTwo != ''"> and design_product_two = #{designProductTwo}</if>
+            <if test="designFile != null  and designFile != ''"> and design_file = #{designFile}</if>
+            <if test="acceptCommissionOne != null  and acceptCommissionOne != ''"> and accept_commission_one = #{acceptCommissionOne}</if>
+            <if test="acceptCommissionTwo != null  and acceptCommissionTwo != ''"> and accept_commission_two = #{acceptCommissionTwo}</if>
+            <if test="submitCommissionOne != null  and submitCommissionOne != ''"> and submit_commission_one = #{submitCommissionOne}</if>
+            <if test="submitCommissionTwo != null  and submitCommissionTwo != ''"> and submit_commission_two = #{submitCommissionTwo}</if>
+            <if test="whiteDrawing != null  and whiteDrawing != ''"> and white_drawing = #{whiteDrawing}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectWsMngProjectById" parameterType="Long" resultMap="WsMngProjectResult">
+        <include refid="selectWsMngProjectVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertWsMngProject" parameterType="WsMngProject" useGeneratedKeys="true" keyProperty="id">
+        insert into ws_mng_project
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="gmtCreate != null">gmt_create,</if>
+            <if test="gmtModified != null">gmt_modified,</if>
+            <if test="creatorId != null">creator_id,</if>
+            <if test="creatorName != null">creator_name,</if>
+            <if test="modifierId != null">modifier_id,</if>
+            <if test="modifierName != null">modifier_name,</if>
+            <if test="projectName != null and projectName != ''">project_name,</if>
+            <if test="projectNo != null and projectNo != ''">project_no,</if>
+            <if test="projectStage != null">project_stage,</if>
+            <if test="unitNo != null">unit_no,</if>
+            <if test="unitName != null">unit_name,</if>
+            <if test="projectType != null">project_type,</if>
+            <if test="monomerNo != null">monomer_no,</if>
+            <if test="monomerName != null">monomer_name,</if>
+            <if test="ownerId != null">owner_id,</if>
+            <if test="ownerName != null">owner_name,</if>
+            <if test="ownerWorkday != null">owner_workday,</if>
+            <if test="mapMakerId != null">map_maker_id,</if>
+            <if test="mapMakerName != null">map_maker_name,</if>
+            <if test="mapMakerWorkday != null">map_maker_workday,</if>
+            <if test="designerId != null">designer_id,</if>
+            <if test="designerName != null">designer_name,</if>
+            <if test="designerWorkday != null">designer_workday,</if>
+            <if test="proofReaderId != null">proof_reader_id,</if>
+            <if test="proofReaderName != null">proof_reader_name,</if>
+            <if test="proofReaderWorkday != null">proof_reader_workday,</if>
+            <if test="reviewerId != null">reviewer_id,</if>
+            <if test="reviewerName != null">reviewer_name,</if>
+            <if test="reviewerWorkday != null">reviewer_workday,</if>
+            <if test="totalWorkday != null">total_workday,</if>
+            <if test="arrangeStaffTime != null">arrange_staff_time,</if>
+            <if test="qualityInspectDate != null">quality_inspect_date,</if>
+            <if test="designProductOne != null">design_product_one,</if>
+            <if test="designProductTwo != null">design_product_two,</if>
+            <if test="designFile != null">design_file,</if>
+            <if test="acceptCommissionOne != null">accept_commission_one,</if>
+            <if test="acceptCommissionTwo != null">accept_commission_two,</if>
+            <if test="submitCommissionOne != null">submit_commission_one,</if>
+            <if test="submitCommissionTwo != null">submit_commission_two,</if>
+            <if test="whiteDrawing != null">white_drawing,</if>
+            <if test="status != null">status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="gmtCreate != null">#{gmtCreate},</if>
+            <if test="gmtModified != null">#{gmtModified},</if>
+            <if test="creatorId != null">#{creatorId},</if>
+            <if test="creatorName != null">#{creatorName},</if>
+            <if test="modifierId != null">#{modifierId},</if>
+            <if test="modifierName != null">#{modifierName},</if>
+            <if test="projectName != null and projectName != ''">#{projectName},</if>
+            <if test="projectNo != null and projectNo != ''">#{projectNo},</if>
+            <if test="projectStage != null">#{projectStage},</if>
+            <if test="unitNo != null">#{unitNo},</if>
+            <if test="unitName != null">#{unitName},</if>
+            <if test="projectType != null">#{projectType},</if>
+            <if test="monomerNo != null">#{monomerNo},</if>
+            <if test="monomerName != null">#{monomerName},</if>
+            <if test="ownerId != null">#{ownerId},</if>
+            <if test="ownerName != null">#{ownerName},</if>
+            <if test="ownerWorkday != null">#{ownerWorkday},</if>
+            <if test="mapMakerId != null">#{mapMakerId},</if>
+            <if test="mapMakerName != null">#{mapMakerName},</if>
+            <if test="mapMakerWorkday != null">#{mapMakerWorkday},</if>
+            <if test="designerId != null">#{designerId},</if>
+            <if test="designerName != null">#{designerName},</if>
+            <if test="designerWorkday != null">#{designerWorkday},</if>
+            <if test="proofReaderId != null">#{proofReaderId},</if>
+            <if test="proofReaderName != null">#{proofReaderName},</if>
+            <if test="proofReaderWorkday != null">#{proofReaderWorkday},</if>
+            <if test="reviewerId != null">#{reviewerId},</if>
+            <if test="reviewerName != null">#{reviewerName},</if>
+            <if test="reviewerWorkday != null">#{reviewerWorkday},</if>
+            <if test="totalWorkday != null">#{totalWorkday},</if>
+            <if test="arrangeStaffTime != null">#{arrangeStaffTime},</if>
+            <if test="qualityInspectDate != null">#{qualityInspectDate},</if>
+            <if test="designProductOne != null">#{designProductOne},</if>
+            <if test="designProductTwo != null">#{designProductTwo},</if>
+            <if test="designFile != null">#{designFile},</if>
+            <if test="acceptCommissionOne != null">#{acceptCommissionOne},</if>
+            <if test="acceptCommissionTwo != null">#{acceptCommissionTwo},</if>
+            <if test="submitCommissionOne != null">#{submitCommissionOne},</if>
+            <if test="submitCommissionTwo != null">#{submitCommissionTwo},</if>
+            <if test="whiteDrawing != null">#{whiteDrawing},</if>
+            <if test="status != null">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWsMngProject" parameterType="WsMngProject">
+        update ws_mng_project
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="gmtCreate != null">gmt_create = #{gmtCreate},</if>
+            <if test="gmtModified != null">gmt_modified = #{gmtModified},</if>
+            <if test="creatorId != null">creator_id = #{creatorId},</if>
+            <if test="creatorName != null">creator_name = #{creatorName},</if>
+            <if test="modifierId != null">modifier_id = #{modifierId},</if>
+            <if test="modifierName != null">modifier_name = #{modifierName},</if>
+            <if test="projectName != null and projectName != ''">project_name = #{projectName},</if>
+            <if test="projectNo != null and projectNo != ''">project_no = #{projectNo},</if>
+            <if test="projectStage != null">project_stage = #{projectStage},</if>
+            <if test="unitNo != null">unit_no = #{unitNo},</if>
+            <if test="unitName != null">unit_name = #{unitName},</if>
+            <if test="projectType != null">project_type = #{projectType},</if>
+            <if test="monomerNo != null">monomer_no = #{monomerNo},</if>
+            <if test="monomerName != null">monomer_name = #{monomerName},</if>
+            <if test="ownerId != null">owner_id = #{ownerId},</if>
+            <if test="ownerName != null">owner_name = #{ownerName},</if>
+            <if test="ownerWorkday != null">owner_workday = #{ownerWorkday},</if>
+            <if test="mapMakerId != null">map_maker_id = #{mapMakerId},</if>
+            <if test="mapMakerName != null">map_maker_name = #{mapMakerName},</if>
+            <if test="mapMakerWorkday != null">map_maker_workday = #{mapMakerWorkday},</if>
+            <if test="designerId != null">designer_id = #{designerId},</if>
+            <if test="designerName != null">designer_name = #{designerName},</if>
+            <if test="designerWorkday != null">designer_workday = #{designerWorkday},</if>
+            <if test="proofReaderId != null">proof_reader_id = #{proofReaderId},</if>
+            <if test="proofReaderName != null">proof_reader_name = #{proofReaderName},</if>
+            <if test="proofReaderWorkday != null">proof_reader_workday = #{proofReaderWorkday},</if>
+            <if test="reviewerId != null">reviewer_id = #{reviewerId},</if>
+            <if test="reviewerName != null">reviewer_name = #{reviewerName},</if>
+            <if test="reviewerWorkday != null">reviewer_workday = #{reviewerWorkday},</if>
+            <if test="totalWorkday != null">total_workday = #{totalWorkday},</if>
+            <if test="arrangeStaffTime != null">arrange_staff_time = #{arrangeStaffTime},</if>
+            <if test="qualityInspectDate != null">quality_inspect_date = #{qualityInspectDate},</if>
+            <if test="designProductOne != null">design_product_one = #{designProductOne},</if>
+            <if test="designProductTwo != null">design_product_two = #{designProductTwo},</if>
+            <if test="designFile != null">design_file = #{designFile},</if>
+            <if test="acceptCommissionOne != null">accept_commission_one = #{acceptCommissionOne},</if>
+            <if test="acceptCommissionTwo != null">accept_commission_two = #{acceptCommissionTwo},</if>
+            <if test="submitCommissionOne != null">submit_commission_one = #{submitCommissionOne},</if>
+            <if test="submitCommissionTwo != null">submit_commission_two = #{submitCommissionTwo},</if>
+            <if test="whiteDrawing != null">white_drawing = #{whiteDrawing},</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWsMngProjectById" parameterType="Long">
+        delete from ws_mng_project where id = #{id}
+    </delete>
+
+    <delete id="deleteWsMngProjectByIds" parameterType="String">
+        delete from ws_mng_project where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
