@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <th:block th:include="include :: header('评估详情')"/>
+    <style>
+        .detail-content {
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .detail-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .evaluation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .evaluation-table th, .evaluation-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .evaluation-table th {
+            background-color: #f8f8f8;
+        }
+        .score-cell {
+            font-weight: bold;
+            color: #333;
+        }
+        .workdays-cell {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <div class="detail-content">
+            <div class="detail-title" th:text="${evaluation.evaluationTitle}"></div>
+            <div class="detail-info">
+                <p><strong>评估期间：</strong>
+                    <span th:text="${#dates.format(evaluation.startTime, 'yyyy-MM-dd')}"></span> 至 
+                    <span th:text="${#dates.format(evaluation.endTime, 'yyyy-MM-dd')}"></span>
+                </p>
+                <p><strong>创建人：</strong><span th:text="${evaluation.creatorName}"></span></p>
+            </div>
+            <div id="evaluationTable"></div>
+        </div>
+    </div>
+    <th:block th:include="include :: footer"/>
+    
+    <script th:inline="javascript">
+        $(function() {
+            var evaluationDetail = [[${evaluation.evaluationDetail}]];
+            try {
+                var data = JSON.parse(evaluationDetail);
+                renderEvaluationTable(data);
+            } catch (e) {
+                console.error("JSON解析失败", e);
+                $("#evaluationTable").html("数据格式错误");
+            }
+        });
+        
+        function renderEvaluationTable(data) {
+            if (!data || !data.evaluations || !data.evaluations.length) {
+                $("#evaluationTable").html("暂无评估数据");
+                return;
+            }
+            
+            // 获取所有项目ID
+            var projectIds = new Set();
+            data.evaluations.forEach(function(eval) {
+                Object.keys(eval.projects).forEach(function(projectId) {
+                    projectIds.add(projectId);
+                });
+            });
+            projectIds = Array.from(projectIds).sort();
+            
+            // 构建表格HTML
+            var html = '<table class="evaluation-table"><thead><tr><th>员工姓名</th>';
+            
+            // 添加项目列标题
+            projectIds.forEach(function(projectId) {
+                html += '<th>项目' + projectId + '</th>';
+            });
+            html += '<th>最终评分</th></tr></thead><tbody>';
+            
+            // 添加数据行
+            data.evaluations.forEach(function(eval) {
+                html += '<tr><td>' + eval.staffName + '</td>';
+                
+                projectIds.forEach(function(projectId) {
+                    var projectData = eval.projects[projectId];
+                    if (projectData) {
+                        html += '<td>' +
+                               '<div class="score-cell">' + projectData.score + '</div>' +
+                               '<div class="workdays-cell">工日: ' + projectData.workdays + '</div>' +
+                               '</td>';
+                    } else {
+                        html += '<td>-</td>';
+                    }
+                });
+                
+                html += '<td class="score-cell">' + eval.finalScore + '</td></tr>';
+            });
+            
+            html += '</tbody></table>';
+            $("#evaluationTable").html(html);
+        }
+    </script>
+</body>
+</html>

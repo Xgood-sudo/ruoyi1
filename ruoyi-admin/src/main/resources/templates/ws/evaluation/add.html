@@ -9,7 +9,7 @@
         <form class="form-horizontal m" id="form-evaluation-add">
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">创建日期：</label>
+                    <label class="col-sm-3 control-label">创建日期：</label>
                     <div class="col-sm-8">
                         <div class="input-group date">
                             <input name="gmtCreate" class="form-control" placeholder="yyyy-MM-dd" type="text" required>
@@ -20,7 +20,7 @@
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">修改日期：</label>
+                    <label class="col-sm-3 control-label">修改日期：</label>
                     <div class="col-sm-8">
                         <div class="input-group date">
                             <input name="gmtModified" class="form-control" placeholder="yyyy-MM-dd" type="text" required>
@@ -31,7 +31,7 @@
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">创建人ID：</label>
+                    <label class="col-sm-3 control-label">创建人ID：</label>
                     <div class="col-sm-8">
                         <input name="creatorId" class="form-control" type="text" required>
                     </div>
@@ -39,7 +39,7 @@
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">创建人名称：</label>
+                    <label class="col-sm-3 control-label">创建人名称：</label>
                     <div class="col-sm-8">
                         <input name="creatorName" class="form-control" type="text" required>
                     </div>
@@ -47,7 +47,7 @@
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">评估标题：</label>
+                    <label class="col-sm-3 control-label">评估标题：</label>
                     <div class="col-sm-8">
                         <input name="evaluationTitle" class="form-control" type="text" required>
                     </div>
@@ -96,9 +96,29 @@
     <th:block th:include="include :: footer" />
     <th:block th:include="include :: datetimepicker-js" />
     <script th:inline="javascript">
+
         var prefix = ctx + "ws/evaluation"
+
         $("#form-evaluation-add").validate({
-            focusCleanup: true
+            focusCleanup: true,
+            rules: {
+                gmtCreate: { required: false },
+                gmtModified: { required: false },
+                creatorId: { required: false },
+                creatorName: { required: false },
+                evaluationTitle: { required: false },
+                startTime: { required: true },
+                endTime: { required: true }
+            },
+            messages: {
+                gmtCreate: "Please enter the creation date",
+                gmtModified: "Please enter the modification date",
+                creatorId: "Please enter the creator ID",
+                creatorName: "Please enter the creator name",
+                evaluationTitle: "Please enter the evaluation title",
+                startTime: "Please enter the start time",
+                endTime: "Please enter the end time"
+            }
         });
 
         function submitHandler() {
