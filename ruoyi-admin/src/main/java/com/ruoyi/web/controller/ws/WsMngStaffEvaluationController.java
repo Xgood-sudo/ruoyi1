@@ -67,6 +67,7 @@ public class WsMngStaffEvaluationController extends BaseController
     {
         startPage();
         List<WsMngStaffEvaluation> list = wsMngStaffEvaluationService.selectWsMngStaffEvaluationList(wsMngStaffEvaluation);
+
         return getDataTable(list);
     }
 
