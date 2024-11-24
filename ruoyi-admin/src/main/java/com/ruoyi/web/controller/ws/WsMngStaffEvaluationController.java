@@ -23,7 +23,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.util.*;
 
 /**
@@ -124,6 +123,9 @@ public class WsMngStaffEvaluationController extends BaseController
         // 项目名 - 项目时间
         Map<String, Date> projectDataNameMap = new HashMap<>();
 
+        // 员工名
+        Map<String, Long> staffNameIdMap = new HashMap<>();
+
 
         Set<String> staffNames = new HashSet<>();
         Set<Long> projectIds = new HashSet<>();
@@ -133,6 +135,7 @@ public class WsMngStaffEvaluationController extends BaseController
             String projectName = staffMark.getProjectName();
 
             projectIdNameMap.putIfAbsent(projectName, projectId);
+            staffNameIdMap.putIfAbsent(staffMark.getStaffName(), staffMark.getStaffId());
         }
 
         for (WsMngProject project : projects) {
@@ -184,19 +187,19 @@ public class WsMngStaffEvaluationController extends BaseController
 
             // 各个角色的工日
             String ownerName = project.getOwnerName();
-            BigDecimal ownerWorkday = project.getOwnerWorkday();
+            Integer ownerWorkday = project.getOwnerWorkday();
 
             String mapMakerName = project.getMapMakerName();
-            BigDecimal mapMakerWorkday = project.getMapMakerWorkday();
+            Integer mapMakerWorkday = project.getMapMakerWorkday();
 
             String designerName = project.getDesignerName();
-            BigDecimal designerWorkday = project.getDesignerWorkday();
+            Integer designerWorkday = project.getDesignerWorkday();
 
             String proofReaderName = project.getProofReaderName();
-            BigDecimal proofReaderWorkday = project.getProofReaderWorkday();
+            Integer proofReaderWorkday = project.getProofReaderWorkday();
 
             String reviewerName = project.getReviewerName();
-            BigDecimal reviewerWorkday = project.getReviewerWorkday();
+            Integer reviewerWorkday = project.getReviewerWorkday();
 
             // 处理项目中的各个角色的工日统计
             // 负责人的工日统计
@@ -218,6 +221,7 @@ public class WsMngStaffEvaluationController extends BaseController
 
         // 最后统计
         List<Double> resultMark = new ArrayList<>();
+        List<Integer> resultDays = new ArrayList<>();
         List<List<Pair<Double, Integer>>> markWorkday = new ArrayList<>();
         for (String staffName : staffNames) {
             double count = 0;
@@ -239,6 +243,7 @@ public class WsMngStaffEvaluationController extends BaseController
                 countDays += day;
             }
             double mark = count / countDays;
+            resultDays.add(countDays);
             markWorkday.add(markWorkdayTemp);
             resultMark.add(mark);
 
@@ -253,7 +258,9 @@ public class WsMngStaffEvaluationController extends BaseController
         for (String staffName : staffNames) {
             Map<String, Object> staffData = new HashMap<>();
             staffData.put("staffName", staffName);
-            
+            staffData.put("staffId", staffNameIdMap.get(staffName));
+            staffData.put("countWorkdays", resultDays.get(staffIndex));
+
             // 添加该员工在各个项目中的评分和工日
             Map<String, Map<String, Object>> projectScores = new HashMap<>();
             int projectIndex = 0;
@@ -269,7 +276,9 @@ public class WsMngStaffEvaluationController extends BaseController
             
             // 添加最终评分
             staffData.put("finalScore", resultMark.get(staffIndex));
-            
+
+            System.out.println("staffIndex:" + staffIndex);
+            System.out.println(resultDays.get(staffIndex));
             staffEvaluations.add(staffData);
             staffIndex++;
         }
@@ -285,7 +294,7 @@ public class WsMngStaffEvaluationController extends BaseController
 
         return AjaxResult.success("统计成功");
     }
-    private void addWorkdayToMap(Map<Pair<String, Long>, Integer> daysMap, Long projectId, String roleName, BigDecimal workday) {
+    private void addWorkdayToMap(Map<Pair<String, Long>, Integer> daysMap, Long projectId, String roleName, Integer workday) {
         if (workday == null) {
             return;  // 如果工日为 null，跳过
         }
@@ -363,5 +372,29 @@ public class WsMngStaffEvaluationController extends BaseController
         
         mmap.put("evaluation", evaluation);
         return prefix + "/evaluationDetail";
+    }
+
+    @GetMapping("/evaluationDetailStaff/{staffId}")
+    public String getEvaluationDetailStaff(@PathVariable("staffId") Long staffId, ModelMap mmap) {
+        // 根据 staffId 获取数据
+        WsMngStaffEvaluation evaluation = wsMngStaffEvaluationService.selectWsMngStaffEvaluationById(staffId);
+        
+        if (evaluation == null) {
+            // 如果没有找到对应的评估，返回 404 页面或其他处理
+            return "404"; // 或者返回一个错误页面
+        }
+
+        // 解析 JSON 字符串
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            Map<String, Object> evaluationData = mapper.readValue(evaluation.getEvaluationDetail(), Map.class);
+            mmap.put("evaluationData", evaluationData);
+        } catch (Exception e) {
+            log.error("解析评估详情JSON失败", e);
+            mmap.put("evaluationData", new HashMap<>());
+        }
+        
+        mmap.put("evaluation", evaluation);
+        return "evaluationDetailStaff"; // 返回视图名称
     }
 }

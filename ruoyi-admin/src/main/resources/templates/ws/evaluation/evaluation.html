@@ -49,7 +49,7 @@
 
             <div class="btn-group-sm" id="toolbar" role="group">
                 <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="ws:evaluation:add">
-                    <i class="fa fa-plus"></i> 添加
+                    <i class="fa fa-plus"></i> 统计
                 </a>
                 <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="ws:evaluation:edit">
                     <i class="fa fa-edit"></i> 修改
@@ -90,19 +90,23 @@
                 },
                 {
                     field: 'gmtCreate',
-                    title: '创建日期'
+                    title: '创建日期',
+                    visible: false
                 },
                 {
                     field: 'gmtModified',
-                    title: '修改日期'
+                    title: '修改日期',
+                    visible: false
                 },
                 {
                     field: 'creatorId',
-                    title: '创建人ID'
+                    title: '创建人ID',
+                    visible: false
                 },
                 {
                     field: 'creatorName',
-                    title: '创建人名称'
+                    title: '创建人名称',
+                    visible: false
                 },
                 {
                     field: 'evaluationTitle',
@@ -118,11 +122,13 @@
                 },
                 {
                     field: 'evaluationDetail',
-                    title: '评估结果明细'
+                    title: '评估结果明细',
+                    visible: false
                 },
                 {
                     field: 'evaluateProjectList',
-                    title: '涉及项目列表'
+                    title: '涉及项目列表',
+                    visible: false
                 },
                 {
                     title: '操作',
