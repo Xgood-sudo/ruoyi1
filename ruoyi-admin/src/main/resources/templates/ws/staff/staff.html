@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('员工列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+        <div class="row">
+            <div class="col-sm-12 search-collapse">
+                <form id="formId">
+                    <div class="select-list">
+                        <ul>
+                            <li>
+                                <label>创建日期：</label>
+                                <input type="text" class="time-input" placeholder="请选择创建日期" name="gmtCreate"/>
+                            </li>
+                            <li>
+                                <label>修改日期：</label>
+                                <input type="text" class="time-input" placeholder="请选择修改日期" name="gmtModified"/>
+                            </li>
+                            <li>
+                                <label>创建人id：</label>
+                                <input type="text" name="creatorId"/>
+                            </li>
+                            <li>
+                                <label>创建人名称：</label>
+                                <input type="text" name="creatorName"/>
+                            </li>
+                            <li>
+                                <label>修改人id：</label>
+                                <input type="text" name="modifierId"/>
+                            </li>
+                            <li>
+                                <label>修改人名称：</label>
+                                <input type="text" name="modifierName"/>
+                            </li>
+                            <li>
+                                <label>员工账号名称：</label>
+                                <input type="text" name="staffAccount"/>
+                            </li>
+                            <li>
+                                <label>员工真实名称：</label>
+                                <input type="text" name="staffName"/>
+                            </li>
+                            <li>
+                                <label>登录密码：</label>
+                                <input type="text" name="password"/>
+                            </li>
+                            <li>
+                                <label>员工角色 (管理员/质检工程师/普通员工)：</label>
+                                <input type="text" name="staffRole"/>
+                            </li>
+                            <li>
+                                <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                                <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+            </div>
+
+            <div class="btn-group-sm" id="toolbar" role="group">
+                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="ws:staff:add">
+                    <i class="fa fa-plus"></i> 添加
+                </a>
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="ws:staff:edit">
+                    <i class="fa fa-edit"></i> 修改
+                </a>
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="ws:staff:remove">
+                    <i class="fa fa-remove"></i> 删除
+                </a>
+                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="ws:staff:export">
+                    <i class="fa fa-download"></i> 导出
+                </a>
+            </div>
+            <div class="col-sm-12 select-table table-striped">
+                <table id="bootstrap-table"></table>
+            </div>
+        </div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('ws:staff:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('ws:staff:remove')}]];
+        var prefix = ctx + "ws/staff";
+
+        $(function() {
+            var options = {
+                url: prefix + "/list",
+                createUrl: prefix + "/add",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+                exportUrl: prefix + "/export",
+                modalName: "员工",
+                columns: [{
+                    checkbox: true
+                },
+                {
+                    field: 'id',
+                    title: '主键',
+                    visible: false
+                },
+                {
+                    field: 'gmtCreate',
+                    title: '创建日期'
+                },
+                {
+                    field: 'gmtModified',
+                    title: '修改日期'
+                },
+                {
+                    field: 'creatorId',
+                    title: '创建人id'
+                },
+                {
+                    field: 'creatorName',
+                    title: '创建人名称'
+                },
+                {
+                    field: 'modifierId',
+                    title: '修改人id'
+                },
+                {
+                    field: 'modifierName',
+                    title: '修改人名称'
+                },
+                {
+                    field: 'staffAccount',
+                    title: '员工账号名称'
+                },
+                {
+                    field: 'staffName',
+                    title: '员工真实名称'
+                },
+                {
+                    field: 'password',
+                    title: '登录密码'
+                },
+                {
+                    field: 'staffRole',
+                    title: '员工角色 (管理员/质检工程师/普通员工)'
+                },
+                {
+                    field: 'status',
+                    title: '状态 (NORMAL/INVALID)'
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function(value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        return actions.join('');
+                    }
+                }]
+            };
+            $.table.init(options);
+        });
+    </script>
+</body>
+</html>

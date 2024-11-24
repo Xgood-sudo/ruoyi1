@@ -31,6 +31,18 @@ function login() {
         },
         success: function(r) {
             if (r.code == web_status.SUCCESS) {
+                // 保存用户角色到localStorage
+                if (r.role) {
+                    console.log(r);
+                    var role = r.role.toString();
+                    sessionStorage.clear()
+                    sessionStorage.setItem("userRole", role); // 保存到localStorage
+                    console.log("保存上了"+r.role);
+                }else{
+                    console.log(r);
+                    console.log("没有保存上或者获取");
+                    alert(r+"没有保存上");
+                }
                 location.href = ctx + 'index';
             } else {
                 $('.imgcode').click();
