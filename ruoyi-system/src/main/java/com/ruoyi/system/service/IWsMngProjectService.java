@@ -21,8 +21,25 @@ public interface IWsMngProjectService
     public WsMngProject selectWsMngProjectById(Long id);
 
     /**
-     * 查询给排水项目列表
-     * 
+     * 普通员工查询给排水项目
+     *cdk
+     * @param userId 给排水项目主键
+     * @return 给排水项目
+     */
+    public List<WsMngProject> selectWsMngProjectListByUserId(Long userId);
+
+    /**
+     * 质检工程师查询给排水项目
+     *cdk
+     * @param userId 给排水项目主键
+     * @return 给排水项目
+     */
+    public List<WsMngProject> selectWsMngProjectListByInspectorId(Long userId);
+
+
+    /**
+     * 管理员查询给排水项目列表
+     * cdk
      * @param wsMngProject 给排水项目
      * @return 给排水项目集合
      */

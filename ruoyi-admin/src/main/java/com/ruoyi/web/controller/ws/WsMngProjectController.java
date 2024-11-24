@@ -3,11 +3,13 @@ package com.ruoyi.web.controller.ws;
 import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
+import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.system.domain.WsMngProject;
 import com.ruoyi.system.service.IWsMngProjectService;
+import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -47,7 +49,27 @@ public class WsMngProjectController extends BaseController
     public TableDataInfo list(WsMngProject wsMngProject)
     {
         startPage();
-        List<WsMngProject> list = wsMngProjectService.selectWsMngProjectList(wsMngProject);
+        //获取当前登录用户
+        SysUser currentUser = (SysUser) SecurityUtils.getSubject().getPrincipal();
+        //获取用户信息
+        Long userId = currentUser.getUserId();
+        String userType = currentUser.getUserType();
+        System.out.println("当前用户ID和用户类型：");
+        System.out.println(userId+userType);
+
+        List<WsMngProject> list;
+        if(userType == "普通员工"){
+            list = wsMngProjectService.selectWsMngProjectListByUserId(userId);
+        }
+        else if(userType == "admin"){
+            list = wsMngProjectService.selectWsMngProjectList(wsMngProject);
+        } else if (userType == "质检工程师") {
+            list = wsMngProjectService.selectWsMngProjectListByInspectorId(userId);
+        }else{
+//            list = null;
+            list = wsMngProjectService.selectWsMngProjectList(wsMngProject);
+        }
+
         return getDataTable(list);
     }
 

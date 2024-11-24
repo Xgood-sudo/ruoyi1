@@ -9,6 +9,9 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Min;
+
 /**
  * 给排水项目对象 ws_mng_project
  * 
@@ -90,7 +93,9 @@ public class WsMngProject extends BaseEntity
 
     /** 负责人工日 */
     @Excel(name = "负责人工日")
-    private BigDecimal ownerWorkday;
+    @NotNull(message = "负责��工日不能为空")
+    @Min(value = 0, message = "负责人工日不能小于0")
+    private Integer ownerWorkday;
 
     /** 制图人id */
     @Excel(name = "制图人id")
@@ -102,7 +107,9 @@ public class WsMngProject extends BaseEntity
 
     /** 制图人工日 */
     @Excel(name = "制图人工日")
-    private BigDecimal mapMakerWorkday;
+    @NotNull(message = "制图人工日不能为空")
+    @Min(value = 0, message = "制图人工日不能小于0")
+    private Integer mapMakerWorkday;
 
     /** 设计人id */
     @Excel(name = "设计人id")
@@ -114,7 +121,9 @@ public class WsMngProject extends BaseEntity
 
     /** 设计人工日 */
     @Excel(name = "设计人工日")
-    private BigDecimal designerWorkday;
+    @NotNull(message = "设计人工日不能为空")
+    @Min(value = 0, message = "设计人工日不能小于0")
+    private Integer designerWorkday;
 
     /** 校对人id */
     @Excel(name = "校对人id")
@@ -126,7 +135,9 @@ public class WsMngProject extends BaseEntity
 
     /** 校对人工日 */
     @Excel(name = "校对人工日")
-    private BigDecimal proofReaderWorkday;
+    @NotNull(message = "校对人工日不能为空")
+    @Min(value = 0, message = "校对人工日不能小于0")
+    private Integer proofReaderWorkday;
 
     /** 审核人id */
     @Excel(name = "审核人id")
@@ -138,7 +149,9 @@ public class WsMngProject extends BaseEntity
 
     /** 审核人工日 */
     @Excel(name = "审核人工日")
-    private BigDecimal reviewerWorkday;
+    @NotNull(message = "审核人工日不能为空")
+    @Min(value = 0, message = "审核人工日不能小于0")
+    private Integer reviewerWorkday;
 
     /** 总工日 */
     @Excel(name = "总工日")
@@ -359,12 +372,12 @@ public class WsMngProject extends BaseEntity
         return ownerName;
     }
 
-    public void setOwnerWorkday(BigDecimal ownerWorkday) 
+    public void setOwnerWorkday(Integer ownerWorkday) 
     {
         this.ownerWorkday = ownerWorkday;
     }
 
-    public BigDecimal getOwnerWorkday() 
+    public Integer getOwnerWorkday() 
     {
         return ownerWorkday;
     }
@@ -389,12 +402,12 @@ public class WsMngProject extends BaseEntity
         return mapMakerName;
     }
 
-    public void setMapMakerWorkday(BigDecimal mapMakerWorkday) 
+    public void setMapMakerWorkday(Integer mapMakerWorkday) 
     {
         this.mapMakerWorkday = mapMakerWorkday;
     }
 
-    public BigDecimal getMapMakerWorkday() 
+    public Integer getMapMakerWorkday() 
     {
         return mapMakerWorkday;
     }
@@ -419,12 +432,12 @@ public class WsMngProject extends BaseEntity
         return designerName;
     }
 
-    public void setDesignerWorkday(BigDecimal designerWorkday) 
+    public void setDesignerWorkday(Integer designerWorkday) 
     {
         this.designerWorkday = designerWorkday;
     }
 
-    public BigDecimal getDesignerWorkday() 
+    public Integer getDesignerWorkday() 
     {
         return designerWorkday;
     }
@@ -449,12 +462,12 @@ public class WsMngProject extends BaseEntity
         return proofReaderName;
     }
 
-    public void setProofReaderWorkday(BigDecimal proofReaderWorkday) 
+    public void setProofReaderWorkday(Integer proofReaderWorkday) 
     {
         this.proofReaderWorkday = proofReaderWorkday;
     }
 
-    public BigDecimal getProofReaderWorkday() 
+    public Integer getProofReaderWorkday() 
     {
         return proofReaderWorkday;
     }
@@ -479,12 +492,12 @@ public class WsMngProject extends BaseEntity
         return reviewerName;
     }
 
-    public void setReviewerWorkday(BigDecimal reviewerWorkday) 
+    public void setReviewerWorkday(Integer reviewerWorkday) 
     {
         this.reviewerWorkday = reviewerWorkday;
     }
 
-    public BigDecimal getReviewerWorkday() 
+    public Integer getReviewerWorkday() 
     {
         return reviewerWorkday;
     }

@@ -254,4 +254,22 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </foreach>
     </delete>
 
+
+
+<!--   cdk添加-->
+    <select id="selectWsMngProjectByUserId" parameterType="WsMngProject" resultMap="WsMngProjectResult">
+        <include refid="selectWsMngProjectVo"/>
+        <where>
+            owner_id = #{userId} or map_maker_id = #{userId} or designer_id = #{userId} or proof_reader_id = #{userId}
+        </where>
+    </select>
+
+    <!--   cdk添加-->
+    <select id="selectWsMngProjectByInspectorId" parameterType="WsMngProject" resultMap="WsMngProjectResult">
+        <include refid="selectWsMngProjectVo"/>
+        <where>
+            reviewer_id = userId
+        </where>
+    </select>
+
 </mapper>

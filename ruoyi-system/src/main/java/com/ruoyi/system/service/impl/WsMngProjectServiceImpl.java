@@ -34,8 +34,30 @@ public class WsMngProjectServiceImpl implements IWsMngProjectService
     }
 
     /**
-     * 查询给排水项目列表
-     * 
+     * 普通员工查询给排水项目
+     *cdk
+     * @param userId 给排水项目主键
+     * @return 给排水项目
+     */
+    @Override
+    public List<WsMngProject> selectWsMngProjectListByUserId(Long userId){
+        return wsMngProjectMapper.selectWsMngProjectListByUserId(userId);
+    }
+
+    /**
+     * 质检工程师查询给排水项目
+     *cdk
+     * @param userId 给排水项目主键
+     * @return 给排水项目
+     */
+    @Override
+    public List<WsMngProject> selectWsMngProjectListByInspectorId(Long userId){
+        return wsMngProjectMapper.selectWsMngProjectListByInspectorId(userId);
+    }
+
+    /**
+     * 管理员查询给排水项目列表
+     *
      * @param wsMngProject 给排水项目
      * @return 给排水项目
      */
