@@ -21,8 +21,24 @@ public interface WsMngProjectMapper
     public WsMngProject selectWsMngProjectById(Long id);
 
     /**
-     * 查询给排水项目列表
-     * 
+     * 普通员工按照项目成员过滤
+     *cdk
+     * @param userId
+     * @return 给排水项目
+     */
+    public List<WsMngProject> selectWsMngProjectListByUserId(Long userId);
+
+    /**
+     * 质检员按照项目成员过滤
+     *cdk
+     * @param userId
+     * @return 给排水项目
+     */
+    public List<WsMngProject> selectWsMngProjectListByInspectorId(Long userId);
+
+    /**
+     * 管理员查询给排水项目列表
+     * cdk
      * @param wsMngProject 给排水项目
      * @return 给排水项目集合
      */

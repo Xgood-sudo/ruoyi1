@@ -15,7 +15,339 @@
 <body class="white-bg">
     <div class="wrapper wrapper-content animated fadeInRight ibox-content">
         <form class="form-horizontal m" id="form-project-edit" th:object="${wsMngProject}">
-            <div class="col-xs-12">
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">id：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="creatorId" th:field="*{id}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">创建日期：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <div class="input-group date">-->
+<!--                            <input name="gmtCreate" th:value="${#dates.format(wsMngProject.gmtCreate, 'yyyy-MM-dd')}" class="form-control" placeholder="yyyy-MM-dd" type="text">-->
+<!--                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">修改日期：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <div class="input-group date">-->
+<!--                            <input name="gmtModified" th:value="${#dates.format(wsMngProject.gmtModified, 'yyyy-MM-dd')}" class="form-control" placeholder="yyyy-MM-dd" type="text">-->
+<!--                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">创建人id：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="creatorId" th:field="*{creatorId}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">创建人名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="creatorName" th:field="*{creatorName}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">修改人id：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="modifierId" th:field="*{modifierId}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">修改人名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="modifierName" th:field="*{modifierName}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label is-required">项目名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="projectName" th:field="*{projectName}" class="form-control" type="text" required>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label is-required">项目号：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="projectNo" th:field="*{projectNo}" class="form-control" type="text" required>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">项目阶段：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="projectStage" th:field="*{projectStage}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">单元号：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="unitNo" th:field="*{unitNo}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">单元名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="unitName" th:field="*{unitName}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">单体号：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="monomerNo" th:field="*{monomerNo}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">单体名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="monomerName" th:field="*{monomerName}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">负责人id：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="ownerId" th:field="*{ownerId}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">负责人名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="ownerName" th:field="*{ownerName}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label is-required">负责人工日：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="ownerWorkday" th:field="*{ownerWorkday}" class="form-control" type="number" required>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">制图人id：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="mapMakerId" th:field="*{mapMakerId}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">制图人名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="mapMakerName" th:field="*{mapMakerName}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label is-required">制图人工日：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="mapMakerWorkday" th:field="*{mapMakerWorkday}" class="form-control" type="number" required>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">设计人id：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="designerId" th:field="*{designerId}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">设计人名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="designerName" th:field="*{designerName}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label is-required">设计人工日：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="designerWorkday" th:field="*{designerWorkday}" class="form-control" type="number" required>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">校对人id：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="proofReaderId" th:field="*{proofReaderId}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">校对人名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="proofReaderName" th:field="*{proofReaderName}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label is-required">校对人工日：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="proofReaderWorkday" th:field="*{proofReaderWorkday}" class="form-control" type="number" required>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">审核人id：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="reviewerId" th:field="*{reviewerId}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">审核人名称：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="reviewerName" th:field="*{reviewerName}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label is-required">审核人工日：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="reviewerWorkday" th:field="*{reviewerWorkday}" class="form-control" type="number" required>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">总工日：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="totalWorkday" th:field="*{totalWorkday}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">人力安排时间：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <div class="input-group date">-->
+<!--                            <input name="arrangeStaffTime" th:value="${#dates.format(wsMngProject.arrangeStaffTime, 'yyyy-MM-dd')}" class="form-control" placeholder="yyyy-MM-dd" type="text">-->
+<!--                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">质检日期：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="qualityInspectDate" th:field="*{qualityInspectDate}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">设计成品1：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="designProductOne" th:field="*{designProductOne}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">设计成品2：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="designProductTwo" th:field="*{designProductTwo}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">设计文件：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input type="hidden" name="designFile" th:field="*{designFile}">-->
+<!--                       <div class="file-loading">-->
+<!--                            <input class="form-control file-upload" id="designFile" name="file" type="file">-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">接收委托1：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="acceptCommissionOne" th:field="*{acceptCommissionOne}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">接收委托2：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="acceptCommissionTwo" th:field="*{acceptCommissionTwo}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">提出委托1：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="submitCommissionOne" th:field="*{submitCommissionOne}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">提出委托2：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="submitCommissionTwo" th:field="*{submitCommissionTwo}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="col-xs-12">-->
+<!--                <div class="form-group">-->
+<!--                    <label class="col-sm-3 control-label">白图：</label>-->
+<!--                    <div class="col-sm-8">-->
+<!--                        <input name="whiteDrawing" th:field="*{whiteDrawing}" class="form-control" type="text">-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+            <div class="col-xs-12" id = "div1">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">id：</label>
                     <div class="col-sm-8">
@@ -23,7 +355,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div2">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">创建日期：</label>
                     <div class="col-sm-8">
@@ -34,7 +366,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div3">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">修改日期：</label>
                     <div class="col-sm-8">
@@ -45,7 +377,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div4">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">创建人id：</label>
                     <div class="col-sm-8">
@@ -53,7 +385,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div5">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">创建人名称：</label>
                     <div class="col-sm-8">
@@ -61,7 +393,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div6">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">修改人id：</label>
                     <div class="col-sm-8">
@@ -69,7 +401,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div7">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">修改人名称：</label>
                     <div class="col-sm-8">
@@ -77,7 +409,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div8">
                 <div class="form-group">
                     <label class="col-sm-3 control-label is-required">项目名称：</label>
                     <div class="col-sm-8">
@@ -85,7 +417,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div9">
                 <div class="form-group">
                     <label class="col-sm-3 control-label is-required">项目号：</label>
                     <div class="col-sm-8">
@@ -93,7 +425,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div10">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">项目阶段：</label>
                     <div class="col-sm-8">
@@ -101,7 +433,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div11">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">单元号：</label>
                     <div class="col-sm-8">
@@ -109,7 +441,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div12">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">单元名称：</label>
                     <div class="col-sm-8">
@@ -117,7 +449,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div13">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">单体号：</label>
                     <div class="col-sm-8">
@@ -125,7 +457,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div14">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">单体名称：</label>
                     <div class="col-sm-8">
@@ -133,7 +465,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div15">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">负责人id：</label>
                     <div class="col-sm-8">
@@ -141,7 +473,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div16">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">负责人名称：</label>
                     <div class="col-sm-8">
@@ -149,15 +481,15 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div17">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">负责人工日：</label>
+                    <label class="col-sm-3 control-label">负责人工日：</label>
                     <div class="col-sm-8">
-                        <input name="ownerWorkday" th:field="*{ownerWorkday}" class="form-control" type="number" required>
+                        <input name="ownerWorkday" th:field="*{ownerWorkday}" class="form-control" type="text">
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div18">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">制图人id：</label>
                     <div class="col-sm-8">
@@ -165,7 +497,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div19">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">制图人名称：</label>
                     <div class="col-sm-8">
@@ -173,15 +505,15 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div20">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">制图人工日：</label>
+                    <label class="col-sm-3 control-label">制图人工日：</label>
                     <div class="col-sm-8">
-                        <input name="mapMakerWorkday" th:field="*{mapMakerWorkday}" class="form-control" type="number" required>
+                        <input name="mapMakerWorkday" th:field="*{mapMakerWorkday}" class="form-control" type="text">
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div21">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">设计人id：</label>
                     <div class="col-sm-8">
@@ -189,7 +521,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div22">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">设计人名称：</label>
                     <div class="col-sm-8">
@@ -197,15 +529,15 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div23">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">设计人工日：</label>
+                    <label class="col-sm-3 control-label">设计人工日：</label>
                     <div class="col-sm-8">
-                        <input name="designerWorkday" th:field="*{designerWorkday}" class="form-control" type="number" required>
+                        <input name="designerWorkday" th:field="*{designerWorkday}" class="form-control" type="text">
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div24">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">校对人id：</label>
                     <div class="col-sm-8">
@@ -213,7 +545,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div25">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">校对人名称：</label>
                     <div class="col-sm-8">
@@ -221,15 +553,15 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div26">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">校对人工日：</label>
+                    <label class="col-sm-3 control-label">校对人工日：</label>
                     <div class="col-sm-8">
-                        <input name="proofReaderWorkday" th:field="*{proofReaderWorkday}" class="form-control" type="number" required>
+                        <input name="proofReaderWorkday" th:field="*{proofReaderWorkday}" class="form-control" type="text">
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div27">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">审核人id：</label>
                     <div class="col-sm-8">
@@ -237,7 +569,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div28">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">审核人名称：</label>
                     <div class="col-sm-8">
@@ -245,15 +577,15 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div29">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label is-required">审核人工日：</label>
+                    <label class="col-sm-3 control-label">审核人工日：</label>
                     <div class="col-sm-8">
-                        <input name="reviewerWorkday" th:field="*{reviewerWorkday}" class="form-control" type="number" required>
+                        <input name="reviewerWorkday" th:field="*{reviewerWorkday}" class="form-control" type="text">
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div30">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">总工日：</label>
                     <div class="col-sm-8">
@@ -261,7 +593,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div31">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">人力安排时间：</label>
                     <div class="col-sm-8">
@@ -272,7 +604,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div32">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">质检日期：</label>
                     <div class="col-sm-8">
@@ -280,7 +612,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div33">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">设计成品1：</label>
                     <div class="col-sm-8">
@@ -288,7 +620,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div34">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">设计成品2：</label>
                     <div class="col-sm-8">
@@ -296,18 +628,18 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div35">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">设计文件：</label>
                     <div class="col-sm-8">
                         <input type="hidden" name="designFile" th:field="*{designFile}">
-                       <div class="file-loading">
+                        <div class="file-loading">
                             <input class="form-control file-upload" id="designFile" name="file" type="file">
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div36">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">接收委托1：</label>
                     <div class="col-sm-8">
@@ -315,7 +647,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div37">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">接收委托2：</label>
                     <div class="col-sm-8">
@@ -323,7 +655,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div38">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">提出委托1：</label>
                     <div class="col-sm-8">
@@ -331,7 +663,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div39">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">提出委托2：</label>
                     <div class="col-sm-8">
@@ -339,7 +671,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" id = "div40">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">白图：</label>
                     <div class="col-sm-8">
@@ -437,6 +769,71 @@
                 }
             }
         }
+
+        //div动态显示
+        $(function(){
+            var userRole = sessionStorage.getItem("userRole");
+            console.log("当前用户角色：",userRole,"and",typeof userRole);
+            // console.log("到这里了");
+            if(userRole.toString() === "普通员工"){
+                // if(userRole.toString() === "admin"){
+                // console.log("进来了");
+                // $("#div1").hide();
+                // $("#div2").hide();
+                // $("#div3").hide();
+                // $("#div4").hide();
+                // $("#div5").hide();
+                // $("#div6").hide();
+                // $("#div7").hide();
+                // $("#div8").hide();
+                // $("#div9").hide();
+                // $("#div10").hide();
+                // $("#div11").hide();
+                // $("#div12").hide();
+                // $("#div13").hide();
+                // $("#div14").hide();
+                // $("#div15").hide();
+                // $("#div16").hide();
+                // $("#div17").hide();
+                // $("#div18").hide();
+                // $("#div19").hide();
+                // $("#div20").hide();
+                // $("#div21").hide();
+                // $("#div22").hide();
+                // $("#div23").hide();
+                // $("#div24").hide();
+                // $("#div25").hide();
+                // $("#div26").hide();
+                // $("#div27").hide();
+                // $("#div28").hide();
+                // $("#div29").hide();
+                // $("#div30").hide();
+                $("#div31").hide();
+                $("#div32").hide();
+                $("#div33").hide();
+                $("#div34").hide();
+                $("#div35").hide();
+                $("#div36").hide();
+                $("#div37").hide();
+                $("#div38").hide();
+                $("#div39").hide();
+                $("#div40").hide();
+            }
+            else if (userRole.toString() === "质检工程师"){
+                // else if (userRole.toString() === "admin"){
+                $("#div1").hide();$("#div2").hide();$("#div3").hide();$("#div4").hide();$("#div5").hide();$("#div6").hide();$("#div7").hide();$("#div8").hide();$("#div9").hide();$("#div10").hide();
+                $("#div11").hide();$("#div12").hide();$("#div13").hide();$("#div14").hide();$("#div15").hide();$("#div16").hide();$("#div17").hide();$("#div18").hide();$("#div19").hide();$("#div20").hide();
+                $("#div21").hide();$("#div22").hide();$("#div23").hide();$("#div24").hide();$("#div25").hide();$("#div26").hide();$("#div27").hide();$("#div28").hide();$("#div29").hide();
+                $("#div30").hide();
+                // $("#div31").hide();$("#div32").hide();$("#div33").hide();$("#div34").hide();$("#div35").hide();$("#div36").hide();$("#div37").hide();$("#div38").hide();$("#div39").hide();$("#div40").hide();
+            }
+            else{
+                $("#div1").show();$("#div2").show();$("#div3").show();$("#div4").show();$("#div5").show();$("#div6").show();$("#div7").show();$("#div8").show();$("#div9").show();$("#div10").show();
+                $("#div11").show();$("#div12").show();$("#div13").show();$("#div14").show();$("#div15").show();$("#div16").show();$("#div17").show();$("#div18").show();$("#div19").show();$("#div20").show();
+                $("#div21").show();$("#div22").show();$("#div23").show();$("#div24").show();$("#div25").show();$("#div26").show();$("#div27").show();$("#div28").show();$("#div29").show();$("#div30").show();
+                $("#div31").show();$("#div32").show();$("#div33").show();$("#div34").show();$("#div35").show();$("#div36").show();$("#div37").show();$("#div38").show();$("#div39").show();$("#div40").show();
+            }
+        })
 
         $("input[name='gmtCreate']").datetimepicker({
             format: "yyyy-mm-dd",

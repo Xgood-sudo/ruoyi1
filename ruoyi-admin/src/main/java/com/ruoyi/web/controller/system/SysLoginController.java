@@ -2,6 +2,8 @@ package com.ruoyi.web.controller.system;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
+import com.ruoyi.framework.web.domain.server.Sys;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.UsernamePasswordToken;
@@ -61,7 +63,24 @@ public class SysLoginController extends BaseController
         try
         {
             subject.login(token);
-            return success();
+            //获取当前用户
+            String user = subject.getPrincipal().toString();
+            System.out.println();
+            System.out.println(user);
+            System.out.println();
+
+            //查找开始位置
+            int startIndex = user.indexOf("roleKey=")+8;
+            //查找字段结束的位置
+            int endIndex = user.indexOf("\r", startIndex);
+            //截取roleKey的值
+            String roleKey = user.substring(startIndex, endIndex);
+            System.out.println("提取到的角色是："+roleKey);
+            //将角色信息返回前端
+            AjaxResult ajaxResult = success();
+            ajaxResult.put("role", roleKey);
+
+            return ajaxResult;
         }
         catch (AuthenticationException e)
         {
