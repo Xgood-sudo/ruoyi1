@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.WsMngStaffMapper">
+    
+    <resultMap type="WsMngStaff" id="WsMngStaffResult">
+        <result property="id"    column="id"    />
+        <result property="gmtCreate"    column="gmt_create"    />
+        <result property="gmtModified"    column="gmt_modified"    />
+        <result property="creatorId"    column="creator_id"    />
+        <result property="creatorName"    column="creator_name"    />
+        <result property="modifierId"    column="modifier_id"    />
+        <result property="modifierName"    column="modifier_name"    />
+        <result property="staffAccount"    column="staff_account"    />
+        <result property="staffName"    column="staff_name"    />
+        <result property="password"    column="password"    />
+        <result property="staffRole"    column="staff_role"    />
+        <result property="status"    column="status"    />
+    </resultMap>
+
+    <sql id="selectWsMngStaffVo">
+        select id, gmt_create, gmt_modified, creator_id, creator_name, modifier_id, modifier_name, staff_account, staff_name, password, staff_role, status from ws_mng_staff
+    </sql>
+
+    <select id="selectWsMngStaffList" parameterType="WsMngStaff" resultMap="WsMngStaffResult">
+        <include refid="selectWsMngStaffVo"/>
+        <where>  
+            <if test="gmtCreate != null "> and gmt_create = #{gmtCreate}</if>
+            <if test="gmtModified != null "> and gmt_modified = #{gmtModified}</if>
+            <if test="creatorId != null  and creatorId != ''"> and creator_id = #{creatorId}</if>
+            <if test="creatorName != null  and creatorName != ''"> and creator_name like concat('%', #{creatorName}, '%')</if>
+            <if test="modifierId != null  and modifierId != ''"> and modifier_id = #{modifierId}</if>
+            <if test="modifierName != null  and modifierName != ''"> and modifier_name like concat('%', #{modifierName}, '%')</if>
+            <if test="staffAccount != null  and staffAccount != ''"> and staff_account = #{staffAccount}</if>
+            <if test="staffName != null  and staffName != ''"> and staff_name like concat('%', #{staffName}, '%')</if>
+            <if test="password != null  and password != ''"> and password = #{password}</if>
+            <if test="staffRole != null  and staffRole != ''"> and staff_role = #{staffRole}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectWsMngStaffById" parameterType="Long" resultMap="WsMngStaffResult">
+        <include refid="selectWsMngStaffVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertWsMngStaff" parameterType="WsMngStaff" useGeneratedKeys="true" keyProperty="id">
+        insert into ws_mng_staff
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="gmtCreate != null">gmt_create,</if>
+            <if test="gmtModified != null">gmt_modified,</if>
+            <if test="creatorId != null">creator_id,</if>
+            <if test="creatorName != null">creator_name,</if>
+            <if test="modifierId != null">modifier_id,</if>
+            <if test="modifierName != null">modifier_name,</if>
+            <if test="staffAccount != null and staffAccount != ''">staff_account,</if>
+            <if test="staffName != null">staff_name,</if>
+            <if test="password != null">password,</if>
+            <if test="staffRole != null">staff_role,</if>
+            <if test="status != null">status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="gmtCreate != null">#{gmtCreate},</if>
+            <if test="gmtModified != null">#{gmtModified},</if>
+            <if test="creatorId != null">#{creatorId},</if>
+            <if test="creatorName != null">#{creatorName},</if>
+            <if test="modifierId != null">#{modifierId},</if>
+            <if test="modifierName != null">#{modifierName},</if>
+            <if test="staffAccount != null and staffAccount != ''">#{staffAccount},</if>
+            <if test="staffName != null">#{staffName},</if>
+            <if test="password != null">#{password},</if>
+            <if test="staffRole != null">#{staffRole},</if>
+            <if test="status != null">#{status},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWsMngStaff" parameterType="WsMngStaff">
+        update ws_mng_staff
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="gmtCreate != null">gmt_create = #{gmtCreate},</if>
+            <if test="gmtModified != null">gmt_modified = #{gmtModified},</if>
+            <if test="creatorId != null">creator_id = #{creatorId},</if>
+            <if test="creatorName != null">creator_name = #{creatorName},</if>
+            <if test="modifierId != null">modifier_id = #{modifierId},</if>
+            <if test="modifierName != null">modifier_name = #{modifierName},</if>
+            <if test="staffAccount != null and staffAccount != ''">staff_account = #{staffAccount},</if>
+            <if test="staffName != null">staff_name = #{staffName},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="staffRole != null">staff_role = #{staffRole},</if>
+            <if test="status != null">status = #{status},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWsMngStaffById" parameterType="Long">
+        delete from ws_mng_staff where id = #{id}
+    </delete>
+
+    <delete id="deleteWsMngStaffByIds" parameterType="String">
+        delete from ws_mng_staff where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

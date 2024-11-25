@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!--/* 水利项目页面 */-->
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <th:block th:include="include :: header('给排水项目列表')" />
+    <title>给排水项目管理</title>
+</head>
+<body class="gray-bg">
+<div class="container-div">
+    <div class="row">
+        <div class="col-sm-12 search-collapse">
+            <form id="formId">
+                <div class="select-list">
+                    <ul>
+                        <!-- 示例：简单搜索输入框 -->
+                        <li>
+                            <label>项目名称：</label>
+                            <input type="text" name="projectName"/>
+                        </li>
+                        <li>
+                            <label>项目号：</label>
+                            <input type="text" name="projectNo"/>
+                        </li>
+                        <li>
+                            <label>负责人名称：</label>
+                            <input type="text" name="ownerName"/>
+                        </li>
+                        <li>
+                            <label>负责人id：</label>
+                            <input type="text" name="ownerId"/>
+                        </li>
+                        <div id="hidden-info" style="display: none;">
+
+                            <li>
+                                <label>创建日期：</label>
+                                <input type="text" class="time-input" placeholder="请选择创建日期" name="gmtCreate"/>
+                            </li>
+                            <li>
+                                <label>修改日期：</label>
+                                <input type="text" class="time-input" placeholder="请选择修改日期" name="gmtModified"/>
+                            </li>
+                            <li>
+                                <label>创建人id：</label>
+                                <input type="text" name="creatorId"/>
+                            </li>
+                            <li>
+                                <label>创建人名称：</label>
+                                <input type="text" name="creatorName"/>
+                            </li>
+                            <li>
+                                <label>修改人id：</label>
+                                <input type="text" name="modifierId"/>
+                            </li>
+                            <li>
+                                <label>修改人名称：</label>
+                                <input type="text" name="modifierName"/>
+                            </li>
+
+
+                            <li>
+                                <label>项目阶段：</label>
+                                <input type="text" name="projectStage"/>
+                            </li>
+                            <li>
+                                <label>单元号：</label>
+                                <input type="text" name="unitNo"/>
+                            </li>
+                            <li>
+                                <label>单元名称：</label>
+                                <input type="text" name="unitName"/>
+                            </li>
+                            <li>
+                                <label>单体号：</label>
+                                <input type="text" name="monomerNo"/>
+                            </li>
+                            <li>
+                                <label>单体名称：</label>
+                                <input type="text" name="monomerName"/>
+                            </li>
+
+
+                            <li>
+                                <label>负责人工日：</label>
+                                <input type="text" name="ownerWorkday"/>
+                            </li>
+                            <li>
+                                <label>制图人id：</label>
+                                <input type="text" name="mapMakerId"/>
+                            </li>
+                            <li>
+                                <label>制图人名称：</label>
+                                <input type="text" name="mapMakerName"/>
+                            </li>
+                            <li>
+                                <label>制图人工日：</label>
+                                <input type="text" name="mapMakerWorkday"/>
+                            </li>
+                            <li>
+                                <label>设计人id：</label>
+                                <input type="text" name="designerId"/>
+                            </li>
+                            <li>
+                                <label>设计人名称：</label>
+                                <input type="text" name="designerName"/>
+                            </li>
+                            <li>
+                                <label>设计人工日：</label>
+                                <input type="text" name="designerWorkday"/>
+                            </li>
+                            <li>
+                                <label>校对人id：</label>
+                                <input type="text" name="proofReaderId"/>
+                            </li>
+                            <li>
+                                <label>校对人名称：</label>
+                                <input type="text" name="proofReaderName"/>
+                            </li>
+                            <li>
+                                <label>校对人工日：</label>
+                                <input type="text" name="proofReaderWorkday"/>
+                            </li>
+                            <li>
+                                <label>审核人id：</label>
+                                <input type="text" name="reviewerId"/>
+                            </li>
+                            <li>
+                                <label>审核人名称：</label>
+                                <input type="text" name="reviewerName"/>
+                            </li>
+                            <li>
+                                <label>审核人工日：</label>
+                                <input type="text" name="reviewerWorkday"/>
+                            </li>
+                            <li>
+                                <label>总工日：</label>
+                                <input type="text" name="totalWorkday"/>
+                            </li>
+                            <li>
+                                <label>人力安排时间：</label>
+                                <input type="text" class="time-input" placeholder="请选择人力安排时间" name="arrangeStaffTime"/>
+                            </li>
+                            <li>
+                                <label>质检日期：</label>
+                                <input type="text" name="qualityInspectDate"/>
+                            </li>
+                            <li>
+                                <label>设计成品1：</label>
+                                <input type="text" name="designProductOne"/>
+                            </li>
+                            <li>
+                                <label>设计成品2：</label>
+                                <input type="text" name="designProductTwo"/>
+                            </li>
+                            <li>
+                                <label>接收委托1：</label>
+                                <input type="text" name="acceptCommissionOne"/>
+                            </li>
+                            <li>
+                                <label>接收委托2：</label>
+                                <input type="text" name="acceptCommissionTwo"/>
+                            </li>
+                            <li>
+                                <label>提出委托1：</label>
+                                <input type="text" name="submitCommissionOne"/>
+                            </li>
+                            <li>
+                                <label>提出委托2：</label>
+                                <input type="text" name="submitCommissionTwo"/>
+                            </li>
+                            <li>
+                                <label>白图：</label>
+                                <input type="text" name="whiteDrawing"/>
+                            </li>
+                        </div>
+
+                        <li>
+                            <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()">
+                                <i class="fa fa-search"></i>&nbsp;搜索
+                            </a>
+                            <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()">
+                                <i class="fa fa-refresh"></i>&nbsp;重置
+                            </a>
+                            <a class="btn btn-secondary btn-rounded btn-sm" id="toggle-btn">
+                                <i class="fa fa-eye"></i>&nbsp;显示更多
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </form>
+        </div>
+
+        <!-- 按钮组 -->
+        <div class="btn-group-sm" id="toolbar" role="group">
+            <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="ws:project:add">
+                <i class="fa fa-plus"></i> 添加
+            </a>
+            <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="ws:project:edit">
+                <i class="fa fa-edit"></i> 修改
+            </a>
+            <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="ws:project:remove">
+                <i class="fa fa-remove"></i> 删除
+            </a>
+            <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="ws:project:export">
+                <i class="fa fa-download"></i> 导出
+            </a>
+        </div>
+
+        <!-- 数据表 -->
+        <div class="col-sm-12 select-table table-striped">
+            <table id="bootstrap-table"></table>
+        </div>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<th:block th:include="include :: footer" />
+
+<!-- JavaScript部分 -->
+<script th:inline="javascript">
+    var editFlag = [[${@permission.hasPermi('ws:project:edit')}]];
+    var removeFlag = [[${@permission.hasPermi('ws:project:remove')}]];
+    var prefix = ctx + "ws/project";
+
+    $(document).ready(function () {
+        var isHidden = true;
+
+        // 显示/隐藏更多功能
+        $("#toggle-btn").click(function () {
+            $("#hidden-info").toggle(); // 切换显示/隐藏状态
+            var isHidden = $("#hidden-info").is(":hidden"); // 检查状态
+            $(this).html(isHidden
+                ? '<i class="fa fa-eye"></i>&nbsp;显示更多'
+                : '<i class="fa fa-eye-slash"></i>&nbsp;隐藏信息');
+        });
+
+
+        // 表格初始化
+        var options = {
+            url: prefix + "/list",
+            createUrl: prefix + "/add",
+            updateUrl: prefix + "/edit/{id}",
+            removeUrl: prefix + "/remove",
+            exportUrl: prefix + "/export",
+            modalName: "给排水项目",
+            columns: [
+                {checkbox: true},
+                {field: 'gmtCreate', title: '创建日期'},
+                {field: 'gmtModified', title: '修改日期'},
+                {field: 'projectName', title: '项目名称'},
+                {field: 'projectNo', title: '项目号'},
+                {field: 'ownerName', title: '负责人名称'},
+                {field: 'totalWorkday', title: '总工日'},
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function (value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i> 编辑</a>');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i> 删除</a>');
+                        return actions.join('');
+                    }
+                }
+            ]
+        };
+        $.table.init(options);
+    });
+</script>
+</body>
+</html>
