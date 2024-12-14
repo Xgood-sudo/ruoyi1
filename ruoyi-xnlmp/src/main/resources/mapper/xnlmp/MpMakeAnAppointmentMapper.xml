@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpMakeAnAppointmentMapper">
+    
+    <resultMap type="MpMakeAnAppointment" id="MpMakeAnAppointmentResult">
+        <result property="id"    column="id"    />
+        <result property="productInfoId"    column="product_info_id"    />
+        <result property="specialistInfoId"    column="specialist_info_id"    />
+        <result property="date"    column="date"    />
+        <result property="startTiem"    column="start_tiem"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="makeAnAppointmentName"    column="make_an_appointment_name"    />
+        <result property="phone"    column="phone"    />
+        <result property="createUserId"    column="create_user_id"    />
+        <result property="status"    column="status"    />
+        <result property="auditTime"    column="audit_time"    />
+        <result property="pushNotification"    column="push_notification"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpMakeAnAppointmentVo">
+        select id, product_info_id, specialist_info_id, date, start_tiem, end_time, make_an_appointment_name, phone, create_user_id, status, audit_time, push_notification, create_time, update_time, version from mp_make_an_appointment
+    </sql>
+
+    <select id="selectMpMakeAnAppointmentList" parameterType="MpMakeAnAppointment" resultMap="MpMakeAnAppointmentResult">
+        <include refid="selectMpMakeAnAppointmentVo"/>
+        <where>  
+            <if test="productInfoId != null "> and product_info_id = #{productInfoId}</if>
+            <if test="specialistInfoId != null "> and specialist_info_id = #{specialistInfoId}</if>
+            <if test="date != null "> and date = #{date}</if>
+            <if test="startTiem != null  and startTiem != ''"> and start_tiem = #{startTiem}</if>
+            <if test="endTime != null  and endTime != ''"> and end_time = #{endTime}</if>
+            <if test="makeAnAppointmentName != null  and makeAnAppointmentName != ''"> and make_an_appointment_name like concat('%', #{makeAnAppointmentName}, '%')</if>
+            <if test="phone != null  and phone != ''"> and phone = #{phone}</if>
+            <if test="createUserId != null "> and create_user_id = #{createUserId}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="auditTime != null "> and audit_time = #{auditTime}</if>
+            <if test="pushNotification != null "> and push_notification = #{pushNotification}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpMakeAnAppointmentById" parameterType="Long" resultMap="MpMakeAnAppointmentResult">
+        <include refid="selectMpMakeAnAppointmentVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpMakeAnAppointment" parameterType="MpMakeAnAppointment">
+        insert into mp_make_an_appointment
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="productInfoId != null">product_info_id,</if>
+            <if test="specialistInfoId != null">specialist_info_id,</if>
+            <if test="date != null">date,</if>
+            <if test="startTiem != null">start_tiem,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="makeAnAppointmentName != null">make_an_appointment_name,</if>
+            <if test="phone != null">phone,</if>
+            <if test="createUserId != null">create_user_id,</if>
+            <if test="status != null">status,</if>
+            <if test="auditTime != null">audit_time,</if>
+            <if test="pushNotification != null">push_notification,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="productInfoId != null">#{productInfoId},</if>
+            <if test="specialistInfoId != null">#{specialistInfoId},</if>
+            <if test="date != null">#{date},</if>
+            <if test="startTiem != null">#{startTiem},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="makeAnAppointmentName != null">#{makeAnAppointmentName},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="createUserId != null">#{createUserId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="auditTime != null">#{auditTime},</if>
+            <if test="pushNotification != null">#{pushNotification},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpMakeAnAppointment" parameterType="MpMakeAnAppointment">
+        update mp_make_an_appointment
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productInfoId != null">product_info_id = #{productInfoId},</if>
+            <if test="specialistInfoId != null">specialist_info_id = #{specialistInfoId},</if>
+            <if test="date != null">date = #{date},</if>
+            <if test="startTiem != null">start_tiem = #{startTiem},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="makeAnAppointmentName != null">make_an_appointment_name = #{makeAnAppointmentName},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="createUserId != null">create_user_id = #{createUserId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="auditTime != null">audit_time = #{auditTime},</if>
+            <if test="pushNotification != null">push_notification = #{pushNotification},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpMakeAnAppointmentById" parameterType="Long">
+        delete from mp_make_an_appointment where id = #{id}
+    </delete>
+
+    <delete id="deleteMpMakeAnAppointmentByIds" parameterType="String">
+        delete from mp_make_an_appointment where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -67,6 +67,10 @@
             <artifactId>ruoyi-generator</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>com.ruoyi</groupId>
+            <artifactId>ruoyi-xnlmp</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

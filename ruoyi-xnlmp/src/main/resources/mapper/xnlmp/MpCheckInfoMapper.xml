@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpCheckInfoMapper">
+    
+    <resultMap type="MpCheckInfo" id="MpCheckInfoResult">
+        <result property="id"    column="id"    />
+        <result property="productInfoId"    column="product_info_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="amount"    column="amount"    />
+        <result property="checkOfCode"    column="check_of_code"    />
+        <result property="checkTime"    column="check_time"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpCheckInfoVo">
+        select id, product_info_id, user_id, amount, check_of_code, check_time, create_time, update_time, version from mp_check_info
+    </sql>
+
+    <select id="selectMpCheckInfoList" parameterType="MpCheckInfo" resultMap="MpCheckInfoResult">
+        <include refid="selectMpCheckInfoVo"/>
+        <where>  
+            <if test="productInfoId != null "> and product_info_id = #{productInfoId}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="checkOfCode != null  and checkOfCode != ''"> and check_of_code = #{checkOfCode}</if>
+            <if test="checkTime != null "> and check_time = #{checkTime}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpCheckInfoById" parameterType="Long" resultMap="MpCheckInfoResult">
+        <include refid="selectMpCheckInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpCheckInfo" parameterType="MpCheckInfo">
+        insert into mp_check_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="productInfoId != null">product_info_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="amount != null">amount,</if>
+            <if test="checkOfCode != null">check_of_code,</if>
+            <if test="checkTime != null">check_time,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="productInfoId != null">#{productInfoId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="checkOfCode != null">#{checkOfCode},</if>
+            <if test="checkTime != null">#{checkTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpCheckInfo" parameterType="MpCheckInfo">
+        update mp_check_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="productInfoId != null">product_info_id = #{productInfoId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="checkOfCode != null">check_of_code = #{checkOfCode},</if>
+            <if test="checkTime != null">check_time = #{checkTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpCheckInfoById" parameterType="Long">
+        delete from mp_check_info where id = #{id}
+    </delete>
+
+    <delete id="deleteMpCheckInfoByIds" parameterType="String">
+        delete from mp_check_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

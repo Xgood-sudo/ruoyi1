@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpMemberMapper">
+    
+    <resultMap type="MpMember" id="MpMemberResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="sex"    column="sex"    />
+        <result property="phone"    column="phone"    />
+        <result property="idNumber"    column="ID_number"    />
+        <result property="membershipLevelId"    column="membership_level_id"    />
+        <result property="referralCode"    column="referral_code"    />
+        <result property="invitationCode"    column="invitation_code"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpMemberVo">
+        select id, name, sex, phone, ID_number, membership_level_id, referral_code, invitation_code, create_time, update_time, version from mp_member
+    </sql>
+
+    <select id="selectMpMemberList" parameterType="MpMember" resultMap="MpMemberResult">
+        <include refid="selectMpMemberVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="sex != null "> and sex = #{sex}</if>
+            <if test="phone != null  and phone != ''"> and phone = #{phone}</if>
+            <if test="idNumber != null  and idNumber != ''"> and ID_number = #{idNumber}</if>
+            <if test="membershipLevelId != null "> and membership_level_id = #{membershipLevelId}</if>
+            <if test="referralCode != null  and referralCode != ''"> and referral_code = #{referralCode}</if>
+            <if test="invitationCode != null  and invitationCode != ''"> and invitation_code = #{invitationCode}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpMemberById" parameterType="Long" resultMap="MpMemberResult">
+        <include refid="selectMpMemberVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpMember" parameterType="MpMember">
+        insert into mp_member
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="sex != null">sex,</if>
+            <if test="phone != null">phone,</if>
+            <if test="idNumber != null">ID_number,</if>
+            <if test="membershipLevelId != null">membership_level_id,</if>
+            <if test="referralCode != null">referral_code,</if>
+            <if test="invitationCode != null">invitation_code,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="sex != null">#{sex},</if>
+            <if test="phone != null">#{phone},</if>
+            <if test="idNumber != null">#{idNumber},</if>
+            <if test="membershipLevelId != null">#{membershipLevelId},</if>
+            <if test="referralCode != null">#{referralCode},</if>
+            <if test="invitationCode != null">#{invitationCode},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpMember" parameterType="MpMember">
+        update mp_member
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="idNumber != null">ID_number = #{idNumber},</if>
+            <if test="membershipLevelId != null">membership_level_id = #{membershipLevelId},</if>
+            <if test="referralCode != null">referral_code = #{referralCode},</if>
+            <if test="invitationCode != null">invitation_code = #{invitationCode},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpMemberById" parameterType="Long">
+        delete from mp_member where id = #{id}
+    </delete>
+
+    <delete id="deleteMpMemberByIds" parameterType="String">
+        delete from mp_member where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

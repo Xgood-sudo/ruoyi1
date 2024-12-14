@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpSpecialistInfoMapper">
+    
+    <resultMap type="MpSpecialistInfo" id="MpSpecialistInfoResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="avatar"    column="avatar"    />
+        <result property="position"    column="position"    />
+        <result property="description"    column="description"    />
+        <result property="tag"    column="tag"    />
+        <result property="fileId"    column="file_id"    />
+        <result property="filePath"    column="file_path"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="upateTime"    column="upate_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpSpecialistInfoVo">
+        select id, name, avatar, position, description, tag, file_id, file_path, create_time, upate_time, version from mp_specialist_info
+    </sql>
+
+    <select id="selectMpSpecialistInfoList" parameterType="MpSpecialistInfo" resultMap="MpSpecialistInfoResult">
+        <include refid="selectMpSpecialistInfoVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="avatar != null  and avatar != ''"> and avatar = #{avatar}</if>
+            <if test="position != null "> and position = #{position}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="tag != null  and tag != ''"> and tag = #{tag}</if>
+            <if test="fileId != null "> and file_id = #{fileId}</if>
+            <if test="filePath != null  and filePath != ''"> and file_path = #{filePath}</if>
+            <if test="upateTime != null "> and upate_time = #{upateTime}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpSpecialistInfoById" parameterType="Long" resultMap="MpSpecialistInfoResult">
+        <include refid="selectMpSpecialistInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpSpecialistInfo" parameterType="MpSpecialistInfo">
+        insert into mp_specialist_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="avatar != null">avatar,</if>
+            <if test="position != null">position,</if>
+            <if test="description != null">description,</if>
+            <if test="tag != null">tag,</if>
+            <if test="fileId != null">file_id,</if>
+            <if test="filePath != null">file_path,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="upateTime != null">upate_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="avatar != null">#{avatar},</if>
+            <if test="position != null">#{position},</if>
+            <if test="description != null">#{description},</if>
+            <if test="tag != null">#{tag},</if>
+            <if test="fileId != null">#{fileId},</if>
+            <if test="filePath != null">#{filePath},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="upateTime != null">#{upateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpSpecialistInfo" parameterType="MpSpecialistInfo">
+        update mp_specialist_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="position != null">position = #{position},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="tag != null">tag = #{tag},</if>
+            <if test="fileId != null">file_id = #{fileId},</if>
+            <if test="filePath != null">file_path = #{filePath},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="upateTime != null">upate_time = #{upateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpSpecialistInfoById" parameterType="Long">
+        delete from mp_specialist_info where id = #{id}
+    </delete>
+
+    <delete id="deleteMpSpecialistInfoByIds" parameterType="String">
+        delete from mp_specialist_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

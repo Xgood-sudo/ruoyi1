@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpColumnContentMapper">
+    
+    <resultMap type="MpColumnContent" id="MpColumnContentResult">
+        <result property="id"    column="id"    />
+        <result property="title"    column="title"    />
+        <result property="info"    column="info"    />
+        <result property="type"    column="type"    />
+        <result property="content"    column="content"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpColumnContentVo">
+        select id, title, info, type, content, create_time, update_time, version from mp_column_content
+    </sql>
+
+    <select id="selectMpColumnContentList" parameterType="MpColumnContent" resultMap="MpColumnContentResult">
+        <include refid="selectMpColumnContentVo"/>
+        <where>  
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="info != null  and info != ''"> and info = #{info}</if>
+            <if test="type != null "> and type = #{type}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpColumnContentById" parameterType="Long" resultMap="MpColumnContentResult">
+        <include refid="selectMpColumnContentVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpColumnContent" parameterType="MpColumnContent">
+        insert into mp_column_content
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="title != null">title,</if>
+            <if test="info != null">info,</if>
+            <if test="type != null">type,</if>
+            <if test="content != null">content,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="title != null">#{title},</if>
+            <if test="info != null">#{info},</if>
+            <if test="type != null">#{type},</if>
+            <if test="content != null">#{content},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpColumnContent" parameterType="MpColumnContent">
+        update mp_column_content
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null">title = #{title},</if>
+            <if test="info != null">info = #{info},</if>
+            <if test="type != null">type = #{type},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpColumnContentById" parameterType="Long">
+        delete from mp_column_content where id = #{id}
+    </delete>
+
+    <delete id="deleteMpColumnContentByIds" parameterType="String">
+        delete from mp_column_content where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

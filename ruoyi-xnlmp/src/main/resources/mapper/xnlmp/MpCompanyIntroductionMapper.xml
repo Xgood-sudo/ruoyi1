@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpCompanyIntroductionMapper">
+    
+    <resultMap type="MpCompanyIntroduction" id="MpCompanyIntroductionResult">
+        <result property="id"    column="id"    />
+        <result property="title"    column="title"    />
+        <result property="content"    column="content"    />
+        <result property="top"    column="top"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpCompanyIntroductionVo">
+        select id, title, content, top, create_time, update_time, version from mp_company_introduction
+    </sql>
+
+    <select id="selectMpCompanyIntroductionList" parameterType="MpCompanyIntroduction" resultMap="MpCompanyIntroductionResult">
+        <include refid="selectMpCompanyIntroductionVo"/>
+        <where>  
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="top != null "> and top = #{top}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpCompanyIntroductionById" parameterType="Long" resultMap="MpCompanyIntroductionResult">
+        <include refid="selectMpCompanyIntroductionVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpCompanyIntroduction" parameterType="MpCompanyIntroduction">
+        insert into mp_company_introduction
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="title != null">title,</if>
+            <if test="content != null">content,</if>
+            <if test="top != null">top,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="title != null">#{title},</if>
+            <if test="content != null">#{content},</if>
+            <if test="top != null">#{top},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpCompanyIntroduction" parameterType="MpCompanyIntroduction">
+        update mp_company_introduction
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="top != null">top = #{top},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpCompanyIntroductionById" parameterType="Long">
+        delete from mp_company_introduction where id = #{id}
+    </delete>
+
+    <delete id="deleteMpCompanyIntroductionByIds" parameterType="String">
+        delete from mp_company_introduction where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

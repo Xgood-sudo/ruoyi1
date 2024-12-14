@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpMembershipLevelMapper">
+    
+    <resultMap type="MpMembershipLevel" id="MpMembershipLevelResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="description"    column="description"    />
+        <result property="discount"    column="discount"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="udateTime"    column="udate_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpMembershipLevelVo">
+        select id, name, description, discount, create_time, udate_time, version from mp_membership_level
+    </sql>
+
+    <select id="selectMpMembershipLevelList" parameterType="MpMembershipLevel" resultMap="MpMembershipLevelResult">
+        <include refid="selectMpMembershipLevelVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="discount != null  and discount != ''"> and discount = #{discount}</if>
+            <if test="udateTime != null "> and udate_time = #{udateTime}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpMembershipLevelById" parameterType="Long" resultMap="MpMembershipLevelResult">
+        <include refid="selectMpMembershipLevelVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpMembershipLevel" parameterType="MpMembershipLevel">
+        insert into mp_membership_level
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="description != null">description,</if>
+            <if test="discount != null">discount,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="udateTime != null">udate_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="discount != null">#{discount},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="udateTime != null">#{udateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpMembershipLevel" parameterType="MpMembershipLevel">
+        update mp_membership_level
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="discount != null">discount = #{discount},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="udateTime != null">udate_time = #{udateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpMembershipLevelById" parameterType="Long">
+        delete from mp_membership_level where id = #{id}
+    </delete>
+
+    <delete id="deleteMpMembershipLevelByIds" parameterType="String">
+        delete from mp_membership_level where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

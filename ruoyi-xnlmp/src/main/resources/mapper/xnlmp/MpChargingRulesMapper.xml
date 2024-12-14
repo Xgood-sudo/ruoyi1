@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpChargingRulesMapper">
+    
+    <resultMap type="MpChargingRules" id="MpChargingRulesResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="amount"    column="amount"    />
+        <result property="periodOfValidity"    column="period_of_validity"    />
+        <result property="automaticRenewal"    column="automatic_renewal"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpChargingRulesVo">
+        select id, name, amount, period_of_validity, automatic_renewal, create_time, update_time, version from mp_charging_rules
+    </sql>
+
+    <select id="selectMpChargingRulesList" parameterType="MpChargingRules" resultMap="MpChargingRulesResult">
+        <include refid="selectMpChargingRulesVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="periodOfValidity != null "> and period_of_validity = #{periodOfValidity}</if>
+            <if test="automaticRenewal != null "> and automatic_renewal = #{automaticRenewal}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpChargingRulesById" parameterType="Long" resultMap="MpChargingRulesResult">
+        <include refid="selectMpChargingRulesVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpChargingRules" parameterType="MpChargingRules">
+        insert into mp_charging_rules
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="amount != null">amount,</if>
+            <if test="periodOfValidity != null">period_of_validity,</if>
+            <if test="automaticRenewal != null">automatic_renewal,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="periodOfValidity != null">#{periodOfValidity},</if>
+            <if test="automaticRenewal != null">#{automaticRenewal},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpChargingRules" parameterType="MpChargingRules">
+        update mp_charging_rules
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="periodOfValidity != null">period_of_validity = #{periodOfValidity},</if>
+            <if test="automaticRenewal != null">automatic_renewal = #{automaticRenewal},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpChargingRulesById" parameterType="Long">
+        delete from mp_charging_rules where id = #{id}
+    </delete>
+
+    <delete id="deleteMpChargingRulesByIds" parameterType="String">
+        delete from mp_charging_rules where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpMedicalExaminationReportMapper">
+    
+    <resultMap type="MpMedicalExaminationReport" id="MpMedicalExaminationReportResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="filePath"    column="file_path"    />
+        <result property="fileId"    column="file_id"    />
+        <result property="description"    column="description"    />
+        <result property="userId"    column="user_id"    />
+        <result property="physicalExaminationTime"    column="physical_examination_time"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpMedicalExaminationReportVo">
+        select id, name, file_path, file_id, description, user_id, physical_examination_time, create_time, update_time, version from mp_medical_examination_report
+    </sql>
+
+    <select id="selectMpMedicalExaminationReportList" parameterType="MpMedicalExaminationReport" resultMap="MpMedicalExaminationReportResult">
+        <include refid="selectMpMedicalExaminationReportVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="filePath != null  and filePath != ''"> and file_path = #{filePath}</if>
+            <if test="fileId != null "> and file_id = #{fileId}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="physicalExaminationTime != null "> and physical_examination_time = #{physicalExaminationTime}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpMedicalExaminationReportById" parameterType="Long" resultMap="MpMedicalExaminationReportResult">
+        <include refid="selectMpMedicalExaminationReportVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpMedicalExaminationReport" parameterType="MpMedicalExaminationReport">
+        insert into mp_medical_examination_report
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="filePath != null">file_path,</if>
+            <if test="fileId != null">file_id,</if>
+            <if test="description != null">description,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="physicalExaminationTime != null">physical_examination_time,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="filePath != null">#{filePath},</if>
+            <if test="fileId != null">#{fileId},</if>
+            <if test="description != null">#{description},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="physicalExaminationTime != null">#{physicalExaminationTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpMedicalExaminationReport" parameterType="MpMedicalExaminationReport">
+        update mp_medical_examination_report
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="filePath != null">file_path = #{filePath},</if>
+            <if test="fileId != null">file_id = #{fileId},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="physicalExaminationTime != null">physical_examination_time = #{physicalExaminationTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpMedicalExaminationReportById" parameterType="Long">
+        delete from mp_medical_examination_report where id = #{id}
+    </delete>
+
+    <delete id="deleteMpMedicalExaminationReportByIds" parameterType="String">
+        delete from mp_medical_examination_report where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

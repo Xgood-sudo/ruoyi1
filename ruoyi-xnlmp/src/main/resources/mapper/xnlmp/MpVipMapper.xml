@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpVipMapper">
+    
+    <resultMap type="MpVip" id="MpVipResult">
+        <result property="id"    column="id"    />
+        <result property="amount"    column="amount"    />
+        <result property="userId"    column="user_id"    />
+        <result property="chargeableTime"    column="chargeable_time"    />
+        <result property="paymentRules"    column="payment_rules"    />
+        <result property="expirationTime"    column="expiration_time"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpVipVo">
+        select id, amount, user_id, chargeable_time, payment_rules, expiration_time, create_time, update_time, version from mp_vip
+    </sql>
+
+    <select id="selectMpVipList" parameterType="MpVip" resultMap="MpVipResult">
+        <include refid="selectMpVipVo"/>
+        <where>  
+            <if test="amount != null "> and amount = #{amount}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="chargeableTime != null "> and chargeable_time = #{chargeableTime}</if>
+            <if test="paymentRules != null "> and payment_rules = #{paymentRules}</if>
+            <if test="expirationTime != null "> and expiration_time = #{expirationTime}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpVipById" parameterType="Long" resultMap="MpVipResult">
+        <include refid="selectMpVipVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpVip" parameterType="MpVip">
+        insert into mp_vip
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="amount != null">amount,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="chargeableTime != null">chargeable_time,</if>
+            <if test="paymentRules != null">payment_rules,</if>
+            <if test="expirationTime != null">expiration_time,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="amount != null">#{amount},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="chargeableTime != null">#{chargeableTime},</if>
+            <if test="paymentRules != null">#{paymentRules},</if>
+            <if test="expirationTime != null">#{expirationTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpVip" parameterType="MpVip">
+        update mp_vip
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="amount != null">amount = #{amount},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="chargeableTime != null">chargeable_time = #{chargeableTime},</if>
+            <if test="paymentRules != null">payment_rules = #{paymentRules},</if>
+            <if test="expirationTime != null">expiration_time = #{expirationTime},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpVipById" parameterType="Long">
+        delete from mp_vip where id = #{id}
+    </delete>
+
+    <delete id="deleteMpVipByIds" parameterType="String">
+        delete from mp_vip where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
