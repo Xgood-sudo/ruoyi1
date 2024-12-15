@@ -91,6 +91,12 @@ public class MpMemberController extends BaseController {
     @PostMapping("/add")
     @ResponseBody
     public AjaxResult addSave(MpMember mpMember) {
+        MpMember member = new MpMember();
+        member.setIdNumber(mpMember.getIdNumber());
+        List<MpMember> mpMembers = mpMemberService.selectMpMemberList(member);
+        if (mpMembers.size() > 0) {
+            return AjaxResult.error("身份证号已存在！");
+        }
         return toAjax(mpMemberService.insertMpMember(mpMember));
     }
 
