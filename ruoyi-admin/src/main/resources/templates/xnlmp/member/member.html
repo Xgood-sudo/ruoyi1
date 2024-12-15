@@ -68,6 +68,8 @@
     </div>
     <th:block th:include="include :: footer" />
     <script th:inline="javascript">
+        var types = [[${@dict.getType('sys_user_sex')}]];
+        var levels = [[${levels}]];
         var editFlag = [[${@permission.hasPermi('xnlmp:member:edit')}]];
         var removeFlag = [[${@permission.hasPermi('xnlmp:member:remove')}]];
         var prefix = ctx + "xnlmp/member";
@@ -94,7 +96,10 @@
                 },
                 {
                     field: 'sex',
-                    title: '性别'
+                    title: '性别',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(types, value);
+                    }
                 },
                 {
                     field: 'phone',
@@ -106,7 +111,21 @@
                 },
                 {
                     field: 'membershipLevelId',
-                    title: '会员等级'
+                    title: '会员等级',
+                    formatter: function(value, row, index) {
+                        //return $.table.selectDictLabel(levels, value);
+                        console.log(value);
+                        var name = "";
+                        $.each(levels, function(index, level) {
+                            // 对每个元素执行操作
+                            if (level.id == value) {
+                                console.log("进来了");
+                                name = level.name;
+                            }
+                            console.log(level);
+                        });
+                        return name;
+                    }
                 },
                 {
                     field: 'referralCode',
@@ -115,10 +134,6 @@
                 {
                     field: 'invitationCode',
                     title: '受邀码'
-                },
-                {
-                    field: 'version',
-                    title: '版本号'
                 },
                 {
                     title: '操作',

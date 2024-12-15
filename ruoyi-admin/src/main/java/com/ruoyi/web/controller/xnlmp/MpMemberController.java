@@ -1,6 +1,9 @@
 package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
+
+import com.ruoyi.xnlmp.domain.MpMembershipLevel;
+import com.ruoyi.xnlmp.service.IMpMembershipLevelService;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -21,14 +24,17 @@ import com.ruoyi.common.core.page.TableDataInfo;
 
 /**
  * 会员Controller
- * 
+ *
  * @author ruoyi
  * @date 2024-12-14
  */
 @Controller
 @RequestMapping("/xnlmp/member")
-public class MpMemberController extends BaseController
-{
+public class MpMemberController extends BaseController {
+
+    @Autowired
+    private IMpMembershipLevelService mpMembershipLevelService;
+
     private String prefix = "xnlmp/member";
 
     @Autowired
@@ -36,8 +42,9 @@ public class MpMemberController extends BaseController
 
     @RequiresPermissions("xnlmp:member:view")
     @GetMapping()
-    public String member()
-    {
+    public String member(ModelMap mmap) {
+        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(null);
+        mmap.put("levels", list);
         return prefix + "/member";
     }
 
@@ -47,8 +54,7 @@ public class MpMemberController extends BaseController
     @RequiresPermissions("xnlmp:member:list")
     @PostMapping("/list")
     @ResponseBody
-    public TableDataInfo list(MpMember mpMember)
-    {
+    public TableDataInfo list(MpMember mpMember) {
         startPage();
         List<MpMember> list = mpMemberService.selectMpMemberList(mpMember);
         return getDataTable(list);
@@ -61,8 +67,7 @@ public class MpMemberController extends BaseController
     @Log(title = "会员", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     @ResponseBody
-    public AjaxResult export(MpMember mpMember)
-    {
+    public AjaxResult export(MpMember mpMember) {
         List<MpMember> list = mpMemberService.selectMpMemberList(mpMember);
         ExcelUtil<MpMember> util = new ExcelUtil<MpMember>(MpMember.class);
         return util.exportExcel(list, "会员数据");
@@ -72,8 +77,9 @@ public class MpMemberController extends BaseController
      * 新增会员
      */
     @GetMapping("/add")
-    public String add()
-    {
+    public String add(ModelMap mmap) {
+        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(null);
+        mmap.put("list", list);
         return prefix + "/add";
     }
 
@@ -84,8 +90,7 @@ public class MpMemberController extends BaseController
     @Log(title = "会员", businessType = BusinessType.INSERT)
     @PostMapping("/add")
     @ResponseBody
-    public AjaxResult addSave(MpMember mpMember)
-    {
+    public AjaxResult addSave(MpMember mpMember) {
         return toAjax(mpMemberService.insertMpMember(mpMember));
     }
 
@@ -94,9 +99,10 @@ public class MpMemberController extends BaseController
      */
     @RequiresPermissions("xnlmp:member:edit")
     @GetMapping("/edit/{id}")
-    public String edit(@PathVariable("id") Long id, ModelMap mmap)
-    {
+    public String edit(@PathVariable("id") Long id, ModelMap mmap) {
+        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(null);
         MpMember mpMember = mpMemberService.selectMpMemberById(id);
+        mmap.put("list", list);
         mmap.put("mpMember", mpMember);
         return prefix + "/edit";
     }
@@ -108,8 +114,7 @@ public class MpMemberController extends BaseController
     @Log(title = "会员", businessType = BusinessType.UPDATE)
     @PostMapping("/edit")
     @ResponseBody
-    public AjaxResult editSave(MpMember mpMember)
-    {
+    public AjaxResult editSave(MpMember mpMember) {
         return toAjax(mpMemberService.updateMpMember(mpMember));
     }
 
@@ -118,10 +123,9 @@ public class MpMemberController extends BaseController
      */
     @RequiresPermissions("xnlmp:member:remove")
     @Log(title = "会员", businessType = BusinessType.DELETE)
-    @PostMapping( "/remove")
+    @PostMapping("/remove")
     @ResponseBody
-    public AjaxResult remove(String ids)
-    {
+    public AjaxResult remove(String ids) {
         return toAjax(mpMemberService.deleteMpMemberByIds(ids));
     }
 }
