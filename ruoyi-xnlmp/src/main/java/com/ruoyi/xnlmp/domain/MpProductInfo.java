@@ -26,6 +26,10 @@ public class MpProductInfo extends BaseEntity
     @Excel(name = "产品描述")
     private String description;
 
+    /** 内容 */
+    @Excel(name = "产品内容")
+    private String content;
+
     /** 价格 */
     @Excel(name = "价格")
     private String amount;
@@ -74,7 +78,15 @@ public class MpProductInfo extends BaseEntity
         return amount;
     }
 
-    public void setVersion(Long version) 
+    public String getContent() {
+        return content;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public void setVersion(Long version)
     {
         this.version = version;
     }
