@@ -1,6 +1,9 @@
 package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
+
+import com.ruoyi.xnlmp.domain.MpColumnContentType;
+import com.ruoyi.xnlmp.service.IMpColumnContentTypeService;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -21,23 +24,25 @@ import com.ruoyi.common.core.page.TableDataInfo;
 
 /**
  * 栏目内容Controller
- * 
+ *
  * @author ruoyi
  * @date 2024-12-14
  */
 @Controller
 @RequestMapping("/xnlmp/content")
-public class MpColumnContentController extends BaseController
-{
+public class MpColumnContentController extends BaseController {
     private String prefix = "xnlmp/content";
 
     @Autowired
     private IMpColumnContentService mpColumnContentService;
+    @Autowired
+    private IMpColumnContentTypeService mpColumnContentTypeService;
 
     @RequiresPermissions("xnlmp:content:view")
     @GetMapping()
-    public String content()
-    {
+    public String content(ModelMap mmap) {
+        List<MpColumnContentType> list = mpColumnContentTypeService.selectMpColumnContentTypeList(null);
+        mmap.put("contentTypes",list);
         return prefix + "/content";
     }
 
@@ -47,8 +52,7 @@ public class MpColumnContentController extends BaseController
     @RequiresPermissions("xnlmp:content:list")
     @PostMapping("/list")
     @ResponseBody
-    public TableDataInfo list(MpColumnContent mpColumnContent)
-    {
+    public TableDataInfo list(MpColumnContent mpColumnContent) {
         startPage();
         List<MpColumnContent> list = mpColumnContentService.selectMpColumnContentList(mpColumnContent);
         return getDataTable(list);
@@ -61,8 +65,7 @@ public class MpColumnContentController extends BaseController
     @Log(title = "栏目内容", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     @ResponseBody
-    public AjaxResult export(MpColumnContent mpColumnContent)
-    {
+    public AjaxResult export(MpColumnContent mpColumnContent) {
         List<MpColumnContent> list = mpColumnContentService.selectMpColumnContentList(mpColumnContent);
         ExcelUtil<MpColumnContent> util = new ExcelUtil<MpColumnContent>(MpColumnContent.class);
         return util.exportExcel(list, "栏目内容数据");
@@ -72,8 +75,9 @@ public class MpColumnContentController extends BaseController
      * 新增栏目内容
      */
     @GetMapping("/add")
-    public String add()
-    {
+    public String add(ModelMap modelMap) {
+        List<MpColumnContentType> list = mpColumnContentTypeService.selectMpColumnContentTypeList(null);
+        modelMap.put("contentTypes",list);
         return prefix + "/add";
     }
 
@@ -84,8 +88,7 @@ public class MpColumnContentController extends BaseController
     @Log(title = "栏目内容", businessType = BusinessType.INSERT)
     @PostMapping("/add")
     @ResponseBody
-    public AjaxResult addSave(MpColumnContent mpColumnContent)
-    {
+    public AjaxResult addSave(MpColumnContent mpColumnContent) {
         return toAjax(mpColumnContentService.insertMpColumnContent(mpColumnContent));
     }
 
@@ -94,9 +97,10 @@ public class MpColumnContentController extends BaseController
      */
     @RequiresPermissions("xnlmp:content:edit")
     @GetMapping("/edit/{id}")
-    public String edit(@PathVariable("id") Long id, ModelMap mmap)
-    {
+    public String edit(@PathVariable("id") Long id, ModelMap mmap) {
         MpColumnContent mpColumnContent = mpColumnContentService.selectMpColumnContentById(id);
+        List<MpColumnContentType> list = mpColumnContentTypeService.selectMpColumnContentTypeList(null);
+        mmap.put("contentTypes",list);
         mmap.put("mpColumnContent", mpColumnContent);
         return prefix + "/edit";
     }
@@ -108,8 +112,7 @@ public class MpColumnContentController extends BaseController
     @Log(title = "栏目内容", businessType = BusinessType.UPDATE)
     @PostMapping("/edit")
     @ResponseBody
-    public AjaxResult editSave(MpColumnContent mpColumnContent)
-    {
+    public AjaxResult editSave(MpColumnContent mpColumnContent) {
         return toAjax(mpColumnContentService.updateMpColumnContent(mpColumnContent));
     }
 
@@ -118,10 +121,9 @@ public class MpColumnContentController extends BaseController
      */
     @RequiresPermissions("xnlmp:content:remove")
     @Log(title = "栏目内容", businessType = BusinessType.DELETE)
-    @PostMapping( "/remove")
+    @PostMapping("/remove")
     @ResponseBody
-    public AjaxResult remove(String ids)
-    {
+    public AjaxResult remove(String ids) {
         return toAjax(mpColumnContentService.deleteMpColumnContentByIds(ids));
     }
 }

@@ -28,16 +28,16 @@
             </div>
 
             <div class="btn-group-sm" id="toolbar" role="group">
-                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="system:content:add">
+                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="xnlmp:content:add">
                     <i class="fa fa-plus"></i> 添加
                 </a>
-                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="system:content:edit">
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="xnlmp:content:edit">
                     <i class="fa fa-edit"></i> 修改
                 </a>
-                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="system:content:remove">
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="xnlmp:content:remove">
                     <i class="fa fa-remove"></i> 删除
                 </a>
-                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="system:content:export">
+                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="xnlmp:content:export">
                     <i class="fa fa-download"></i> 导出
                 </a>
             </div>
@@ -48,9 +48,10 @@
     </div>
     <th:block th:include="include :: footer" />
     <script th:inline="javascript">
-        var editFlag = [[${@permission.hasPermi('system:content:edit')}]];
-        var removeFlag = [[${@permission.hasPermi('system:content:remove')}]];
-        var prefix = ctx + "system/content";
+        var editFlag = [[${@permission.hasPermi('xnlmp:content:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('xnlmp:content:remove')}]];
+        var contentTypes = [[${contentTypes}]];
+        var prefix = ctx + "xnlmp/content";
 
         $(function() {
             var options = {
@@ -78,15 +79,32 @@
                 },
                 {
                     field: 'type',
-                    title: '栏目分类'
+                    title: '栏目分类',
+                    formatter: function(value, row, index) {
+                        console.log(value);
+                        var name = "";
+                        $.each(contentTypes, function(index, type) {
+                            // 对每个元素执行操作
+                            if (type.id == value) {
+                                console.log("进来了");
+                                name = type.name;
+                            }
+                            console.log(type);
+                        });
+                        return name;
+                    }
                 },
                 {
                     field: 'content',
                     title: '内容'
                 },
                 {
-                    field: 'version',
-                    title: '版本号'
+                    field: 'createTime',
+                    title: '创建时间'
+                },
+                {
+                    field: 'updateTime',
+                    title: '修改时间'
                 },
                 {
                     title: '操作',

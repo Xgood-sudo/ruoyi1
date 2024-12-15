@@ -22,19 +22,11 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">版本号：</label>
-                    <div class="col-sm-8">
-                        <input name="version" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
         </form>
     </div>
     <th:block th:include="include :: footer" />
     <script th:inline="javascript">
-        var prefix = ctx + "system/type"
+        var prefix = ctx + "xnlmp/type"
         $("#form-type-add").validate({
             focusCleanup: true
         });

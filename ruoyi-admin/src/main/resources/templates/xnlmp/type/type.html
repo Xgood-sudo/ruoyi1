@@ -28,16 +28,16 @@
             </div>
 
             <div class="btn-group-sm" id="toolbar" role="group">
-                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="system:type:add">
+                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="xnlmp:type:add">
                     <i class="fa fa-plus"></i> 添加
                 </a>
-                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="system:type:edit">
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="xnlmp:type:edit">
                     <i class="fa fa-edit"></i> 修改
                 </a>
-                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="system:type:remove">
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="xnlmp:type:remove">
                     <i class="fa fa-remove"></i> 删除
                 </a>
-                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="system:type:export">
+                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="xnlmp:type:export">
                     <i class="fa fa-download"></i> 导出
                 </a>
             </div>
@@ -48,9 +48,9 @@
     </div>
     <th:block th:include="include :: footer" />
     <script th:inline="javascript">
-        var editFlag = [[${@permission.hasPermi('system:type:edit')}]];
-        var removeFlag = [[${@permission.hasPermi('system:type:remove')}]];
-        var prefix = ctx + "system/type";
+        var editFlag = [[${@permission.hasPermi('xnlmp:type:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('xnlmp:type:remove')}]];
+        var prefix = ctx + "xnlmp/type";
 
         $(function() {
             var options = {
@@ -77,8 +77,12 @@
                     title: '分类描述'
                 },
                 {
-                    field: 'version',
-                    title: '版本号'
+                    field: 'createTime',
+                    title: '创建时间'
+                },
+                {
+                    field: 'updateTime',
+                    title: '修改时间'
                 },
                 {
                     title: '操作',
