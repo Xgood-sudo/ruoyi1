@@ -18,6 +18,22 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="form-group">
+                        <label class="col-sm-4 control-label">真实姓名：</label>
+                        <div class="col-sm-8">
+                            <p class="form-control-plaintext" th:text="*{realName}"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">身份证号：</label>
+                        <div class="col-sm-8">
+                            <p class="form-control-plaintext" th:text="*{iDNumber}"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
                         <label class="col-sm-4 control-label">归属部门：</label>
                         <div class="col-sm-8">
                             <p class="form-control-plaintext" th:text="*{dept.deptName}"></p>
@@ -36,12 +52,23 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="form-group">
+                        <label class="col-sm-4 control-label">会员等级：</label>
+                        <div class="col-sm-8">
+                            <select name="membershipLevelId" class="form-control m-b" disabled>
+                                <option value="">请选择</option>
+                                <option th:each="level : ${levels}" th:text="${level.name}" th:value="${level.id}" th:field="*{membershipLevelId}"></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+<!--                <div class="col-sm-6">
+                    <div class="form-group">
                         <label class="col-sm-4 control-label">邮箱：</label>
                         <div class="col-sm-8">
                             <p class="form-control-plaintext" th:text="*{email}"></p>
                         </div>
                     </div>
-                </div>
+                </div>-->
             </div>
             <div class="row">
                 <div class="col-sm-6">

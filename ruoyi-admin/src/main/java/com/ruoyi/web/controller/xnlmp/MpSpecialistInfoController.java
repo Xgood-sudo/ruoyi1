@@ -38,7 +38,7 @@ public class MpSpecialistInfoController extends BaseController
     @GetMapping()
     public String info()
     {
-        return prefix + "/specialistInfo";
+        return prefix + "/info";
     }
 
     /**

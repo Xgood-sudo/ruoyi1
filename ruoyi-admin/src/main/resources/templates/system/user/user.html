@@ -94,7 +94,7 @@
 		var removeFlag = [[${@permission.hasPermi('system:user:remove')}]];
 		var resetPwdFlag = [[${@permission.hasPermi('system:user:resetPwd')}]];
 		var prefix = ctx + "system/user";
-
+		var levels = [[${levels}]];
 		$(function() {
 		    var panehHidden = false;
 		    if ($(this).width() < 769) {
@@ -158,6 +158,39 @@
 		            field: 'phonenumber',
 		            title: '手机'
 		        },
+				{
+					field: 'realName',
+					title: 'realName'
+				},
+				{
+					field: 'iDNumber',
+					title: '身份证号'
+				},
+				{
+					field: 'membershipLevelId',
+					title: '会员等级',
+					formatter: function(value, row, index) {
+						console.log(value);
+						var name = "";
+						$.each(levels, function(index, level) {
+							// 对每个元素执行操作
+							if (level.id == value) {
+								console.log("进来了");
+								name = level.name;
+							}
+							console.log(level);
+						});
+						return name;
+					}
+				},
+				{
+					field: 'referralCode',
+					title: '推荐码'
+				},
+				{
+					field: 'invitationCode',
+					title: '受邀码'
+				},
 		        {
 		        	visible: editFlag == 'hidden' ? false : true,
 		        	title: '用户状态',

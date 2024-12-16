@@ -45,7 +45,7 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label">会员等级：</label>
                     <div class="col-sm-8">
-                        <select name="sex" class="form-control m-b">
+                        <select name="membershipLevelId" class="form-control m-b">
                             <option value="">请选择</option>
                             <option th:each="level : ${list}" th:text="${level.name}" th:value="${level.id}"></option>
                         </select>

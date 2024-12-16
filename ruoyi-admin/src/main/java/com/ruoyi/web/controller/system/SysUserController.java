@@ -2,6 +2,9 @@ package com.ruoyi.web.controller.system;
 
 import java.util.List;
 import java.util.stream.Collectors;
+
+import com.ruoyi.xnlmp.domain.MpMembershipLevel;
+import com.ruoyi.xnlmp.service.IMpMembershipLevelService;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -61,10 +64,15 @@ public class SysUserController extends BaseController
     @Autowired
     private SysPasswordService passwordService;
 
+    @Autowired
+    private IMpMembershipLevelService mpMembershipLevelService;
+
     @RequiresPermissions("system:user:view")
     @GetMapping()
-    public String user()
+    public String user(ModelMap mmap)
     {
+        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(null);
+        mmap.put("levels", list);
         return prefix + "/user";
     }
 
@@ -116,6 +124,8 @@ public class SysUserController extends BaseController
     @GetMapping("/add")
     public String add(ModelMap mmap)
     {
+        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(null);
+        mmap.put("list", list);
         mmap.put("roles", roleService.selectRoleAll().stream().filter(r -> !r.isAdmin()).collect(Collectors.toList()));
         mmap.put("posts", postService.selectPostAll());
         return prefix + "/add";
@@ -160,6 +170,8 @@ public class SysUserController extends BaseController
     {
         userService.checkUserDataScope(userId);
         List<SysRole> roles = roleService.selectRolesByUserId(userId);
+        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(null);
+        mmap.put("list", list);
         mmap.put("user", userService.selectUserById(userId));
         mmap.put("roles", SysUser.isAdmin(userId) ? roles : roles.stream().filter(r -> !r.isAdmin()).collect(Collectors.toList()));
         mmap.put("posts", postService.selectPostsByUserId(userId));
@@ -174,6 +186,8 @@ public class SysUserController extends BaseController
     public String view(@PathVariable("userId") Long userId, ModelMap mmap)
     {
         userService.checkUserDataScope(userId);
+        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(null);
+        mmap.put("levels", list);
         mmap.put("user", userService.selectUserById(userId));
         mmap.put("roleGroup", userService.selectUserRoleGroup(userId));
         mmap.put("postGroup", userService.selectUserPostGroup(userId));
