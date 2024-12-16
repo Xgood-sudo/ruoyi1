@@ -1,5 +1,6 @@
 package com.ruoyi.common.core.domain.entity;
 
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import javax.validation.constraints.*;
@@ -44,16 +45,35 @@ public class SysUser extends BaseEntity
     @Excel(name = "用户名称")
     private String userName;
 
+    @Excel(name = "真实姓名")
+    private String realName;
+
+    /** 手机号码 */
+    @Excel(name = "手机号码", cellType = ColumnType.TEXT)
+    private String phonenumber;
+
+    /** 身份证号 */
+    @Excel(name = "身份证号", cellType = ColumnType.TEXT)
+    private String iDNumber;
+
+    /** 会员等级 */
+    @Excel(name = "会员等级", cellType = ColumnType.TEXT)
+    private String membershipLevelId;
+
+    /** 推荐码 */
+    @Excel(name = "推荐码", cellType = ColumnType.TEXT)
+    private String referralCode;
+
+    /** 受邀码 */
+    @Excel(name = "受邀码", cellType = ColumnType.TEXT)
+    private String invitationCode;
+
     /** 用户类型 */
     private String userType;
 
     /** 用户邮箱 */
     @Excel(name = "用户邮箱")
     private String email;
-
-    /** 手机号码 */
-    @Excel(name = "手机号码", cellType = ColumnType.TEXT)
-    private String phonenumber;
 
     /** 用户性别 */
     @Excel(name = "用户性别", readConverterExp = "0=男,1=女,2=未知")
@@ -71,6 +91,8 @@ public class SysUser extends BaseEntity
     /** 帐号状态（0正常 1停用） */
     @Excel(name = "帐号状态", readConverterExp = "0=正常,1=停用")
     private String status;
+
+
 
     /** 删除标志（0代表存在 2代表删除） */
     private String delFlag;
@@ -355,31 +377,76 @@ public class SysUser extends BaseEntity
         this.postIds = postIds;
     }
 
+    public String getRealName() {
+        return realName;
+    }
+
+    public void setRealName(String realName) {
+        this.realName = realName;
+    }
+
+    public String getiDNumber() {
+        return iDNumber;
+    }
+
+    public void setiDNumber(String iDNumber) {
+        this.iDNumber = iDNumber;
+    }
+
+    public String getMembershipLevelId() {
+        return membershipLevelId;
+    }
+
+    public void setMembershipLevelId(String membershipLevelId) {
+        this.membershipLevelId = membershipLevelId;
+    }
+
+    public String getReferralCode() {
+        return referralCode;
+    }
+
+    public void setReferralCode(String referralCode) {
+        this.referralCode = referralCode;
+    }
+
+    public String getInvitationCode() {
+        return invitationCode;
+    }
+
+    public void setInvitationCode(String invitationCode) {
+        this.invitationCode = invitationCode;
+    }
+
     @Override
     public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("userId", getUserId())
-            .append("deptId", getDeptId())
-            .append("loginName", getLoginName())
-            .append("userName", getUserName())
-            .append("userType", getUserType())
-            .append("email", getEmail())
-            .append("phonenumber", getPhonenumber())
-            .append("sex", getSex())
-            .append("avatar", getAvatar())
-            .append("password", getPassword())
-            .append("salt", getSalt())
-            .append("status", getStatus())
-            .append("delFlag", getDelFlag())
-            .append("loginIp", getLoginIp())
-            .append("loginDate", getLoginDate())
-            .append("createBy", getCreateBy())
-            .append("createTime", getCreateTime())
-            .append("updateBy", getUpdateBy())
-            .append("updateTime", getUpdateTime())
-            .append("remark", getRemark())
-            .append("dept", getDept())
-			.append("roles", getRoles())
-            .toString();
+        return "SysUser{" +
+                "userId=" + userId +
+                ", deptId=" + deptId +
+                ", parentId=" + parentId +
+                ", roleId=" + roleId +
+                ", loginName='" + loginName + '\'' +
+                ", userName='" + userName + '\'' +
+                ", realName='" + realName + '\'' +
+                ", phonenumber='" + phonenumber + '\'' +
+                ", iDNumber='" + iDNumber + '\'' +
+                ", membershipLevelId='" + membershipLevelId + '\'' +
+                ", referralCode='" + referralCode + '\'' +
+                ", invitationCode='" + invitationCode + '\'' +
+                ", userType='" + userType + '\'' +
+                ", email='" + email + '\'' +
+                ", sex='" + sex + '\'' +
+                ", avatar='" + avatar + '\'' +
+                ", password='" + password + '\'' +
+                ", salt='" + salt + '\'' +
+                ", status='" + status + '\'' +
+                ", delFlag='" + delFlag + '\'' +
+                ", loginIp='" + loginIp + '\'' +
+                ", loginDate=" + loginDate +
+                ", pwdUpdateDate=" + pwdUpdateDate +
+                ", dept=" + dept +
+                ", roles=" + roles +
+                ", roleIds=" + Arrays.toString(roleIds) +
+                ", postIds=" + Arrays.toString(postIds) +
+                '}';
     }
 }
