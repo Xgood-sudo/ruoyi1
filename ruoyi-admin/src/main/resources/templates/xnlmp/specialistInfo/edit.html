@@ -5,6 +5,8 @@
     <th:block th:include="include :: datetimepicker-css" />
     <th:block th:include="include :: jasny-bootstrap-css" />
     <th:block th:include="include :: jasny-bootstrap-js" />
+    <th:block th:include="include :: select2-css" />
+    <th:block th:include="include :: bootstrap-select-css" />
 </head>
 <body class="white-bg">
     <div class="wrapper wrapper-content animated fadeInRight ibox-content">
@@ -38,15 +40,10 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label">职位：</label>
                     <div class="col-sm-8">
-                        <input name="position" th:field="*{position}" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">简介：</label>
-                    <div class="col-sm-8">
-                        <textarea name="description" class="form-control">[[*{description}]]</textarea>
+                        <select name="position" class="form-control m-b" th:with="type=${@dict.getType('mp_specialist_post')}">
+                            <option value="">请选择</option>
+                            <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{position}"></option>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -54,42 +51,21 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label">标签：</label>
                     <div class="col-sm-8">
-                        <textarea name="tag" class="form-control">[[*{tag}]]</textarea>
+                        <select name="tag" class="form-control noselect2 selectpicker" data-none-selected-text="请选择标签" multiple>
+                            <option th:each="dict : ${labels}"
+                                    th:text="${dict.dictLabel}"
+                                    th:value="${dict.dictValue}"
+                                    th:selected="${mpSpecialistLabels.contains(dict.dictValue)}" >
+                            </option>
+                        </select>
                     </div>
                 </div>
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label">专家介绍图片：</label>
+                    <label class="col-sm-3 control-label">简介：</label>
                     <div class="col-sm-8">
-                        <input name="fileId" th:field="*{fileId}" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">专家介绍图片路径：</label>
-                    <div class="col-sm-8">
-                        <textarea name="filePath" class="form-control">[[*{filePath}]]</textarea>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">修改时间：</label>
-                    <div class="col-sm-8">
-                        <div class="input-group date">
-                            <input name="upateTime" th:value="${#dates.format(mpSpecialistInfo.upateTime, 'yyyy-MM-dd')}" class="form-control" placeholder="yyyy-MM-dd" type="text">
-                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">版本号：</label>
-                    <div class="col-sm-8">
-                        <input name="version" th:field="*{version}" class="form-control" type="text">
+                        <textarea name="description" class="form-control" style="height: 200px;">[[*{description}]]</textarea>
                     </div>
                 </div>
             </div>
@@ -151,5 +127,7 @@
             })
         }
     </script>
+    <th:block th:include="include :: select2-js" />
+    <th:block th:include="include :: bootstrap-select-js" />
 </body>
 </html>

@@ -1,6 +1,14 @@
 package com.ruoyi.web.controller.xnlmp;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import com.ruoyi.common.core.domain.entity.SysDictData;
+import com.ruoyi.framework.web.service.DictService;
+import com.ruoyi.system.service.ISysDictTypeService;
+import com.ruoyi.xnlmp.domain.MpSepcialistLabel;
+import com.ruoyi.xnlmp.service.IMpSepcialistLabelService;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -21,23 +29,28 @@ import com.ruoyi.common.core.page.TableDataInfo;
 
 /**
  * 专家信息Controller
- * 
+ *
  * @author ruoyi
  * @date 2024-12-14
  */
 @Controller
 @RequestMapping("/xnlmp/specialistInfo")
-public class MpSpecialistInfoController extends BaseController
-{
+public class MpSpecialistInfoController extends BaseController {
     private String prefix = "xnlmp/specialistInfo";
 
     @Autowired
     private IMpSpecialistInfoService mpSpecialistInfoService;
 
+    @Autowired
+    private IMpSepcialistLabelService mpSepcialistLabelServiceImpl;
+
+    @Autowired
+    private DictService dictServiceImpl;
+
+
     @RequiresPermissions("xnlmp:specialistInfo:view")
     @GetMapping()
-    public String info()
-    {
+    public String info() {
         return prefix + "/info";
     }
 
@@ -47,8 +60,7 @@ public class MpSpecialistInfoController extends BaseController
     @RequiresPermissions("xnlmp:specialistInfo:list")
     @PostMapping("/list")
     @ResponseBody
-    public TableDataInfo list(MpSpecialistInfo mpSpecialistInfo)
-    {
+    public TableDataInfo list(MpSpecialistInfo mpSpecialistInfo) {
         startPage();
         List<MpSpecialistInfo> list = mpSpecialistInfoService.selectMpSpecialistInfoList(mpSpecialistInfo);
         return getDataTable(list);
@@ -61,8 +73,7 @@ public class MpSpecialistInfoController extends BaseController
     @Log(title = "专家信息", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     @ResponseBody
-    public AjaxResult export(MpSpecialistInfo mpSpecialistInfo)
-    {
+    public AjaxResult export(MpSpecialistInfo mpSpecialistInfo) {
         List<MpSpecialistInfo> list = mpSpecialistInfoService.selectMpSpecialistInfoList(mpSpecialistInfo);
         ExcelUtil<MpSpecialistInfo> util = new ExcelUtil<MpSpecialistInfo>(MpSpecialistInfo.class);
         return util.exportExcel(list, "专家信息数据");
@@ -72,8 +83,7 @@ public class MpSpecialistInfoController extends BaseController
      * 新增专家信息
      */
     @GetMapping("/add")
-    public String add()
-    {
+    public String add() {
         return prefix + "/add";
     }
 
@@ -84,8 +94,7 @@ public class MpSpecialistInfoController extends BaseController
     @Log(title = "专家信息", businessType = BusinessType.INSERT)
     @PostMapping("/add")
     @ResponseBody
-    public AjaxResult addSave(MpSpecialistInfo mpSpecialistInfo)
-    {
+    public AjaxResult addSave(MpSpecialistInfo mpSpecialistInfo) {
         return toAjax(mpSpecialistInfoService.insertMpSpecialistInfo(mpSpecialistInfo));
     }
 
@@ -94,10 +103,36 @@ public class MpSpecialistInfoController extends BaseController
      */
     @RequiresPermissions("xnlmp:specialistInfo:edit")
     @GetMapping("/edit/{id}")
-    public String edit(@PathVariable("id") Long id, ModelMap mmap)
-    {
+    public String edit(@PathVariable("id") Long id, ModelMap mmap) {
+        // 根据ID获取专家信息
         MpSpecialistInfo mpSpecialistInfo = mpSpecialistInfoService.selectMpSpecialistInfoById(id);
+
+        // 创建用于查询专家标签的条件对象
+        MpSepcialistLabel mpSpecialistLabel = new MpSepcialistLabel();
+        mpSpecialistLabel.setSepcialistInfoId(id);
+
+        // 查询该专家对应的所有标签列表
+        List<MpSepcialistLabel> mpSpecialistLabels = mpSepcialistLabelServiceImpl.selectMpSepcialistLabelList(mpSpecialistLabel);
+        // 处理mpSpecialistLabels可能为null的情况，若为null则赋值为空列表
+        if (mpSpecialistLabels == null) {
+            mpSpecialistLabels = new ArrayList<>();
+        }
+
+        // 将标签列表中的标签ID提取出来放入模型，方便后续在视图中使用（用于select标签回显选中）
+        List<String> specialistLabelIds = mpSpecialistLabels.stream()
+                .map(MpSepcialistLabel::getSepcialistLabelId)
+                .collect(Collectors.toList());
+
+        // 获取所有用于展示的标签数据（字典数据）
+        List<SysDictData> labels = dictServiceImpl.getType("mp_specialist_label");
+        // 处理labels可能为null的情况，若为null则赋值为空列表
+        if (labels == null) {
+            labels = new ArrayList<>();
+        }
+
+        mmap.put("mpSpecialistLabels", specialistLabelIds);
         mmap.put("mpSpecialistInfo", mpSpecialistInfo);
+        mmap.put("labels", labels);
         return prefix + "/edit";
     }
 
@@ -108,8 +143,7 @@ public class MpSpecialistInfoController extends BaseController
     @Log(title = "专家信息", businessType = BusinessType.UPDATE)
     @PostMapping("/edit")
     @ResponseBody
-    public AjaxResult editSave(MpSpecialistInfo mpSpecialistInfo)
-    {
+    public AjaxResult editSave(MpSpecialistInfo mpSpecialistInfo) {
         return toAjax(mpSpecialistInfoService.updateMpSpecialistInfo(mpSpecialistInfo));
     }
 
@@ -118,10 +152,9 @@ public class MpSpecialistInfoController extends BaseController
      */
     @RequiresPermissions("xnlmp:specialistInfo:remove")
     @Log(title = "专家信息", businessType = BusinessType.DELETE)
-    @PostMapping( "/remove")
+    @PostMapping("/remove")
     @ResponseBody
-    public AjaxResult remove(String ids)
-    {
+    public AjaxResult remove(String ids) {
         return toAjax(mpSpecialistInfoService.deleteMpSpecialistInfoByIds(ids));
     }
 }

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.xnlmp.mapper.MpSepcialistLabelMapper">
+    
+    <resultMap type="MpSepcialistLabel" id="MpSepcialistLabelResult">
+        <result property="id"    column="id"    />
+        <result property="sepcialistLabelId"    column="sepcialist_label_id"    />
+        <result property="sepcialistInfoId"    column="sepcialist_info_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="version"    column="version"    />
+    </resultMap>
+
+    <sql id="selectMpSepcialistLabelVo">
+        select id, sepcialist_label_id, sepcialist_info_id, create_time, update_time, version from mp_sepcialist_label
+    </sql>
+
+    <select id="selectMpSepcialistLabelList" parameterType="MpSepcialistLabel" resultMap="MpSepcialistLabelResult">
+        <include refid="selectMpSepcialistLabelVo"/>
+        <where>  
+            <if test="sepcialistLabelId != null "> and sepcialist_label_id = #{sepcialistLabelId}</if>
+            <if test="sepcialistInfoId != null "> and sepcialist_info_id = #{sepcialistInfoId}</if>
+            <if test="version != null "> and version = #{version}</if>
+        </where>
+    </select>
+    
+    <select id="selectMpSepcialistLabelById" parameterType="Long" resultMap="MpSepcialistLabelResult">
+        <include refid="selectMpSepcialistLabelVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertMpSepcialistLabel" parameterType="MpSepcialistLabel" useGeneratedKeys="true" keyProperty="id">
+        insert into mp_sepcialist_label
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="sepcialistLabelId != null">sepcialist_label_id,</if>
+            <if test="sepcialistInfoId != null">sepcialist_info_id,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="version != null">version,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="sepcialistLabelId != null">#{sepcialistLabelId},</if>
+            <if test="sepcialistInfoId != null">#{sepcialistInfoId},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="version != null">#{version},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMpSepcialistLabel" parameterType="MpSepcialistLabel">
+        update mp_sepcialist_label
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="sepcialistLabelId != null">sepcialist_label_id = #{sepcialistLabelId},</if>
+            <if test="sepcialistInfoId != null">sepcialist_info_id = #{sepcialistInfoId},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="version != null">version = #{version},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteMpSepcialistLabelById" parameterType="Long">
+        delete from mp_sepcialist_label where id = #{id}
+    </delete>
+
+    <delete id="deleteMpSepcialistLabelByIds" parameterType="String">
+        delete from mp_sepcialist_label where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
