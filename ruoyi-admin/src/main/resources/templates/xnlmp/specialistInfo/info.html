@@ -78,15 +78,12 @@
                     field: 'position',
                     title: '职位',
                     formatter: function(value, row, index) {
-                        console.log(value);
                         var name = "";
                         $.each(positions, function(index, position) {
                             // 对每个元素执行操作
                             if (position.id == value) {
-                                console.log("进来了");
                                 name = position.dictLabel;
                             }
-                            console.log(position);
                         });
                         return name;
                     }
@@ -99,9 +96,12 @@
                             var name = "";
                             $.each(tags, function(index, tag) {
                                 // 对每个元素执行操作
-                                if (tag.id == value) {
-                                    console.log("进来了");
-                                    name += tag.dictLabel + ",";
+                                var split = value.split(",");
+                                for (var i = 0 ; i < split.length; i++ ){
+                                    if (split[i] == tag.dictValue) {
+                                        console.log("进来了");
+                                        name += tag.dictLabel + ",";
+                                    }
                                 }
                                 console.log(tag);
                             });

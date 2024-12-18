@@ -95,4 +95,10 @@ public class MpSepcialistLabelServiceImpl implements IMpSepcialistLabelService
     {
         return mpSepcialistLabelMapper.deleteMpSepcialistLabelById(id);
     }
+
+
+    @Override
+    public Integer deleteMpSepcialistLabelByInfoId(Long id) {
+        return mpSepcialistLabelMapper.deleteMpSepcialistLabelByInfoId(id);
+    }
 }

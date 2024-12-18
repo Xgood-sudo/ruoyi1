@@ -1,5 +1,6 @@
 package com.ruoyi.xnlmp.service.impl;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -81,7 +82,20 @@ public class MpSpecialistInfoServiceImpl implements IMpSpecialistInfoService {
      */
     @Override
     public int updateMpSpecialistInfo(MpSpecialistInfo mpSpecialistInfo) {
-        return mpSpecialistInfoMapper.updateMpSpecialistInfo(mpSpecialistInfo);
+        String[] split = mpSpecialistInfo.getTag().split(",");
+        mpSpecialistInfo.setUpateTime(DateUtils.getNowDate());
+        int update  = mpSpecialistInfoMapper.updateMpSpecialistInfo(mpSpecialistInfo);
+        if (update > 0 ){
+            mpSepcialistLabelServiceImpl.deleteMpSepcialistLabelByInfoId(mpSpecialistInfo.getId());
+            for(int i = 0 ; i < split.length ; i++){
+                MpSepcialistLabel label = new MpSepcialistLabel();
+                label.setSepcialistInfoId(mpSpecialistInfo.getId());
+                label.setSepcialistLabelId(split[i]);
+                label.setCreateTime(DateUtils.getNowDate());
+                mpSepcialistLabelServiceImpl.insertMpSepcialistLabel(label);
+            }
+        }
+        return update;
     }
 
     /**

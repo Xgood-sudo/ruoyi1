@@ -110,7 +110,6 @@ public class MpSpecialistInfoController extends BaseController {
         // 创建用于查询专家标签的条件对象
         MpSepcialistLabel mpSpecialistLabel = new MpSepcialistLabel();
         mpSpecialistLabel.setSepcialistInfoId(id);
-
         // 查询该专家对应的所有标签列表
         List<MpSepcialistLabel> mpSpecialistLabels = mpSepcialistLabelServiceImpl.selectMpSepcialistLabelList(mpSpecialistLabel);
         // 处理mpSpecialistLabels可能为null的情况，若为null则赋值为空列表

@@ -1,6 +1,7 @@
 package com.ruoyi.xnlmp.mapper;
 
 import com.ruoyi.xnlmp.domain.MpSepcialistLabel;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -59,4 +60,11 @@ public interface MpSepcialistLabelMapper
      * @return 结果
      */
     public int deleteMpSepcialistLabelByIds(String[] ids);
+
+    /**
+     * 删除专家标签
+     * @param InfoId
+     * @return
+     */
+    Integer deleteMpSepcialistLabelByInfoId(@Param("InfoId") Long InfoId);
 }

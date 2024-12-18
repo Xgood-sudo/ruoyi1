@@ -59,4 +59,6 @@ public interface IMpSepcialistLabelService
      * @return 结果
      */
     public int deleteMpSepcialistLabelById(Long id);
+
+    Integer deleteMpSepcialistLabelByInfoId(Long id);
 }
