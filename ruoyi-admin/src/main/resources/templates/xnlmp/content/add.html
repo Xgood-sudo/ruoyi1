@@ -38,7 +38,7 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label">内容：</label>
                     <div class="col-sm-8">
-                        <input type="hidden" class="form-control" name="content">
+                        <input type="hidden" class="form-control" name="content" >
                         <div class="summernote" id="content"></div>
                     </div>
                 </div>
@@ -61,6 +61,7 @@
 
         $(function() {
             $('.summernote').summernote({
+                height: 300,
                 lang: 'zh-CN',
                 dialogsInBody: true,
                 callbacks: {
