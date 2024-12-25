@@ -47,7 +47,7 @@ public class UserConstants
      * 用户名长度限制
      */
     public static final int USERNAME_MIN_LENGTH = 2;
-    public static final int USERNAME_MAX_LENGTH = 20;
+    public static final int USERNAME_MAX_LENGTH = 50;
 
     /**
      * 密码长度限制
@@ -65,6 +65,8 @@ public class UserConstants
      * 手机号码格式限制
      */
     public static final String MOBILE_PHONE_NUMBER_PATTERN = "^0{0,1}(13[0-9]|15[0-9]|14[0-9]|18[0-9])[0-9]{8}$";
+
+    public static final String DEFAULT_PASSWORD = "^0{0,1}(1asqQAZ@";
 
     /**
      * 邮箱格式限制

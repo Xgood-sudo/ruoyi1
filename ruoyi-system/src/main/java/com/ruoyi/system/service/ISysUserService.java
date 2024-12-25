@@ -211,4 +211,11 @@ public interface ISysUserService
      * @return 结果
      */
     public int changeStatus(SysUser user);
+
+    /**
+     *  查询当前登录用户
+     * @param openId
+     * @return
+     */
+    SysUser selectUserByOpenId(String openId);
 }

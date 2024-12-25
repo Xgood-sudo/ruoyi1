@@ -565,4 +565,10 @@ public class SysUserServiceImpl implements ISysUserService
     {
         return userMapper.updateUser(user);
     }
+
+    @Override
+    public SysUser selectUserByOpenId(String openId) {
+
+        return userMapper.selectUserByOpenId(openId);
+    }
 }

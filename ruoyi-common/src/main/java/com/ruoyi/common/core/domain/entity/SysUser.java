@@ -68,6 +68,11 @@ public class SysUser extends BaseEntity
     @Excel(name = "受邀码", cellType = ColumnType.TEXT)
     private String invitationCode;
 
+    /**
+     * 小程序openId
+     */
+    private String mpOpenId;
+
     /** 用户类型 */
     private String userType;
 
@@ -122,6 +127,16 @@ public class SysUser extends BaseEntity
 
     /** 岗位组 */
     private Long[] postIds;
+
+    private String token;
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
 
     public SysUser()
     {
@@ -415,6 +430,14 @@ public class SysUser extends BaseEntity
 
     public void setInvitationCode(String invitationCode) {
         this.invitationCode = invitationCode;
+    }
+
+    public String getMpOpenId() {
+        return mpOpenId;
+    }
+
+    public void setMpOpenId(String mpOpenId) {
+        this.mpOpenId = mpOpenId;
     }
 
     @Override

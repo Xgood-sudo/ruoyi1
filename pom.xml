@@ -240,6 +240,14 @@
         </dependencies>
     </dependencyManagement>
 
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>compile</scope>
+        </dependency>
+    </dependencies>
+
     <modules>
         <module>ruoyi-admin</module>
         <module>ruoyi-framework</module>
@@ -250,12 +258,6 @@
         <module>ruoyi-xnlmp</module>
     </modules>
     <packaging>pom</packaging>
-
-
-    <dependencies>
-
-    </dependencies>
-
     <build>
         <plugins>
             <plugin>
