@@ -45,7 +45,7 @@ public class MpMemberController extends BaseController {
     public String member(ModelMap mmap) {
         List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(null);
         mmap.put("levels", list);
-        return prefix + "/member";
+        return prefix + "/user";
     }
 
     /**

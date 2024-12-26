@@ -2,6 +2,8 @@ package com.ruoyi.xnlmp.domain;
 
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
@@ -13,6 +15,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
  * @author ruoyi
  * @date 2024-12-14
  */
+@ApiModel(value = "会员等级对象")
 public class MpMembershipLevel extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -22,14 +25,17 @@ public class MpMembershipLevel extends BaseEntity
 
     /** 等级名称 */
     @Excel(name = "等级名称")
+    @ApiModelProperty("等级名称")
     private String name;
 
     /** 等级描述 */
     @Excel(name = "等级描述")
+    @ApiModelProperty("等级描述")
     private String description;
 
     /** 会员折扣 */
     @Excel(name = "会员折扣")
+    @ApiModelProperty("会员折扣")
     private String discount;
 
     /** 修改时间 */

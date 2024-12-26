@@ -3,7 +3,10 @@ package com.ruoyi.web.controller.xnlmp;
 import java.util.List;
 
 import com.ruoyi.xnlmp.domain.MpColumnContentType;
+import com.ruoyi.xnlmp.domain.MpProductInfo;
 import com.ruoyi.xnlmp.service.IMpColumnContentTypeService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -28,6 +31,7 @@ import com.ruoyi.common.core.page.TableDataInfo;
  * @author ruoyi
  * @date 2024-12-14
  */
+@Api(tags = "栏目内容")
 @Controller
 @RequestMapping("/xnlmp/content")
 public class MpColumnContentController extends BaseController {
@@ -49,6 +53,7 @@ public class MpColumnContentController extends BaseController {
     /**
      * 查询栏目内容列表
      */
+    @ApiOperation(value = "查询栏目内容列表")
     @RequiresPermissions("xnlmp:content:list")
     @PostMapping("/list")
     @ResponseBody
@@ -57,6 +62,17 @@ public class MpColumnContentController extends BaseController {
         List<MpColumnContent> list = mpColumnContentService.selectMpColumnContentList(mpColumnContent);
         return getDataTable(list);
     }
+
+    @RequiresPermissions("xnlmp:content:details")
+    @GetMapping("/content/{id}")
+    @ResponseBody
+    @ApiOperation(value = "栏目内容详情")
+    public AjaxResult details(@PathVariable("id") Long id)
+    {
+        MpColumnContent mpColumnContent = mpColumnContentService.selectMpColumnContentById(id);
+        return success(mpColumnContent);
+    }
+
 
     /**
      * 导出栏目内容列表

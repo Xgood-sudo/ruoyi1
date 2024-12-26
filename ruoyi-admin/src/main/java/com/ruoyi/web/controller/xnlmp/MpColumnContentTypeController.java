@@ -1,6 +1,9 @@
 package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
+
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -26,6 +29,7 @@ import com.ruoyi.common.core.page.TableDataInfo;
  * @date 2024-12-14
  */
 @Controller
+@Api(tags = "栏目分类")
 @RequestMapping("/xnlmp/type")
 public class MpColumnContentTypeController extends BaseController
 {
@@ -44,6 +48,7 @@ public class MpColumnContentTypeController extends BaseController
     /**
      * 查询栏目分类列表
      */
+    @ApiOperation(value = "查询栏目分类列表")
     @RequiresPermissions("xnlmp:type:list")
     @PostMapping("/list")
     @ResponseBody

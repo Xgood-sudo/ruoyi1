@@ -2,6 +2,8 @@ package com.ruoyi.xnlmp.domain;
 
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
@@ -13,6 +15,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
  * @author ruoyi
  * @date 2024-12-14
  */
+@ApiModel(value = "会员体检报告对象")
 public class MpMedicalExaminationReport extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -22,22 +25,27 @@ public class MpMedicalExaminationReport extends BaseEntity
 
     /** 报告名称 */
     @Excel(name = "报告名称")
+    @ApiModelProperty("报告名称")
     private String name;
 
     /** 报告路径 */
     @Excel(name = "报告路径")
+    @ApiModelProperty("报告路径")
     private String filePath;
 
     /** 文件id */
     @Excel(name = "文件id")
+    @ApiModelProperty("文件id")
     private Long fileId;
 
     /** 报告描述 */
     @Excel(name = "报告描述")
+    @ApiModelProperty("报告描述")
     private String description;
 
     /** 用户id */
     @Excel(name = "用户id")
+    @ApiModelProperty("等级名称")
     private Long userId;
 
     /** 体检时间 */

@@ -1,6 +1,9 @@
 package com.ruoyi.xnlmp.domain;
 
 import java.math.BigDecimal;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
@@ -12,6 +15,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
  * @author ruoyi
  * @date 2024-12-14
  */
+@ApiModel(value = "充值、消费记录对象")
 public class MpRechargeConsumptionRecord extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -21,18 +25,22 @@ public class MpRechargeConsumptionRecord extends BaseEntity
 
     /** 金额 */
     @Excel(name = "金额")
+    @ApiModelProperty("金额")
     private BigDecimal amount;
 
     /** 1:充值2：消费 */
     @Excel(name = "1:充值2：消费")
+    @ApiModelProperty("1:充值2：消费")
     private Integer type;
 
     /** 用户id */
     @Excel(name = "用户id")
+    @ApiModelProperty("用户id")
     private Long userId;
 
     /** 当前余额 */
     @Excel(name = "当前余额")
+    @ApiModelProperty("当前余额")
     private BigDecimal balance;
 
     /** 版本号 */

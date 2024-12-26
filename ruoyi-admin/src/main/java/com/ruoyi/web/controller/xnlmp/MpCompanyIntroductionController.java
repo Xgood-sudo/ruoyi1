@@ -1,6 +1,10 @@
 package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
+
+import com.ruoyi.xnlmp.domain.MpProductInfo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -26,6 +30,7 @@ import com.ruoyi.common.core.page.TableDataInfo;
  * @date 2024-12-14
  */
 @Controller
+@Api(tags = "公司介绍")
 @RequestMapping("/xnlmp/introduction")
 public class MpCompanyIntroductionController extends BaseController
 {
@@ -45,6 +50,7 @@ public class MpCompanyIntroductionController extends BaseController
      * 查询公司介绍列表
      */
     @RequiresPermissions("xnlmp:introduction:list")
+    @ApiOperation(value = "查询公司介绍列表")
     @PostMapping("/list")
     @ResponseBody
     public TableDataInfo list(MpCompanyIntroduction mpCompanyIntroduction)
@@ -52,6 +58,16 @@ public class MpCompanyIntroductionController extends BaseController
         startPage();
         List<MpCompanyIntroduction> list = mpCompanyIntroductionService.selectMpCompanyIntroductionList(mpCompanyIntroduction);
         return getDataTable(list);
+    }
+
+    @RequiresPermissions("xnlmp:introduction:details")
+    @GetMapping("/details/{id}")
+    @ResponseBody
+    @ApiOperation(value = "产品信息详情")
+    public AjaxResult details(@PathVariable("id") Long id)
+    {
+        MpCompanyIntroduction introduction = mpCompanyIntroductionService.selectMpCompanyIntroductionById(id);
+        return success(introduction);
     }
 
     /**

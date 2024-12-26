@@ -1,6 +1,9 @@
 package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
+
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -25,6 +28,7 @@ import com.ruoyi.common.core.page.TableDataInfo;
  * @author ruoyi
  * @date 2024-12-14
  */
+@Api(tags = "产品信息，核心业务")
 @Controller
 @RequestMapping("/xnlmp/productInfo")
 public class MpProductInfoController extends BaseController
@@ -47,11 +51,23 @@ public class MpProductInfoController extends BaseController
     @RequiresPermissions("xnlmp:productInfo:list")
     @PostMapping("/list")
     @ResponseBody
+    @ApiOperation(value = "产品列表，核心业务列表")
     public TableDataInfo list(MpProductInfo mpProductInfo)
     {
         startPage();
         List<MpProductInfo> list = mpProductInfoService.selectMpProductInfoList(mpProductInfo);
         return getDataTable(list);
+    }
+
+
+    @RequiresPermissions("xnlmp:productInfo:details")
+    @GetMapping("/details/{id}")
+    @ResponseBody
+    @ApiOperation(value = "产品信息详情")
+    public AjaxResult details(@PathVariable("id") Long id)
+    {
+        MpProductInfo mpProductInfo = mpProductInfoService.selectMpProductInfoById(id);
+        return success(mpProductInfo);
     }
 
     /**

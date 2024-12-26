@@ -16,26 +16,21 @@ import com.ruoyi.framework.shiro.service.SysPasswordService;
 import com.ruoyi.system.service.ISysUserService;
 import com.ruoyi.xnlmp.config.WxMaProperties;
 import com.ruoyi.xnlmp.utils.JsonUtils;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import me.chanjar.weixin.common.error.WxErrorException;
-import org.apache.commons.collections.ListUtils;
-import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.UsernamePasswordToken;
 import org.apache.shiro.subject.Subject;
-import org.aspectj.weaver.ast.Var;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.io.Serializable;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Objects;
 
 import static com.ruoyi.common.core.domain.AjaxResult.error;
@@ -44,6 +39,7 @@ import static com.ruoyi.common.core.domain.AjaxResult.success;
 /**
  * 微信小程序用户接口
  */
+@Api(tags = "微信小程序")
 @RestController
 @AllArgsConstructor
 @Slf4j
@@ -56,11 +52,13 @@ public class WxMaUserController {
     private final WxMaProperties wxMaProperties;
     @Autowired
     private ISysUserService userService;
+
     /**
      * 登陆接口
      */
+    @ApiOperation(value = "登录")
     @GetMapping("/login/{code}")
-    public AjaxResult login(@PathVariable  String code) {
+    public AjaxResult login(@PathVariable String code) {
         if (StringUtils.isBlank(code)) {
             return error("empty jscode");
         }
@@ -74,7 +72,7 @@ public class WxMaUserController {
             log.info(session.getOpenid());
             //TODO 可以增加自己的逻辑，关联业务相关数据
             SysUser sysUser = userService.selectUserByOpenId(session.getOpenid());
-            if (Objects.isNull(sysUser)){
+            if (Objects.isNull(sysUser)) {
                 //TODO 第一次访问
                 sysUser = new SysUser();
                 sysUser.setMpOpenId(session.getOpenid());
@@ -93,7 +91,6 @@ public class WxMaUserController {
                 subject.login(token);
                 String sessionId = (String) subject.getSession().getId();
                 CacheUtils.put(sessionId, session.getSessionKey());
-                CacheUtils.put(sessionId, subject);
                 sysUser.setToken(sessionId);
                 sysUser.setMpOpenId("*******************");
                 return success(sysUser);
@@ -117,16 +114,17 @@ public class WxMaUserController {
      * 获取用户信息接口
      * </pre>
      */
+    @ApiOperation(value = "获取用户信息")
     @GetMapping("/info")
     public String info(String signature, String rawData, String encryptedData, String iv) {
         String appId = wxMaProperties.getConfigs().get(0).getAppid();
         if (!wxMaService.switchover(appId)) {
             throw new IllegalArgumentException(String.format("未找到对应appid=[%s]的配置，请核实！", appId));
         }
-        //TODO 获取当前登录用户
+        // 获取当前登录用户
         Subject subject = SecurityUtils.getSubject();
         SysUser principal = (SysUser) subject.getPrincipal();
-        Object object = CacheUtils.get(principal.getMpOpenId());
+        Object object = CacheUtils.get(subject.getSession().getId().toString());
         String sessionKey = object.toString();
         // 用户信息校验
         if (!wxMaService.getUserService().checkUserInfo(sessionKey, rawData, signature)) {
@@ -148,6 +146,7 @@ public class WxMaUserController {
      * 获取用户绑定手机号信息
      * </pre>
      */
+    @ApiOperation(value = "获取用户手机号")
     @GetMapping("/phone")
     public String phone(String signature,
                         String rawData, String encryptedData, String iv) {
@@ -155,10 +154,10 @@ public class WxMaUserController {
         if (!wxMaService.switchover(appid)) {
             throw new IllegalArgumentException(String.format("未找到对应appid=[%s]的配置，请核实！", appid));
         }
-        //TODO 获取当前登录用户
+        // 获取当前登录用户
         Subject subject = SecurityUtils.getSubject();
         SysUser principal = (SysUser) subject.getPrincipal();
-        Object object = CacheUtils.get(principal.getMpOpenId());
+        Object object = CacheUtils.get(subject.getSession().getId().toString());
         String sessionKey = object.toString();
         // 用户信息校验
         if (!wxMaService.getUserService().checkUserInfo(sessionKey, rawData, signature)) {

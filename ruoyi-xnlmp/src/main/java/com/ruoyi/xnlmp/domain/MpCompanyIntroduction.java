@@ -1,5 +1,7 @@
 package com.ruoyi.xnlmp.domain;
 
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
@@ -11,6 +13,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
  * @author ruoyi
  * @date 2024-12-14
  */
+@ApiModel(value = "公司介绍对象")
 public class MpCompanyIntroduction extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -20,14 +23,17 @@ public class MpCompanyIntroduction extends BaseEntity
 
     /** 主题 */
     @Excel(name = "主题")
+    @ApiModelProperty("主题")
     private String title;
 
     /** 内容 */
     @Excel(name = "内容")
+    @ApiModelProperty("内容")
     private String content;
 
     /** 是否置顶 true 是 */
     @Excel(name = "是否置顶 true 是")
+    @ApiModelProperty("是否置顶 true 是")
     private Integer top;
 
     /** 版本号 */
