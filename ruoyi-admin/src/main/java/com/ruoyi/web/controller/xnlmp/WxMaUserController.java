@@ -76,7 +76,7 @@ public class WxMaUserController {
                 //TODO 第一次访问
                 sysUser = new SysUser();
                 sysUser.setMpOpenId(session.getOpenid());
-                sysUser.setLoginName(UUID.fastUUID().toString());
+                sysUser.setLoginName(UUID.fastUUID().toString().substring(0,20));
                 sysUser.setUserType(UserConstants.REGISTER_USER_TYPE);
                 sysUser.setSalt(ShiroUtils.randomSalt());
                 sysUser.setPassword(passwordService.encryptPassword(sysUser.getLoginName(), UserConstants.DEFAULT_PASSWORD, sysUser.getSalt()));
@@ -87,7 +87,6 @@ public class WxMaUserController {
             UsernamePasswordToken token = new UsernamePasswordToken(sysUser.getLoginName(), UserConstants.DEFAULT_PASSWORD, false);
             Subject subject = SecurityUtils.getSubject();
             try {
-                String str = UUID.fastUUID().toString();
                 subject.login(token);
                 String sessionId = (String) subject.getSession().getId();
                 CacheUtils.put(sessionId, session.getSessionKey());
@@ -116,7 +115,7 @@ public class WxMaUserController {
      */
     @ApiOperation(value = "获取用户信息")
     @GetMapping("/info")
-    public String info(String signature, String rawData, String encryptedData, String iv) {
+    public AjaxResult info(String signature, String rawData, String encryptedData, String iv) {
         String appId = wxMaProperties.getConfigs().get(0).getAppid();
         if (!wxMaService.switchover(appId)) {
             throw new IllegalArgumentException(String.format("未找到对应appid=[%s]的配置，请核实！", appId));
@@ -129,7 +128,7 @@ public class WxMaUserController {
         // 用户信息校验
         if (!wxMaService.getUserService().checkUserInfo(sessionKey, rawData, signature)) {
             WxMaConfigHolder.remove();//清理ThreadLocal
-            return "user check failed";
+            return error("校验必败");
         }
 
         // 解密用户信息
@@ -138,7 +137,7 @@ public class WxMaUserController {
         principal.setUserName(userInfo.getNickName());
         userService.updateUserInfo(principal);
         WxMaConfigHolder.remove();//清理ThreadLocal
-        return JsonUtils.toJson(userInfo);
+        return success(principal);
     }
 
     /**
@@ -148,7 +147,7 @@ public class WxMaUserController {
      */
     @ApiOperation(value = "获取用户手机号")
     @GetMapping("/phone")
-    public String phone(String signature,
+    public AjaxResult phone(String signature,
                         String rawData, String encryptedData, String iv) {
         String appid = wxMaProperties.getConfigs().get(0).getAppid();
         if (!wxMaService.switchover(appid)) {
@@ -162,7 +161,7 @@ public class WxMaUserController {
         // 用户信息校验
         if (!wxMaService.getUserService().checkUserInfo(sessionKey, rawData, signature)) {
             WxMaConfigHolder.remove();//清理ThreadLocal
-            return "user check failed";
+            return error("校验必败");
         }
 
         // 解密
@@ -173,7 +172,7 @@ public class WxMaUserController {
         //更新手机号
         userService.updateUserInfo(principal);
         WxMaConfigHolder.remove();//清理ThreadLocal
-        return JsonUtils.toJson(phoneNoInfo);
+        return success(principal);
     }
 
 }
