@@ -4,6 +4,9 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import javax.validation.constraints.*;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -19,6 +22,7 @@ import com.ruoyi.common.xss.Xss;
  * 
  * @author ruoyi
  */
+@ApiModel(value = "专家标签对象")
 public class SysUser extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -29,6 +33,7 @@ public class SysUser extends BaseEntity
 
     /** 部门ID */
     @Excel(name = "部门编号", type = Type.IMPORT)
+    @ApiModelProperty("部门编号")
     private Long deptId;
 
     /** 部门父ID */
@@ -38,34 +43,42 @@ public class SysUser extends BaseEntity
     private Long roleId;
 
     /** 登录名称 */
+    @ApiModelProperty("登录名称")
     @Excel(name = "登录名称")
     private String loginName;
 
     /** 用户名称 */
     @Excel(name = "用户名称")
+    @ApiModelProperty("用户名称")
     private String userName;
 
     @Excel(name = "真实姓名")
+    @ApiModelProperty("真实姓名")
     private String realName;
 
     /** 手机号码 */
     @Excel(name = "手机号码", cellType = ColumnType.TEXT)
+    @ApiModelProperty("手机号码")
     private String phonenumber;
 
     /** 身份证号 */
     @Excel(name = "身份证号", cellType = ColumnType.TEXT)
+    @ApiModelProperty("身份证号")
     private String iDNumber;
 
     /** 会员等级 */
     @Excel(name = "会员等级", cellType = ColumnType.TEXT)
+    @ApiModelProperty("会员等级")
     private String membershipLevelId;
 
     /** 推荐码 */
     @Excel(name = "推荐码", cellType = ColumnType.TEXT)
+    @ApiModelProperty("推荐码")
     private String referralCode;
 
     /** 受邀码 */
     @Excel(name = "受邀码", cellType = ColumnType.TEXT)
+    @ApiModelProperty("受邀码")
     private String invitationCode;
 
     /**
@@ -78,10 +91,12 @@ public class SysUser extends BaseEntity
 
     /** 用户邮箱 */
     @Excel(name = "用户邮箱")
+    @ApiModelProperty("用户邮箱")
     private String email;
 
     /** 用户性别 */
     @Excel(name = "用户性别", readConverterExp = "0=男,1=女,2=未知")
+    @ApiModelProperty("用户性别")
     private String sex;
 
     /** 用户头像 */

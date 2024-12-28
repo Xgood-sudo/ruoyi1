@@ -8,6 +8,8 @@ import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.common.utils.file.FileUploadUtils;
 import com.ruoyi.common.utils.file.MimeTypeUtils;
 import com.ruoyi.web.controller.system.SysProfileController;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
@@ -26,6 +28,7 @@ import static com.ruoyi.common.core.domain.AjaxResult.success;
  * @author sahngcai
  */
 @Controller
+@Api(tags = "文件上传")
 @RequestMapping("/tool/fileUpload")
 public class FileUploadController {
     private static final Logger log = LoggerFactory.getLogger(SysProfileController.class);
@@ -35,6 +38,7 @@ public class FileUploadController {
      */
     @Log(title = "文件上传", businessType = BusinessType.INSERT)
     @PostMapping("/upload")
+    @ApiOperation(value = "上传头像等")
     @ResponseBody
     public AjaxResult updateAvatar(@RequestParam("file") MultipartFile file) {
         try {

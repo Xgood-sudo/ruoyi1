@@ -27,10 +27,8 @@ import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.UsernamePasswordToken;
 import org.apache.shiro.subject.Subject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.Objects;
 
 import static com.ruoyi.common.core.domain.AjaxResult.error;
@@ -166,9 +164,37 @@ public class WxMaUserController {
 
         // 解密
         WxMaPhoneNumberInfo phoneNoInfo = wxMaService.getUserService().getPhoneNoInfo(sessionKey, encryptedData, iv);
+        log.info("获取到的手机号信息：{}", JsonUtils.toJson(phoneNoInfo));
         String phoneNumber = phoneNoInfo.getPhoneNumber();
         principal.setPhonenumber(phoneNumber);
         principal.setLoginName(phoneNumber);
+        //更新手机号
+        userService.updateUserInfo(principal);
+        WxMaConfigHolder.remove();//清理ThreadLocal
+        return success(principal);
+    }
+
+
+    @ApiOperation(value = "获取用户手机号")
+    @GetMapping("/phoneNumber")
+    public AjaxResult phoneNumber(String encryptedData, String iv) {
+        String appid = wxMaProperties.getConfigs().get(0).getAppid();
+        if (!wxMaService.switchover(appid)) {
+            throw new IllegalArgumentException(String.format("未找到对应appid=[%s]的配置，请核实！", appid));
+        }
+        // 获取当前登录用户
+        Subject subject = SecurityUtils.getSubject();
+        SysUser principal = (SysUser) subject.getPrincipal();
+        Object object = CacheUtils.get(subject.getSession().getId().toString());
+        String sessionKey = object.toString();
+        // 解密
+        WxMaPhoneNumberInfo phoneNoInfo = wxMaService.getUserService().getPhoneNoInfo(sessionKey, encryptedData, iv);
+        log.info("获取到的手机号信息：{}", JsonUtils.toJson(phoneNoInfo));
+        String phoneNumber = phoneNoInfo.getPhoneNumber();
+        principal.setPhonenumber(phoneNumber);
+        principal.setLoginName(phoneNumber);
+        principal.setSalt(ShiroUtils.randomSalt());
+        principal.setPassword(passwordService.encryptPassword(principal.getLoginName(), UserConstants.DEFAULT_PASSWORD, principal.getSalt()));
         //更新手机号
         userService.updateUserInfo(principal);
         WxMaConfigHolder.remove();//清理ThreadLocal

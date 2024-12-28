@@ -2,7 +2,9 @@ package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
 
+import com.ruoyi.xnlmp.domain.MpColumnContent;
 import com.ruoyi.xnlmp.domain.MpProductInfo;
+import com.ruoyi.xnlmp.service.IMpColumnContentService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
@@ -35,7 +37,8 @@ import com.ruoyi.common.core.page.TableDataInfo;
 public class MpCompanyIntroductionController extends BaseController
 {
     private String prefix = "xnlmp/introduction";
-
+    @Autowired
+    private IMpColumnContentService mpColumnContentService;
     @Autowired
     private IMpCompanyIntroductionService mpCompanyIntroductionService;
 
@@ -53,10 +56,10 @@ public class MpCompanyIntroductionController extends BaseController
     @ApiOperation(value = "查询公司介绍列表")
     @PostMapping("/list")
     @ResponseBody
-    public TableDataInfo list(MpCompanyIntroduction mpCompanyIntroduction)
-    {
+    public TableDataInfo list(MpColumnContent mpColumnContent) {
         startPage();
-        List<MpCompanyIntroduction> list = mpCompanyIntroductionService.selectMpCompanyIntroductionList(mpCompanyIntroduction);
+        mpColumnContent.setType(5L);
+        List<MpColumnContent> list = mpColumnContentService.selectMpColumnContentList(mpColumnContent);
         return getDataTable(list);
     }
 
@@ -66,8 +69,8 @@ public class MpCompanyIntroductionController extends BaseController
     @ApiOperation(value = "产品信息详情")
     public AjaxResult details(@PathVariable("id") Long id)
     {
-        MpCompanyIntroduction introduction = mpCompanyIntroductionService.selectMpCompanyIntroductionById(id);
-        return success(introduction);
+        MpColumnContent content = mpColumnContentService.selectMpColumnContentById(id);
+        return success(content);
     }
 
     /**

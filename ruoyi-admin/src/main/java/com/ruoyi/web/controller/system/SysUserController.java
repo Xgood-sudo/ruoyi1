@@ -3,10 +3,16 @@ package com.ruoyi.web.controller.system;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.ruoyi.system.domain.param.UserInfoParam;
 import com.ruoyi.xnlmp.domain.MpMembershipLevel;
 import com.ruoyi.xnlmp.service.IMpMembershipLevelService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.ArrayUtils;
+import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
+import org.apache.shiro.subject.Subject;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -45,6 +51,7 @@ import com.ruoyi.system.service.ISysUserService;
  */
 @Controller
 @RequestMapping("/system/user")
+@Api(tags = "用户信息")
 public class SysUserController extends BaseController {
     private String prefix = "system/user";
 
@@ -202,6 +209,22 @@ public class SysUserController extends BaseController {
         AuthorizationUtils.clearAllCachedAuthorizationInfo();
         return toAjax(userService.updateUser(user));
     }
+
+    @ApiOperation(value = "更新用户信息")
+    @RequiresPermissions("system:user:editInfo")
+    @Log(title = "用户管理", businessType = BusinessType.UPDATE)
+    @PostMapping("/editInfo")
+    @ResponseBody
+    public AjaxResult editInfo(@Validated UserInfoParam user) {
+        Subject subject = SecurityUtils.getSubject();
+        SysUser principal = (SysUser) subject.getPrincipal();
+        SysUser userInfo  = new SysUser();
+        BeanUtils.copyProperties(user,userInfo);
+        userInfo.setUserId(principal.getUserId());
+        AuthorizationUtils.clearAllCachedAuthorizationInfo();
+        return toAjax(userService.updateUser(userInfo));
+    }
+
 
     @RequiresPermissions("system:user:resetPwd")
     @GetMapping("/resetPwd/{userId}")
