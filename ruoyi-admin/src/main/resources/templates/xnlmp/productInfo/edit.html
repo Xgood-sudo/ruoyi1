@@ -3,6 +3,13 @@
 <head>
     <th:block th:include="include :: header('修改栏目内容')" />
     <th:block th:include="include :: summernote-css" />
+    <th:block th:include="include :: bootstrap-fileinput-css" />
+    <style>
+        /* 隐藏每个文件下方的上传按钮 */
+        .file-preview-frame .kv-file-upload {
+            display: none;
+        }
+    </style>
 </head>
 <body class="white-bg">
     <div class="wrapper wrapper-content animated fadeInRight ibox-content">
@@ -41,12 +48,33 @@
                     </div>
                 </div>
             </div>
+
+            <div class="col-xs-12" >
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">图片上传：</label>
+                    <div class="col-sm-8" >
+                        <input id="multipleFile" name="files" type="file" multiple >
+                    </div>
+                </div>
+            </div>
+
+           <!-- <span id = "files" th:each="file, files : ${mpFiles}">
+                <input type="hidden"  th:id="'fileId'+ ${file.id}"  th:value="${file.fileName}"  th:name="'files[' + ${files.index} + '].fileName'">
+                <input type="hidden"  th:id="'fileId'+ ${file.id}" th:value="${file.filePath}"  th:name="'files[' + ${files.index} + '].filePath'">
+                <input type="hidden"  th:id="'fileId'+ ${file.id}" th:value="${file.fileType}"  th:name="'files[' + ${files.index} + '].fileType'">
+                <input type="hidden"  th:id="'fileId'+ ${file.id}" th:value="${file.bizType}"  th:name="'files[' + ${files.index} + '].bizType'">
+            </span>-->
+
         </form>
     </div>
     <th:block th:include="include :: footer" />
     <th:block th:include="include :: summernote-js" />
+    <th:block th:include="include :: bootstrap-fileinput-js" />
     <script th:inline="javascript">
+
+
         var prefix = ctx + "xnlmp/productInfo";
+        var filePrefix = ctx + "xnlmp/file";
         $("#form-content-edit").validate({
             focusCleanup: true
         });
@@ -61,6 +89,7 @@
             $('.summernote').each(function(i) {
                 $('#' + this.id).summernote({
                     lang: 'zh-CN',
+                    height: 300,
                     dialogsInBody: true,
                     callbacks: {
                         onChange: function(contents, $edittable) {
@@ -96,6 +125,103 @@
                 $('#' + this.id).summernote('code', content);
             })
         });
+
+        var mpFiles = [[${mpFiles}]];
+        var initialPreview = [] ;
+        var initialPreviewConfig = [] ;
+        for (var i = 0; i < mpFiles.length; i++) {
+            var fileName = mpFiles[i].fileName ;
+            if (fileName != null && fileName !=''){
+                var delImg = new Object() ;
+                delImg = generFilDel(fileName,mpFiles[i].id);
+                var str = '<img src="'+mpFiles[i].filePath+'" class="kv-preview-data file-preview-image" style="height:160px">';
+                initialPreview.push(str) ;
+                initialPreviewConfig.push(delImg) ;
+                console.log(initialPreviewConfig);
+            }
+        }
+
+
+        function generFilDel(fileName,id){
+            var o=new Object();
+            o.caption = fileName ;
+            o.url = "/xnlmp/file/remove?ids="+id;
+            o.key = fileName;
+
+            if(fileName==null||fileName.indexOf(".")==-1){
+                //return {"type":null,"fileType":null};
+                o.type="image";
+                o.filetype="image/"+fileTyp;
+                return o;
+            }
+
+
+            var fileTyp=fileName.split(".")[1];
+
+            if(["bmp", "gif", "jpg", "jpeg", "png"].join(",").indexOf(fileTyp) !=-1){
+                o.type="image";
+                o.filetype="image/"+fileTyp;
+                return o;
+            }
+            if(["mp3"].join(",").indexOf(fileTyp) !=-1){
+                o.type="audio";
+                o.filetype="audio/"+fileTyp;
+                return o;
+            }
+            if(["swf", "flv" , "mp4","wav", "wma", "wmv", "mid", "avi", "mpg",
+                "rm", "rmvb"].join(",").indexOf(fileTyp) !=-1 ){
+                o.type="video";
+                o.filetype="video/"+fileTyp;
+                return o;
+            }
+            return o;
+
+        }
+        // 多图上传
+        $("#multipleFile").fileinput({
+            uploadUrl: ctx + 'common/uploads',
+            uploadAsync: false,
+           // showUpload: false,
+            showCaption: false,
+            initialPreview:initialPreview,
+            initialPreviewConfig:initialPreviewConfig,
+            msgFilesTooMany: 3,
+            overwriteInitial: false,
+            allowedFileTypes: ["image"]
+        }).on('filebatchuploadsuccess', function (event, data, previewId, index) {
+            var rsp = data.response;
+            log.info("return urls：" + rsp.urls)
+            log.info("reutrn fileNames：" + rsp.fileNames)
+            log.info("reutrn newFileNames：" + rsp.newFileNames)
+            log.info("return originalFilenames：" + rsp.originalFilenames)
+            var filePaths = rsp.fileNames.split(",");
+            var fileNames = rsp.originalFilenames.split(",");
+            for (var i = 0; i< fileNames.length; i ++){
+                $.ajax({
+                    async: false,
+                    url: filePrefix + "/add",
+                    dataType: 'json',
+                    type: 'post',
+                    data : {
+                        fileName: fileNames[i],
+                        filePath: filePaths[i],
+                        bizType: 2,
+                        fileType: 1,
+                        bizId: $("#id").val()
+                    },
+                    success: function (resp){
+                        console.log(JSON.parse(resp));
+                    }
+                })
+            }
+        }).on("filesuccessremove", function(event, previewId, extra) {
+            console.log("删除文件");
+        }).on('fileremoved', function (event, id, index) {
+            console.log(event);
+            console.log(id);
+            console.log(index);
+            $("input[name='" + event.currentTarget.id + "']").val('')
+        })
     </script>
 </body>
 </html>

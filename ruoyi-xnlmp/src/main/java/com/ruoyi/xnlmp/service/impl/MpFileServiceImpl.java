@@ -1,7 +1,10 @@
 package com.ruoyi.xnlmp.service.impl;
 
 import java.util.List;
+import java.util.Objects;
+
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.xnlmp.domain.MpProductInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.xnlmp.mapper.MpFileMapper;
@@ -93,5 +96,22 @@ public class MpFileServiceImpl implements IMpFileService
     public int deleteMpFileById(Long id)
     {
         return mpFileMapper.deleteMpFileById(id);
+    }
+
+    @Override
+    public int deleteMpFileByBizId(Long id)
+    {
+        return mpFileMapper.deleteMpFileByBizId(id);
+    }
+
+    @Override
+    public void insertMpFiles(MpProductInfo mpProductInfo) {
+        List<MpFile> files = mpProductInfo.getFiles();
+        if (Objects.nonNull(files) && files.size() > 0){
+            for (MpFile file : files) {
+                file.setBizId(mpProductInfo.getId());
+                insertMpFile(file);
+            }
+        }
     }
 }

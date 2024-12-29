@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import com.ruoyi.system.domain.param.UserInfoParam;
+import com.ruoyi.system.mapper.SysUserMapper;
 import com.ruoyi.xnlmp.domain.MpMembershipLevel;
 import com.ruoyi.xnlmp.service.IMpMembershipLevelService;
 import io.swagger.annotations.Api;
@@ -54,7 +55,8 @@ import com.ruoyi.system.service.ISysUserService;
 @Api(tags = "用户信息")
 public class SysUserController extends BaseController {
     private String prefix = "system/user";
-
+    @Autowired
+    private SysUserMapper userMapper;
     @Autowired
     private ISysUserService userService;
 
@@ -215,14 +217,21 @@ public class SysUserController extends BaseController {
     @Log(title = "用户管理", businessType = BusinessType.UPDATE)
     @PostMapping("/editInfo")
     @ResponseBody
-    public AjaxResult editInfo(@Validated UserInfoParam user) {
+    public AjaxResult editInfo(UserInfoParam user) {
         Subject subject = SecurityUtils.getSubject();
         SysUser principal = (SysUser) subject.getPrincipal();
+        if (!userService.checkLoginNameUnique(principal)) {
+            return error("修改用户'" + principal.getLoginName() + "'失败，登录账号已存在");
+        } else if (StringUtils.isNotEmpty(user.getPhonenumber()) && !userService.checkPhoneUnique(principal)) {
+            return error("修改用户'" + principal.getLoginName() + "'失败，手机号码已存在");
+        } else if (StringUtils.isNotEmpty(user.getEmail()) && !userService.checkEmailUnique(principal)) {
+            return error("修改用户'" + principal.getLoginName() + "'失败，邮箱账号已存在");
+        }
         SysUser userInfo  = new SysUser();
         BeanUtils.copyProperties(user,userInfo);
         userInfo.setUserId(principal.getUserId());
         AuthorizationUtils.clearAllCachedAuthorizationInfo();
-        return toAjax(userService.updateUser(userInfo));
+        return toAjax(userMapper.updateUser(userInfo));
     }
 
 

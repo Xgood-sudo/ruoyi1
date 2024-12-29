@@ -51,6 +51,8 @@ public interface MpFileMapper
      */
     public int deleteMpFileById(Long id);
 
+    int deleteMpFileByBizId(Long id);
+
     /**
      * 批量删除文件
      * 

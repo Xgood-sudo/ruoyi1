@@ -13,6 +13,7 @@ import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.ShiroUtils;
 import com.ruoyi.common.utils.uuid.UUID;
 import com.ruoyi.framework.shiro.service.SysPasswordService;
+import com.ruoyi.system.mapper.SysUserMapper;
 import com.ruoyi.system.service.ISysUserService;
 import com.ruoyi.xnlmp.config.WxMaProperties;
 import com.ruoyi.xnlmp.utils.JsonUtils;
@@ -21,7 +22,9 @@ import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import me.chanjar.weixin.common.error.WxErrorException;
+import me.chanjar.weixin.common.util.RandomUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.math.NumberUtils;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.UsernamePasswordToken;
@@ -50,6 +53,7 @@ public class WxMaUserController {
     private final WxMaProperties wxMaProperties;
     @Autowired
     private ISysUserService userService;
+
 
     /**
      * 登陆接口
@@ -89,6 +93,7 @@ public class WxMaUserController {
                 String sessionId = (String) subject.getSession().getId();
                 CacheUtils.put(sessionId, session.getSessionKey());
                 sysUser.setToken(sessionId);
+                sysUser.setReferralCode((((Math.random()*9+1)*100000)) + "");
                 sysUser.setMpOpenId("*******************");
                 return success(sysUser);
             } catch (AuthenticationException e) {

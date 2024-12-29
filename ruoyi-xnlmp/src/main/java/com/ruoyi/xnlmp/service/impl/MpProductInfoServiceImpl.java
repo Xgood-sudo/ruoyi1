@@ -2,12 +2,14 @@ package com.ruoyi.xnlmp.service.impl;
 
 import java.util.List;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.xnlmp.service.IMpFileService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.xnlmp.mapper.MpProductInfoMapper;
 import com.ruoyi.xnlmp.domain.MpProductInfo;
 import com.ruoyi.xnlmp.service.IMpProductInfoService;
 import com.ruoyi.common.core.text.Convert;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 产品信息Service业务层处理
@@ -21,6 +23,8 @@ public class MpProductInfoServiceImpl implements IMpProductInfoService
     @Autowired
     private MpProductInfoMapper mpProductInfoMapper;
 
+    @Autowired
+    private IMpFileService mpFileServiceImpl;
     /**
      * 查询产品信息
      * 
@@ -52,10 +56,13 @@ public class MpProductInfoServiceImpl implements IMpProductInfoService
      * @return 结果
      */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public int insertMpProductInfo(MpProductInfo mpProductInfo)
     {
         mpProductInfo.setCreateTime(DateUtils.getNowDate());
-        return mpProductInfoMapper.insertMpProductInfo(mpProductInfo);
+        int row = mpProductInfoMapper.insertMpProductInfo(mpProductInfo);
+        mpFileServiceImpl.insertMpFiles(mpProductInfo);
+        return row;
     }
 
     /**

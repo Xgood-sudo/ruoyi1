@@ -3,10 +3,18 @@
 <head>
     <th:block th:include="include :: header('新增栏目内容')" />
     <th:block th:include="include :: summernote-css" />
+    <th:block th:include="include :: bootstrap-fileinput-css" />
+    <style>
+        /* 隐藏每个文件下方的上传按钮 */
+        .file-preview-frame .kv-file-upload {
+            display: none;
+        }
+    </style>
 </head>
 <body class="white-bg">
     <div class="wrapper wrapper-content animated fadeInRight ibox-content">
         <form class="form-horizontal m" id="form-content-add">
+
             <div class="col-xs-12">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">产品名称：</label>
@@ -31,12 +39,22 @@
                     </div>
                 </div>
             </div>
+
             <div class="col-xs-12">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">产品内容：</label>
                     <div class="col-sm-8">
                         <input type="hidden" class="form-control" name="content">
-                        <div class="summernote" id="content"></div>
+                        <div class="summernote" id="content" ></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12" >
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">图片上传：</label>
+                    <div class="col-sm-8" >
+                        <input id="multipleFile" name="files" type="file" multiple >
                     </div>
                 </div>
             </div>
@@ -44,6 +62,7 @@
     </div>
     <th:block th:include="include :: footer" />
     <th:block th:include="include :: summernote-js" />
+    <th:block th:include="include :: bootstrap-fileinput-js" />
     <script th:inline="javascript">
         var prefix = ctx + "xnlmp/productInfo"
         $("#form-content-add").validate({
@@ -58,6 +77,7 @@
 
         $(function() {
             $('.summernote').summernote({
+                height: 300,
                 lang: 'zh-CN',
                 dialogsInBody: true,
                 callbacks: {
@@ -91,6 +111,33 @@
                 }
             });
         });
+
+        // 多图上传
+        $("#multipleFile").fileinput({
+            uploadUrl: ctx + 'common/uploads',
+            uploadAsync: false,
+            initialPreviewFileType: "image"
+        }).on('filebatchuploadsuccess', function (event, data, previewId, index) {
+            var rsp = data.response;
+            log.info("return urls：" + rsp.urls)
+            log.info("reutrn fileNames：" + rsp.fileNames)
+            log.info("reutrn newFileNames：" + rsp.newFileNames)
+            log.info("return originalFilenames：" + rsp.originalFilenames)
+            var filePaths = rsp.fileNames.split(",");
+            var fileNames = rsp.originalFilenames.split(",");
+
+            var str  = "";
+            for (var i = 0; i< fileNames.length; i ++){
+                str  += '<input type="hidden" class="form-control" name="files['+i+'].filePath" value="'+filePaths[i]+'">'
+                str  += '<input type="hidden" class="form-control" name="files['+i+'].fileName" id = "fileName" value="'+fileNames[i]+'">'
+                str  += '<input type="hidden" class="form-control" name="files['+i+'].fileType" value="1">'
+                str  += '<input type="hidden" class="form-control" name="files['+i+'].bizType" value="2">'
+            }
+            $("#form-content-add").append(str);
+        }).on('fileremoved', function (event, id, index) {
+            $("input[name='" + event.currentTarget.id + "']").val('')
+        })
+
     </script>
 </body>
 </html>

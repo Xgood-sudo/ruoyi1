@@ -10,13 +10,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="info"    column="info"    />
         <result property="type"    column="type"    />
         <result property="content"    column="content"    />
+        <result property="filePath"    column="file_path"    />
         <result property="createTime"    column="create_time"    />
         <result property="updateTime"    column="update_time"    />
         <result property="version"    column="version"    />
     </resultMap>
 
     <sql id="selectMpColumnContentVo">
-        select id, title, info, type, content, create_time, update_time, version from mp_column_content
+        select id, title, info, type, content,file_path, create_time, update_time, version from mp_column_content
     </sql>
 
     <select id="selectMpColumnContentList" parameterType="MpColumnContent" resultMap="MpColumnContentResult">
@@ -25,7 +26,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="title != null  and title != ''"> and title = #{title}</if>
             <if test="info != null  and info != ''"> and info = #{info}</if>
             <if test="type != null "> and type = #{type}</if>
-            <if test="content != null  and content != ''"> and content = #{content}</if>
+            <if test="filePath != null  and filePath != ''"> and file_path = #{filePath}</if>
+            <if test="content != null  and content != ''"> and file_path = #{content}</if>
             <if test="version != null "> and version = #{version}</if>
         </where>
     </select>
@@ -43,6 +45,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="info != null">info,</if>
             <if test="type != null">type,</if>
             <if test="content != null">content,</if>
+            <if test="filePath != null">file_path,</if>
             <if test="createTime != null">create_time,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="version != null">version,</if>
@@ -53,6 +56,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="info != null">#{info},</if>
             <if test="type != null">#{type},</if>
             <if test="content != null">#{content},</if>
+            <if test="filePath != null">#{filePath},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="version != null">#{version},</if>
@@ -66,6 +70,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="info != null">info = #{info},</if>
             <if test="type != null">type = #{type},</if>
             <if test="content != null">content = #{content},</if>
+            <if test="filePath != null">file_path = #{filePath},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="version != null">version = #{version},</if>

@@ -82,6 +82,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         delete from mp_file where id = #{id}
     </delete>
 
+    <delete id="deleteMpFileByBizId" parameterType="Long">
+        delete from mp_file where biz_id = #{bizId}
+    </delete>
+
     <delete id="deleteMpFileByIds" parameterType="String">
         delete from mp_file where id in 
         <foreach item="id" collection="array" open="(" separator="," close=")">

@@ -7,6 +7,8 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
 import com.ruoyi.common.core.domain.BaseEntity;
 
+import java.util.List;
+
 /**
  * 产品信息对象 mp_product_info
  * 
@@ -41,11 +43,21 @@ public class MpProductInfo extends BaseEntity
     @ApiModelProperty("价格")
     private String amount;
 
+    private List<MpFile> files;
+
     /** 版本号 */
     @Excel(name = "版本号")
     private Long version;
 
-    public void setId(Long id) 
+    public List<MpFile> getFiles() {
+        return files;
+    }
+
+    public void setFiles(List<MpFile> files) {
+        this.files = files;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }

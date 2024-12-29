@@ -2,17 +2,15 @@ package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
 
+import com.ruoyi.xnlmp.domain.MpFile;
+import com.ruoyi.xnlmp.service.IMpFileService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.xnlmp.domain.MpProductInfo;
@@ -37,6 +35,9 @@ public class MpProductInfoController extends BaseController
 
     @Autowired
     private IMpProductInfoService mpProductInfoService;
+
+    @Autowired
+    private IMpFileService mpFileServiceImpl;
 
     @RequiresPermissions("xnlmp:productInfo:view")
     @GetMapping()
@@ -100,7 +101,7 @@ public class MpProductInfoController extends BaseController
     @Log(title = "产品信息", businessType = BusinessType.INSERT)
     @PostMapping("/add")
     @ResponseBody
-    public AjaxResult addSave(MpProductInfo mpProductInfo)
+    public AjaxResult addSave(@ModelAttribute MpProductInfo mpProductInfo)
     {
         return toAjax(mpProductInfoService.insertMpProductInfo(mpProductInfo));
     }
@@ -113,6 +114,11 @@ public class MpProductInfoController extends BaseController
     public String edit(@PathVariable("id") Long id, ModelMap mmap)
     {
         MpProductInfo mpProductInfo = mpProductInfoService.selectMpProductInfoById(id);
+        MpFile mpFile = new MpFile();
+        mpFile.setBizId(mpProductInfo.getId());
+        mpFile.setBizType(2);
+        List<MpFile> mpFiles = mpFileServiceImpl.selectMpFileList(mpFile);
+        mmap.put("mpFiles", mpFiles);
         mmap.put("mpProductInfo", mpProductInfo);
         return prefix + "/edit";
     }

@@ -81,6 +81,21 @@ public class SysUser extends BaseEntity
     @ApiModelProperty("受邀码")
     private String invitationCode;
 
+    /** 省 */
+    @Excel(name = "省", cellType = ColumnType.TEXT)
+    @ApiModelProperty("省")
+    private String province;
+
+    /** 市 */
+    @Excel(name = "市", cellType = ColumnType.TEXT)
+    @ApiModelProperty("市")
+    private String city;
+
+    /** 县 */
+    @Excel(name = "县", cellType = ColumnType.TEXT)
+    @ApiModelProperty("县")
+    private String county;
+
     /**
      * 小程序openId
      */
@@ -453,6 +468,30 @@ public class SysUser extends BaseEntity
 
     public void setMpOpenId(String mpOpenId) {
         this.mpOpenId = mpOpenId;
+    }
+
+    public String getProvince() {
+        return province;
+    }
+
+    public void setProvince(String province) {
+        this.province = province;
+    }
+
+    public String getCounty() {
+        return county;
+    }
+
+    public void setCounty(String county) {
+        this.county = county;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
     }
 
     @Override

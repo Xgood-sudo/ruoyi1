@@ -41,11 +41,23 @@ public class MpColumnContent extends BaseEntity
     @Excel(name = "内容")
     private String content;
 
+    @ApiModelProperty("文件路径")
+    @Excel(name = "文件路径")
+    private String filePath;
+
     /** 版本号 */
     @Excel(name = "版本号")
     private Long version;
 
-    public void setId(Long id) 
+    public String getFilePath() {
+        return filePath;
+    }
+
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
+    }
+
+    public void setId(Long id)
     {
         this.id = id;
     }

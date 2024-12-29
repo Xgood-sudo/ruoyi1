@@ -2,6 +2,7 @@ package com.ruoyi.xnlmp.service;
 
 import java.util.List;
 import com.ruoyi.xnlmp.domain.MpFile;
+import com.ruoyi.xnlmp.domain.MpProductInfo;
 
 /**
  * 文件Service接口
@@ -58,4 +59,12 @@ public interface IMpFileService
      * @return 结果
      */
     public int deleteMpFileById(Long id);
+
+    int deleteMpFileByBizId(Long id);
+
+    /**
+     * 批量添加文件
+     * @param mpProductInfo
+     */
+    void insertMpFiles(MpProductInfo mpProductInfo);
 }
