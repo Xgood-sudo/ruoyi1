@@ -7,6 +7,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import javax.servlet.Filter;
+
+import com.ruoyi.framework.config.properties.IgnoreWhiteProperties;
 import org.apache.commons.io.IOUtils;
 import org.apache.shiro.cache.ehcache.EhCacheManager;
 import org.apache.shiro.codec.Base64;
@@ -17,6 +19,7 @@ import org.apache.shiro.spring.security.interceptor.AuthorizationAttributeSource
 import org.apache.shiro.spring.web.ShiroFilterFactoryBean;
 import org.apache.shiro.web.mgt.DefaultWebSecurityManager;
 import org.apache.shiro.web.servlet.SimpleCookie;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -48,6 +51,10 @@ import at.pollux.thymeleaf.shiro.dialect.ShiroDialect;
 @Configuration
 public class ShiroConfig
 {
+
+
+    @Autowired
+    private IgnoreWhiteProperties  ignoreWhiteProperties;
     /**
      * Session超时时间，单位为毫秒（默认30分钟）
      */
@@ -302,8 +309,12 @@ public class ShiroConfig
         filterChainDefinitionMap.put("/login", "anon,captchaValidate");
         // 注册相关
         filterChainDefinitionMap.put("/register", "anon,captchaValidate");
-        //小程序登录
-        filterChainDefinitionMap.put("/wx/user/**", "anon,captchaValidate");
+        List<String> whites = ignoreWhiteProperties.getWhites();
+        if (whites.size() > 0){
+            whites.forEach(x -> {
+                filterChainDefinitionMap.put(x, "anon,captchaValidate");
+            });
+        }
         // 系统权限列表
         // filterChainDefinitionMap.putAll(SpringUtils.getBean(IMenuService.class).selectPermsAll());
 

@@ -52,7 +52,6 @@ public class MpCompanyIntroductionController extends BaseController
     /**
      * 查询公司介绍列表
      */
-    @RequiresPermissions("xnlmp:introduction:list")
     @ApiOperation(value = "查询公司介绍列表")
     @PostMapping("/list")
     @ResponseBody
@@ -63,7 +62,6 @@ public class MpCompanyIntroductionController extends BaseController
         return getDataTable(list);
     }
 
-    @RequiresPermissions("xnlmp:introduction:details")
     @GetMapping("/details/{id}")
     @ResponseBody
     @ApiOperation(value = "产品信息详情")

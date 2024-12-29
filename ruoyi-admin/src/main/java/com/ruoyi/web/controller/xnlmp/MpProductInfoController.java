@@ -49,7 +49,6 @@ public class MpProductInfoController extends BaseController
     /**
      * 查询产品信息列表
      */
-    @RequiresPermissions("xnlmp:productInfo:list")
     @PostMapping("/list")
     @ResponseBody
     @ApiOperation(value = "产品列表，核心业务列表")
@@ -61,7 +60,6 @@ public class MpProductInfoController extends BaseController
     }
 
 
-    @RequiresPermissions("xnlmp:productInfo:details")
     @GetMapping("/details/{id}")
     @ResponseBody
     @ApiOperation(value = "产品信息详情")

@@ -9,6 +9,8 @@ import com.ruoyi.framework.web.service.DictService;
 import com.ruoyi.system.service.ISysDictTypeService;
 import com.ruoyi.xnlmp.domain.MpSepcialistLabel;
 import com.ruoyi.xnlmp.service.IMpSepcialistLabelService;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -34,6 +36,7 @@ import com.ruoyi.common.core.page.TableDataInfo;
  * @date 2024-12-14
  */
 @Controller
+@Api(tags = "专家信息")
 @RequestMapping("/xnlmp/specialistInfo")
 public class MpSpecialistInfoController extends BaseController {
     private String prefix = "xnlmp/specialistInfo";
@@ -57,9 +60,9 @@ public class MpSpecialistInfoController extends BaseController {
     /**
      * 查询专家信息列表
      */
-    @RequiresPermissions("xnlmp:specialistInfo:list")
     @PostMapping("/list")
     @ResponseBody
+    @ApiOperation(value = "专家列表")
     public TableDataInfo list(MpSpecialistInfo mpSpecialistInfo) {
         startPage();
         List<MpSpecialistInfo> list = mpSpecialistInfoService.selectMpSpecialistInfoList(mpSpecialistInfo);

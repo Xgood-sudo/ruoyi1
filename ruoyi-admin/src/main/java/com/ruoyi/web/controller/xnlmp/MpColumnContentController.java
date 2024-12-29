@@ -54,7 +54,6 @@ public class MpColumnContentController extends BaseController {
      * 查询栏目内容列表
      */
     @ApiOperation(value = "查询栏目内容列表")
-    @RequiresPermissions("xnlmp:content:list")
     @PostMapping("/list")
     @ResponseBody
     public TableDataInfo list(MpColumnContent mpColumnContent) {
@@ -63,7 +62,6 @@ public class MpColumnContentController extends BaseController {
         return getDataTable(list);
     }
 
-    @RequiresPermissions("xnlmp:content:details")
     @GetMapping("/content/{id}")
     @ResponseBody
     @ApiOperation(value = "栏目内容详情")
