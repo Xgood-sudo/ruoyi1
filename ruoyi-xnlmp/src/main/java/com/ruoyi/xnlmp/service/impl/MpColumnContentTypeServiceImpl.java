@@ -1,5 +1,6 @@
 package com.ruoyi.xnlmp.service.impl;
 
+import java.util.Collections;
 import java.util.List;
 import com.ruoyi.common.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -93,5 +94,11 @@ public class MpColumnContentTypeServiceImpl implements IMpColumnContentTypeServi
     public int deleteMpColumnContentTypeById(Long id)
     {
         return mpColumnContentTypeMapper.deleteMpColumnContentTypeById(id);
+    }
+
+    @Override
+    public List<MpColumnContentType> selectMpColumnContentTypeListAll() {
+
+        return mpColumnContentTypeMapper.selectMpColumnContentTypeListAll();
     }
 }

@@ -58,4 +58,6 @@ public interface MpColumnContentTypeMapper
      * @return 结果
      */
     public int deleteMpColumnContentTypeByIds(String[] ids);
+
+    List<MpColumnContentType> selectMpColumnContentTypeListAll();
 }

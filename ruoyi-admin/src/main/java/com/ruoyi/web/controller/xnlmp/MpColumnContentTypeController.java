@@ -49,7 +49,17 @@ public class MpColumnContentTypeController extends BaseController
      * 查询栏目分类列表
      */
     @ApiOperation(value = "查询栏目分类列表")
+    @PostMapping("/pmList")
+    @ResponseBody
+    public TableDataInfo pmList(MpColumnContentType mpColumnContentType)
+    {
+        startPage();
+        List<MpColumnContentType> list = mpColumnContentTypeService.selectMpColumnContentTypeListAll();
+        return getDataTable(list);
+    }
+
     @PostMapping("/list")
+    @RequiresPermissions("xnlmp:type:list")
     @ResponseBody
     public TableDataInfo list(MpColumnContentType mpColumnContentType)
     {

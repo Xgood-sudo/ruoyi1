@@ -58,4 +58,6 @@ public interface IMpColumnContentTypeService
      * @return 结果
      */
     public int deleteMpColumnContentTypeById(Long id);
+
+    List<MpColumnContentType> selectMpColumnContentTypeListAll();
 }
