@@ -116,7 +116,8 @@
         $("#multipleFile").fileinput({
             uploadUrl: ctx + 'common/uploads',
             uploadAsync: false,
-            initialPreviewFileType: "image"
+            allowedFileExtensions: ['jpg', 'jpeg', 'png', 'gif'],
+            initialCaption: "请选择图片文件",
         }).on('filebatchuploadsuccess', function (event, data, previewId, index) {
             var rsp = data.response;
             log.info("return urls：" + rsp.urls)

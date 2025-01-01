@@ -3,11 +3,13 @@
 <head>
     <th:block th:include="include :: header('修改会员体检报告')" />
     <th:block th:include="include :: datetimepicker-css" />
+    <th:block th:include="include :: bootstrap-fileinput-css" />
 </head>
 <body class="white-bg">
     <div class="wrapper wrapper-content animated fadeInRight ibox-content">
         <form class="form-horizontal m" id="form-report-edit" th:object="${mpMedicalExaminationReport}">
             <input name="id" th:field="*{id}" type="hidden">
+            <input type="hidden" name="filePath" th:field="*{filePath}"  id = "filePath">
             <div class="col-xs-12">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">报告名称：</label>
@@ -18,17 +20,20 @@
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label">报告路径：</label>
+                    <label class="col-sm-3 control-label">体检时间：</label>
                     <div class="col-sm-8">
-                        <textarea name="filePath" class="form-control">[[*{filePath}]]</textarea>
+                        <div class="input-group date">
+                            <input name="physicalExaminationTime" th:value="${#dates.format(mpMedicalExaminationReport.physicalExaminationTime, 'yyyy-MM-dd')}" class="form-control" placeholder="yyyy-MM-dd" type="text">
+                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label">文件id：</label>
+                    <label class="col-sm-3 control-label">上传报告</label>
                     <div class="col-sm-8">
-                        <input name="fileId" th:field="*{fileId}" class="form-control" type="text">
+                        <input id="singleFile" name="file" type="file">
                     </div>
                 </div>
             </div>
@@ -48,31 +53,14 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">体检时间：</label>
-                    <div class="col-sm-8">
-                        <div class="input-group date">
-                            <input name="physicalExaminationTime" th:value="${#dates.format(mpMedicalExaminationReport.physicalExaminationTime, 'yyyy-MM-dd')}" class="form-control" placeholder="yyyy-MM-dd" type="text">
-                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">版本号：</label>
-                    <div class="col-sm-8">
-                        <input name="version" th:field="*{version}" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
+
         </form>
     </div>
     <th:block th:include="include :: footer" />
     <th:block th:include="include :: datetimepicker-js" />
+    <th:block th:include="include :: bootstrap-fileinput-js" />
     <script th:inline="javascript">
-        var prefix = ctx + "system/report";
+        var prefix = ctx + "xnlmp/report";
         $("#form-report-edit").validate({
             focusCleanup: true
         });
@@ -88,6 +76,39 @@
             minView: "month",
             autoclose: true
         });
+        $(document).ready(function () {
+            var uploadedFileUrl = $("#filePath").val();;
+            var fileName = $("#name").val();
+            // 单图上传
+            $("#singleFile").fileinput({
+                uploadUrl: ctx + 'common/upload',
+                maxFileCount: 1,
+                autoReplace: true,
+                allowedFileExtensions: ['pdf'],
+                msgInvalidFileExtension: '只有 PDF 文件被允许上传。',
+                showDrag: false,
+                initialCaption: "请选择文件",
+                showUpload: false,
+                initialPreview: [
+                    // 使用一个自定义的HTML模板来展示PDF文件的下载链接
+                    '<iframe src="' + uploadedFileUrl + '" width="100%" height="100%"> <p>'+ fileName +'</p></iframe>'
+                ],
+                initialPreviewFileType: 'pdf', // 设置文件类型为pdf
+            }).on('fileuploaded', function (event, data, previewId, index) {
+                var rsp = data.response;
+                $("#filePath").val(rsp.fileName);
+                log.info("return url：" + rsp.url)
+                log.info("reutrn fileName：" + rsp.fileName)
+                log.info("reutrn newFileName：" + rsp.newFileName)
+                log.info("return originalFilename：" + rsp.originalFilename)
+            }).on('fileremoved', function (event, id, index) {
+                $("input[name='" + event.currentTarget.id + "']").val('')
+                $("#filePath").val(rsp.fileName);
+            }).on('filebatchselected', function(event, files) {
+                $(this).fileinput('upload'); // 触发上传
+            });
+        })
+
     </script>
 </body>
 </html>

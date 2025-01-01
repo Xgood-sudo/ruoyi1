@@ -2,6 +2,7 @@ package com.ruoyi.xnlmp.service;
 
 import java.util.List;
 import com.ruoyi.xnlmp.domain.MpMedicalExaminationReport;
+import com.ruoyi.xnlmp.domain.vo.MedicalExaminationReportVO;
 
 /**
  * 会员体检报告Service接口
@@ -25,7 +26,7 @@ public interface IMpMedicalExaminationReportService
      * @param mpMedicalExaminationReport 会员体检报告
      * @return 会员体检报告集合
      */
-    public List<MpMedicalExaminationReport> selectMpMedicalExaminationReportList(MpMedicalExaminationReport mpMedicalExaminationReport);
+    public List<MedicalExaminationReportVO> selectMpMedicalExaminationReportList(MpMedicalExaminationReport mpMedicalExaminationReport);
 
     /**
      * 新增会员体检报告

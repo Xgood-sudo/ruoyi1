@@ -2,6 +2,7 @@ package com.ruoyi.xnlmp.service.impl;
 
 import java.util.List;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.xnlmp.domain.vo.MedicalExaminationReportVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.xnlmp.mapper.MpMedicalExaminationReportMapper;
@@ -40,7 +41,7 @@ public class MpMedicalExaminationReportServiceImpl implements IMpMedicalExaminat
      * @return 会员体检报告
      */
     @Override
-    public List<MpMedicalExaminationReport> selectMpMedicalExaminationReportList(MpMedicalExaminationReport mpMedicalExaminationReport)
+    public List<MedicalExaminationReportVO> selectMpMedicalExaminationReportList(MpMedicalExaminationReport mpMedicalExaminationReport)
     {
         return mpMedicalExaminationReportMapper.selectMpMedicalExaminationReportList(mpMedicalExaminationReport);
     }

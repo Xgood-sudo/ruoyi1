@@ -3,47 +3,17 @@
 <head>
     <th:block th:include="include :: header('新增会员体检报告')" />
     <th:block th:include="include :: datetimepicker-css" />
+    <th:block th:include="include :: bootstrap-fileinput-css" />
 </head>
 <body class="white-bg">
     <div class="wrapper wrapper-content animated fadeInRight ibox-content">
         <form class="form-horizontal m" id="form-report-add">
+            <input type="hidden" name="filePath" id = "filePath">
             <div class="col-xs-12">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">报告名称：</label>
                     <div class="col-sm-8">
                         <input name="name" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">报告路径：</label>
-                    <div class="col-sm-8">
-                        <textarea name="filePath" class="form-control"></textarea>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">文件id：</label>
-                    <div class="col-sm-8">
-                        <input name="fileId" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">报告描述：</label>
-                    <div class="col-sm-8">
-                        <textarea name="description" class="form-control"></textarea>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">用户id：</label>
-                    <div class="col-sm-8">
-                        <input name="userId" class="form-control" type="text">
                     </div>
                 </div>
             </div>
@@ -60,18 +30,39 @@
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label">版本号：</label>
+                    <label class="col-sm-3 control-label">上传报告</label>
                     <div class="col-sm-8">
-                        <input name="version" class="form-control" type="text">
+                        <input id="singleFile" name="file" type="file">
                     </div>
                 </div>
             </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">报告描述：</label>
+                    <div class="col-sm-8">
+                        <textarea name="description" class="form-control"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">体检人：</label>
+                    <div class="col-sm-8">
+                        <select name="userId" class="form-control m-b">
+                            <option value="">请选择</option>
+                            <option th:each="user : ${users}" th:text="${user.realName}" th:value="${user.userId}"></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
         </form>
     </div>
     <th:block th:include="include :: footer" />
     <th:block th:include="include :: datetimepicker-js" />
+    <th:block th:include="include :: bootstrap-fileinput-js" />
     <script th:inline="javascript">
-        var prefix = ctx + "system/report"
+        var prefix = ctx + "xnlmp/report"
         $("#form-report-add").validate({
             focusCleanup: true
         });
@@ -86,6 +77,31 @@
             format: "yyyy-mm-dd",
             minView: "month",
             autoclose: true
+        });
+
+
+        // 单图上传
+        $("#singleFile").fileinput({
+            uploadUrl: ctx + 'common/upload',
+            maxFileCount: 1,
+            autoReplace: true,
+            allowedFileExtensions: ['pdf'],
+            msgInvalidFileExtension: '只有 PDF 文件被允许上传。',
+            showDrag: false,
+            initialCaption: "请选择文件",
+            showUpload: false
+        }).on('fileuploaded', function (event, data, previewId, index) {
+            var rsp = data.response;
+            $("#filePath").val(rsp.fileName);
+            log.info("return url：" + rsp.url)
+            log.info("reutrn fileName：" + rsp.fileName)
+            log.info("reutrn newFileName：" + rsp.newFileName)
+            log.info("return originalFilename：" + rsp.originalFilename)
+        }).on('fileremoved', function (event, id, index) {
+            $("input[name='" + event.currentTarget.id + "']").val('')
+            $("#filePath").val(rsp.fileName);
+        }).on('filebatchselected', function(event, files) {
+            $(this).fileinput('upload'); // 触发上传
         });
     </script>
 </body>

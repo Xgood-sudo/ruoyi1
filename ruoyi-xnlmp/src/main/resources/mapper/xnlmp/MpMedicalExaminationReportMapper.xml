@@ -4,13 +4,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.ruoyi.xnlmp.mapper.MpMedicalExaminationReportMapper">
     
-    <resultMap type="MpMedicalExaminationReport" id="MpMedicalExaminationReportResult">
+    <resultMap type="medicalExaminationReportVO" id="MpMedicalExaminationReportResult">
         <result property="id"    column="id"    />
         <result property="name"    column="name"    />
         <result property="filePath"    column="file_path"    />
         <result property="fileId"    column="file_id"    />
         <result property="description"    column="description"    />
         <result property="userId"    column="user_id"    />
+        <result property="realName"    column="real_name"    />
         <result property="physicalExaminationTime"    column="physical_examination_time"    />
         <result property="createTime"    column="create_time"    />
         <result property="updateTime"    column="update_time"    />
@@ -18,7 +19,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectMpMedicalExaminationReportVo">
-        select id, name, file_path, file_id, description, user_id, physical_examination_time, create_time, update_time, version from mp_medical_examination_report
+        select t.id, t.name, t.file_path, t.file_id, t.description, t.user_id, t.physical_examination_time, t.create_time, t.update_time, t.version, u.real_name from mp_medical_examination_report t left join sys_user u on u.user_id = t.user_id
     </sql>
 
     <select id="selectMpMedicalExaminationReportList" parameterType="MpMedicalExaminationReport" resultMap="MpMedicalExaminationReportResult">
@@ -28,10 +29,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="filePath != null  and filePath != ''"> and file_path = #{filePath}</if>
             <if test="fileId != null "> and file_id = #{fileId}</if>
             <if test="description != null  and description != ''"> and description = #{description}</if>
-            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="userId != null "> and t.user_id = #{userId}</if>
             <if test="physicalExaminationTime != null "> and physical_examination_time = #{physicalExaminationTime}</if>
             <if test="version != null "> and version = #{version}</if>
         </where>
+        order by t.create_time desc
     </select>
     
     <select id="selectMpMedicalExaminationReportById" parameterType="Long" resultMap="MpMedicalExaminationReportResult">

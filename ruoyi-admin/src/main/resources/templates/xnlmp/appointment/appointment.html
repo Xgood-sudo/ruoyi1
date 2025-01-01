@@ -64,16 +64,16 @@
             </div>
 
             <div class="btn-group-sm" id="toolbar" role="group">
-                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="system:appointment:add">
+                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="xnlmp:appointment:add">
                     <i class="fa fa-plus"></i> 添加
                 </a>
-                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="system:appointment:edit">
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="xnlmp:appointment:edit">
                     <i class="fa fa-edit"></i> 修改
                 </a>
-                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="system:appointment:remove">
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="xnlmp:appointment:remove">
                     <i class="fa fa-remove"></i> 删除
                 </a>
-                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="system:appointment:export">
+                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="xnlmp:appointment:export">
                     <i class="fa fa-download"></i> 导出
                 </a>
             </div>
@@ -84,9 +84,9 @@
     </div>
     <th:block th:include="include :: footer" />
     <script th:inline="javascript">
-        var editFlag = [[${@permission.hasPermi('system:appointment:edit')}]];
-        var removeFlag = [[${@permission.hasPermi('system:appointment:remove')}]];
-        var prefix = ctx + "system/appointment";
+        var editFlag = [[${@permission.hasPermi('xnlmp:appointment:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('xnlmp:appointment:remove')}]];
+        var prefix = ctx + "xnlmp/appointment";
 
         $(function() {
             var options = {
