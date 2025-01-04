@@ -11,11 +11,7 @@ import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.xnlmp.domain.MpColumnContent;
@@ -53,7 +49,7 @@ public class MpColumnContentController extends BaseController {
     /**
      * 查询栏目内容列表
      */
-    @ApiOperation(value = "查询栏目内容列表")
+    @RequiresPermissions("xnlmp:content:list")
     @PostMapping("/list")
     @ResponseBody
     public TableDataInfo list(MpColumnContent mpColumnContent) {
@@ -139,5 +135,23 @@ public class MpColumnContentController extends BaseController {
     @ResponseBody
     public AjaxResult remove(String ids) {
         return toAjax(mpColumnContentService.deleteMpColumnContentByIds(ids));
+    }
+
+    @ResponseBody
+    @PostMapping("/coreList")
+    @ApiOperation(value = "核心产品列表")
+    public TableDataInfo coreList(@RequestBody MpColumnContent mpColumnContent) {
+        startPage();
+        List<MpColumnContent> list = mpColumnContentService.mpList(mpColumnContent);
+        return getDataTable(list);
+    }
+
+    @ApiOperation(value = "栏目内容列表")
+    @PostMapping("/mpList")
+    @ResponseBody
+    public TableDataInfo mpList(@RequestBody MpColumnContent mpColumnContent) {
+        startPage();
+        List<MpColumnContent> list = mpColumnContentService.selectMpColumnContentList(mpColumnContent);
+        return getDataTable(list);
     }
 }

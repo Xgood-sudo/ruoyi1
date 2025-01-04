@@ -58,4 +58,6 @@ public interface IMpCollectInfoService
      * @return 结果
      */
     public int deleteMpCollectInfoById(Long id);
+
+    int deleteMpCollectInfo(MpCollectInfo mpCollectInfo);
 }

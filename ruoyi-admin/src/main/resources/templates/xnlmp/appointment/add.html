@@ -11,7 +11,10 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label">预约项目：</label>
                     <div class="col-sm-8">
-                        <input name="productInfoId" class="form-control" type="text">
+                        <select name="productInfoId" class="form-control m-b">
+                            <option value="">请选择</option>
+                            <option th:each="info : ${productInfoList}" th:text="${info.name}" th:value="${info.id}"></option>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -19,7 +22,10 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label">预约专家：</label>
                     <div class="col-sm-8">
-                        <input name="specialistInfoId" class="form-control" type="text">
+                        <select name="specialistInfoId" class="form-control m-b">
+                            <option value="">请选择</option>
+                            <option th:each="info : ${specialistInfoList}" th:text="${info.name}" th:value="${info.id}"></option>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -37,49 +43,28 @@
                 </div>
             </div>
             <div class="col-xs-12">
-
                 <div class="form-group">
-                    <label class="font-noraml">日期范围选择</label>
-                    <div class="input-daterange input-group">
-                        <input type="text" class="input-sm form-control" id="datetimepicker-startTime" placeholder="hh:ii"/>
-                        <span class="input-group-addon">到</span>
-                        <input type="text" class="input-sm form-control" id="datetimepicker-endTime" placeholder="HH:mm"/>
-                    </div>
-                </div>
-
-
-               <!-- <div class="form-group">
-                    <label class="col-sm-3 control-label">预约开始时间：</label>
+                    <label class="col-sm-3 control-label">预约时间：</label>
                     <div class="col-sm-8">
-                        <input name="startTiem" class="form-control" type="text">
+                        <select name="startTime" class="form-control m-b" th:with="type=${@dict.getType('xnlmp_appointment_time')}">
+                            <option value="" >请选择</option>
+                            <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                        </select>
+
                     </div>
                 </div>
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label">预约结束时间：</label>
+                    <label class="col-sm-3 control-label">预约人：</label>
                     <div class="col-sm-8">
-                        <input name="endTime" class="form-control" type="text">
-                    </div>
-                </div>-->
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">预约人姓名：</label>
-                    <div class="col-sm-8">
-                        <input name="makeAnAppointmentName" class="form-control" type="text">
+                        <select name="makeAnAppointmentName" class="form-control m-b">
+                            <option value="">请选择</option>
+                            <option th:each="info : ${userList}" th:text="${info.realName}+'-'+ ${info.phonenumber}" th:value="${info.userId}"></option>
+                        </select>
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">预约人手机号：</label>
-                    <div class="col-sm-8">
-                        <input name="phone" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
-
         </form>
     </div>
     <th:block th:include="include :: footer" />

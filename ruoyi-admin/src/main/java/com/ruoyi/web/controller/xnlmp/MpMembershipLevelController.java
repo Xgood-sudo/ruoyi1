@@ -1,6 +1,8 @@
 package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
+
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -123,5 +125,15 @@ public class MpMembershipLevelController extends BaseController
     public AjaxResult remove(String ids)
     {
         return toAjax(mpMembershipLevelService.deleteMpMembershipLevelByIds(ids));
+    }
+
+    @RequiresPermissions("xnlmp:level:mpList")
+    @PostMapping("/mpList")
+    @ResponseBody
+    public TableDataInfo mpList(@RequestBody MpMembershipLevel mpMembershipLevel)
+    {
+        startPage();
+        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(mpMembershipLevel);
+        return getDataTable(list);
     }
 }

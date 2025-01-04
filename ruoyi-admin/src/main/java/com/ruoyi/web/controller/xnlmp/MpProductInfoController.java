@@ -1,12 +1,14 @@
 package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
-
+import java.util.stream.Collectors;
 import com.ruoyi.xnlmp.domain.MpFile;
+import com.ruoyi.xnlmp.domain.vo.MpProductInfoVO;
 import com.ruoyi.xnlmp.service.IMpFileService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -22,15 +24,14 @@ import com.ruoyi.common.core.page.TableDataInfo;
 
 /**
  * 产品信息Controller
- * 
+ *
  * @author ruoyi
  * @date 2024-12-14
  */
-@Api(tags = "产品信息，核心业务")
+@Api(tags = "产品信息")
 @Controller
 @RequestMapping("/xnlmp/productInfo")
-public class MpProductInfoController extends BaseController
-{
+public class MpProductInfoController extends BaseController {
     private String prefix = "xnlmp/productInfo";
 
     @Autowired
@@ -41,8 +42,7 @@ public class MpProductInfoController extends BaseController
 
     @RequiresPermissions("xnlmp:productInfo:view")
     @GetMapping()
-    public String info()
-    {
+    public String info() {
         return prefix + "/productInfo";
     }
 
@@ -50,10 +50,9 @@ public class MpProductInfoController extends BaseController
      * 查询产品信息列表
      */
     @PostMapping("/list")
+    @ApiOperation(value = "产品列表")
     @ResponseBody
-    @ApiOperation(value = "产品列表，核心业务列表")
-    public TableDataInfo list(MpProductInfo mpProductInfo)
-    {
+    public TableDataInfo list(MpProductInfo mpProductInfo) {
         startPage();
         List<MpProductInfo> list = mpProductInfoService.selectMpProductInfoList(mpProductInfo);
         return getDataTable(list);
@@ -63,10 +62,16 @@ public class MpProductInfoController extends BaseController
     @GetMapping("/details/{id}")
     @ResponseBody
     @ApiOperation(value = "产品信息详情")
-    public AjaxResult details(@PathVariable("id") Long id)
-    {
+    public AjaxResult details(@PathVariable("id") Long id) {
         MpProductInfo mpProductInfo = mpProductInfoService.selectMpProductInfoById(id);
-        return success(mpProductInfo);
+        MpFile mpFile = new MpFile();
+        mpFile.setBizId(mpProductInfo.getId());
+        mpFile.setBizType(2);
+        List<MpFile> mpFiles = mpFileServiceImpl.selectMpFileList(mpFile);
+        MpProductInfoVO vo = new MpProductInfoVO();
+        BeanUtils.copyProperties(mpProductInfo,vo);
+        vo.setSwiperList(mpFiles.stream().map(MpFile::getFilePath).collect(Collectors.toList()));
+        return success(vo);
     }
 
     /**
@@ -76,8 +81,7 @@ public class MpProductInfoController extends BaseController
     @Log(title = "产品信息", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     @ResponseBody
-    public AjaxResult export(MpProductInfo mpProductInfo)
-    {
+    public AjaxResult export(MpProductInfo mpProductInfo) {
         List<MpProductInfo> list = mpProductInfoService.selectMpProductInfoList(mpProductInfo);
         ExcelUtil<MpProductInfo> util = new ExcelUtil<MpProductInfo>(MpProductInfo.class);
         return util.exportExcel(list, "产品信息数据");
@@ -87,8 +91,7 @@ public class MpProductInfoController extends BaseController
      * 新增产品信息
      */
     @GetMapping("/add")
-    public String add()
-    {
+    public String add() {
         return prefix + "/add";
     }
 
@@ -99,8 +102,7 @@ public class MpProductInfoController extends BaseController
     @Log(title = "产品信息", businessType = BusinessType.INSERT)
     @PostMapping("/add")
     @ResponseBody
-    public AjaxResult addSave(@ModelAttribute MpProductInfo mpProductInfo)
-    {
+    public AjaxResult addSave(@ModelAttribute MpProductInfo mpProductInfo) {
         return toAjax(mpProductInfoService.insertMpProductInfo(mpProductInfo));
     }
 
@@ -109,8 +111,7 @@ public class MpProductInfoController extends BaseController
      */
     @RequiresPermissions("xnlmp:productInfo:edit")
     @GetMapping("/edit/{id}")
-    public String edit(@PathVariable("id") Long id, ModelMap mmap)
-    {
+    public String edit(@PathVariable("id") Long id, ModelMap mmap) {
         MpProductInfo mpProductInfo = mpProductInfoService.selectMpProductInfoById(id);
         MpFile mpFile = new MpFile();
         mpFile.setBizId(mpProductInfo.getId());
@@ -128,8 +129,7 @@ public class MpProductInfoController extends BaseController
     @Log(title = "产品信息", businessType = BusinessType.UPDATE)
     @PostMapping("/edit")
     @ResponseBody
-    public AjaxResult editSave(MpProductInfo mpProductInfo)
-    {
+    public AjaxResult editSave(MpProductInfo mpProductInfo) {
         return toAjax(mpProductInfoService.updateMpProductInfo(mpProductInfo));
     }
 
@@ -138,10 +138,11 @@ public class MpProductInfoController extends BaseController
      */
     @RequiresPermissions("xnlmp:productInfo:remove")
     @Log(title = "产品信息", businessType = BusinessType.DELETE)
-    @PostMapping( "/remove")
+    @PostMapping("/remove")
     @ResponseBody
-    public AjaxResult remove(String ids)
-    {
+    public AjaxResult remove(String ids) {
         return toAjax(mpProductInfoService.deleteMpProductInfoByIds(ids));
     }
+
+
 }

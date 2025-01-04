@@ -15,11 +15,20 @@
     <div class="wrapper wrapper-content animated fadeInRight ibox-content">
         <form class="form-horizontal m" id="form-content-edit" th:object="${mpProductInfo}">
             <input name="id" th:field="*{id}" type="hidden">
+            <input type="hidden" name = "imgUrl" id = "imgUrl" th:field="*{imgUrl}">
             <div class="col-xs-12">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">产品名称：</label>
                     <div class="col-sm-8">
                         <input name="name" th:field="*{name}" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">图标</label>
+                    <div class="col-sm-8">
+                        <input id="imgUrlFile" name="file" type="file">
                     </div>
                 </div>
             </div>
@@ -57,13 +66,6 @@
                     </div>
                 </div>
             </div>
-
-           <!-- <span id = "files" th:each="file, files : ${mpFiles}">
-                <input type="hidden"  th:id="'fileId'+ ${file.id}"  th:value="${file.fileName}"  th:name="'files[' + ${files.index} + '].fileName'">
-                <input type="hidden"  th:id="'fileId'+ ${file.id}" th:value="${file.filePath}"  th:name="'files[' + ${files.index} + '].filePath'">
-                <input type="hidden"  th:id="'fileId'+ ${file.id}" th:value="${file.fileType}"  th:name="'files[' + ${files.index} + '].fileType'">
-                <input type="hidden"  th:id="'fileId'+ ${file.id}" th:value="${file.bizType}"  th:name="'files[' + ${files.index} + '].bizType'">
-            </span>-->
 
         </form>
     </div>
@@ -223,6 +225,37 @@
             console.log(index);
             $("input[name='" + event.currentTarget.id + "']").val('')
         })
+
+        var uploadedFileUrl = $("#imgUrl").val();
+        // 单图上传
+        $("#imgUrlFile").fileinput({
+            uploadUrl: ctx + 'common/upload',
+            maxFileCount: 1,
+            autoReplace: true,
+            allowedFileExtensions: ['jpg', 'jpeg', 'png', 'gif'],
+            msgInvalidFileExtension: '只有图片文件被允许上传。',
+            showDrag: false,
+            initialCaption: "请选择文件",
+            showUpload: false,
+            initialPreview: [
+                // 使用一个自定义的HTML模板来展示PDF文件的下载链接
+                '<img src="'+uploadedFileUrl+'" class="kv-preview-data file-preview-image" style="height:160px">'
+            ],
+            initialPreviewFileType: 'image', // 设置文件类型为pdf
+        }).on('fileuploaded', function (event, data, previewId, index) {
+            var rsp = data.response;
+            $("#imgUrl").val(rsp.fileName);
+            log.info("return url：" + rsp.url)
+            log.info("reutrn fileName：" + rsp.fileName)
+            log.info("reutrn newFileName：" + rsp.newFileName)
+            log.info("return originalFilename：" + rsp.originalFilename)
+        }).on('fileremoved', function (event, id, index) {
+            $("input[name='" + event.currentTarget.id + "']").val('')
+            $("#imgUrl").val(rsp.fileName);
+        }).on('filebatchselected', function(event, files) {
+            $(this).fileinput('upload'); // 触发上传
+        });
+
     </script>
 </body>
 </html>

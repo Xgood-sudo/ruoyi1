@@ -4,6 +4,7 @@
     <th:block th:include="include :: header('新增栏目内容')" />
     <th:block th:include="include :: summernote-css" />
     <th:block th:include="include :: bootstrap-fileinput-css" />
+
     <style>
         /* 隐藏每个文件下方的上传按钮 */
         .file-preview-frame .kv-file-upload {
@@ -15,11 +16,20 @@
     <div class="wrapper wrapper-content animated fadeInRight ibox-content">
         <form class="form-horizontal m" id="form-content-add">
 
+            <input type="hidden" name = "imgUrl" id = "imgUrl">
             <div class="col-xs-12">
                 <div class="form-group">
                     <label class="col-sm-3 control-label">产品名称：</label>
                     <div class="col-sm-8">
                         <input name="name" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12" >
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">图标：</label>
+                    <div class="col-sm-8" >
+                        <input id="imgUrlFile" name="file" type="file" >
                     </div>
                 </div>
             </div>
@@ -63,6 +73,7 @@
     <th:block th:include="include :: footer" />
     <th:block th:include="include :: summernote-js" />
     <th:block th:include="include :: bootstrap-fileinput-js" />
+
     <script th:inline="javascript">
         var prefix = ctx + "xnlmp/productInfo"
         $("#form-content-add").validate({
@@ -139,6 +150,32 @@
             $("input[name='" + event.currentTarget.id + "']").val('')
         })
 
+
+
+        // 单图上传
+        $("#imgUrlFile").fileinput({
+            uploadUrl: ctx + 'common/upload',
+            maxFileCount: 1,
+            autoReplace: true,
+            allowedFileExtensions: ['jpg', 'jpeg', 'png', 'gif'],
+            msgInvalidFileExtension: '只有 PDF 文件被允许上传。',
+            showDrag: false,
+            initialCaption: "请选择文件",
+            showUpload: false
+        }).on('fileuploaded', function (event, data, previewId, index) {
+            var rsp = data.response;
+            debugger
+            $("#imgUrl").val(rsp.fileName);
+            log.info("return url：" + rsp.url)
+            log.info("reutrn fileName：" + rsp.fileName)
+            log.info("reutrn newFileName：" + rsp.newFileName)
+            log.info("return originalFilename：" + rsp.originalFilename)
+        }).on('fileremoved', function (event, id, index) {
+            $("input[name='" + event.currentTarget.id + "']").val('')
+            $("#imgUrl").val(rsp.fileName);
+        }).on('filebatchselected', function(event, files) {
+            $(this).fileinput('upload'); // 触发上传
+        });
     </script>
 </body>
 </html>

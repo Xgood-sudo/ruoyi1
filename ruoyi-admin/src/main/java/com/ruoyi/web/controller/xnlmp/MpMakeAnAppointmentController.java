@@ -1,9 +1,16 @@
 package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 import com.ruoyi.common.core.domain.entity.SysUser;
+import com.ruoyi.system.service.ISysUserService;
 import com.ruoyi.web.constant.XnlMpConstant;
+import com.ruoyi.xnlmp.domain.MpProductInfo;
+import com.ruoyi.xnlmp.domain.MpSpecialistInfo;
+import com.ruoyi.xnlmp.service.IMpProductInfoService;
+import com.ruoyi.xnlmp.service.IMpSpecialistInfoService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.SecurityUtils;
@@ -33,13 +40,19 @@ import com.ruoyi.common.core.page.TableDataInfo;
 @RequestMapping("/xnlmp/appointment")
 public class MpMakeAnAppointmentController extends BaseController {
     private String prefix = "xnlmp/appointment";
-
+    @Autowired
+    private IMpSpecialistInfoService mpSpecialistInfoService;
     @Autowired
     private IMpMakeAnAppointmentService mpMakeAnAppointmentService;
+    @Autowired
+    private IMpProductInfoService mpProductInfoService;
+    @Autowired
+    private ISysUserService userService;
 
     @RequiresPermissions("xnlmp:appointment:view")
     @GetMapping()
-    public String appointment() {
+    public String appointment(ModelMap mmap) {
+        getView(mmap);
         return prefix + "/appointment";
     }
 
@@ -72,8 +85,21 @@ public class MpMakeAnAppointmentController extends BaseController {
      * 新增预约信息
      */
     @GetMapping("/add")
-    public String add() {
+    public String add( ModelMap mmap) {
+        getView(mmap);
         return prefix + "/add";
+    }
+
+    private void getView(ModelMap mmap) {
+        List<MpSpecialistInfo> specialistInfoList = mpSpecialistInfoService.selectMpSpecialistInfoList(null);
+        List<MpProductInfo> productInfoList = mpProductInfoService.selectMpProductInfoList(null);
+        SysUser user = new SysUser();
+        user.setUserType(XnlMpConstant.USER_TYPE_MEMBER);
+        List<SysUser> userList = userService.selectUserList(user);
+        List<SysUser> collect = userList.stream().filter(x -> Objects.nonNull(x.getRealName())).collect(Collectors.toList());
+        mmap.put("specialistInfoList",specialistInfoList);
+        mmap.put("productInfoList",productInfoList);
+        mmap.put("userList",collect);
     }
 
 
@@ -82,6 +108,12 @@ public class MpMakeAnAppointmentController extends BaseController {
     @PostMapping("/add")
     @ResponseBody
     public AjaxResult addSave(MpMakeAnAppointment mpMakeAnAppointment) {
+        Subject subject = SecurityUtils.getSubject();
+        SysUser principal = (SysUser) subject.getPrincipal();
+        mpMakeAnAppointment.setCreateUserId(principal.getUserId());
+        mpMakeAnAppointment.setStatus(XnlMpConstant.USER_APPOINTMENT_STATUS_PASSED);
+        SysUser sysUser = userService.selectUserById(Long.parseLong(mpMakeAnAppointment.getMakeAnAppointmentName()));
+        mpMakeAnAppointment.setPhone(sysUser.getPhonenumber());
         return toAjax(mpMakeAnAppointmentService.insertMpMakeAnAppointment(mpMakeAnAppointment));
     }
 
@@ -91,7 +123,9 @@ public class MpMakeAnAppointmentController extends BaseController {
     @RequiresPermissions("xnlmp:appointment:edit")
     @GetMapping("/edit/{id}")
     public String edit(@PathVariable("id") Long id, ModelMap mmap) {
+
         MpMakeAnAppointment mpMakeAnAppointment = mpMakeAnAppointmentService.selectMpMakeAnAppointmentById(id);
+        getView(mmap);
         mmap.put("mpMakeAnAppointment", mpMakeAnAppointment);
         return prefix + "/edit";
     }
@@ -104,6 +138,8 @@ public class MpMakeAnAppointmentController extends BaseController {
     @PostMapping("/edit")
     @ResponseBody
     public AjaxResult editSave(MpMakeAnAppointment mpMakeAnAppointment) {
+        SysUser sysUser = userService.selectUserById(Long.parseLong(mpMakeAnAppointment.getMakeAnAppointmentName()));
+        mpMakeAnAppointment.setPhone(sysUser.getPhonenumber());
         return toAjax(mpMakeAnAppointmentService.updateMpMakeAnAppointment(mpMakeAnAppointment));
     }
 
@@ -131,7 +167,7 @@ public class MpMakeAnAppointmentController extends BaseController {
         Subject subject = SecurityUtils.getSubject();
         SysUser principal = (SysUser) subject.getPrincipal();
         mpMakeAnAppointment.setCreateUserId(principal.getUserId());
-        mpMakeAnAppointment.setStatus(XnlMpConstant.USER_APPOINTMENT_STATUS);
+        mpMakeAnAppointment.setStatus(XnlMpConstant.USER_APPOINTMENT_STATUS_PENDING_PROCESSING);
         return toAjax(mpMakeAnAppointmentService.insertMpMakeAnAppointment(mpMakeAnAppointment));
     }
 
@@ -144,8 +180,8 @@ public class MpMakeAnAppointmentController extends BaseController {
         Subject subject = SecurityUtils.getSubject();
         SysUser principal = (SysUser) subject.getPrincipal();
         MpMakeAnAppointment mpMakeAnAppointment = mpMakeAnAppointmentService.selectMpMakeAnAppointmentById(id);
-        if (mpMakeAnAppointment != null && principal.getUserId().equals(mpMakeAnAppointment.getCreateUserId())
-                && XnlMpConstant.USER_APPOINTMENT_STATUS.intValue() == mpMakeAnAppointment.getStatus().intValue()) {
+        if (mpMakeAnAppointment != null && principal.getUserId().equals(mpMakeAnAppointment.getCreateUserId())) {
+            mpMakeAnAppointment.setStatus(XnlMpConstant.USER_APPOINTMENT_STATUS_PENDING_CANCEL);
             return toAjax(mpMakeAnAppointmentService.updateMpMakeAnAppointment(mpMakeAnAppointment));
         }
         return error("取消失败");

@@ -4,6 +4,8 @@ import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.ToString;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
@@ -15,6 +17,8 @@ import com.ruoyi.common.core.domain.BaseEntity;
  * @author ruoyi
  * @date 2024-12-14
  */
+@Data
+@ToString
 @ApiModel(value = "专家信息对象")
 public class MpSpecialistInfo extends BaseEntity
 {
@@ -38,10 +42,20 @@ public class MpSpecialistInfo extends BaseEntity
     @ApiModelProperty("职位")
     private Long position;
 
+    /** 职级 */
+    @Excel(name = "职级")
+    @ApiModelProperty("职级")
+    private String infos;
+
     /** 简介 */
     @Excel(name = "简介")
     @ApiModelProperty("简介")
     private String description;
+
+    /** 简介 */
+    @Excel(name = "擅长")
+    @ApiModelProperty("擅长")
+    private String beGoodAt;
 
     /** 标签 */
     @Excel(name = "标签")
@@ -68,120 +82,4 @@ public class MpSpecialistInfo extends BaseEntity
     @Excel(name = "版本号")
     private Long version;
 
-    public void setId(Long id) 
-    {
-        this.id = id;
-    }
-
-    public Long getId() 
-    {
-        return id;
-    }
-
-    public void setName(String name) 
-    {
-        this.name = name;
-    }
-
-    public String getName() 
-    {
-        return name;
-    }
-
-    public void setAvatar(String avatar) 
-    {
-        this.avatar = avatar;
-    }
-
-    public String getAvatar() 
-    {
-        return avatar;
-    }
-
-    public void setPosition(Long position) 
-    {
-        this.position = position;
-    }
-
-    public Long getPosition() 
-    {
-        return position;
-    }
-
-    public void setDescription(String description) 
-    {
-        this.description = description;
-    }
-
-    public String getDescription() 
-    {
-        return description;
-    }
-
-    public void setTag(String tag) 
-    {
-        this.tag = tag;
-    }
-
-    public String getTag() 
-    {
-        return tag;
-    }
-
-    public void setFileId(Long fileId) 
-    {
-        this.fileId = fileId;
-    }
-
-    public Long getFileId() 
-    {
-        return fileId;
-    }
-
-    public void setFilePath(String filePath) 
-    {
-        this.filePath = filePath;
-    }
-
-    public String getFilePath() 
-    {
-        return filePath;
-    }
-
-    public void setUpateTime(Date upateTime) 
-    {
-        this.upateTime = upateTime;
-    }
-
-    public Date getUpateTime() 
-    {
-        return upateTime;
-    }
-
-    public void setVersion(Long version) 
-    {
-        this.version = version;
-    }
-
-    public Long getVersion() 
-    {
-        return version;
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("id", getId())
-            .append("name", getName())
-            .append("avatar", getAvatar())
-            .append("position", getPosition())
-            .append("description", getDescription())
-            .append("tag", getTag())
-            .append("fileId", getFileId())
-            .append("filePath", getFilePath())
-            .append("createTime", getCreateTime())
-            .append("upateTime", getUpateTime())
-            .append("version", getVersion())
-            .toString();
-    }
 }

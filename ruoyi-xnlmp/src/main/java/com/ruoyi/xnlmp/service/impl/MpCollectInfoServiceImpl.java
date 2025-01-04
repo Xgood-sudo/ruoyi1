@@ -94,4 +94,9 @@ public class MpCollectInfoServiceImpl implements IMpCollectInfoService
     {
         return mpCollectInfoMapper.deleteMpCollectInfoById(id);
     }
+
+    @Override
+    public int deleteMpCollectInfo(MpCollectInfo mpCollectInfo) {
+        return mpCollectInfoMapper.deleteMpCollectInfo(mpCollectInfo);
+    }
 }

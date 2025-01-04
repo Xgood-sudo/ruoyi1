@@ -78,7 +78,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <select id="selectMpColumnContentTypeListAll" resultType="com.ruoyi.xnlmp.domain.MpColumnContentType">
         <include refid="selectMpColumnContentTypeVo"/>
         <where>
-            and id != 5
+            and id not in (5,6)
         </where>
     </select>
 

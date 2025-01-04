@@ -9,7 +9,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="name"    column="name"    />
         <result property="avatar"    column="avatar"    />
         <result property="position"    column="position"    />
+        <result property="infos"    column="infos"    />
         <result property="description"    column="description"    />
+        <result property="beGoodAt"    column="be_good_at"    />
         <result property="tag"    column="tag"    />
         <result property="fileId"    column="file_id"    />
         <result property="filePath"    column="file_path"    />
@@ -19,7 +21,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectMpSpecialistInfoVo">
-        select id, name, avatar, position, description, tag, file_id, file_path, create_time, upate_time, version from mp_specialist_info
+        select id, name, avatar, position,infos, description,be_good_at, tag, file_id, file_path, create_time, upate_time, version from mp_specialist_info
     </sql>
 
     <select id="selectMpSpecialistInfoList" parameterType="MpSpecialistInfo" resultMap="MpSpecialistInfoResult">
@@ -28,7 +30,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
             <if test="avatar != null  and avatar != ''"> and avatar = #{avatar}</if>
             <if test="position != null "> and position = #{position}</if>
+            <if test="infos != null "> and infos = #{infos}</if>
             <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="beGoodAt != null  and description != ''"> and be_good_at = #{beGoodAt}</if>
             <if test="tag != null  and tag != ''"> and tag = #{tag}</if>
             <if test="fileId != null "> and file_id = #{fileId}</if>
             <if test="filePath != null  and filePath != ''"> and file_path = #{filePath}</if>
@@ -49,7 +53,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null">name,</if>
             <if test="avatar != null">avatar,</if>
             <if test="position != null">position,</if>
+            <if test="infos != null">infos,</if>
             <if test="description != null">description,</if>
+            <if test="beGoodAt != null">be_good_at,</if>
             <if test="tag != null">tag,</if>
             <if test="fileId != null">file_id,</if>
             <if test="filePath != null">file_path,</if>
@@ -62,7 +68,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null">#{name},</if>
             <if test="avatar != null">#{avatar},</if>
             <if test="position != null">#{position},</if>
+            <if test="infos != null">#{infos },</if>
             <if test="description != null">#{description},</if>
+            <if test="beGoodAt != null">#{beGoodAt},</if>
             <if test="tag != null">#{tag},</if>
             <if test="fileId != null">#{fileId},</if>
             <if test="filePath != null">#{filePath},</if>
@@ -78,7 +86,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null">name = #{name},</if>
             <if test="avatar != null">avatar = #{avatar},</if>
             <if test="position != null">position = #{position},</if>
+            <if test="infos != null">infos = #{infos},</if>
             <if test="description != null">description = #{description},</if>
+            <if test="beGoodAt != null">be_good_at = #{beGoodAt},</if>
             <if test="tag != null">tag = #{tag},</if>
             <if test="fileId != null">file_id = #{fileId},</if>
             <if test="filePath != null">file_path = #{filePath},</if>

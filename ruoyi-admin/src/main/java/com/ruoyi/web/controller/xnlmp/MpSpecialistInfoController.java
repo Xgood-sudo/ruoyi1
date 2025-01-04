@@ -1,6 +1,7 @@
 package com.ruoyi.web.controller.xnlmp;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -8,18 +9,16 @@ import com.ruoyi.common.core.domain.entity.SysDictData;
 import com.ruoyi.framework.web.service.DictService;
 import com.ruoyi.system.service.ISysDictTypeService;
 import com.ruoyi.xnlmp.domain.MpSepcialistLabel;
+import com.ruoyi.xnlmp.domain.vo.MpSpecialistInfoVO;
 import com.ruoyi.xnlmp.service.IMpSepcialistLabelService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.xnlmp.domain.MpSpecialistInfo;
@@ -61,8 +60,8 @@ public class MpSpecialistInfoController extends BaseController {
      * 查询专家信息列表
      */
     @PostMapping("/list")
+    @RequiresPermissions("xnlmp:specialistInfo:list")
     @ResponseBody
-    @ApiOperation(value = "专家列表")
     public TableDataInfo list(MpSpecialistInfo mpSpecialistInfo) {
         startPage();
         List<MpSpecialistInfo> list = mpSpecialistInfoService.selectMpSpecialistInfoList(mpSpecialistInfo);
@@ -158,5 +157,47 @@ public class MpSpecialistInfoController extends BaseController {
     @ResponseBody
     public AjaxResult remove(String ids) {
         return toAjax(mpSpecialistInfoService.deleteMpSpecialistInfoByIds(ids));
+    }
+
+
+    @PostMapping("/mpList")
+    @ResponseBody
+    @ApiOperation(value = "专家列表")
+    public TableDataInfo mpList(@RequestBody MpSpecialistInfo mpSpecialistInfo) {
+        startPage();
+        List<MpSpecialistInfo> list = mpSpecialistInfoService.selectMpSpecialistInfoList(mpSpecialistInfo);
+        List<MpSpecialistInfoVO> mpSpecialistInfoVOList = new ArrayList<>();
+        list.forEach(x -> {
+            MpSpecialistInfoVO mpSpecialistInfoVO = getMpSpecialistInfoVO(x);
+            mpSpecialistInfoVOList.add(mpSpecialistInfoVO);
+        });
+        return getDataTable(mpSpecialistInfoVOList);
+    }
+
+
+
+
+    @GetMapping("/details/{id}")
+    @ResponseBody
+    @ApiOperation(value = "专家详情")
+    public AjaxResult details(@PathVariable("id") Long id) {
+        // 根据ID获取专家信息
+        MpSpecialistInfo mpSpecialistInfo = mpSpecialistInfoService.selectMpSpecialistInfoById(id);
+        MpSpecialistInfoVO mpSpecialistInfoVO = getMpSpecialistInfoVO(mpSpecialistInfo);
+        return success(mpSpecialistInfoVO);
+    }
+
+    private MpSpecialistInfoVO getMpSpecialistInfoVO(MpSpecialistInfo x) {
+        String mpSpecialistPost = dictServiceImpl.getLabel("mp_specialist_post", x.getPosition().toString());
+        MpSpecialistInfoVO mpSpecialistInfoVO = new MpSpecialistInfoVO();
+        BeanUtils.copyProperties(x,mpSpecialistInfoVO);
+        String[] split = x.getTag().split(",");
+        List<String> listVO = new ArrayList<>();
+        for (String s : split) {
+            listVO.add(dictServiceImpl.getLabel("mp_specialist_label", s));
+        }
+        mpSpecialistInfoVO.setTag(listVO);
+        mpSpecialistInfoVO.setPosition(mpSpecialistPost);
+        return mpSpecialistInfoVO;
     }
 }

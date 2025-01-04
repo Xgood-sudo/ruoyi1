@@ -4,6 +4,8 @@ import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.ToString;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
@@ -15,6 +17,8 @@ import com.ruoyi.common.core.domain.BaseEntity;
  * @author ruoyi
  * @date 2024-12-14
  */
+@Data
+@ToString
 @ApiModel(value = "预约信息对象")
 public class MpMakeAnAppointment extends BaseEntity
 {
@@ -78,155 +82,4 @@ public class MpMakeAnAppointment extends BaseEntity
     /** 版本号 */
     @Excel(name = "版本号")
     private Long version;
-
-    public void setId(Long id) 
-    {
-        this.id = id;
-    }
-
-    public Long getId() 
-    {
-        return id;
-    }
-
-    public void setProductInfoId(Long productInfoId) 
-    {
-        this.productInfoId = productInfoId;
-    }
-
-    public Long getProductInfoId() 
-    {
-        return productInfoId;
-    }
-
-    public void setSpecialistInfoId(Long specialistInfoId) 
-    {
-        this.specialistInfoId = specialistInfoId;
-    }
-
-    public Long getSpecialistInfoId() 
-    {
-        return specialistInfoId;
-    }
-
-    public void setDate(Date date) 
-    {
-        this.date = date;
-    }
-
-    public Date getDate() 
-    {
-        return date;
-    }
-
-    public void setStartTime(String startTiem)
-    {
-        this.startTime = startTime;
-    }
-
-    public String getStartTime()
-    {
-        return startTime;
-    }
-
-    public void setEndTime(String endTime) 
-    {
-        this.endTime = endTime;
-    }
-
-    public String getEndTime() 
-    {
-        return endTime;
-    }
-
-    public void setMakeAnAppointmentName(String makeAnAppointmentName) 
-    {
-        this.makeAnAppointmentName = makeAnAppointmentName;
-    }
-
-    public String getMakeAnAppointmentName() 
-    {
-        return makeAnAppointmentName;
-    }
-
-    public void setPhone(String phone) 
-    {
-        this.phone = phone;
-    }
-
-    public String getPhone() 
-    {
-        return phone;
-    }
-
-    public void setCreateUserId(Long createUserId) 
-    {
-        this.createUserId = createUserId;
-    }
-
-    public Long getCreateUserId() 
-    {
-        return createUserId;
-    }
-
-    public void setStatus(Integer status) 
-    {
-        this.status = status;
-    }
-
-    public Integer getStatus() 
-    {
-        return status;
-    }
-
-    public void setAuditTime(Date auditTime) 
-    {
-        this.auditTime = auditTime;
-    }
-
-    public Date getAuditTime() 
-    {
-        return auditTime;
-    }
-
-    public void setPushNotification(Integer pushNotification) 
-    {
-        this.pushNotification = pushNotification;
-    }
-
-    public Integer getPushNotification() 
-    {
-        return pushNotification;
-    }
-
-    public void setVersion(Long version) 
-    {
-        this.version = version;
-    }
-
-    public Long getVersion() 
-    {
-        return version;
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("id", getId())
-            .append("productInfoId", getProductInfoId())
-            .append("specialistInfoId", getSpecialistInfoId())
-            .append("date", getDate())
-            .append("startTime", getStartTime())
-            .append("endTime", getEndTime())
-            .append("makeAnAppointmentName", getMakeAnAppointmentName())
-            .append("phone", getPhone())
-            .append("createUserId", getCreateUserId())
-            .append("status", getStatus())
-            .append("auditTime", getAuditTime())
-            .append("pushNotification", getPushNotification())
-            .append("createTime", getCreateTime())
-            .append("updateTime", getUpdateTime())
-            .append("version", getVersion())
-            .toString();
-    }
 }

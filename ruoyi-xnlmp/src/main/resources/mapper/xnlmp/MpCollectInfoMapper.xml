@@ -78,5 +78,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{id}
         </foreach>
     </delete>
+    <delete id="deleteMpCollectInfo" parameterType="MpCollectInfo">
+        delete from mp_collect_info where item_id = #{itemId} and type = #{type} and user_id = #{userId}
+    </delete>
 
 </mapper>

@@ -58,4 +58,11 @@ public interface IMpColumnContentService
      * @return 结果
      */
     public int deleteMpColumnContentById(Long id);
+
+    /**
+     * 核心产品
+     * @param mpColumnContent
+     * @return
+     */
+    List<MpColumnContent> mpList(MpColumnContent mpColumnContent);
 }

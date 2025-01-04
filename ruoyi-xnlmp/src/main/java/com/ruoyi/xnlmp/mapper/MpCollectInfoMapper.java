@@ -58,4 +58,6 @@ public interface MpCollectInfoMapper
      * @return 结果
      */
     public int deleteMpCollectInfoByIds(String[] ids);
+
+    int deleteMpCollectInfo(MpCollectInfo mpCollectInfo);
 }

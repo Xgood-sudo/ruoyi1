@@ -49,6 +49,14 @@
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
+                    <label class="col-sm-3 control-label">职级：</label>
+                    <div class="col-sm-8">
+                        <input name="infos" th:field="*{infos}" class="form-control" type="text">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
                     <label class="col-sm-3 control-label">标签：</label>
                     <div class="col-sm-8">
                         <select name="tag" class="form-control noselect2 selectpicker" data-none-selected-text="请选择标签" multiple>
@@ -66,6 +74,14 @@
                     <label class="col-sm-3 control-label">简介：</label>
                     <div class="col-sm-8">
                         <textarea name="description" class="form-control" style="height: 200px;">[[*{description}]]</textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">擅长：</label>
+                    <div class="col-sm-8">
+                        <textarea name="beGoodAt" class="form-control" style="height: 200px;">[[*{beGoodAt}]]</textarea>
                     </div>
                 </div>
             </div>

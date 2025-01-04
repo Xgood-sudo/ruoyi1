@@ -12,7 +12,10 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label">预约项目：</label>
                     <div class="col-sm-8">
-                        <input name="productInfoId" th:field="*{productInfoId}" class="form-control" type="text">
+                        <select name="productInfoId" class="form-control m-b">
+                            <option value="">请选择</option>
+                            <option th:each="info : ${productInfoList}" th:text="${info.name}" th:value="${info.id}"  th:field="*{productInfoId}"></option>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -20,7 +23,10 @@
                 <div class="form-group">
                     <label class="col-sm-3 control-label">预约专家：</label>
                     <div class="col-sm-8">
-                        <input name="specialistInfoId" th:field="*{specialistInfoId}" class="form-control" type="text">
+                        <select name="specialistInfoId" class="form-control m-b">
+                            <option value="">请选择</option>
+                            <option th:each="info : ${specialistInfoList}" th:text="${info.name}" th:value="${info.id}"  th:field="*{specialistInfoId}"></option>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -37,33 +43,23 @@
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label">预约开始时间：</label>
+                    <label class="col-sm-3 control-label">预约时间：</label>
                     <div class="col-sm-8">
-                        <input name="startTiem" th:field="*{startTiem}" class="form-control" type="text">
+                        <select name="startTime" class="form-control m-b" th:with="type=${@dict.getType('xnlmp_appointment_time')}">
+                            <option value="" >请选择</option>
+                            <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{startTime}"></option>
+                        </select>
                     </div>
                 </div>
             </div>
             <div class="col-xs-12">
                 <div class="form-group">
-                    <label class="col-sm-3 control-label">预约结束时间：</label>
+                    <label class="col-sm-3 control-label">预约人：</label>
                     <div class="col-sm-8">
-                        <input name="endTime" th:field="*{endTime}" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">预约人姓名：</label>
-                    <div class="col-sm-8">
-                        <input name="makeAnAppointmentName" th:field="*{makeAnAppointmentName}" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">预约人手机号：</label>
-                    <div class="col-sm-8">
-                        <input name="phone" th:field="*{phone}" class="form-control" type="text">
+                        <select name="makeAnAppointmentName" class="form-control m-b">
+                            <option value="">请选择</option>
+                            <option th:each="info : ${userList}" th:text="${info.realName}+'-'+ ${info.phonenumber}" th:value="${info.userId}" th:field="*{makeAnAppointmentName}"></option>
+                        </select>
                     </div>
                 </div>
             </div>

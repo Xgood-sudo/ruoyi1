@@ -12,47 +12,32 @@
                         <ul>
                             <li>
                                 <label>预约项目：</label>
-                                <input type="text" name="productInfoId"/>
+                                <select name="productInfoId" class="form-control m-b">
+                                    <option value="">请选择</option>
+                                    <option th:each="info : ${productInfoList}" th:text="${info.name}" th:value="${info.id}"></option>
+                                </select>
                             </li>
                             <li>
                                 <label>预约专家：</label>
-                                <input type="text" name="specialistInfoId"/>
+                                <select name="specialistInfoId" class="form-control m-b">
+                                    <option value="">请选择</option>
+                                    <option th:each="info : ${specialistInfoList}" th:text="${info.name}" th:value="${info.id}"></option>
+                                </select>
                             </li>
                             <li>
                                 <label>预约日期：</label>
                                 <input type="text" class="time-input" placeholder="请选择预约日期" name="date"/>
                             </li>
                             <li>
-                                <label>预约开始时间：</label>
-                                <input type="text" name="startTiem"/>
-                            </li>
-                            <li>
-                                <label>预约结束时间：</label>
-                                <input type="text" name="endTime"/>
-                            </li>
-                            <li>
                                 <label>预约人姓名：</label>
-                                <input type="text" name="makeAnAppointmentName"/>
+                                <select name="makeAnAppointmentName" class="form-control m-b">
+                                    <option value="">请选择</option>
+                                    <option th:each="info : ${userList}" th:text="${info.realName}+'-'+ ${info.phonenumber}" th:value="${info.userId}"></option>
+                                </select>
                             </li>
                             <li>
-                                <label>预约人手机号：</label>
+                                <label>预约人电话：</label>
                                 <input type="text" name="phone"/>
-                            </li>
-                            <li>
-                                <label>创建人：</label>
-                                <input type="text" name="createUserId"/>
-                            </li>
-                            <li>
-                                <label>审核时间：</label>
-                                <input type="text" class="time-input" placeholder="请选择审核时间" name="auditTime"/>
-                            </li>
-                            <li>
-                                <label>消息是否已推送：</label>
-                                <input type="text" name="pushNotification"/>
-                            </li>
-                            <li>
-                                <label>版本号：</label>
-                                <input type="text" name="version"/>
                             </li>
                             <li>
                                 <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
@@ -87,7 +72,10 @@
         var editFlag = [[${@permission.hasPermi('xnlmp:appointment:edit')}]];
         var removeFlag = [[${@permission.hasPermi('xnlmp:appointment:remove')}]];
         var prefix = ctx + "xnlmp/appointment";
-
+        var times = [[${@dict.getType('xnlmp_appointment_time')}]];
+        var specialistInfoList = [[${specialistInfoList}]];
+        var productInfoList = [[${productInfoList}]];
+        var userList = [[${userList}]];
         $(function() {
             var options = {
                 url: prefix + "/list",
@@ -106,35 +94,69 @@
                 },
                 {
                     field: 'productInfoId',
-                    title: '预约项目'
+                    title: '预约项目',
+                    formatter: function(value, row, index) {
+                        console.log(value);
+                        var name = "";
+                        $.each(productInfoList, function(index, info) {
+                            // 对每个元素执行操作
+                            if (info.id == value) {
+                                console.log("进来了");
+                                name = info.name;
+                            }
+                            console.log(info);
+                        });
+                        return name;
+                    }
                 },
                 {
                     field: 'specialistInfoId',
-                    title: '预约专家'
+                    title: '预约专家',
+                    formatter: function(value, row, index) {
+                        console.log(value);
+                        var name = "";
+                        $.each(specialistInfoList, function(index, info) {
+                            // 对每个元素执行操作
+                            if (info.id == value) {
+                                console.log("进来了");
+                                name = info.name;
+                            }
+                            console.log(info);
+                        });
+                        return name;
+                    }
                 },
                 {
                     field: 'date',
                     title: '预约日期'
                 },
                 {
-                    field: 'startTiem',
-                    title: '预约开始时间'
-                },
-                {
-                    field: 'endTime',
-                    title: '预约结束时间'
+                    field: 'startTime',
+                    title: '预约时间',
+                    formatter: function(value, row, index) {
+                        return $.table.selectDictLabel(times, value);
+                    }
                 },
                 {
                     field: 'makeAnAppointmentName',
-                    title: '预约人姓名'
+                    title: '预约人',
+                    formatter: function(value, row, index) {
+                        console.log(value);
+                        var name = "";
+                        $.each(userList, function(index, info) {
+                            // 对每个元素执行操作
+                            if (info.userId == value) {
+                                console.log("进来了");
+                                name = info.realName;
+                            }
+                            console.log(info);
+                        });
+                        return name;
+                    }
                 },
                 {
                     field: 'phone',
                     title: '预约人手机号'
-                },
-                {
-                    field: 'createUserId',
-                    title: '创建人'
                 },
                 {
                     field: 'status',
@@ -147,10 +169,6 @@
                 {
                     field: 'pushNotification',
                     title: '消息是否已推送'
-                },
-                {
-                    field: 'version',
-                    title: '版本号'
                 },
                 {
                     title: '操作',

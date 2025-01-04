@@ -2,6 +2,8 @@ package com.ruoyi.xnlmp.domain;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import lombok.ToString;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
@@ -15,6 +17,8 @@ import java.util.List;
  * @author ruoyi
  * @date 2024-12-14
  */
+@Data
+@ToString
 @ApiModel(value = "产品信息对象")
 public class MpProductInfo extends BaseEntity
 {
@@ -43,88 +47,15 @@ public class MpProductInfo extends BaseEntity
     @ApiModelProperty("价格")
     private String amount;
 
+    private String imgUrl;
+
+    private Integer buyersNum;
+
     private List<MpFile> files;
 
     /** 版本号 */
     @Excel(name = "版本号")
     private Long version;
 
-    public List<MpFile> getFiles() {
-        return files;
-    }
 
-    public void setFiles(List<MpFile> files) {
-        this.files = files;
-    }
-
-    public void setId(Long id)
-    {
-        this.id = id;
-    }
-
-    public Long getId() 
-    {
-        return id;
-    }
-
-    public void setName(String name) 
-    {
-        this.name = name;
-    }
-
-    public String getName() 
-    {
-        return name;
-    }
-
-    public void setDescription(String description) 
-    {
-        this.description = description;
-    }
-
-    public String getDescription() 
-    {
-        return description;
-    }
-
-    public void setAmount(String amount) 
-    {
-        this.amount = amount;
-    }
-
-    public String getAmount() 
-    {
-        return amount;
-    }
-
-    public String getContent() {
-        return content;
-    }
-
-    public void setContent(String content) {
-        this.content = content;
-    }
-
-    public void setVersion(Long version)
-    {
-        this.version = version;
-    }
-
-    public Long getVersion() 
-    {
-        return version;
-    }
-
-    @Override
-    public String toString() {
-        return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
-            .append("id", getId())
-            .append("name", getName())
-            .append("description", getDescription())
-            .append("amount", getAmount())
-            .append("createTime", getCreateTime())
-            .append("updateTime", getUpdateTime())
-            .append("version", getVersion())
-            .toString();
-    }
 }
