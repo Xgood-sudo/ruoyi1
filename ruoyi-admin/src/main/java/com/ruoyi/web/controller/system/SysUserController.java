@@ -1,11 +1,14 @@
 package com.ruoyi.web.controller.system;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import com.ruoyi.system.domain.param.UserInfoParam;
 import com.ruoyi.system.mapper.SysUserMapper;
+import com.ruoyi.system.service.*;
 import com.ruoyi.xnlmp.domain.MpMembershipLevel;
+import com.ruoyi.xnlmp.domain.vo.SysUserVO;
 import com.ruoyi.xnlmp.service.IMpMembershipLevelService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -40,10 +43,8 @@ import com.ruoyi.common.utils.StringUtils;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.framework.shiro.service.SysPasswordService;
 import com.ruoyi.framework.shiro.util.AuthorizationUtils;
-import com.ruoyi.system.service.ISysDeptService;
-import com.ruoyi.system.service.ISysPostService;
-import com.ruoyi.system.service.ISysRoleService;
-import com.ruoyi.system.service.ISysUserService;
+
+import static com.ruoyi.common.core.domain.AjaxResult.success;
 
 /**
  * 用户信息
@@ -74,6 +75,7 @@ public class SysUserController extends BaseController {
 
     @Autowired
     private IMpMembershipLevelService mpMembershipLevelService;
+
 
     @RequiresPermissions("system:user:view")
     @GetMapping()
@@ -361,4 +363,18 @@ public class SysUserController extends BaseController {
         mmap.put("dept", deptService.selectDeptById(deptId));
         return prefix + "/deptTree";
     }
+
+    @ApiOperation(value = "获取用户最新信息")
+    @GetMapping("/getUserInfo")
+    @ResponseBody
+    public AjaxResult getUserInfo() {
+        Subject subject = SecurityUtils.getSubject();
+        SysUser principal = (SysUser) subject.getPrincipal();
+        SysUser sysUser = userService.selectUserById(principal.getUserId());
+        SysUserVO vo = new SysUserVO();
+        BeanUtils.copyProperties(sysUser,vo);
+        vo.setMpMembershipLevel(Objects.nonNull(vo.getMembershipLevelId())?mpMembershipLevelService.selectMpMembershipLevelById(Long.valueOf(vo.getMembershipLevelId())): null);
+        return success(vo);
+    }
+
 }

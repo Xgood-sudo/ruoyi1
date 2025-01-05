@@ -6,6 +6,7 @@
 <body class="white-bg">
     <div class="wrapper wrapper-content animated fadeInRight ibox-content">
         <form class="form-horizontal m" id="form-record-edit" th:object="${mpRechargeConsumptionRecord}">
+            <input type="hidden" name="type" value="1">
             <input name="id" th:field="*{id}" type="hidden">
             <div class="col-xs-12">
                 <div class="form-group">
@@ -20,22 +21,6 @@
                     <label class="col-sm-3 control-label">用户id：</label>
                     <div class="col-sm-8">
                         <input name="userId" th:field="*{userId}" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">当前余额：</label>
-                    <div class="col-sm-8">
-                        <input name="balance" th:field="*{balance}" class="form-control" type="text">
-                    </div>
-                </div>
-            </div>
-            <div class="col-xs-12">
-                <div class="form-group">
-                    <label class="col-sm-3 control-label">版本号：</label>
-                    <div class="col-sm-8">
-                        <input name="version" th:field="*{version}" class="form-control" type="text">
                     </div>
                 </div>
             </div>
