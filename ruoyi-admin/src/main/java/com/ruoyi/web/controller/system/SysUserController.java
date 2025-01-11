@@ -1,5 +1,6 @@
 package com.ruoyi.web.controller.system;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -8,8 +9,10 @@ import com.ruoyi.system.domain.param.UserInfoParam;
 import com.ruoyi.system.mapper.SysUserMapper;
 import com.ruoyi.system.service.*;
 import com.ruoyi.xnlmp.domain.MpMembershipLevel;
+import com.ruoyi.xnlmp.domain.MpRechargeConsumptionRecord;
 import com.ruoyi.xnlmp.domain.vo.SysUserVO;
 import com.ruoyi.xnlmp.service.IMpMembershipLevelService;
+import com.ruoyi.xnlmp.service.IMpRechargeConsumptionRecordService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.commons.lang3.ArrayUtils;
@@ -75,6 +78,9 @@ public class SysUserController extends BaseController {
 
     @Autowired
     private IMpMembershipLevelService mpMembershipLevelService;
+
+    @Autowired
+    private IMpRechargeConsumptionRecordService  rechargeConsumptionRecordServiceImpl;
 
 
     @RequiresPermissions("system:user:view")
@@ -371,9 +377,13 @@ public class SysUserController extends BaseController {
         Subject subject = SecurityUtils.getSubject();
         SysUser principal = (SysUser) subject.getPrincipal();
         SysUser sysUser = userService.selectUserById(principal.getUserId());
+        MpRechargeConsumptionRecord rechargeConsumptionRecord = new MpRechargeConsumptionRecord();
+        rechargeConsumptionRecord.setUserId(sysUser.getUserId());
+        rechargeConsumptionRecord = rechargeConsumptionRecordServiceImpl.selectMpRechargeConsumptionRecordByUserId(rechargeConsumptionRecord);
         SysUserVO vo = new SysUserVO();
         BeanUtils.copyProperties(sysUser,vo);
         vo.setMpMembershipLevel(Objects.nonNull(vo.getMembershipLevelId())?mpMembershipLevelService.selectMpMembershipLevelById(Long.valueOf(vo.getMembershipLevelId())): null);
+        vo.setAccountBalance(Objects.nonNull(rechargeConsumptionRecord)?rechargeConsumptionRecord.getBalance(): new BigDecimal(0));
         return success(vo);
     }
 

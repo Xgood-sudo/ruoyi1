@@ -9,6 +9,8 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.ToString;
 
+import java.math.BigDecimal;
+
 /**
  * 用户对象 sys_user
  *
@@ -51,6 +53,10 @@ public class SysUserVO extends BaseEntity {
      */
     @ApiModelProperty("身份证号")
     private String iDNumber;
+
+
+    @ApiModelProperty("账号余额")
+    private BigDecimal accountBalance;
 
     /**
      * 会员等级
@@ -244,5 +250,13 @@ public class SysUserVO extends BaseEntity {
 
     public void setMpMembershipLevel(MpMembershipLevel mpMembershipLevel) {
         this.mpMembershipLevel = mpMembershipLevel;
+    }
+
+    public BigDecimal getAccountBalance() {
+        return accountBalance;
+    }
+
+    public void setAccountBalance(BigDecimal accountBalance) {
+        this.accountBalance = accountBalance;
     }
 }

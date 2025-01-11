@@ -7,6 +7,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="MpRechargeConsumptionRecord" id="MpRechargeConsumptionRecordResult">
         <result property="id"    column="id"    />
         <result property="amount"    column="amount"    />
+        <result property="productInfoId"    column="product_info_id"    />
         <result property="type"    column="type"    />
         <result property="userId"    column="user_id"    />
         <result property="balance"    column="balance"    />
@@ -16,18 +17,28 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectMpRechargeConsumptionRecordVo">
-        select id, amount, type, user_id, balance, create_time, update_time, version from mp_recharge_consumption_record
+        select id, amount,product_info_id, type, user_id, balance, create_time, update_time, version from mp_recharge_consumption_record
     </sql>
 
     <select id="selectMpRechargeConsumptionRecordList" parameterType="MpRechargeConsumptionRecord" resultMap="MpRechargeConsumptionRecordResult">
         <include refid="selectMpRechargeConsumptionRecordVo"/>
         <where>  
             <if test="amount != null "> and amount = #{amount}</if>
+            <if test="productInfoId != null "> and product_info_id, = #{productInfoId}</if>
             <if test="type != null "> and type = #{type}</if>
             <if test="userId != null "> and user_id = #{userId}</if>
             <if test="balance != null "> and balance = #{balance}</if>
             <if test="version != null "> and version = #{version}</if>
         </where>
+        order by create_time desc
+    </select>
+
+    <select id="selectMpRechargeConsumptionRecordByUserId" parameterType="MpRechargeConsumptionRecord" resultMap="MpRechargeConsumptionRecordResult">
+        <include refid="selectMpRechargeConsumptionRecordVo"/>
+        <where>
+            <if test="userId != null "> and user_id = #{userId}</if>
+        </where>
+        order by create_time desc limit 1
     </select>
     
     <select id="selectMpRechargeConsumptionRecordById" parameterType="Long" resultMap="MpRechargeConsumptionRecordResult">
@@ -40,6 +51,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="id != null">id,</if>
             <if test="amount != null">amount,</if>
+            <if test="productInfoId != null">product_info_id,</if>
             <if test="type != null">type,</if>
             <if test="userId != null">user_id,</if>
             <if test="balance != null">balance,</if>
@@ -50,6 +62,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">#{id},</if>
             <if test="amount != null">#{amount},</if>
+            <if test="productInfoId != null">#{productInfoId},</if>
             <if test="type != null">#{type},</if>
             <if test="userId != null">#{userId},</if>
             <if test="balance != null">#{balance},</if>
@@ -63,6 +76,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update mp_recharge_consumption_record
         <trim prefix="SET" suffixOverrides=",">
             <if test="amount != null">amount = #{amount},</if>
+            <if test="productInfoId != null">product_info_id = #{productInfoId},</if>
             <if test="type != null">type = #{type},</if>
             <if test="userId != null">user_id = #{userId},</if>
             <if test="balance != null">balance = #{balance},</if>

@@ -2,6 +2,9 @@ package com.ruoyi.web.controller.xnlmp;
 
 import java.util.List;
 
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +30,7 @@ import com.ruoyi.common.core.page.TableDataInfo;
  * @author ruoyi
  * @date 2024-12-14
  */
+@Api(tags = "会员等级")
 @Controller
 @RequestMapping("/xnlmp/level")
 public class MpMembershipLevelController extends BaseController
@@ -127,13 +131,13 @@ public class MpMembershipLevelController extends BaseController
         return toAjax(mpMembershipLevelService.deleteMpMembershipLevelByIds(ids));
     }
 
-    @RequiresPermissions("xnlmp:level:mpList")
-    @PostMapping("/mpList")
+    @ApiOperation(value = "会员等级列表")
+    @GetMapping("/mpList")
     @ResponseBody
-    public TableDataInfo mpList(@RequestBody MpMembershipLevel mpMembershipLevel)
+    public TableDataInfo mpList()
     {
         startPage();
-        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(mpMembershipLevel);
+        List<MpMembershipLevel> list = mpMembershipLevelService.selectMpMembershipLevelList(null);
         return getDataTable(list);
     }
 }

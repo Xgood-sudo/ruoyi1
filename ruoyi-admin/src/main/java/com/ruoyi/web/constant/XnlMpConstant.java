@@ -14,4 +14,10 @@ public class XnlMpConstant {
     public static final Long COLLECT_TYPE_PRODUCT = 1L;
     public static final Long COLLECT_TYPE_SPECIALIST = 2L;
     public static final Long COLLECT_TYPE_CONTENT = 3L;
+
+
+    //充值
+    public static final Integer RECORD_TYPE_RECHARGE = 1;
+    //消费
+    public static final Integer RECORD_TYPE_CONSUMPTION = 2;
 }

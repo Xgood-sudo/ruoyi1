@@ -45,6 +45,12 @@ public class MpRechargeConsumptionRecordServiceImpl implements IMpRechargeConsum
         return mpRechargeConsumptionRecordMapper.selectMpRechargeConsumptionRecordList(mpRechargeConsumptionRecord);
     }
 
+
+    @Override
+    public MpRechargeConsumptionRecord selectMpRechargeConsumptionRecordByUserId(MpRechargeConsumptionRecord mpRechargeConsumptionRecord) {
+        return mpRechargeConsumptionRecordMapper.selectMpRechargeConsumptionRecordByUserId(mpRechargeConsumptionRecord);
+    }
+
     /**
      * 新增充值、消费记录
      * 

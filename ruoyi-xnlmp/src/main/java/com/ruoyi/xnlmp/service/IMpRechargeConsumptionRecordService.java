@@ -27,6 +27,8 @@ public interface IMpRechargeConsumptionRecordService
      */
     public List<MpRechargeConsumptionRecord> selectMpRechargeConsumptionRecordList(MpRechargeConsumptionRecord mpRechargeConsumptionRecord);
 
+    MpRechargeConsumptionRecord selectMpRechargeConsumptionRecordByUserId(MpRechargeConsumptionRecord mpRechargeConsumptionRecord);
+
     /**
      * 新增充值、消费记录
      * 

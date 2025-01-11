@@ -1,5 +1,6 @@
 package com.ruoyi.web.controller.xnlmp;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -7,11 +8,15 @@ import java.util.stream.Collectors;
 import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.system.service.ISysUserService;
 import com.ruoyi.web.constant.XnlMpConstant;
+import com.ruoyi.xnlmp.domain.MpProductInfo;
+import com.ruoyi.xnlmp.domain.vo.MpRechargeConsumptionRecordVO;
+import com.ruoyi.xnlmp.service.IMpProductInfoService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.apache.shiro.subject.Subject;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
@@ -45,6 +50,11 @@ public class MpRechargeConsumptionRecordController extends BaseController {
     private IMpRechargeConsumptionRecordService mpRechargeConsumptionRecordService;
     @Autowired
     private ISysUserService userService;
+
+    @Autowired
+    private IMpProductInfoService  mpProductInfoServiceImpl;
+
+
     @RequiresPermissions("xnlmp:record:view")
     @GetMapping()
     public String record() {
@@ -136,15 +146,29 @@ public class MpRechargeConsumptionRecordController extends BaseController {
     /**
      * 查询充值、消费记录列表
      */
-    @PostMapping("/mpList")
+    @GetMapping("/mpList")
     @ApiOperation("我的消费记录")
     @ResponseBody
-    public TableDataInfo mpList(MpRechargeConsumptionRecord mpRechargeConsumptionRecord) {
+    public TableDataInfo mpList() {
+        MpRechargeConsumptionRecord mpRechargeConsumptionRecord  = new MpRechargeConsumptionRecord();
         Subject subject = SecurityUtils.getSubject();
         SysUser principal = (SysUser) subject.getPrincipal();
         mpRechargeConsumptionRecord.setUserId(principal.getUserId());
         startPage();
         List<MpRechargeConsumptionRecord> list = mpRechargeConsumptionRecordService.selectMpRechargeConsumptionRecordList(mpRechargeConsumptionRecord);
-        return getDataTable(list);
+        List< MpRechargeConsumptionRecordVO> vos = new ArrayList<>();
+        list.forEach(x -> {
+            MpRechargeConsumptionRecordVO vo = new MpRechargeConsumptionRecordVO();
+            BeanUtils.copyProperties(x,vo);
+
+            if(XnlMpConstant.RECORD_TYPE_RECHARGE.intValue() == x.getType().intValue()) {
+                vo.setProductInfoName("会员充值");
+            }else {
+                MpProductInfo mpProductInfo = mpProductInfoServiceImpl.selectMpProductInfoById(x.getProductInfoId());
+                vo.setProductInfoName(mpProductInfo.getName());
+            }
+            vos.add(vo);
+        });
+        return getDataTable(vos);
     }
 }
