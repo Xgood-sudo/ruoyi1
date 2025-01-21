@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.BizApiFieldMappingMapper">
+    
+    <resultMap type="com.neuhis.his.domain.BizApiFieldMapping" id="BizApiFieldMappingResult">
+        <result property="mappingId"    column="mapping_id"    />
+        <result property="apiName"    column="api_name"    />
+        <result property="apiCode"    column="api_code"    />
+        <result property="fieldCode"    column="field_code"    />
+        <result property="fieldName"    column="field_name"    />
+        <result property="fieldComment"    column="field_comment"    />
+        <result property="dbColumn"    column="db_column"    />
+        <result property="dbColumnType"    column="db_column_type"    />
+        <result property="sortNum"    column="sort_num"    />
+        <result property="operDate"    column="oper_date"    />
+        <result property="validFlag"    column="valid_flag"    />
+    </resultMap>
+
+    <sql id="selectBizApiFieldMappingVo">
+        select mapping_id, api_name, api_code, field_code, field_name, field_comment,db_column,db_column_type, sort_num, oper_date, valid_flag from biz_api_field_mapping
+    </sql>
+
+    <select id="selectBizApiFieldMappingList" parameterType="com.neuhis.his.domain.BizApiFieldMapping" resultMap="BizApiFieldMappingResult">
+        <include refid="selectBizApiFieldMappingVo"/>
+        <where>  
+            <if test="apiName != null  and apiName != ''"> and api_name = #{apiName}</if>
+            <if test="apiCode != null  and apiCode != ''"> and api_code = #{apiCode}</if>
+            <if test="fieldCode != null  and fieldCode != ''"> and field_code = #{fieldCode}</if>
+            <if test="fieldName != null  and fieldName != ''"> and field_name like concat('%', #{fieldName}, '%')</if>
+            <if test="validFlag != null "> and valid_flag = #{validFlag}</if>
+        </where>
+    </select>
+    
+    <select id="selectBizApiFieldMappingByMappingId" parameterType="Long" resultMap="BizApiFieldMappingResult">
+        <include refid="selectBizApiFieldMappingVo"/>
+        where mapping_id = #{mappingId}
+    </select>
+        
+    <insert id="insertBizApiFieldMapping" parameterType="BizApiFieldMapping" useGeneratedKeys="true" keyProperty="mappingId">
+        insert into biz_api_field_mapping
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="apiName != null and apiName != ''">api_name,</if>
+            <if test="apiCode != null and apiCode != ''">api_code,</if>
+            <if test="fieldCode != null">field_code,</if>
+            <if test="fieldName != null">field_name,</if>
+            <if test="fieldComment != null">field_comment,</if>
+            <if test="sortNum != null">sort_num,</if>
+            <if test="operDate != null">oper_date,</if>
+            <if test="validFlag != null">valid_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="apiName != null and apiName != ''">#{apiName},</if>
+            <if test="apiCode != null and apiCode != ''">#{apiCode},</if>
+            <if test="fieldCode != null">#{fieldCode},</if>
+            <if test="fieldName != null">#{fieldName},</if>
+            <if test="fieldComment != null">#{fieldComment},</if>
+            <if test="sortNum != null">#{sortNum},</if>
+            <if test="operDate != null">#{operDate},</if>
+            <if test="validFlag != null">#{validFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBizApiFieldMapping" parameterType="BizApiFieldMapping">
+        update biz_api_field_mapping
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="apiName != null and apiName != ''">api_name = #{apiName},</if>
+            <if test="apiCode != null and apiCode != ''">api_code = #{apiCode},</if>
+            <if test="fieldCode != null">field_code = #{fieldCode},</if>
+            <if test="fieldName != null">field_name = #{fieldName},</if>
+            <if test="fieldComment != null">field_comment = #{fieldComment},</if>
+            <if test="sortNum != null">sort_num = #{sortNum},</if>
+            <if test="operDate != null">oper_date = #{operDate},</if>
+            <if test="validFlag != null">valid_flag = #{validFlag},</if>
+        </trim>
+        where mapping_id = #{mappingId}
+    </update>
+
+    <delete id="deleteBizApiFieldMappingByMappingId" parameterType="Long">
+        delete from biz_api_field_mapping where mapping_id = #{mappingId}
+    </delete>
+
+    <delete id="deleteBizApiFieldMappingByMappingIds" parameterType="String">
+        delete from biz_api_field_mapping where mapping_id in 
+        <foreach item="mappingId" collection="array" open="(" separator="," close=")">
+            #{mappingId}
+        </foreach>
+    </delete>
+
+</mapper>

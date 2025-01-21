@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('修改存储过程')" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-procedure-edit" th:object="${bizProcedure}">
+            <input name="id" th:field="*{id}" type="hidden">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">存储过程用户：</label>
+                <div class="col-sm-8">
+                    <input name="procedureUser" th:field="*{procedureUser}" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">存储过程名称(中)：</label>
+                <div class="col-sm-8">
+                    <input name="procedureName" th:field="*{procedureName}" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label is-required">存储过程名称(英)：</label>
+                <div class="col-sm-8">
+                    <input name="procedureNameEn" th:field="*{procedureNameEn}" class="form-control" type="text" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">存储过程描述：</label>
+                <div class="col-sm-8">
+                    <textarea name="procedureDesc" class="form-control">[[*{procedureDesc}]]</textarea>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参名称1：</label>
+                <div class="col-sm-8">
+                    <input name="param1" th:field="*{param1}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参类型1：</label>
+                <div class="col-sm-8">
+                    <select name="paramType1" class="form-control m-b" th:with="type=${@dict.getType('procedure_param_type')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{paramType1}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参名称2：</label>
+                <div class="col-sm-8">
+                    <input name="param2" th:field="*{param2}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参类型2：</label>
+                <div class="col-sm-8">
+                    <select name="paramType2" class="form-control m-b" th:with="type=${@dict.getType('procedure_param_type')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{paramType2}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参名称3：</label>
+                <div class="col-sm-8">
+                    <input name="param3" th:field="*{param3}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参类型3：</label>
+                <div class="col-sm-8">
+                    <select name="paramType3" class="form-control m-b" th:with="type=${@dict.getType('procedure_param_type')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{paramType3}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参名称4：</label>
+                <div class="col-sm-8">
+                    <input name="param4" th:field="*{param4}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参类型4：</label>
+                <div class="col-sm-8">
+                    <select name="paramType4" class="form-control m-b" th:with="type=${@dict.getType('procedure_param_type')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{paramType4}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参名称5：</label>
+                <div class="col-sm-8">
+                    <input name="param5" th:field="*{param5}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">入参类型5：</label>
+                <div class="col-sm-8">
+                    <select name="paramType5" class="form-control m-b" th:with="type=${@dict.getType('procedure_param_type')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{paramType5}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">出参名称1：</label>
+                <div class="col-sm-8">
+                    <input name="outParam1" th:field="*{outParam1}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">出参类型1：</label>
+                <div class="col-sm-8">
+                    <select name="outParamType1" class="form-control m-b" th:with="type=${@dict.getType('procedure_param_type')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{outParamType1}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">排序：</label>
+                <div class="col-sm-8">
+                    <input name="orderNum" th:field="*{orderNum}" class="form-control" type="text">
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var prefix = ctx + "his/procedure";
+        $("#form-procedure-edit").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/edit", $('#form-procedure-edit').serialize());
+            }
+        }
+    </script>
+</body>
+</html>

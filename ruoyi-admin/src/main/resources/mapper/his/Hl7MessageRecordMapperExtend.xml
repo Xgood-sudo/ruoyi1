@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.Hl7MessageRecordMapper">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecord" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from lchis.HL7_MESSAGE_RECORD
+    <where>
+        rownum <![CDATA[<=]]> 100
+        <if test="clinicType != null">
+          and CLINIC_TYPE = #{clinicType,jdbcType=VARCHAR}
+        </if>
+        <if test="clinicNo != null and clinicNo != ''">
+          and CLINIC_NO = #{clinicNo,jdbcType=VARCHAR}
+        </if>
+        <if test="operDateStart != null">
+          and OPER_DATE <![CDATA[>=]]> #{operDateStart,jdbcType=VARCHAR}
+        </if>
+        <if test="operDateEnd != null">
+          and OPER_DATE <![CDATA[<=]]> #{operDateEnd,jdbcType=VARCHAR}
+        </if>
+    </where>
+    order by OPER_DATE desc
+  </select>
+
+  <select id="selectListNeedPush" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from lchis.HL7_MESSAGE_RECORD
+    where rownum <![CDATA[<=]]> 1000 and OPER_DATE>sysdate-60/1440 and PUSH_STATUS=0
+    order by OPER_DATE asc
+  </select>
+
+  <select id="selectListNeedBuluPush" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from lchis.HL7_MESSAGE_RECORD
+    where rownum <![CDATA[<=]]> 1000 and OPER_DATE>sysdate-60/1440 and PUSH_STATUS=2 and ERROR_NUM <![CDATA[<]]> 5
+    order by OPER_DATE asc
+  </select>
+
+  <select id="selectListNeedPushSuccse" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecord" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from lchis.HL7_MESSAGE_RECORD
+    <where>
+        rownum <![CDATA[<=]]> 100 and PUSH_STATUS=1
+        <if test="clinicType != null">
+          and CLINIC_TYPE = #{clinicType,jdbcType=VARCHAR}
+        </if>
+        <if test="clinicNo != null and clinicNo != ''">
+          and CLINIC_NO = #{clinicNo,jdbcType=VARCHAR}
+        </if>
+        <if test="operDateStart != null">
+          and OPER_DATE <![CDATA[>=]]> #{operDateStart,jdbcType=VARCHAR}
+        </if>
+        <if test="operDateEnd != null">
+          and OPER_DATE <![CDATA[<=]]> #{operDateEnd,jdbcType=VARCHAR}
+        </if>
+    </where>
+    order by OPER_DATE desc
+  </select>
+
+  <select id="selectListNeedPushFail" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecord" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from lchis.HL7_MESSAGE_RECORD
+    <where>
+        rownum <![CDATA[<=]]> 100 and PUSH_STATUS=2
+        <if test="clinicType != null">
+          and CLINIC_TYPE = #{clinicType,jdbcType=VARCHAR}
+        </if>
+        <if test="clinicNo != null and clinicNo != ''">
+          and CLINIC_NO = #{clinicNo,jdbcType=VARCHAR}
+        </if>
+        <if test="operDateStart != null">
+          and OPER_DATE <![CDATA[>=]]> #{operDateStart,jdbcType=VARCHAR}
+        </if>
+        <if test="operDateEnd != null">
+          and OPER_DATE <![CDATA[<=]]> #{operDateEnd,jdbcType=VARCHAR}
+        </if>
+    </where>
+    order by OPER_DATE desc
+  </select>
+    <delete id="deleteHl7MessageRecordHis">
+        delete from lchis.HL7_MESSAGE_RECORD where OPER_DATE <![CDATA[<]]> sysdate-10 and ext5 is null
+    </delete>
+</mapper>

@@ -1,0 +1,17 @@
+package com.neuhis.his.mapper;
+
+import com.neuhis.his.domain.entity.PhaComApplyout;
+
+public interface PhaComApplyoutMapper {
+    int deleteByPrimaryKey(Long applyNumber);
+
+    int insert(PhaComApplyout record);
+
+    int insertSelective(PhaComApplyout record);
+
+    PhaComApplyout selectByPrimaryKey(Long applyNumber);
+
+    int updateByPrimaryKeySelective(PhaComApplyout record);
+
+    int updateByPrimaryKey(PhaComApplyout record);
+}

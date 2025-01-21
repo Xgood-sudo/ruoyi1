@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.PushMessageRecorShfMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.PushMessageRecorShf">
+    <!--@mbg.generated-->
+    <!--@Table PUSH_MESSAGE_RECOR_SHF-->
+    <result column="MSG_ID" jdbcType="VARCHAR" property="msgId" />
+    <result column="MSG_TYPE" jdbcType="INTEGER" property="msgType" />
+    <result column="CLINIC_TYPE" jdbcType="INTEGER" property="clinicType" />
+    <result column="CLINIC_NO" jdbcType="VARCHAR" property="clinicNo" />
+    <result column="PUSH_MSG" jdbcType="CLOB" property="pushMsg" />
+    <result column="PUSH_MSG1" jdbcType="BLOB" property="pushMsg1" />
+<!--    <result column="PUSH_MSG1" jdbcType="BLOB" property="pushMsg1" typeHandler="com.neuhis.his.common.handler.Blob2StringTypeHandler" />-->
+    <result column="PUSH_STATUS" jdbcType="INTEGER" property="pushStatus" />
+    <result column="ERROR_NUM" jdbcType="INTEGER" property="errorNum" />
+    <result column="RETURN_MSG" jdbcType="VARCHAR" property="returnMsg" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="EXT1" jdbcType="VARCHAR" property="ext1" />
+    <result column="EXT2" jdbcType="VARCHAR" property="ext2" />
+    <result column="EXT3" jdbcType="VARCHAR" property="ext3" />
+    <result column="EXT4" jdbcType="VARCHAR" property="ext4" />
+    <result column="EXT5" jdbcType="VARCHAR" property="ext5" />
+    <result column="PUSH_MSG3" jdbcType="BLOB" property="pushMsg3"/>
+    <result column="MO_LIST" jdbcType="VARCHAR" property="moList" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    MSG_ID, MSG_TYPE, CLINIC_TYPE, CLINIC_NO, PUSH_MSG, PUSH_MSG1, PUSH_STATUS, ERROR_NUM, RETURN_MSG, OPER_DATE,
+    EXT1, EXT2, EXT3, EXT4, EXT5, PUSH_MSG3, MO_LIST
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select
+    <include refid="Base_Column_List" />
+    from LCHIS.PUSH_MESSAGE_RECOR_SHF
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.PUSH_MESSAGE_RECOR_SHF
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.PushMessageRecorShf">
+    <!--@mbg.generated-->
+    insert into LCHIS.PUSH_MESSAGE_RECOR_SHF (MSG_ID, MSG_TYPE, CLINIC_TYPE,
+      CLINIC_NO, PUSH_MSG, PUSH_STATUS, ERROR_NUM,
+      RETURN_MSG, OPER_DATE, EXT1, 
+      EXT2, EXT3, EXT4, EXT5, 
+      PUSH_MSG3, MO_LIST)
+    values (#{msgId,jdbcType=VARCHAR}, #{msgType,jdbcType=INTEGER}, #{clinicType,jdbcType=INTEGER},
+      #{clinicNo,jdbcType=VARCHAR}, #{pushMsg,jdbcType=CLOB}, #{pushStatus,jdbcType=INTEGER}, #{errorNum,jdbcType=INTEGER},
+      #{returnMsg,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{ext1,jdbcType=VARCHAR}, 
+      #{ext2,jdbcType=VARCHAR}, #{ext3,jdbcType=VARCHAR}, #{ext4,jdbcType=VARCHAR}, #{ext5,jdbcType=VARCHAR}, 
+      #{pushMsg3,jdbcType=BLOB}, #{moList,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.PushMessageRecorShf">
+    <!--@mbg.generated-->
+    insert into LCHIS.PUSH_MESSAGE_RECOR_SHF
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="msgId != null">
+        MSG_ID,
+      </if>
+      <if test="msgType != null">
+        MSG_TYPE,
+      </if>
+      <if test="clinicType != null">
+        CLINIC_TYPE,
+      </if>
+      <if test="clinicNo != null">
+        CLINIC_NO,
+      </if>
+      <if test="pushMsg != null">
+        PUSH_MSG,
+      </if>
+      <if test="pushStatus != null">
+        PUSH_STATUS,
+      </if>
+      <if test="returnMsg != null">
+        RETURN_MSG,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="ext1 != null">
+        EXT1,
+      </if>
+      <if test="ext2 != null">
+        EXT2,
+      </if>
+      <if test="ext3 != null">
+        EXT3,
+      </if>
+      <if test="ext4 != null">
+        EXT4,
+      </if>
+      <if test="ext5 != null">
+        EXT5,
+      </if>
+      <if test="pushMsg3 != null">
+        PUSH_MSG3,
+      </if>
+      <if test="moList != null">
+        MO_LIST,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="msgId != null">
+        #{msgId,jdbcType=VARCHAR},
+      </if>
+      <if test="msgType != null">
+        #{msgType,jdbcType=INTEGER},
+      </if>
+      <if test="clinicType != null">
+        #{clinicType,jdbcType=INTEGER},
+      </if>
+      <if test="clinicNo != null">
+        #{clinicNo,jdbcType=VARCHAR},
+      </if>
+      <if test="pushMsg != null">
+        #{pushMsg,jdbcType=CLOB},
+      </if>
+      <if test="pushStatus != null">
+        #{pushStatus,jdbcType=INTEGER},
+      </if>
+      <if test="returnMsg != null">
+        #{returnMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ext1 != null">
+        #{ext1,jdbcType=VARCHAR},
+      </if>
+      <if test="ext2 != null">
+        #{ext2,jdbcType=VARCHAR},
+      </if>
+      <if test="ext3 != null">
+        #{ext3,jdbcType=VARCHAR},
+      </if>
+      <if test="ext4 != null">
+        #{ext4,jdbcType=VARCHAR},
+      </if>
+      <if test="ext5 != null">
+        #{ext5,jdbcType=VARCHAR},
+      </if>
+      <if test="pushMsg3 != null">
+        #{pushMsg3,jdbcType=BLOB},
+      </if>
+      <if test="moList != null">
+        #{moList,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecord">
+    <!--@mbg.generated-->
+    update LCHIS.PUSH_MESSAGE_RECOR_SHF
+    <set>
+      <if test="msgType != null">
+        MSG_TYPE = #{msgType,jdbcType=INTEGER},
+      </if>
+      <if test="clinicType != null">
+        CLINIC_TYPE = #{clinicType,jdbcType=INTEGER},
+      </if>
+      <if test="clinicNo != null and clinicNo != ''">
+        CLINIC_NO = #{clinicNo,jdbcType=VARCHAR},
+      </if>
+      <if test="pushStatus != null">
+        PUSH_STATUS = #{pushStatus,jdbcType=INTEGER},
+      </if>
+      <if test="errorNum != null">
+        ERROR_NUM = #{errorNum,jdbcType=INTEGER},
+      </if>
+      <if test="pushMsg != null and pushMsg != ''">
+        PUSH_MSG = #{pushMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="returnMsg != null and returnMsg != ''">
+        RETURN_MSG = #{returnMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ext1 != null and ext1 != ''">
+        EXT1 = #{ext1,jdbcType=VARCHAR},
+      </if>
+      <if test="ext2 != null and ext2 != ''">
+        EXT2 = #{ext2,jdbcType=VARCHAR},
+      </if>
+      <if test="ext3 != null and ext3 != ''">
+        EXT3 = #{ext3,jdbcType=VARCHAR},
+      </if>
+      <if test="ext4 != null and ext4 != ''">
+        EXT4 = #{ext4,jdbcType=VARCHAR},
+      </if>
+      <if test="ext5 != null and ext5 != ''">
+        EXT5 = #{ext5,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.PushMessageRecorShf">
+    <!--@mbg.generated-->
+    update LCHIS.PUSH_MESSAGE_RECOR_SHF
+    set MSG_TYPE = #{msgType,jdbcType=INTEGER},
+      CLINIC_TYPE = #{clinicType,jdbcType=INTEGER},
+      CLINIC_NO = #{clinicNo,jdbcType=VARCHAR},
+      PUSH_STATUS = #{pushStatus,jdbcType=INTEGER},
+      ERROR_NUM = #{errorNum,jdbcType=INTEGER},
+      RETURN_MSG = #{returnMsg,jdbcType=VARCHAR},
+      PUSH_MSG = #{pushMsg,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      EXT1 = #{ext1,jdbcType=VARCHAR},
+      EXT2 = #{ext2,jdbcType=VARCHAR},
+      EXT3 = #{ext3,jdbcType=VARCHAR},
+      EXT4 = #{ext4,jdbcType=VARCHAR},
+      EXT5 = #{ext5,jdbcType=VARCHAR}
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </update>
+</mapper>

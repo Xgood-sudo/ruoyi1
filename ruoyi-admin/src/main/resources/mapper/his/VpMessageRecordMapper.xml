@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.VpMessageRecordMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.VpMessageRecord">
+    <!--@mbg.generated-->
+    <!--@Table VP_MESSAGE_RECORD-->
+    <id column="MSG_ID" jdbcType="VARCHAR" property="msgId" />
+    <result column="TABLE_NAME" jdbcType="VARCHAR" property="tableName" />
+    <result column="PUSH_STATUS" jdbcType="DECIMAL" property="pushStatus" />
+    <result column="PUSH_MSG" jdbcType="VARCHAR" property="pushMsg" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="EXT1" jdbcType="VARCHAR" property="ext1" />
+    <result column="EXT2" jdbcType="VARCHAR" property="ext2" />
+    <result column="EXT3" jdbcType="VARCHAR" property="ext3" />
+    <result column="ERROR_NUM" jdbcType="DECIMAL" property="errorNum" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    MSG_ID, "TABLE_NAME", PUSH_STATUS, PUSH_MSG, OPER_DATE, EXT1, EXT2, EXT3, ERROR_NUM
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from VP_MESSAGE_RECORD
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from VP_MESSAGE_RECORD
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.VpMessageRecord">
+    <!--@mbg.generated-->
+    insert into VP_MESSAGE_RECORD (MSG_ID, "TABLE_NAME", PUSH_STATUS, 
+      PUSH_MSG,  EXT1,
+      EXT2, EXT3, ERROR_NUM
+      )
+    values (#{msgId,jdbcType=VARCHAR}, #{tableName,jdbcType=VARCHAR}, #{pushStatus,jdbcType=DECIMAL}, 
+      #{pushMsg,jdbcType=VARCHAR}, #{ext1,jdbcType=VARCHAR},
+      #{ext2,jdbcType=VARCHAR}, #{ext3,jdbcType=VARCHAR}, #{errorNum,jdbcType=DECIMAL}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.VpMessageRecord">
+    <!--@mbg.generated-->
+    insert into VP_MESSAGE_RECORD
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="msgId != null">
+        MSG_ID,
+      </if>
+      <if test="tableName != null">
+        "TABLE_NAME",
+      </if>
+      <if test="pushStatus != null">
+        PUSH_STATUS,
+      </if>
+      <if test="pushMsg != null">
+        PUSH_MSG,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="ext1 != null">
+        EXT1,
+      </if>
+      <if test="ext2 != null">
+        EXT2,
+      </if>
+      <if test="ext3 != null">
+        EXT3,
+      </if>
+      <if test="errorNum != null">
+        ERROR_NUM,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="msgId != null">
+        #{msgId,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName != null">
+        #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="pushStatus != null">
+        #{pushStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="pushMsg != null">
+        #{pushMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ext1 != null">
+        #{ext1,jdbcType=VARCHAR},
+      </if>
+      <if test="ext2 != null">
+        #{ext2,jdbcType=VARCHAR},
+      </if>
+      <if test="ext3 != null">
+        #{ext3,jdbcType=VARCHAR},
+      </if>
+      <if test="errorNum != null">
+        #{errorNum,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.VpMessageRecord">
+    <!--@mbg.generated-->
+    update VP_MESSAGE_RECORD
+    <set>
+      <if test="tableName != null">
+        "TABLE_NAME" = #{tableName,jdbcType=VARCHAR},
+      </if>
+      <if test="pushStatus != null">
+        PUSH_STATUS = #{pushStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="pushMsg != null">
+        PUSH_MSG = #{pushMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ext1 != null">
+        EXT1 = #{ext1,jdbcType=VARCHAR},
+      </if>
+      <if test="ext2 != null">
+        EXT2 = #{ext2,jdbcType=VARCHAR},
+      </if>
+      <if test="ext3 != null">
+        EXT3 = #{ext3,jdbcType=VARCHAR},
+      </if>
+      <if test="errorNum != null">
+        ERROR_NUM = #{errorNum,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.VpMessageRecord">
+    <!--@mbg.generated-->
+    update VP_MESSAGE_RECORD
+    set "TABLE_NAME" = #{tableName,jdbcType=VARCHAR},
+      PUSH_STATUS = #{pushStatus,jdbcType=DECIMAL},
+      PUSH_MSG = #{pushMsg,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      EXT1 = #{ext1,jdbcType=VARCHAR},
+      EXT2 = #{ext2,jdbcType=VARCHAR},
+      EXT3 = #{ext3,jdbcType=VARCHAR},
+      ERROR_NUM = #{errorNum,jdbcType=DECIMAL}
+    where MSG_ID = #{msgId,jdbcType=VARCHAR} and "TABLE_NAME" = #{tableName,jdbcType=VARCHAR}
+  </update>
+
+  <delete id="LogsTimerDel" parameterType="java.lang.String">
+    delete from ${logName}  where ${colName}  &lt; sysdate-to_number(#{days})
+
+  </delete>
+</mapper>

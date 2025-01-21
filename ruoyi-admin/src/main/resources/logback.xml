@@ -73,10 +73,13 @@
 	
 	<!-- 系统模块日志级别控制  -->
 	<logger name="com.ruoyi" level="info" />
+    <!-- 系统模块日志级别控制  -->
+    <logger name="com.neuhis" level="debug" />
 	<!-- Spring日志级别控制  -->
 	<logger name="org.springframework" level="warn" />
 
-	<root level="info">
+	<root level="debug">
+    <!-- 指定控制台的输出级别 -->
 		<appender-ref ref="console" />
 	</root>
 	

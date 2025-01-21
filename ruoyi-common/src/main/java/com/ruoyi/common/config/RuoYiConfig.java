@@ -29,6 +29,7 @@ public class RuoYiConfig
 
     /** 获取地址开关 */
     private static boolean addressEnabled;
+    private static boolean quzrtzTask;
 
     public static String getName()
     {
@@ -120,5 +121,13 @@ public class RuoYiConfig
     public static String getUploadPath()
     {
         return getProfile() + "/upload";
+    }
+
+    public static boolean isQuzrtzTask() {
+        return quzrtzTask;
+    }
+
+    public static void setQuzrtzTask(boolean quzrtzTask) {
+        RuoYiConfig.quzrtzTask = quzrtzTask;
     }
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.OracleSysMapper">
+    <select id="getDeadLockSession" resultType="com.neuhis.his.domain.dto.DeadLock">
+        SELECT
+            S.SID as sid,
+            s.SERIAL# as serial，
+            S.SID||','||s.SERIAL# as sessionStr
+        FROM V$LOCKED_OBJECT lo,V$SESSION S
+        WHERE lo.SESSION_ID=S.SID
+        and s.lockwait is not null and s.status='ACTIVE'
+        and s.PREV_EXEC_START &lt; sysdate-5/(60*24)
+    </select>
+    <update id="killSession" parameterType="java.lang.String">
+        alter system kill session '${sessionStr}'
+    </update>
+</mapper>

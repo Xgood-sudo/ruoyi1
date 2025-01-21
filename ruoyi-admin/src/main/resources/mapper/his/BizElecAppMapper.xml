@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.BizElecAppMapper">
+    
+    <resultMap type="com.neuhis.his.domain.entity.BizElecApp" id="BizElecAppResult">
+        <result property="id"    column="id"    />
+        <result property="depttype"    column="depttype"    />
+        <result property="ztFlag"    column="zt_flag"    />
+        <result property="validFlag"    column="valid_flag"    />
+        <result property="shuyuCode"    column="shuyu_code"    />
+        <result property="shuyu"    column="shuyu"    />
+        <result property="wujiaCode"    column="wujia_code"    />
+        <result property="wujia"    column="wujia"    />
+        <result property="wujiaNum"    column="wujia_num"    />
+        <result property="price"    column="price"    />
+        <result property="price2"    column="price2"    />
+        <result property="billTypeCode"    column="bill_type_code"    />
+        <result property="billtype"    column="billtype"    />
+        <result property="methodCode"    column="method_code"    />
+        <result property="method"    column="method"    />
+        <result property="bigCode"    column="big_code"    />
+        <result property="big"    column="big"    />
+        <result property="smallCode"    column="small_code"    />
+        <result property="small"    column="small"    />
+        <result property="zdyCode"    column="zdy_code"    />
+        <result property="minFeeCode"    column="min_fee_code"    />
+        <result property="minFee"    column="min_fee"    />
+        <result property="execDept"    column="exec_dept"    />
+        <result property="remark"    column="remark"    />
+        <result property="status"    column="status"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="onLine"    column="on_line"    />
+        <result property="searchCode"    column="search_code"    />
+        <result property="smallNum"    column="small_num"    />
+        <result property="methodNum"    column="method_num"    />
+    </resultMap>
+
+    <sql id="selectBizElecAppVo">
+        select id, depttype, zt_flag, valid_flag, shuyu_code,shuyu, wujia_code, wujia,wujia_num, price, price2, bill_type_code, billtype, method_code, method,
+               big_code, big, small_code, small,zdy_code,min_fee_code,min_fee,exec_dept, remark, status, create_time, on_line, search_code, 0 as small_num, 0 as method_num from biz_elec_app
+    </sql>
+
+    <select id="selectBizElecAppList" parameterType="BizElecApp" resultMap="BizElecAppResult">
+        select a.id, a.depttype, a.zt_flag, a.valid_flag, a.shuyu_code,a.shuyu, a.wujia_code, a.wujia,wujia_num, a.price, a.price2, a.bill_type_code, a.billtype, a.method_code,
+        a.method, a.big_code, a.big, a.small_code, a.small, a.zdy_code, a.min_fee_code, a.min_fee, a.exec_dept, a.remark, a.status, a.create_time, a.on_line,a.search_code,
+        b.num as small_num,
+        c.num as method_num
+        from biz_elec_app a
+        left join v_elec_app_bodytype b on b.big=a.big and b.small=a.small
+        left join v_elec_app_method c on c.method=a.method
+        <where>
+            a.status=1
+            <if test="id != null "> and id = #{id}</if>
+            <if test="depttype != null  and depttype != ''"> and depttype = #{depttype}</if>
+            <if test="ztFlag != null "> and a.zt_flag = #{ztFlag}</if>
+            <if test="validFlag != null "> and a.valid_flag = #{validFlag}</if>
+            <if test="shuyu != null  and shuyu != ''"> and a.shuyu like concat('%', #{shuyu}, '%')</if>
+            <if test="wujia != null  and wujia != ''"> and a.wujia like concat('%', #{wujia}, '%')</if>
+        </where>
+        order by a.depttype,a.billtype,a.big,a.small,a.shuyu
+    </select>
+    
+    <select id="selectBizElecAppById" parameterType="Long" resultMap="BizElecAppResult">
+        <include refid="selectBizElecAppVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertBizElecApp" parameterType="BizElecApp" useGeneratedKeys="true" keyProperty="id">
+        insert into biz_elec_app
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="depttype != null">depttype,</if>
+            <if test="ztFlag != null">zt_flag,</if>
+            <if test="validFlag != null">valid_flag,</if>
+            <if test="shuyu != null">shuyu,</if>
+            <if test="wujiaCode != null">wujia_code,</if>
+            <if test="wujia != null">wujia,</if>
+            <if test="price != null">price,</if>
+            <if test="price2 != null">price2,</if>
+            <if test="billTypeCode != null">bill_type_code,</if>
+            <if test="billtype != null">billtype,</if>
+            <if test="methodCode != null">method_code,</if>
+            <if test="method != null">method,</if>
+            <if test="bigCode != null">big_code,</if>
+            <if test="big != null">big,</if>
+            <if test="smallCode != null">small_code,</if>
+            <if test="small != null">small,</if>
+            <if test="remark != null">remark,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="onLine != null">on_line,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="depttype != null">#{depttype},</if>
+            <if test="ztFlag != null">#{ztFlag},</if>
+            <if test="validFlag != null">#{validFlag},</if>
+            <if test="shuyu != null">#{shuyu},</if>
+            <if test="wujiaCode != null">#{wujiaCode},</if>
+            <if test="wujia != null">#{wujia},</if>
+            <if test="price != null">#{price},</if>
+            <if test="price2 != null">#{price2},</if>
+            <if test="billTypeCode != null">#{billTypeCode},</if>
+            <if test="billtype != null">#{billtype},</if>
+            <if test="methodCode != null">#{methodCode},</if>
+            <if test="method != null">#{method},</if>
+            <if test="bigCode != null">#{bigCode},</if>
+            <if test="big != null">#{big},</if>
+            <if test="smallCode != null">#{smallCode},</if>
+            <if test="small != null">#{small},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="onLine != null">#{onLine},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizElecApp" parameterType="BizElecApp">
+        update biz_elec_app
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="depttype != null">depttype = #{depttype},</if>
+            <if test="ztFlag != null">zt_flag = #{ztFlag},</if>
+            <if test="validFlag != null">valid_flag = #{validFlag},</if>
+            <if test="shuyuCode != null">shuyu_code = #{shuyuCode},</if>
+            <if test="shuyu != null">shuyu = #{shuyu},</if>
+            <if test="wujiaCode != null">wujia_code = #{wujiaCode},</if>
+            <if test="wujia != null">wujia = #{wujia},</if>
+            <if test="wujiaNum != null">wujia_num = #{wujiaNum},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="price2 != null">price2 = #{price2},</if>
+            <if test="billTypeCode != null">bill_type_code = #{billTypeCode},</if>
+            <if test="billtype != null">billtype = #{billtype},</if>
+            <if test="methodCode != null">method_code = #{methodCode},</if>
+            <if test="method != null">method = #{method},</if>
+            <if test="bigCode != null">big_code = #{bigCode},</if>
+            <if test="big != null">big = #{big},</if>
+            <if test="smallCode != null">small_code = #{smallCode},</if>
+            <if test="small != null">small = #{small},</if>
+            <if test="zdyCode != null">zdy_code = #{zdyCode},</if>
+            <if test="minFee != null">min_fee_code = #{minFeeCode},</if>
+            <if test="minFee != null">min_fee = #{minFee},</if>
+            <if test="execDept != null">exec_dept = #{execDept},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="onLine != null">on_line = #{onLine},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizElecAppById" parameterType="Long">
+        delete from biz_elec_app where id = #{id}
+    </delete>
+
+    <delete id="deleteBizElecAppByIds" parameterType="String">
+        delete from biz_elec_app where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

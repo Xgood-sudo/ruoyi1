@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.LogShfPushRecordMapper">
+    
+    <resultMap type="LogShfPushRecord" id="LogShfPushRecordResult">
+        <result property="id"    column="id"    />
+        <result property="pushType"    column="push_type"    />
+        <result property="pushRalationId"    column="push_ralation_id"    />
+        <result property="clinicNo"    column="clinic_no"    />
+        <result property="pushMsg"    column="push_msg"    />
+        <result property="pushStatus"    column="push_status"    />
+        <result property="returnMsg"    column="return_msg"    />
+        <result property="pushTime"    column="push_time"    />
+    </resultMap>
+
+    <sql id="selectLogShfPushRecordVo">
+        select id, push_type, push_ralation_id, clinic_no, push_msg, push_status, return_msg, push_time from log_shf_push_record
+    </sql>
+
+    <select id="selectLogShfPushRecordList" parameterType="LogShfPushRecord" resultMap="LogShfPushRecordResult">
+        <include refid="selectLogShfPushRecordVo"/>
+        <where>
+            <if test="pushType != null  and pushType != ''"> and push_type = #{pushType}</if>
+            <if test="pushRalationId != null  and pushRalationId != ''"> and push_ralation_id = #{pushRalationId}</if>
+            <if test="clinicNo != null  and clinicNo != ''"> and clinic_no = #{clinicNo}</if>
+            <if test="pushMsg != null  and pushMsg != ''"> and push_msg = #{pushMsg}</if>
+            <if test="pushStatus != null "> and push_status = #{pushStatus}</if>
+            <if test="returnMsg != null  and returnMsg != ''"> and return_msg = #{returnMsg}</if>
+            <if test="pushTime != null "> and push_time = #{pushTime}</if>
+            <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
+				AND push_time &gt;= #{params.beginTime}
+			</if>
+			<if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
+				AND push_time &lt;= #{params.endTime}
+			</if>
+        </where>
+    </select>
+
+    <select id="selectLogShfPushRecordById" parameterType="Long" resultMap="LogShfPushRecordResult">
+        <include refid="selectLogShfPushRecordVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertLogShfPushRecord" parameterType="LogShfPushRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into log_shf_push_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="pushType != null">push_type,</if>
+            <if test="pushRalationId != null">push_ralation_id,</if>
+            <if test="clinicNo != null">clinic_no,</if>
+            <if test="pushMsg != null">push_msg,</if>
+            <if test="pushStatus != null">push_status,</if>
+            <if test="returnMsg != null">return_msg,</if>
+            <if test="pushTime != null">push_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="pushType != null">#{pushType},</if>
+            <if test="pushRalationId != null">#{pushRalationId},</if>
+            <if test="clinicNo != null">#{clinicNo},</if>
+            <if test="pushMsg != null">#{pushMsg},</if>
+            <if test="pushStatus != null">#{pushStatus},</if>
+            <if test="returnMsg != null">#{returnMsg},</if>
+            <if test="pushTime != null">#{pushTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLogShfPushRecord" parameterType="LogShfPushRecord">
+        update log_shf_push_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="pushType != null">push_type = #{pushType},</if>
+            <if test="pushRalationId != null">push_ralation_id = #{pushRalationId},</if>
+            <if test="clinicNo != null">clinic_no = #{clinicNo},</if>
+            <if test="pushMsg != null">push_msg = #{pushMsg},</if>
+            <if test="pushStatus != null">push_status = #{pushStatus},</if>
+            <if test="returnMsg != null">return_msg = #{returnMsg},</if>
+            <if test="pushTime != null">push_time = #{pushTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLogShfPushRecordById" parameterType="Long">
+        delete from log_shf_push_record where id = #{id}
+    </delete>
+
+    <delete id="deleteLogShfPushRecordByIds" parameterType="String">
+        delete from log_shf_push_record where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <delete id="deleteLogShfPushRecordHis">
+        delete a from log_shf_push_record a where a.push_time <![CDATA[<]]> SUBDATE(NOW(),INTERVAL 30 DAY)
+    </delete>
+
+</mapper>

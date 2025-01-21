@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.BizProcedureMapper">
+    <select id="runProcedure" statementType="CALLABLE">
+        {#{procedure}}
+        <![CDATA[ {CALL nea_budget_webservice.nea_user_dept_dept_select( #{I_PARAM1, mode=IN, jdbcType=VARCHAR}, #{I_PARAM2, mode=IN, jdbcType=VARCHAR}, #{I_PARAM3, mode=IN, jdbcType=VARCHAR}, #{I_PARAM4, mode=IN, jdbcType=VARCHAR}, #{I_PARAM5, mode=IN, jdbcType=VARCHAR}, #{I_PARAM6, mode=IN, jdbcType=VARCHAR}, #{I_PARAM7, mode=IN, jdbcType=VARCHAR}, #{O_RETURN_INT, mode=OUT, jdbcType=INTEGER}, #{O_RETURN_STRING, mode=OUT, jdbcType=VARCHAR} )} ]]>
+    </select>
+</mapper>

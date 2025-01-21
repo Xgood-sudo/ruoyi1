@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.BizApiMapper">
+    
+    <resultMap type="com.neuhis.his.domain.BizApi" id="BizApiResult">
+        <result property="apiId"    column="api_id"    />
+        <result property="systemCode"    column="system_code"    />
+        <result property="systemName"    column="system_name"    />
+        <result property="apiCode"    column="api_code"    />
+        <result property="apiName"    column="api_name"    />
+        <result property="apiUrl"    column="api_url"    />
+        <result property="sortNum"    column="sort_num"    />
+        <result property="apiSql"    column="api_sql"    />
+        <result property="operDate"    column="oper_date"    />
+        <result property="validFlag"    column="valid_flag"    />
+        <result property="apiTableName"    column="api_table_name"    />
+        <result property="apiPkColumn"    column="api_pk_column"    />
+        <result property="isAutoPush"    column="is_auto_push"    />
+        <result property="db"    column="db"    />
+        <result property="IsRelatedMasterTable"    column="IsRelatedMasterTable"    />
+    </resultMap>
+
+    <sql id="selectBizApiVo">
+        select api_id, system_code,system_name, api_code, api_name, api_url, sort_num, api_table_name, api_pk_column, api_sql, oper_date, valid_flag,is_auto_push,db,IsRelatedMasterTable from biz_api
+    </sql>
+
+    <select id="selectBizApiList" parameterType="com.neuhis.his.domain.BizApi" resultMap="BizApiResult">
+        <include refid="selectBizApiVo"/>
+        <where>  
+            <if test="systemCode != null  and systemCode != ''"> and system_code = #{systemCode}</if>
+            <if test="systemName != null  and systemName != ''"> and system_name = #{systemName}</if>
+            <if test="apiCode != null  and apiCode != ''"> and api_code = #{apiCode}</if>
+            <if test="apiUrl != null  and apiUrl != ''"> and api_url = #{apiUrl}</if>
+            <if test="validFlag != null "> and valid_flag = #{validFlag}</if>
+            <if test="isAutoPush != null "> and is_auto_push = #{isAutoPush}</if>
+            <if test="db != null "> and db = #{db}</if>
+            <if test="IsRelatedMasterTable != null "> and IsRelatedMasterTable = #{IsRelatedMasterTable}</if>
+        </where>
+        order by sort_num asc
+    </select>
+    
+    <select id="selectBizApiByApiId" parameterType="Long" resultMap="BizApiResult">
+        <include refid="selectBizApiVo"/>
+        where api_id = #{apiId}
+    </select>
+
+    <insert id="insertBizApi" parameterType="BizApi" useGeneratedKeys="true" keyProperty="apiId">
+        insert into biz_api
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="systemCode != null">system_code,</if>
+            <if test="systemName != null">system_name,</if>
+            <if test="apiCode != null">api_code,</if>
+            <if test="apiName != null">api_name,</if>
+            <if test="apiUrl != null">api_url,</if>
+            <if test="apiTableName != null">api_table_name,</if>
+            <if test="apiPkColumn != null">api_pk_column,</if>
+            <if test="apiSql != null">api_sql,</if>
+            <if test="sortNum != null">sort_num,</if>
+            <if test="validFlag != null">valid_flag,</if>
+            <if test="isAutoPush != null">is_auto_push,</if>
+            <if test="operDate != null">oper_date,</if>
+            <if test="db != null">db,</if>
+            <if test="IsRelatedMasterTable != null">IsRelatedMasterTable,</if>
+
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="systemCode != null">#{systemCode},</if>
+            <if test="systemName != null">#{systemName},</if>
+            <if test="apiCode != null">#{apiCode},</if>
+            <if test="apiName != null">#{apiName},</if>
+            <if test="apiUrl != null">#{apiUrl},</if>
+            <if test="apiTableName != null">#{apiTableName},</if>
+            <if test="apiPkColumn != null">#{apiPkColumn},</if>
+            <if test="apiSql != null">#{apiSql},</if>
+            <if test="sortNum != null">#{sortNum},</if>
+            <if test="validFlag != null">#{validFlag},</if>
+            <if test="isAutoPush != null">#{isAutoPush},</if>
+            <if test="operDate != null">#{operDate},</if>
+            <if test="db != null">#{db},</if>
+            <if test="IsRelatedMasterTable != null">#{IsRelatedMasterTable},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizApi" parameterType="BizApi">
+        update biz_api
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="systemCode != null">system_code = #{systemCode},</if>
+            <if test="systemName != null">system_name = #{systemName},</if>
+            <if test="apiCode != null">api_code = #{apiCode},</if>
+            <if test="apiName != null">api_name = #{apiName},</if>
+            <if test="apiUrl != null">api_url = #{apiUrl},</if>
+            <if test="apiTableName != null">api_table_name = #{apiTableName},</if>
+            <if test="apiPkColumn != null">api_pk_column = #{apiPkColumn},</if>
+            <if test="apiSql != null">api_sql = #{apiSql},</if>
+            <if test="sortNum != null">sort_num = #{sortNum},</if>
+            <if test="validFlag != null">valid_flag = #{validFlag},</if>
+            <if test="isAutoPush != null">is_auto_push = #{isAutoPush},</if>
+            <if test="operDate != null">oper_date = #{operDate},</if>
+            <if test="db != null">db = #{db},</if>
+            <if test="IsRelatedMasterTable != null">IsRelatedMasterTable = #{IsRelatedMasterTable},</if>
+        </trim>
+        where api_id = #{apiId}
+    </update>
+
+    <delete id="deleteBizApiByApiId" parameterType="Long">
+        delete from biz_api where api_id = #{apiId}
+    </delete>
+
+    <delete id="deleteBizApiByApiIds" parameterType="String">
+        delete from biz_api where api_id in 
+        <foreach item="apiId" collection="array" open="(" separator="," close=")">
+            #{apiId}
+        </foreach>
+    </delete>
+
+</mapper>

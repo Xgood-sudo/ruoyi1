@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.BizJobSwitchMapper">
+    
+    <resultMap type="BizJobSwitch" id="BizJobSwitchResult">
+        <result property="id"    column="id"    />
+        <result property="switchName"    column="switch_name"    />
+        <result property="switchCode"    column="switch_code"    />
+        <result property="enable"    column="enable"    />
+        <result property="evn"    column="evn"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectBizJobSwitchVo">
+        select id, switch_name, switch_code, enable, evn, create_time from biz_job_switch
+    </sql>
+
+    <select id="selectBizJobSwitchList" parameterType="BizJobSwitch" resultMap="BizJobSwitchResult">
+        <include refid="selectBizJobSwitchVo"/>
+        <where>  
+            <if test="switchName != null  and switchName != ''"> and switch_name like concat('%', #{switchName}, '%')</if>
+            <if test="switchCode != null  and switchCode != ''">
+                and switch_code = #{switchCode}</if>
+            <if test="enable != null "> and enable = #{enable}</if>
+            <if test="evn != null  and evn != ''"> and evn = #{evn}</if>
+        </where>
+    </select>
+    
+    <select id="selectBizJobSwitchById" parameterType="Long" resultMap="BizJobSwitchResult">
+        <include refid="selectBizJobSwitchVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertBizJobSwitch" parameterType="BizJobSwitch" useGeneratedKeys="true" keyProperty="id">
+        insert into biz_job_switch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="switchName != null and switchName != ''">switch_name,</if>
+            <if test="switchCode != null">switch_code,</if>
+            <if test="enable != null">enable,</if>
+            <if test="evn != null">evn,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="switchName != null and switchName != ''">#{switchName},</if>
+            <if test="switchCode != null">#{switchCode},</if>
+            <if test="enable != null">#{enable},</if>
+            <if test="evn != null">#{evn},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBizJobSwitch" parameterType="BizJobSwitch">
+        update biz_job_switch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="switchName != null and switchName != ''">switch_name = #{switchName},</if>
+            <if test="switchCode != null">switch_code = #{switchCode},</if>
+            <if test="enable != null">enable = #{enable},</if>
+            <if test="evn != null">evn = #{evn},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizJobSwitchById" parameterType="Long">
+        delete from biz_job_switch where id = #{id}
+    </delete>
+
+    <delete id="deleteBizJobSwitchByIds" parameterType="String">
+        delete from biz_job_switch where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

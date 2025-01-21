@@ -49,6 +49,32 @@ public class DruidConfig
         return druidProperties.dataSource(dataSource);
     }
 
+
+    @Bean
+    @ConfigurationProperties("spring.datasource.druid.db1")
+    @ConditionalOnProperty(
+            prefix = "spring.datasource.druid.db1",
+            name = {"enabled"},
+            havingValue = "true"
+    )
+    public DataSource db1DataSource(DruidProperties druidProperties) {
+        DruidDataSource dataSource = DruidDataSourceBuilder.create().build();
+        return druidProperties.dataSource(dataSource);
+    }
+    @Bean
+    @ConfigurationProperties("spring.datasource.druid.db2")
+    @ConditionalOnProperty(
+            prefix = "spring.datasource.druid.db2",
+            name = {"enabled"},
+            havingValue = "true"
+    )
+    public DataSource db2DataSource(DruidProperties druidProperties) {
+        DruidDataSource dataSource = DruidDataSourceBuilder.create().build();
+        return druidProperties.dataSource(dataSource);
+    }
+
+
+
     @Bean(name = "dynamicDataSource")
     @Primary
     public DynamicDataSource dataSource(DataSource masterDataSource)

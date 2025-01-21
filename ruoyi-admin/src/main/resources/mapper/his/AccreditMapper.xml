@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.AccreditMapper">
+    
+    <resultMap type="com.neuhis.his.domain.dto.Accredit" id="AccreditResult">
+        <result property="postId"    column="post_id"    />
+        <result property="postPlatformCode"    column="post_platform_code"    />
+        <result property="postPlatformName"    column="post_platform_name"    />
+        <result property="postPlatformUrl"    column="post_platform_url"    />
+        <result property="postCompanyCode"    column="post_company_code"    />
+        <result property="postCompanyName"    column="post_company_name"    />
+        <result property="licenseCode"    column="license_code"    />
+        <result property="status"    column="status"    />
+        <result property="postSort"    column="post_sort"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectAccredit">
+        select post_id, post_platform_code,post_platform_name,post_platform_url, post_company_code, post_company_name, license_code, status, post_sort, create_time,
+        create_by, update_time, update_by,remark from sys_post
+    </sql>
+
+    <select id="selectAccreditList" parameterType="com.neuhis.his.domain.dto.Accredit" resultMap="AccreditResult">
+        <include refid="selectAccredit"/>
+        <where>  
+            <if test="postPlatformCode != null  and postPlatformCode != ''"> and post_platform_code = #{post_platform_code}</if>
+            <if test="postPlatformName != null  and postPlatformName != ''"> and post_platform_name = #{post_platform_name}</if>
+            <if test="postCompanyCode != null  and postCompanyCode != ''"> and post_company_code = #{post_company_code}</if>
+            <if test="postCompanyName != null  and postCompanyName != ''"> and post_company_code = #{post_company_code}</if>
+            <if test="status != null "> and status = #{status}</if>
+        </where>
+        order by post_sort asc
+    </select>
+
+    <insert id="insertAccredit" parameterType="com.neuhis.his.domain.dto.Accredit" useGeneratedKeys="true" keyProperty="postId">
+        insert into sys_post
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="postPlatformCode != null">post_platform_code,</if>
+            <if test="postPlatformName != null">post_platform_name,</if>
+            <if test="postPlatformUrl != null">post_platform_url,</if>
+            <if test="postCompanyCode != null">post_company_code,</if>
+            <if test="postCompanyName != null">post_company_name,</if>
+            <if test="licenseCode != null">license_code,</if>
+            <if test="status != null">status,</if>
+            <if test="postSort != null">post_sort,</if>
+            create_time,
+            <if test="createBy != null">create_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="remark != null">remark,</if>
+
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="postPlatformCode != null">#{postPlatformCode},</if>
+            <if test="postPlatformName != null">#{postPlatformName},</if>
+            <if test="postPlatformUrl != null">post_platform_url,</if>
+            <if test="postCompanyCode != null">#{postCompanyCode},</if>
+            <if test="postCompanyName != null">#{postCompanyName},</if>
+            <if test="licenseCode != null">#{licenseCode},</if>
+            <if test="status != null">#{status},</if>
+            <if test="postSort != null">#{postSort},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateAccredit" parameterType="com.neuhis.his.domain.dto.Accredit">
+        update sys_post
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="postPlatformCode != null">post_platform_code = #{postPlatformCode},</if>
+            <if test="postPlatformName != null">post_platform_name = #{postPlatformName},</if>
+            <if test="postPlatformUrl != null">post_platform_url = #{postPlatformUrl},</if>
+            <if test="postCompanyCode != null">post_company_code = #{postCompanyCode},</if>
+            <if test="postCompanyName != null">post_company_name = #{postCompanyName},</if>
+            <if test="licenseCode != null">license_code = #{licenseCode},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="postSort != null">post_sort = #{postSort},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where post_id = #{postId}
+    </update>
+
+    <select id="selectAccreditById" parameterType="Long" resultMap="AccreditResult">
+        <include refid="selectAccredit"/> where post_id = #{postId}
+    </select>
+
+    <delete id="deleteAccredit" parameterType="String">
+        delete from sys_post where post_id in
+        <foreach item="postId" collection="array" open="(" separator="," close=")">
+            #{postId}
+        </foreach>
+    </delete>
+
+</mapper>

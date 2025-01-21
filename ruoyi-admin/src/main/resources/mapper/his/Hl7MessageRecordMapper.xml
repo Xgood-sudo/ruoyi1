@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.Hl7MessageRecordMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.Hl7MessageRecord">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.HL7_MESSAGE_RECORD-->
+    <id column="MSG_ID" jdbcType="VARCHAR" property="msgId" />
+    <result column="MSG_TYPE" jdbcType="INTEGER" property="msgType" />
+    <result column="CLINIC_TYPE" jdbcType="INTEGER" property="clinicType" />
+    <result column="CLINIC_NO" jdbcType="VARCHAR" property="clinicNo" />
+    <result column="MESSAGE_NAME" jdbcType="VARCHAR" property="messageName" />
+    <result column="MESSAGE_TYPE" jdbcType="VARCHAR" property="messageType" />
+    <result column="MESSAGE_STRUCTURE" jdbcType="VARCHAR" property="messageStructure" />
+    <result column="MESSAGE_ACTION" jdbcType="VARCHAR" property="messageAction" />
+    <result column="TABLE_NAME1" jdbcType="VARCHAR" property="tableName1" />
+    <result column="TABLE_WHERE1" jdbcType="VARCHAR" property="tableWhere1" />
+    <result column="TABLE_NAME2" jdbcType="VARCHAR" property="tableName2" />
+    <result column="TABLE_WHERE2" jdbcType="VARCHAR" property="tableWhere2" />
+    <result column="TABLE_NAME3" jdbcType="VARCHAR" property="tableName3" />
+    <result column="TABLE_WHERE3" jdbcType="VARCHAR" property="tableWhere3" />
+    <result column="TABLE_NAME4" jdbcType="VARCHAR" property="tableName4" />
+    <result column="TABLE_WHERE4" jdbcType="VARCHAR" property="tableWhere4" />
+    <result column="TABLE_NAME5" jdbcType="VARCHAR" property="tableName5" />
+    <result column="TABLE_WHERE5" jdbcType="VARCHAR" property="tableWhere5" />
+    <result column="PUSH_STATUS" jdbcType="INTEGER" property="pushStatus" />
+    <result column="ERROR_NUM" jdbcType="INTEGER" property="errorNum" />
+    <result column="PUSH_MSG" jdbcType="VARCHAR" property="pushMsg" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="EXT1" jdbcType="VARCHAR" property="ext1" />
+    <result column="EXT2" jdbcType="VARCHAR" property="ext2" />
+    <result column="EXT3" jdbcType="VARCHAR" property="ext3" />
+    <result column="EXT4" jdbcType="VARCHAR" property="ext4" />
+    <result column="EXT5" jdbcType="VARCHAR" property="ext5" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    MSG_ID, MSG_TYPE, CLINIC_TYPE, CLINIC_NO, MESSAGE_NAME, MESSAGE_TYPE, MESSAGE_STRUCTURE, 
+    MESSAGE_ACTION, TABLE_NAME1, TABLE_WHERE1, TABLE_NAME2, TABLE_WHERE2, TABLE_NAME3, 
+    TABLE_WHERE3, TABLE_NAME4, TABLE_WHERE4, TABLE_NAME5, TABLE_WHERE5, PUSH_STATUS, ERROR_NUM,
+    PUSH_MSG, OPER_DATE, EXT1, EXT2, EXT3, EXT4, EXT5
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.HL7_MESSAGE_RECORD
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.HL7_MESSAGE_RECORD
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecord">
+    <!--@mbg.generated-->
+    insert into LCHIS.HL7_MESSAGE_RECORD (MSG_ID, MSG_TYPE, CLINIC_TYPE, 
+      CLINIC_NO, MESSAGE_NAME, MESSAGE_TYPE, 
+      MESSAGE_STRUCTURE, MESSAGE_ACTION, TABLE_NAME1, 
+      TABLE_WHERE1, TABLE_NAME2, TABLE_WHERE2, 
+      TABLE_NAME3, TABLE_WHERE3, TABLE_NAME4, 
+      TABLE_WHERE4, TABLE_NAME5, TABLE_WHERE5, 
+      PUSH_STATUS,ERROR_NUM, PUSH_MSG, OPER_DATE,
+      EXT1, EXT2, EXT3, EXT4, 
+      EXT5)
+    values (#{msgId,jdbcType=VARCHAR}, #{msgType,jdbcType=INTEGER}, #{clinicType,jdbcType=INTEGER},
+      #{clinicNo,jdbcType=VARCHAR}, #{messageName,jdbcType=VARCHAR}, #{messageType,jdbcType=VARCHAR}, 
+      #{messageStructure,jdbcType=VARCHAR}, #{messageAction,jdbcType=VARCHAR}, #{tableName1,jdbcType=VARCHAR}, 
+      #{tableWhere1,jdbcType=VARCHAR}, #{tableName2,jdbcType=VARCHAR}, #{tableWhere2,jdbcType=VARCHAR}, 
+      #{tableName3,jdbcType=VARCHAR}, #{tableWhere3,jdbcType=VARCHAR}, #{tableName4,jdbcType=VARCHAR}, 
+      #{tableWhere4,jdbcType=VARCHAR}, #{tableName5,jdbcType=VARCHAR}, #{tableWhere5,jdbcType=VARCHAR}, 
+      #{pushStatus,jdbcType=INTEGER},#{errorNum,jdbcType=INTEGER}, #{pushMsg,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP},
+      #{ext1,jdbcType=VARCHAR}, #{ext2,jdbcType=VARCHAR}, #{ext3,jdbcType=VARCHAR}, #{ext4,jdbcType=VARCHAR}, 
+      #{ext5,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecord">
+    <!--@mbg.generated-->
+    insert into LCHIS.HL7_MESSAGE_RECORD
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="msgId != null">
+        MSG_ID,
+      </if>
+      <if test="msgType != null">
+        MSG_TYPE,
+      </if>
+      <if test="clinicType != null">
+        CLINIC_TYPE,
+      </if>
+      <if test="clinicNo != null">
+        CLINIC_NO,
+      </if>
+      <if test="messageName != null">
+        MESSAGE_NAME,
+      </if>
+      <if test="messageType != null">
+        MESSAGE_TYPE,
+      </if>
+      <if test="messageStructure != null">
+        MESSAGE_STRUCTURE,
+      </if>
+      <if test="messageAction != null">
+        MESSAGE_ACTION,
+      </if>
+      <if test="tableName1 != null">
+        TABLE_NAME1,
+      </if>
+      <if test="tableWhere1 != null">
+        TABLE_WHERE1,
+      </if>
+      <if test="tableName2 != null">
+        TABLE_NAME2,
+      </if>
+      <if test="tableWhere2 != null">
+        TABLE_WHERE2,
+      </if>
+      <if test="tableName3 != null">
+        TABLE_NAME3,
+      </if>
+      <if test="tableWhere3 != null">
+        TABLE_WHERE3,
+      </if>
+      <if test="tableName4 != null">
+        TABLE_NAME4,
+      </if>
+      <if test="tableWhere4 != null">
+        TABLE_WHERE4,
+      </if>
+      <if test="tableName5 != null">
+        TABLE_NAME5,
+      </if>
+      <if test="tableWhere5 != null">
+        TABLE_WHERE5,
+      </if>
+      <if test="pushStatus != null">
+        PUSH_STATUS,
+      </if>
+      <if test="pushMsg != null">
+        PUSH_MSG,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="ext1 != null">
+        EXT1,
+      </if>
+      <if test="ext2 != null">
+        EXT2,
+      </if>
+      <if test="ext3 != null">
+        EXT3,
+      </if>
+      <if test="ext4 != null">
+        EXT4,
+      </if>
+      <if test="ext5 != null">
+        EXT5,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="msgId != null">
+        #{msgId,jdbcType=VARCHAR},
+      </if>
+      <if test="msgType != null">
+        #{msgType,jdbcType=INTEGER},
+      </if>
+      <if test="clinicType != null">
+        #{clinicType,jdbcType=INTEGER},
+      </if>
+      <if test="clinicNo != null">
+        #{clinicNo,jdbcType=VARCHAR},
+      </if>
+      <if test="messageName != null">
+        #{messageName,jdbcType=VARCHAR},
+      </if>
+      <if test="messageType != null">
+        #{messageType,jdbcType=VARCHAR},
+      </if>
+      <if test="messageStructure != null">
+        #{messageStructure,jdbcType=VARCHAR},
+      </if>
+      <if test="messageAction != null">
+        #{messageAction,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName1 != null">
+        #{tableName1,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere1 != null">
+        #{tableWhere1,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName2 != null">
+        #{tableName2,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere2 != null">
+        #{tableWhere2,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName3 != null">
+        #{tableName3,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere3 != null">
+        #{tableWhere3,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName4 != null">
+        #{tableName4,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere4 != null">
+        #{tableWhere4,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName5 != null">
+        #{tableName5,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere5 != null">
+        #{tableWhere5,jdbcType=VARCHAR},
+      </if>
+      <if test="pushStatus != null">
+        #{pushStatus,jdbcType=INTEGER},
+      </if>
+      <if test="pushMsg != null">
+        #{pushMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ext1 != null">
+        #{ext1,jdbcType=VARCHAR},
+      </if>
+      <if test="ext2 != null">
+        #{ext2,jdbcType=VARCHAR},
+      </if>
+      <if test="ext3 != null">
+        #{ext3,jdbcType=VARCHAR},
+      </if>
+      <if test="ext4 != null">
+        #{ext4,jdbcType=VARCHAR},
+      </if>
+      <if test="ext5 != null">
+        #{ext5,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecord">
+    <!--@mbg.generated-->
+    update LCHIS.HL7_MESSAGE_RECORD
+    <set>
+      <if test="msgType != null">
+        MSG_TYPE = #{msgType,jdbcType=INTEGER},
+      </if>
+      <if test="clinicType != null">
+        CLINIC_TYPE = #{clinicType,jdbcType=INTEGER},
+      </if>
+      <if test="clinicNo != null and clinicNo != ''">
+        CLINIC_NO = #{clinicNo,jdbcType=VARCHAR},
+      </if>
+      <if test="messageName != null and messageName != ''">
+        MESSAGE_NAME = #{messageName,jdbcType=VARCHAR},
+      </if>
+      <if test="messageType != null and messageType != ''">
+        MESSAGE_TYPE = #{messageType,jdbcType=VARCHAR},
+      </if>
+      <if test="messageStructure != null and messageStructure != ''">
+        MESSAGE_STRUCTURE = #{messageStructure,jdbcType=VARCHAR},
+      </if>
+      <if test="messageAction != null and messageAction != ''">
+        MESSAGE_ACTION = #{messageAction,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName1 != null and tableName1 != ''">
+        TABLE_NAME1 = #{tableName1,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere1 != null and tableWhere1 != ''">
+        TABLE_WHERE1 = #{tableWhere1,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName2 != null and tableName2 != ''">
+        TABLE_NAME2 = #{tableName2,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere2 != null and tableWhere2 != ''">
+        TABLE_WHERE2 = #{tableWhere2,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName3 != null and tableName3 != ''">
+        TABLE_NAME3 = #{tableName3,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere3 != null and tableWhere3 != ''">
+        TABLE_WHERE3 = #{tableWhere3,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName4 != null and tableName4 != ''">
+        TABLE_NAME4 = #{tableName4,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere4 != null and tableWhere4 != ''">
+        TABLE_WHERE4 = #{tableWhere4,jdbcType=VARCHAR},
+      </if>
+      <if test="tableName5 != null and tableName5 != ''">
+        TABLE_NAME5 = #{tableName5,jdbcType=VARCHAR},
+      </if>
+      <if test="tableWhere5 != null and tableWhere5 != ''">
+        TABLE_WHERE5 = #{tableWhere5,jdbcType=VARCHAR},
+      </if>
+      <if test="pushStatus != null">
+        PUSH_STATUS = #{pushStatus,jdbcType=INTEGER},
+      </if>
+      <if test="errorNum != null">
+        ERROR_NUM = #{errorNum,jdbcType=INTEGER},
+      </if>
+      <if test="pushMsg != null and pushMsg != ''">
+        PUSH_MSG = #{pushMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ext1 != null and ext1 != ''">
+        EXT1 = #{ext1,jdbcType=VARCHAR},
+      </if>
+      <if test="ext2 != null and ext2 != ''">
+        EXT2 = #{ext2,jdbcType=VARCHAR},
+      </if>
+      <if test="ext3 != null and ext3 != ''">
+        EXT3 = #{ext3,jdbcType=VARCHAR},
+      </if>
+      <if test="ext4 != null and ext4 != ''">
+        EXT4 = #{ext4,jdbcType=VARCHAR},
+      </if>
+      <if test="ext5 != null and ext5 != ''">
+        EXT5 = #{ext5,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecord">
+    <!--@mbg.generated-->
+    update LCHIS.HL7_MESSAGE_RECORD
+    set MSG_TYPE = #{msgType,jdbcType=INTEGER},
+      CLINIC_TYPE = #{clinicType,jdbcType=INTEGER},
+      CLINIC_NO = #{clinicNo,jdbcType=VARCHAR},
+      MESSAGE_NAME = #{messageName,jdbcType=VARCHAR},
+      MESSAGE_TYPE = #{messageType,jdbcType=VARCHAR},
+      MESSAGE_STRUCTURE = #{messageStructure,jdbcType=VARCHAR},
+      MESSAGE_ACTION = #{messageAction,jdbcType=VARCHAR},
+      TABLE_NAME1 = #{tableName1,jdbcType=VARCHAR},
+      TABLE_WHERE1 = #{tableWhere1,jdbcType=VARCHAR},
+      TABLE_NAME2 = #{tableName2,jdbcType=VARCHAR},
+      TABLE_WHERE2 = #{tableWhere2,jdbcType=VARCHAR},
+      TABLE_NAME3 = #{tableName3,jdbcType=VARCHAR},
+      TABLE_WHERE3 = #{tableWhere3,jdbcType=VARCHAR},
+      TABLE_NAME4 = #{tableName4,jdbcType=VARCHAR},
+      TABLE_WHERE4 = #{tableWhere4,jdbcType=VARCHAR},
+      TABLE_NAME5 = #{tableName5,jdbcType=VARCHAR},
+      TABLE_WHERE5 = #{tableWhere5,jdbcType=VARCHAR},
+      PUSH_STATUS = #{pushStatus,jdbcType=INTEGER},
+      ERROR_NUM = #{errorNum,jdbcType=INTEGER},
+      PUSH_MSG = #{pushMsg,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      EXT1 = #{ext1,jdbcType=VARCHAR},
+      EXT2 = #{ext2,jdbcType=VARCHAR},
+      EXT3 = #{ext3,jdbcType=VARCHAR},
+      EXT4 = #{ext4,jdbcType=VARCHAR},
+      EXT5 = #{ext5,jdbcType=VARCHAR}
+    where MSG_ID = #{msgId,jdbcType=VARCHAR}
+  </update>
+</mapper>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.Hl7MessageRecordMysqlMapper">
+    <select id="selectListNeedPush" resultMap="Hl7MessageRecordMysqlResult">
+        <include refid="selectHl7MessageRecordMysqlVo"/>
+        where create_time>SUBDATE(NOW(),INTERVAL 1 DAY) and PUSH_STATUS=0
+        order by create_time asc
+        limit 1000
+    </select>
+
+    <select id="selectListNeedBuluPush" resultMap="Hl7MessageRecordMysqlResult">
+        <include refid="selectHl7MessageRecordMysqlVo"/>
+        where create_time>SUBDATE(NOW(),INTERVAL 1 DAY) and PUSH_STATUS=2 and ERROR_NUM <![CDATA[<]]> 5
+        order by create_time asc
+        limit 1000
+    </select>
+
+    <select id="selectListNeedPushSuccse" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecordMysql" resultMap="Hl7MessageRecordMysqlResult">
+        <include refid="selectHl7MessageRecordMysqlVo"/>
+        <where>
+            PUSH_STATUS=1
+            <if test="clinicType != null">
+                and CLINIC_TYPE = #{clinicType,jdbcType=VARCHAR}
+            </if>
+            <if test="clinicNo != null and clinicNo != ''">
+                and CLINIC_NO = #{clinicNo,jdbcType=VARCHAR}
+            </if>
+            <if test="operDateStart != null">
+                and create_time <![CDATA[>=]]> #{operDateStart,jdbcType=VARCHAR}
+            </if>
+            <if test="operDateEnd != null">
+                and create_time <![CDATA[<=]]> #{operDateEnd,jdbcType=VARCHAR}
+            </if>
+        </where>
+        order by OPER_DATE desc
+        limit 1000
+    </select>
+
+    <select id="selectListNeedPushFail" parameterType="com.neuhis.his.domain.entity.Hl7MessageRecordMysql" resultMap="Hl7MessageRecordMysqlResult">
+        <include refid="selectHl7MessageRecordMysqlVo"/>
+        from hl7_message_record_mysql
+        <where>
+            PUSH_STATUS=2
+            <if test="clinicType != null">
+                and CLINIC_TYPE = #{clinicType,jdbcType=VARCHAR}
+            </if>
+            <if test="clinicNo != null and clinicNo != ''">
+                and CLINIC_NO = #{clinicNo,jdbcType=VARCHAR}
+            </if>
+            <if test="operDateStart != null">
+                and create_time <![CDATA[>=]]> #{operDateStart,jdbcType=VARCHAR}
+            </if>
+            <if test="operDateEnd != null">
+                and create_time <![CDATA[<=]]> #{operDateEnd,jdbcType=VARCHAR}
+            </if>
+        </where>
+        order by OPER_DATE desc
+        limit 1000
+    </select>
+    <delete id="deleteHl7MessageRecordHis">
+        delete from hl7_message_record_mysql where create_time <![CDATA[<]]> SUBDATE(NOW(),INTERVAL 30 DAY) and ext5 is null
+    </delete>
+</mapper>

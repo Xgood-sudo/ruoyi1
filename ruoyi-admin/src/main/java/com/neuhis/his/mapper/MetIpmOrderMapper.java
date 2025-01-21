@@ -1,0 +1,17 @@
+package com.neuhis.his.mapper;
+
+import com.neuhis.his.domain.entity.MetIpmOrder;
+
+public interface MetIpmOrderMapper {
+    int deleteByPrimaryKey(String moOrder);
+
+    int insert(MetIpmOrder record);
+
+    int insertSelective(MetIpmOrder record);
+
+    MetIpmOrder selectByPrimaryKey(String moOrder);
+
+    int updateByPrimaryKeySelective(MetIpmOrder record);
+
+    int updateByPrimaryKey(MetIpmOrder record);
+}

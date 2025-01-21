@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.Hl7MessageRecordMysqlMapper">
+    
+    <resultMap type="Hl7MessageRecordMysql" id="Hl7MessageRecordMysqlResult">
+        <result property="msgId"    column="msg_id"    />
+        <result property="msgType"    column="msg_type"    />
+        <result property="clinicType"    column="clinic_type"    />
+        <result property="clinicNo"    column="clinic_no"    />
+        <result property="messageName"    column="message_name"    />
+        <result property="messageType"    column="message_type"    />
+        <result property="messageStructure"    column="message_structure"    />
+        <result property="messageAction"    column="message_action"    />
+        <result property="tableName1"    column="table_name1"    />
+        <result property="tableWhere1"    column="table_where1"    />
+        <result property="tableName2"    column="table_name2"    />
+        <result property="tableWhere2"    column="table_where2"    />
+        <result property="tableName3"    column="table_name3"    />
+        <result property="tableWhere3"    column="table_where3"    />
+        <result property="tableName4"    column="table_name4"    />
+        <result property="tableWhere4"    column="table_where4"    />
+        <result property="tableName5"    column="table_name5"    />
+        <result property="tableWhere5"    column="table_where5"    />
+        <result property="pushStatus"    column="push_status"    />
+        <result property="pushMsg"    column="push_msg"    />
+        <result property="clientIp"    column="client_ip"    />
+        <result property="jsonData"    column="json_data"    />
+        <result property="errorNum"    column="error_num"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="ext1"    column="ext1"    />
+        <result property="ext2"    column="ext2"    />
+        <result property="ext3"    column="ext3"    />
+        <result property="ext4"    column="ext4"    />
+        <result property="ext5"    column="ext5"    />
+    </resultMap>
+
+    <sql id="selectHl7MessageRecordMysqlVo">
+        select msg_id, msg_type, clinic_type, clinic_no, message_name, message_type, message_structure, message_action, table_name1, table_where1, table_name2, table_where2, table_name3, table_where3, table_name4, table_where4, table_name5, table_where5, push_status, push_msg, client_ip, json_data, error_num, create_time, update_time, ext1, ext2, ext3, ext4, ext5 from hl7_message_record_mysql
+    </sql>
+
+    <select id="selectHl7MessageRecordMysqlList" parameterType="Hl7MessageRecordMysql" resultMap="Hl7MessageRecordMysqlResult">
+        <include refid="selectHl7MessageRecordMysqlVo"/>
+        <where>  
+            <if test="msgType != null "> and msg_type = #{msgType}</if>
+            <if test="clinicType != null "> and clinic_type = #{clinicType}</if>
+            <if test="clinicNo != null  and clinicNo != ''"> and clinic_no = #{clinicNo}</if>
+            <if test="messageName != null  and messageName != ''"> and message_name like concat('%', #{messageName}, '%')</if>
+            <if test="messageType != null  and messageType != ''"> and message_type = #{messageType}</if>
+            <if test="messageStructure != null  and messageStructure != ''"> and message_structure = #{messageStructure}</if>
+            <if test="messageAction != null  and messageAction != ''"> and message_action = #{messageAction}</if>
+            <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
+                AND create_time &gt;= #{params.beginTime}
+            </if>
+            <if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
+                AND create_time &lt;= #{params.endTime}
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectHl7MessageRecordMysqlByMsgId" parameterType="Long" resultMap="Hl7MessageRecordMysqlResult">
+        <include refid="selectHl7MessageRecordMysqlVo"/>
+        where msg_id = #{msgId}
+    </select>
+        
+    <insert id="insertHl7MessageRecordMysql" parameterType="Hl7MessageRecordMysql" useGeneratedKeys="true" keyProperty="msgId">
+        insert into hl7_message_record_mysql
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="msgType != null">msg_type,</if>
+            <if test="clinicType != null">clinic_type,</if>
+            <if test="clinicNo != null">clinic_no,</if>
+            <if test="messageName != null">message_name,</if>
+            <if test="messageType != null">message_type,</if>
+            <if test="messageStructure != null">message_structure,</if>
+            <if test="messageAction != null">message_action,</if>
+            <if test="tableName1 != null">table_name1,</if>
+            <if test="tableWhere1 != null">table_where1,</if>
+            <if test="tableName2 != null">table_name2,</if>
+            <if test="tableWhere2 != null">table_where2,</if>
+            <if test="tableName3 != null">table_name3,</if>
+            <if test="tableWhere3 != null">table_where3,</if>
+            <if test="tableName4 != null">table_name4,</if>
+            <if test="tableWhere4 != null">table_where4,</if>
+            <if test="tableName5 != null">table_name5,</if>
+            <if test="tableWhere5 != null">table_where5,</if>
+            <if test="pushStatus != null">push_status,</if>
+            <if test="pushMsg != null">push_msg,</if>
+            <if test="clientIp != null">client_ip,</if>
+            <if test="jsonData != null">json_data,</if>
+            <if test="errorNum != null">error_num,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="ext1 != null">ext1,</if>
+            <if test="ext2 != null">ext2,</if>
+            <if test="ext3 != null">ext3,</if>
+            <if test="ext4 != null">ext4,</if>
+            <if test="ext5 != null">ext5,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="msgType != null">#{msgType},</if>
+            <if test="clinicType != null">#{clinicType},</if>
+            <if test="clinicNo != null">#{clinicNo},</if>
+            <if test="messageName != null">#{messageName},</if>
+            <if test="messageType != null">#{messageType},</if>
+            <if test="messageStructure != null">#{messageStructure},</if>
+            <if test="messageAction != null">#{messageAction},</if>
+            <if test="tableName1 != null">#{tableName1},</if>
+            <if test="tableWhere1 != null">#{tableWhere1},</if>
+            <if test="tableName2 != null">#{tableName2},</if>
+            <if test="tableWhere2 != null">#{tableWhere2},</if>
+            <if test="tableName3 != null">#{tableName3},</if>
+            <if test="tableWhere3 != null">#{tableWhere3},</if>
+            <if test="tableName4 != null">#{tableName4},</if>
+            <if test="tableWhere4 != null">#{tableWhere4},</if>
+            <if test="tableName5 != null">#{tableName5},</if>
+            <if test="tableWhere5 != null">#{tableWhere5},</if>
+            <if test="pushStatus != null">#{pushStatus},</if>
+            <if test="pushMsg != null">#{pushMsg},</if>
+            <if test="clientIp != null">#{clientIp},</if>
+            <if test="jsonData != null">#{jsonData},</if>
+            <if test="errorNum != null">#{errorNum},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="ext1 != null">#{ext1},</if>
+            <if test="ext2 != null">#{ext2},</if>
+            <if test="ext3 != null">#{ext3},</if>
+            <if test="ext4 != null">#{ext4},</if>
+            <if test="ext5 != null">#{ext5},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHl7MessageRecordMysql" parameterType="Hl7MessageRecordMysql">
+        update hl7_message_record_mysql
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="msgType != null">msg_type = #{msgType},</if>
+            <if test="clinicType != null">clinic_type = #{clinicType},</if>
+            <if test="clinicNo != null">clinic_no = #{clinicNo},</if>
+            <if test="messageName != null">message_name = #{messageName},</if>
+            <if test="messageType != null">message_type = #{messageType},</if>
+            <if test="messageStructure != null">message_structure = #{messageStructure},</if>
+            <if test="messageAction != null">message_action = #{messageAction},</if>
+            <if test="tableName1 != null">table_name1 = #{tableName1},</if>
+            <if test="tableWhere1 != null">table_where1 = #{tableWhere1},</if>
+            <if test="tableName2 != null">table_name2 = #{tableName2},</if>
+            <if test="tableWhere2 != null">table_where2 = #{tableWhere2},</if>
+            <if test="tableName3 != null">table_name3 = #{tableName3},</if>
+            <if test="tableWhere3 != null">table_where3 = #{tableWhere3},</if>
+            <if test="tableName4 != null">table_name4 = #{tableName4},</if>
+            <if test="tableWhere4 != null">table_where4 = #{tableWhere4},</if>
+            <if test="tableName5 != null">table_name5 = #{tableName5},</if>
+            <if test="tableWhere5 != null">table_where5 = #{tableWhere5},</if>
+            <if test="pushStatus != null">push_status = #{pushStatus},</if>
+            <if test="pushMsg != null">push_msg = #{pushMsg},</if>
+            <if test="clientIp != null">client_ip = #{clientIp},</if>
+            <if test="jsonData != null">json_data = #{jsonData},</if>
+            <if test="errorNum != null">error_num = #{errorNum},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="ext1 != null">ext1 = #{ext1},</if>
+            <if test="ext2 != null">ext2 = #{ext2},</if>
+            <if test="ext3 != null">ext3 = #{ext3},</if>
+            <if test="ext4 != null">ext4 = #{ext4},</if>
+            <if test="ext5 != null">ext5 = #{ext5},</if>
+        </trim>
+        where msg_id = #{msgId}
+    </update>
+
+    <delete id="deleteHl7MessageRecordMysqlByMsgId" parameterType="Long">
+        delete from hl7_message_record_mysql where msg_id = #{msgId}
+    </delete>
+
+    <delete id="deleteHl7MessageRecordMysqlByMsgIds" parameterType="String">
+        delete from hl7_message_record_mysql where msg_id in 
+        <foreach item="msgId" collection="array" open="(" separator="," close=")">
+            #{msgId}
+        </foreach>
+    </delete>
+
+</mapper>
