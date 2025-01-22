@@ -20,5 +20,8 @@ public enum DataSourceType
     Db1,
     Db2,
     Db3,
-    Db4;
+    Db4,
+    Db5,
+    hitapp
+    ;
 }

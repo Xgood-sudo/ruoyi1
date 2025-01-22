@@ -1,13 +1,18 @@
 package com.neuhis.quartz.task;
 
 import cn.hutool.core.date.DateUtil;
+import com.neuhis.his.domain.dto.DeadLock;
+import com.neuhis.his.domain.dto.DeadLockRac;
 import com.neuhis.his.push.OracleSlaveDataAutoPushService;
+import com.neuhis.his.service.IOracleSysService;
 import com.neuhis.quartz.task.common.JobService;
 import com.ruoyi.common.config.RuoYiConfig;
 import com.neuhis.quartz.task.common.JobSwitchConstant;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import java.util.List;
 
 /**
  * 定时任务调度
@@ -20,9 +25,10 @@ public class HisTask {
 
     @Autowired
     JobService jobService;
-
     @Autowired
     OracleSlaveDataAutoPushService oracleSlaveDataAutoPushService;
+    @Autowired
+    private IOracleSysService oracleSysService;
 
     public void pushData()
     {
@@ -38,12 +44,28 @@ public class HisTask {
             log.info("数据推送结束" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
         }
     }
+
     public void pushDataByCompareId(String apicode)
     {
         if (RuoYiConfig.isQuzrtzTask() && jobService.isEnable(JobSwitchConstant.comPatientinfo)) {
             log.info("数据推送开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
             oracleSlaveDataAutoPushService.pushDataByCompareId(apicode);
             log.info("数据推送结束" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
+        }
+    }
+
+    /**
+     * 杀oracle死锁
+     */
+    public void killDeadLockSession() {
+        if (RuoYiConfig.isQuzrtzTask()) {
+            log.info("杀oracle死锁开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
+            ///List<DeadLock> deadLocks = oracleSysService.getDeadLockSessionV1();
+            ///deadLocks.forEach(deadLock -> HisTask.this.oracleSysService.killSession(deadLock.getSessionStr()));
+
+            List<DeadLockRac> sessionV2Rac = oracleSysService.getDeadLockSessionV2Rac();
+            sessionV2Rac.forEach(deadLock -> HisTask.this.oracleSysService.killSession(deadLock.getSessionStr()));
+            log.info("杀oracle死锁结束" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
         }
     }
 

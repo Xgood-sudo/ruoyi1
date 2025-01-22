@@ -10,7 +10,7 @@ ruoyi:
   # 版本
   version: 1.0.1
   # 版权年份
-  copyrightYear: 2023
+  copyrightYear: 2025
   # 实例演示开关
   demoEnabled: true
   # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
@@ -56,8 +56,8 @@ spring:
         enabled: true
         driverClassName: oracle.jdbc.OracleDriver
         url: jdbc:oracle:thin:@20.0.0.40:1521/hisdb
-        username: crbsb
-        password: crbsb
+        username: hit_app
+        password: hit
       db1:
         # 从数据源开关/默认关闭
         enabled: true
@@ -65,41 +65,6 @@ spring:
         url: jdbc:oracle:thin:@10.10.10.31:1521/dzbl
         username: winlis
         password: lis0928
-      db2:
-        # 从数据源开关/默认关闭
-        enabled: false
-        driverClassName: oracle.jdbc.OracleDriver
-        url: jdbc:oracle:thin:@10.10.13.10:1521/pacs
-        username: pacs50
-        password: pacs600718
-      db3:
-        # 从数据源开关/默认关闭，
-        enabled: false
-        driverClassName: oracle.jdbc.OracleDriver
-        url: jdbc:oracle:thin:@192.168.1.1:1521/ydsynew
-        username: crbsb
-        password: crbsb
-      db4:
-        # 从数据源开关/默认关闭
-        enabled: false
-        driverClassName: oracle.jdbc.OracleDriver
-        url: jdbc:oracle:thin:@192.168.1.1:1521/ydsynew
-        username: crbsb
-        password: crbsb
-      db5:
-        # 从数据源开关/默认关闭
-        enabled: false
-        driverClassName: oracle.jdbc.OracleDriver
-        url: jdbc:oracle:thin:@192.168.1.1:1521/ydsynew
-        username: crbsb
-        password: crbsb        
-      hitapp:
-        # 从数据源开关/默认关闭
-        enabled: false
-        driverClassName: oracle.jdbc.OracleDriver
-        url: jdbc:oracle:thin:@20.0.0.40:1521/hisdb
-        username: hit_app
-        password: hit   
       # 初始连接数
       initialSize: 5
       # 最小连接池数量
