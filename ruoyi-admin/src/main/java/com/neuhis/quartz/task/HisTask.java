@@ -29,6 +29,8 @@ public class HisTask {
     OracleSlaveDataAutoPushService oracleSlaveDataAutoPushService;
     @Autowired
     private IOracleSysService oracleSysService;
+    @Autowired
+    private RuoYiConfig ruoYiConfig;
 
     public void pushData()
     {
@@ -38,7 +40,7 @@ public class HisTask {
 
     public void pushData(String apicode)
     {
-        if (RuoYiConfig.isQuzrtzTask() && jobService.isEnable(JobSwitchConstant.comPatientinfo)) {
+        if (ruoYiConfig.isQuzrtzTask() && jobService.isEnable(JobSwitchConstant.comPatientinfo)) {
             log.info("数据推送开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
             oracleSlaveDataAutoPushService.pushData(apicode);
             log.info("数据推送结束" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
@@ -47,7 +49,7 @@ public class HisTask {
 
     public void pushDataByCompareId(String apicode)
     {
-        if (RuoYiConfig.isQuzrtzTask() && jobService.isEnable(JobSwitchConstant.comPatientinfo)) {
+        if (ruoYiConfig.isQuzrtzTask() && jobService.isEnable(JobSwitchConstant.comPatientinfo)) {
             log.info("数据推送开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
             oracleSlaveDataAutoPushService.pushDataByCompareId(apicode);
             log.info("数据推送结束" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
@@ -58,10 +60,10 @@ public class HisTask {
      * 杀oracle死锁
      */
     public void killDeadLockSession() {
-        if (RuoYiConfig.isQuzrtzTask()) {
+        if (ruoYiConfig.isQuzrtzTask()) {
             log.info("杀oracle死锁开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
             ///List<DeadLock> deadLocks = oracleSysService.getDeadLockSessionV1();
-            ///deadLocks.forEach(deadLock -> HisTask.this.oracleSysService.killSession(deadLock.getSessionStr()));
+            ///deadLocks.forEach(deadLock -> HisTask.this.oracleSysService.killSessionJdbc(deadLock.getSessionStr()));
 
             List<DeadLockRac> sessionV2Rac = oracleSysService.getDeadLockSessionV2Rac();
             sessionV2Rac.forEach(deadLock -> HisTask.this.oracleSysService.killSession(deadLock.getSessionStr()));
@@ -74,7 +76,7 @@ public class HisTask {
     * */
     public void deleteLogData(String tableName,String colName,String days)
     {
-        if (RuoYiConfig.isQuzrtzTask()) {
+        if (ruoYiConfig.isQuzrtzTask()) {
             log.info("日志数据删除开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
             int num = oracleSlaveDataAutoPushService.LogsTimerDel(tableName,colName,days);
             log.info("日志数据删除结束,共删除 "+num+" 条日志。" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));

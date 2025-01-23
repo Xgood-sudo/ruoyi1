@@ -50,9 +50,10 @@ public class DeadLockRac {
     public DeadLockRac() {
     }
 
-    public DeadLockRac(Integer 本进程号SID, String 阻塞SID) {
+    public DeadLockRac(Integer 本进程号SID, String 阻塞SID, String sessionStr) {
         this.本进程号SID = 本进程号SID;
         this.阻塞SID = 阻塞SID;
+        this.sessionStr = sessionStr;
     }
 
 }

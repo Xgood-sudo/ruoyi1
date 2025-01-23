@@ -42,6 +42,8 @@ public class SysIndexController extends BaseController
 
     @Autowired
     private SysPasswordService passwordService;
+    @Autowired
+    private RuoYiConfig ruoYiConfig;
 
     // 系统首页
     @GetMapping("/index")
@@ -60,8 +62,8 @@ public class SysIndexController extends BaseController
         mmap.put("footer", footer);
         mmap.put("tagsView", tagsView);
         mmap.put("mainClass", contentMainClass(footer, tagsView));
-        mmap.put("copyrightYear", RuoYiConfig.getCopyrightYear());
-        mmap.put("demoEnabled", RuoYiConfig.isDemoEnabled());
+        mmap.put("copyrightYear", ruoYiConfig.getCopyrightYear());
+        mmap.put("demoEnabled", ruoYiConfig.isDemoEnabled());
         mmap.put("isDefaultModifyPwd", initPasswordIsModify(user.getPwdUpdateDate()));
         mmap.put("isPasswordExpired", passwordIsExpiration(user.getPwdUpdateDate()));
         mmap.put("isMobile", ServletUtils.checkAgentIsMobile(ServletUtils.getRequest().getHeader("User-Agent")));
@@ -130,7 +132,7 @@ public class SysIndexController extends BaseController
     @GetMapping("/system/main")
     public String main(ModelMap mmap)
     {
-        mmap.put("version", RuoYiConfig.getVersion());
+        mmap.put("version", ruoYiConfig.getVersion());
         return "main";
     }
 

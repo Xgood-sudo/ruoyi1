@@ -104,7 +104,7 @@ spring:
           # 慢SQL记录
           log-slow-sql: true
           slow-sql-millis: 1000
-          merge-sql: true
+          merge-sql: false #关闭：SQL merge，否则：kill语句报错
         wall:
           config:
             multi-statement-allow: true
@@ -139,8 +139,6 @@ spring:
   jackson:
     time-zone: GMT+8
     date-format: yyyy-MM-dd HH:mm:ss
-#  profiles:
-#    active: dev
   # 文件上传
   servlet:
     multipart:

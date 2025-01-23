@@ -19,6 +19,8 @@ public interface IOracleSysService {
      * slow版本
      */
     List<DeadLock> getDeadLockSessionV3Slow();
-
+    /**
+     * 杀进程
+     */
     void killSession(String sessionStr);
 }
