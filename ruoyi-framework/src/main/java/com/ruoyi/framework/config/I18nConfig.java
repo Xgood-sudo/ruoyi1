@@ -8,6 +8,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 import org.springframework.web.servlet.i18n.SessionLocaleResolver;
 import com.ruoyi.common.constant.Constants;
+import org.springframework.lang.NonNull;
 
 /**
  * 资源文件配置加载
@@ -36,7 +37,7 @@ public class I18nConfig implements WebMvcConfigurer
     }
 
     @Override
-    public void addInterceptors(InterceptorRegistry registry)
+    public void addInterceptors(@NonNull InterceptorRegistry registry)
     {
         registry.addInterceptor(localeChangeInterceptor());
     }

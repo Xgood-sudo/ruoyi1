@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import com.ruoyi.common.annotation.Anonymous;
+import org.springframework.lang.NonNull;
 
 /**
  * 设置Anonymous注解允许匿名访问的url
@@ -40,7 +41,8 @@ public class PermitAllUrlProperties implements InitializingBean, ApplicationCont
             Class<?> beanClass;
             if (bean instanceof Advised)
             {
-                beanClass = ((Advised) bean).getTargetSource().getTarget().getClass();
+                Object target = ((Advised) bean).getTargetSource().getTarget();
+                beanClass = target != null ? target.getClass() : bean.getClass();
             }
             else
             {
@@ -134,7 +136,7 @@ public class PermitAllUrlProperties implements InitializingBean, ApplicationCont
     }
 
     @Override
-    public void setApplicationContext(ApplicationContext context) throws BeansException
+    public void setApplicationContext(@NonNull ApplicationContext context) throws BeansException
     {
         this.applicationContext = context;
     }

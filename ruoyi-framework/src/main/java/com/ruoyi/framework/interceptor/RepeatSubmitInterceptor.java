@@ -10,6 +10,7 @@ import com.ruoyi.common.json.JSON;
 import com.ruoyi.common.annotation.RepeatSubmit;
 import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.utils.ServletUtils;
+import org.springframework.lang.NonNull;
 
 /**
  * 防止重复提交拦截器
@@ -20,7 +21,7 @@ import com.ruoyi.common.utils.ServletUtils;
 public abstract class RepeatSubmitInterceptor implements HandlerInterceptor
 {
     @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception
+    public boolean preHandle(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull Object handler) throws Exception
     {
         if (handler instanceof HandlerMethod)
         {
