@@ -285,7 +285,7 @@ public class SysUserServiceImpl implements ISysUserService
     @Transactional
     public void insertUserAuth(Long userId, Long[] roleIds)
     {
-        userRoleMapper.deleteUserRoleByUserId(userId);
+        userRoleMapper.deleteUserRoleByUserId(userId);//TODO 当查询条件user_id得到的记录为空时，会造成在并发场景下的锁表。改为先查记录数再删除可以避免
         insertUserRole(userId, roleIds);
     }
 
