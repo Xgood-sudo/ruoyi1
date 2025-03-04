@@ -41,17 +41,8 @@ public class AppUnauthController extends BaseController {
     ISysUserService sysUserService;
     @Autowired
     private SysPasswordService passwordService;
-    @Resource
-    private IBjCaService bjCaService;
-
     @Autowired
     IComDictionaryService comDictionaryService;
-
-    @GetMapping("/bjca/startAutoSign")
-    public AjaxResult bjcaAuto() {
-        bjCaService.startAutoSign();
-        return AjaxResult.success("成功");
-    }
 
     @GetMapping("/getIp")
     public AjaxResult getIp() {

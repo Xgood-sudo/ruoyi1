@@ -34,6 +34,8 @@
         <tomcat.version>9.0.96</tomcat.version>
         <logback.version>1.2.13</logback.version>
         <spring-framework.version>5.3.39</spring-framework.version>
+        <jdbc-mysql.version>8.0.33</jdbc-mysql.version>
+        <jdbc-oracle.version>11.2.0.4</jdbc-oracle.version>
     </properties>
 
     <!-- 依赖声明 -->
