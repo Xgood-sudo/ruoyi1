@@ -20,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Resource;
 import java.io.UnsupportedEncodingException;
 import java.util.List;
 import java.util.Map;
@@ -40,9 +41,17 @@ public class AppUnauthController extends BaseController {
     ISysUserService sysUserService;
     @Autowired
     private SysPasswordService passwordService;
+    @Resource
+    private IBjCaService bjCaService;
 
     @Autowired
     IComDictionaryService comDictionaryService;
+
+    @GetMapping("/bjca/startAutoSign")
+    public AjaxResult bjcaAuto() {
+        bjCaService.startAutoSign();
+        return AjaxResult.success("成功");
+    }
 
     @GetMapping("/getIp")
     public AjaxResult getIp() {
@@ -93,5 +102,4 @@ public class AppUnauthController extends BaseController {
         log.info("测试结束" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
         return AjaxResult.success("end");
     }
-
 }

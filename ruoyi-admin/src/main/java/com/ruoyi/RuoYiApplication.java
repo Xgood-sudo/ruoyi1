@@ -14,6 +14,11 @@ import java.net.UnknownHostException;
  * 启动程序
  * 
  * @author ruoyi
+ * <ul>
+ *     <li>swagger地址</li>
+ *     <li>2的访问地址是 ： <a href='http://127.0.0.1:10007/swagger-ui.html'>swagger2</a></li>
+ *     <li>3的访问地址是： <a href='http://127.0.0.1:10007/swagger-ui/index.html'>swagger3</a></li>
+ * </ul>
  */
 @SpringBootApplication(exclude = { DataSourceAutoConfiguration.class },
         scanBasePackages = {"com.ruoyi", "com.neuhis"}) //修改：controller扫描包路径
@@ -35,7 +40,7 @@ public class RuoYiApplication
         Environment env = run.getEnvironment();
         String ip = InetAddress.getLocalHost().getHostAddress();
         String port = env.getProperty("server.port");
-        String path = StrUtil.blankToDefault(env.getProperty("server.servlet.context-path"), "") + "/swagger-ui.html";
+        String path = StrUtil.blankToDefault(env.getProperty("server.servlet.context-path"), "") + "/swagger-ui/index.html";
         String active = env.getProperty("spring.profiles.active");
 
         System.err.println("\n----------------------------------------------------------\n\t" +

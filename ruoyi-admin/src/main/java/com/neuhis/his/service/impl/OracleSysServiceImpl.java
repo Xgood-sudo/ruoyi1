@@ -56,7 +56,7 @@ public class OracleSysServiceImpl implements IOracleSysService {
                 oracleSysMapper.killSession(sessionStr);
             }
         }catch (Exception e){
-            System.out.println("数据库杀死锁异常："+e.getMessage());
+            log.error("数据库杀死锁异常："+e.getMessage());
         }
     }
 

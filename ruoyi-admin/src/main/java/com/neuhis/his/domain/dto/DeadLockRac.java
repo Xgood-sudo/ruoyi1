@@ -56,4 +56,12 @@ public class DeadLockRac {
         this.sessionStr = sessionStr;
     }
 
+    @Override
+    public String toString() {
+        return "DeadLockRac{" +
+                "本进程号SID=" + 本进程号SID +
+                ", 阻塞SID='" + 阻塞SID + '\'' +
+                ", rac_KILL='" + rac_KILL + '\'' +
+                '}';
+    }
 }
