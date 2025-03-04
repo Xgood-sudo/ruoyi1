@@ -1,18 +1,21 @@
 package com.neuhis.his.service;
 
 /**
+ * <pre>
  * 北京CA自动签名，用于补历史签名数据
  * 接口1 3.4.3.1 开启自动签(startAutoSign)   需要用户扫码，扫码后的字段放到哪个字段里面？
  * 接口2 3.4.3.3 自动签名(autoSign)的反参这二个数据存库signResult签名结果，signCert签名证书，
  * 接口3 3.4.7.1 产生时间戳(createAndGetTssInfo)  第三个接口的时间戳结果：入参：oriData，这个是啥字段? 数据原文和自动签名接口里面传的数据原文保持一致就行
+ * </pre>
  * @author dazer
  * @date 2025/3/3 19:26
  **/
 public interface IBjCaService {
     /**
      * 开启自动签名
+     * @return  返回的signDataId
      */
-    void startAutoSign();
+    String startAutoSign();
     /**
      * 自动签名
      * @param signDataId startAutoSign开启自动签名接口：返回的signDataId

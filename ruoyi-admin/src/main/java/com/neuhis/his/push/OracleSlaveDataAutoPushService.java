@@ -48,6 +48,8 @@ public class OracleSlaveDataAutoPushService {
     VpMessageRecordService db1vpMessageRecordService;
     @Resource(name = "Db2")
     VpMessageRecordService db2vpMessageRecordService;
+    @Resource(name = "Db3")
+    VpMessageRecordService db3vpMessageRecordService;
 
     private String url;
 
@@ -136,6 +138,8 @@ public class OracleSlaveDataAutoPushService {
                             db1vpMessageRecordService.insertOrUpdateByPrimaryKey(vpMessageRecord);
                         else if ("2".equals(bizApi.getDb()))
                             db2vpMessageRecordService.insertOrUpdateByPrimaryKey(vpMessageRecord);
+                        else if ("3".equals(bizApi.getDb()))
+                            db3vpMessageRecordService.insertOrUpdateByPrimaryKey(vpMessageRecord);
                         else
                             vpMessageRecordService.insertOrUpdateByPrimaryKey(vpMessageRecord);
 

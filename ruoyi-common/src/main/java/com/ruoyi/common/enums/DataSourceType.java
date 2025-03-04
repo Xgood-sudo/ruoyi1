@@ -8,20 +8,17 @@ package com.ruoyi.common.enums;
 public enum DataSourceType
 {
     /**
-     * 主库
+     * 主库，MySQL,若依框架库
      */
     MASTER,
 
     /**
-     * 从库
+     * 从库，一般HIS业务库
      */
     SLAVE,
 
-    Db1,
-    Db2,
-    Db3,
-    Db4,
-    Db5,
-    hitapp
+    Db1,//如：WinLis
+    Db2,//如：Pacs
+    Db3,//如，手麻
     ;
 }

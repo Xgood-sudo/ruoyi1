@@ -1,6 +1,9 @@
 package com.neuhis.his.service.impl;
 
+import com.alibaba.fastjson.JSON;
 import com.neuhis.his.common.config.BjCaConfig;
+import com.neuhis.his.domain.vo.bjca.BjCaResult;
+import com.neuhis.his.domain.vo.bjca.CaStartAutoSignVo;
 import com.neuhis.his.service.IBjCaService;
 import com.neuhis.utils.BjcaUtil;
 import lombok.Getter;
@@ -31,12 +34,16 @@ public class BjCaServiceImpl implements IBjCaService {
     private final String USER_ID = "XXX";
 
     @Override
-    public void startAutoSign() {
+    public String startAutoSign() {
         Map<String, String> params = getBjCaCommonParams();
         params.put("userId", USER_ID);//用户 Id
         params.put("timeRegion", " 86400");//自动签名的过期时间，单位为秒（默认最长 86400秒，即 24 小时，也可以通过管理端系统重新设置）
         params.put("requireQrCode", "N");//是否返回二维码（只能传入 Y、N 两种类型,如果 传 Y，会将二维码图片 base64 编码后返回）
-        postBjCa(bjCaConfig.getServerStartAuthSign(), params);
+        BjCaResult<CaStartAutoSignVo> result = postBjCa(bjCaConfig.getServerStartAuthSign(), params);
+        if (result.isSuccess()) {
+            return result.getData().getSignDataId();
+        }
+        return "";
     }
 
     @Override
@@ -60,19 +67,21 @@ public class BjCaServiceImpl implements IBjCaService {
         postBjCa(bjCaConfig.getServerTssInfo(), params);
     }
 
-    private String postBjCa(String url, Map<String, String> params) {
+    private <T> BjCaResult<T> postBjCa(String url, Map<String, String> params) {
         String requestJson = "";
         String result = "";
+        BjCaResult<T> bjCaResult = new BjCaResult<>();
         try {
             requestJson =  BjcaUtil.RequestUtils.generateRequestJson(params, bjCaConfig.getAppSecret());
             result = BjcaUtil.HTTPUtils.post(bjCaConfig.getServerStartAuthSign(), requestJson);
+            bjCaResult = JSON.parseObject(result, BjCaResult.class);
         } catch (Exception e) {
            result = "请求CA报错：" + e.getMessage();
         }
         log.info("北京CA开始HTTP请求，URL：" + url + "\n," +
                 " 请求入参：" + requestJson + "\n" +
                 "响应结果" + result);
-        return result;
+        return bjCaResult;
     }
 
     private Map<String, String> getBjCaCommonParams() {
