@@ -59,7 +59,7 @@ spring:
     time-zone: GMT+8
     date-format: yyyy-MM-dd HH:mm:ss
   profiles:
-    active: xyzxhis #druid、xyzxhis
+    active: xyzxhis,bjca #druid、xyzxhis
   # 文件上传
   servlet:
     multipart:
@@ -141,3 +141,9 @@ xss:
 swagger:
   # 是否开启swagger
   enabled: true
+
+
+# p6spy sql打印
+decorator:
+  datasource:
+    enabled: true # 是否启用

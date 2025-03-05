@@ -3,7 +3,7 @@ package com.neuhis.his.service;
 /**
  * <pre>
  * 北京CA自动签名，用于补历史签名数据
- * 接口1 3.4.3.1 开启自动签(startAutoSign)   需要用户扫码，扫码后的字段放到哪个字段里面？
+ * 接口1 3.4.3.1 开启自动签(startAutoSign)   开启自动签，会返回一二维码，需要用户扫描确认，扫码一会管一段时间，使用app: 应用市场[协同签名]
  * 接口2 3.4.3.3 自动签名(autoSign)的反参这二个数据存库signResult签名结果，signCert签名证书，
  * 接口3 3.4.7.1 产生时间戳(createAndGetTssInfo)  第三个接口的时间戳结果：入参：oriData，这个是啥字段? 数据原文和自动签名接口里面传的数据原文保持一致就行
  * </pre>

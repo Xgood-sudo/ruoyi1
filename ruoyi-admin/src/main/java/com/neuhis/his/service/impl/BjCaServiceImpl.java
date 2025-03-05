@@ -28,17 +28,17 @@ import java.util.Map;
 public class BjCaServiceImpl implements IBjCaService {
     @Autowired
     private BjCaConfig bjCaConfig;
-    /**
-     * 北京CA协同平台的USER_ID
-     */
-    private final String USER_ID = "XXX";
 
+    /**
+     * 通过 https://demo-system.isignet.cn/signHelper/sign.html 校验签名值是否正确
+     * @return
+     */
     @Override
     public String startAutoSign() {
         Map<String, String> params = getBjCaCommonParams();
-        params.put("userId", USER_ID);//用户 Id
+        params.put("userId", bjCaConfig.getUserId());//用户 Id，医生的CA系统协同用户iD
         params.put("timeRegion", " 86400");//自动签名的过期时间，单位为秒（默认最长 86400秒，即 24 小时，也可以通过管理端系统重新设置）
-        params.put("requireQrCode", "N");//是否返回二维码（只能传入 Y、N 两种类型,如果 传 Y，会将二维码图片 base64 编码后返回）
+        params.put("requireQrCode", "Y");//是否返回二维码（只能传入 Y、N 两种类型,如果 传 Y，会将二维码图片 base64 编码后返回）
         BjCaResult<CaStartAutoSignVo> result = postBjCa(bjCaConfig.getServerStartAuthSign(), params);
         if (result.isSuccess()) {
             return result.getData().getSignDataId();
@@ -49,7 +49,7 @@ public class BjCaServiceImpl implements IBjCaService {
     @Override
     public void autoSign(String signDataId, String oriDataBase64) {
         Map<String, String> params = getBjCaCommonParams();
-        params.put("userId", USER_ID);//用户 Id
+        params.put("userId", bjCaConfig.getUserId());//用户 Id，用户 Id，医生的CA系统协同用户iD
         params.put("dataType", "DATA");//原文类型（DATA：原文，HASH：hash 数据WEB_SEAL：网页签章）
         params.put("algo", "SM3withSM2");//签名算法(SM3withSM2)
         params.put("data", oriDataBase64);//待签数据（必须是 base64编码）
@@ -73,7 +73,7 @@ public class BjCaServiceImpl implements IBjCaService {
         BjCaResult<T> bjCaResult = new BjCaResult<>();
         try {
             requestJson =  BjcaUtil.RequestUtils.generateRequestJson(params, bjCaConfig.getAppSecret());
-            result = BjcaUtil.HTTPUtils.post(bjCaConfig.getServerStartAuthSign(), requestJson);
+            result = BjcaUtil.HTTPUtils.post(bjCaConfig.getServerBase() + bjCaConfig.getServerStartAuthSign(), requestJson);
             bjCaResult = JSON.parseObject(result, BjCaResult.class);
         } catch (Exception e) {
            result = "请求CA报错：" + e.getMessage();

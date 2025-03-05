@@ -3,6 +3,7 @@ package com.neuhis.utils;
 import cn.hutool.core.codec.Base64;
 import com.alibaba.fastjson.JSON;
 import com.google.gson.GsonBuilder;
+import lombok.extern.slf4j.Slf4j;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
@@ -16,10 +17,11 @@ import java.util.*;
 
 /**
  * 北京CA签名、加密相关工具类
- *
+ * 北京CA测试，在线签名工具：https://demo-system.isignet.cn/signHelper/sign.html
  * @author dazer
  * @date 2025/3/3 19:07
  **/
+@Slf4j
 public class BjcaUtil {
     public static class  RequestUtils {
 
@@ -29,7 +31,7 @@ public class BjcaUtil {
         public static String generateRequestJson(Map<String, String> request, String key) throws Exception {
             String jsonData = JSON.toJSONString(request);
             String data = generateSignString(request);
-            System.out.println("hashData>>>>>"+data);
+            System.out.println("hashData>>>>>："+data);
 
             String signature;
             signature = getHMAC(data.getBytes(), key.getBytes(), "HmacSHA256");//签名方式名称不能修改

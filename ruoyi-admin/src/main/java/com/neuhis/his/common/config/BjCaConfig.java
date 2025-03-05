@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 
 /**
  * 北京CA配置
@@ -13,6 +14,7 @@ import org.springframework.context.annotation.Configuration;
  **/
 @Configuration
 @ConfigurationProperties(prefix = "nhit.dc.ca.bjxt01")
+@PropertySource(value = { "classpath:bjca.properties" })
 @Getter
 @Setter
 public class BjCaConfig {
@@ -40,6 +42,11 @@ public class BjCaConfig {
      * nhit.dc.ca.bjxt01.app-secret=MDAwNjY1MTZmMjczNDk4MDk2MzJhMTQ4OWYyZTdlNGE=
      * </pre>
      */
+    private String serverBase;
+    private String appId;
+    private String appSecret;
+    private String userId;
+
     private String serverQueryUserInfo;
     private String serverStartAuthSign;
     private String serverGetSignResult;
@@ -48,6 +55,4 @@ public class BjCaConfig {
     private String serverQueryImage;
     private String serverTssInfo;
     private String serverVerifyTss;
-    private String appId;
-    private String appSecret;
 }
