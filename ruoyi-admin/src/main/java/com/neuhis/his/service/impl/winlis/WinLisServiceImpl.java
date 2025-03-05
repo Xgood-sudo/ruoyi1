@@ -3,11 +3,7 @@ package com.neuhis.his.service.impl.winlis;
 import com.neuhis.his.service.lis.IWinLisService;
 import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
-import org.apache.commons.compress.utils.Lists;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Winlis相关
@@ -16,7 +12,7 @@ import java.util.stream.Collectors;
  * @date 2025/3/4 17:38
  **/
 @Service
-@DataSource(value = DataSourceType.Db2)
+@DataSource(value = DataSourceType.DB2)
 public class WinLisServiceImpl implements IWinLisService {
     @Override
     public String getLisCaOriginText(String testdate, String barcode, String machineid) {

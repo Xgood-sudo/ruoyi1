@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-@DataSource(value = DataSourceType.Db3)
+@DataSource(value = DataSourceType.DB3)
 public class Db3DataServiceImpl implements Db3DataService {
 
     @Resource

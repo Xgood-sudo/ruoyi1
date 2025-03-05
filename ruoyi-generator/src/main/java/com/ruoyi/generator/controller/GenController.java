@@ -2,9 +2,15 @@ package com.ruoyi.generator.controller;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import javax.annotation.Resource;
 import javax.servlet.http.HttpServletResponse;
+
+import com.ruoyi.common.annotation.DataSource;
+import com.ruoyi.common.config.datasource.DynamicDataSourceContextHolder;
+import com.ruoyi.common.enums.DataSourceType;
 import org.apache.commons.io.IOUtils;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.apache.shiro.authz.annotation.RequiresRoles;
@@ -49,11 +55,15 @@ public class GenController extends BaseController
 {
     private String prefix = "tool/gen";
 
-    @Autowired
+    @Resource
     private IGenTableService genTableService;
+    @Resource(name = "IGenTableService_Oracle")
+    private IGenTableService genTableService2Oracle;
 
-    @Autowired
+    @Resource
     private IGenTableColumnService genTableColumnService;
+    @Resource(name = "IGenTableColumnService_Oracle")
+    private IGenTableColumnService genTableColumnService2Oracle;
 
     @RequiresPermissions("tool:gen:view")
     @GetMapping()
@@ -71,7 +81,12 @@ public class GenController extends BaseController
     public TableDataInfo genList(GenTable genTable)
     {
         startPage();
-        List<GenTable> list = genTableService.selectGenTableList(genTable);
+        List<GenTable> list = new ArrayList<>();
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            list = genTableService.selectGenTableList(genTable);
+        } else {
+            list = genTableService2Oracle.selectGenTableList(genTable);
+        }
         return getDataTable(list);
     }
 
@@ -84,7 +99,13 @@ public class GenController extends BaseController
     public TableDataInfo dataList(GenTable genTable)
     {
         startPage();
-        List<GenTable> list = genTableService.selectDbTableList(genTable);
+        List<GenTable> list = new ArrayList<>();
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            list = genTableService.selectDbTableList(genTable);
+        } else {
+
+            list = genTableService2Oracle.selectDbTableList(genTable);
+        }
         return getDataTable(list);
     }
 
@@ -97,7 +118,12 @@ public class GenController extends BaseController
     public TableDataInfo columnList(GenTableColumn genTableColumn)
     {
         TableDataInfo dataInfo = new TableDataInfo();
-        List<GenTableColumn> list = genTableColumnService.selectGenTableColumnListByTableId(genTableColumn);
+        List<GenTableColumn> list = new ArrayList<>();
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            list = genTableColumnService.selectGenTableColumnListByTableId(genTableColumn);
+        } else {
+            list = genTableColumnService2Oracle.selectGenTableColumnListByTableId(genTableColumn);
+        }
         dataInfo.setRows(list);
         dataInfo.setTotal(list.size());
         return dataInfo;
@@ -133,9 +159,18 @@ public class GenController extends BaseController
     {
         String[] tableNames = Convert.toStrArray(tables);
         // 查询表信息
-        List<GenTable> tableList = genTableService.selectDbTableListByNames(tableNames);
+        List<GenTable> tableList = new ArrayList<>();
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            tableList = genTableService.selectDbTableListByNames(tableNames);
+        } else {
+            tableList = genTableService2Oracle.selectDbTableListByNames(tableNames);
+        }
         String operName = Convert.toStr(PermissionUtils.getPrincipalProperty("loginName"));
-        genTableService.importGenTable(tableList, operName);
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            genTableService.importGenTable(tableList, operName);
+        } else {
+            genTableService2Oracle.importGenTable(tableList, operName);
+        }
         return AjaxResult.success();
     }
 
@@ -146,8 +181,16 @@ public class GenController extends BaseController
     @GetMapping("/edit/{tableId}")
     public String edit(@PathVariable("tableId") Long tableId, ModelMap mmap)
     {
-        GenTable table = genTableService.selectGenTableById(tableId);
-        List<GenTable> genTables = genTableService.selectGenTableAll();
+        GenTable table = null;
+        List<GenTable> genTables = new ArrayList<>();
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            genTables = genTableService.selectGenTableAll();
+            table = genTableService.selectGenTableById(tableId);
+        } else {
+            genTables = genTableService2Oracle.selectGenTableAll();
+            table = genTableService2Oracle.selectGenTableById(tableId);
+        }
+
         List<CxSelect> cxSelect = new ArrayList<CxSelect>();
         for (GenTable genTable : genTables)
         {
@@ -177,8 +220,13 @@ public class GenController extends BaseController
     @ResponseBody
     public AjaxResult editSave(@Validated GenTable genTable)
     {
-        genTableService.validateEdit(genTable);
-        genTableService.updateGenTable(genTable);
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            genTableService.validateEdit(genTable);
+            genTableService.updateGenTable(genTable);
+        } else {
+            genTableService2Oracle.validateEdit(genTable);
+            genTableService2Oracle.updateGenTable(genTable);
+        }
         return AjaxResult.success();
     }
 
@@ -188,7 +236,11 @@ public class GenController extends BaseController
     @ResponseBody
     public AjaxResult remove(String ids)
     {
-        genTableService.deleteGenTableByIds(ids);
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            genTableService.deleteGenTableByIds(ids);
+        } else {
+            genTableService2Oracle.deleteGenTableByIds(ids);
+        }
         return AjaxResult.success();
     }
 
@@ -208,16 +260,30 @@ public class GenController extends BaseController
                 if (sqlStatement instanceof MySqlCreateTableStatement)
                 {
                     MySqlCreateTableStatement createTableStatement = (MySqlCreateTableStatement) sqlStatement;
-                    if (genTableService.createTable(createTableStatement.toString()))
-                    {
-                        String tableName = createTableStatement.getTableName().replaceAll("`", "");
-                        tableNames.add(tableName);
+                    if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+                        if (genTableService.createTable(createTableStatement.toString()))
+                        {
+                            String tableName = createTableStatement.getTableName().replaceAll("`", "");
+                            tableNames.add(tableName);
+                        }
+                    } else {
+                        if (genTableService2Oracle.createTable(createTableStatement.toString()))
+                        {
+                            String tableName = createTableStatement.getTableName().replaceAll("`", "");
+                            tableNames.add(tableName);
+                        }
                     }
                 }
             }
-            List<GenTable> tableList = genTableService.selectDbTableListByNames(tableNames.toArray(new String[tableNames.size()]));
-            String operName = Convert.toStr(PermissionUtils.getPrincipalProperty("loginName"));
-            genTableService.importGenTable(tableList, operName);
+            if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+                List<GenTable> tableList = genTableService.selectDbTableListByNames(tableNames.toArray(new String[tableNames.size()]));
+                String operName = Convert.toStr(PermissionUtils.getPrincipalProperty("loginName"));
+                genTableService.importGenTable(tableList, operName);
+            } else {
+                List<GenTable> tableList = genTableService2Oracle.selectDbTableListByNames(tableNames.toArray(new String[tableNames.size()]));
+                String operName = Convert.toStr(PermissionUtils.getPrincipalProperty("loginName"));
+                genTableService2Oracle.importGenTable(tableList, operName);
+            }
             return AjaxResult.success();
         }
         catch (Exception e)
@@ -235,7 +301,12 @@ public class GenController extends BaseController
     @ResponseBody
     public AjaxResult preview(@PathVariable("tableId") Long tableId) throws IOException
     {
-        Map<String, String> dataMap = genTableService.previewCode(tableId);
+        Map<String, String> dataMap = new LinkedHashMap<>();
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            dataMap = genTableService.previewCode(tableId);
+        } else {
+            dataMap = genTableService2Oracle.previewCode(tableId);
+        }
         return AjaxResult.success(dataMap);
     }
 
@@ -247,8 +318,13 @@ public class GenController extends BaseController
     @GetMapping("/download/{tableName}")
     public void download(HttpServletResponse response, @PathVariable("tableName") String tableName) throws IOException
     {
-        byte[] data = genTableService.downloadCode(tableName);
-        genCode(response, data);
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            byte[] data = genTableService.downloadCode(tableName);
+            genCode(response, data);
+        } else {
+            byte[] data = genTableService2Oracle.downloadCode(tableName);
+            genCode(response, data);
+        }
     }
 
     /**
@@ -264,7 +340,11 @@ public class GenController extends BaseController
         {
             return AjaxResult.error("【系统预设】不允许生成文件覆盖到本地");
         }
-        genTableService.generatorCode(tableName);
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            genTableService.generatorCode(tableName);
+        } else {
+            genTableService2Oracle.generatorCode(tableName);
+        }
         return AjaxResult.success();
     }
 
@@ -277,7 +357,11 @@ public class GenController extends BaseController
     @ResponseBody
     public AjaxResult synchDb(@PathVariable("tableName") String tableName)
     {
-        genTableService.synchDb(tableName);
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            genTableService.synchDb(tableName);
+        } else {
+            genTableService2Oracle.synchDb(tableName);
+        }
         return AjaxResult.success();
     }
 
@@ -291,8 +375,13 @@ public class GenController extends BaseController
     public void batchGenCode(HttpServletResponse response, String tables) throws IOException
     {
         String[] tableNames = Convert.toStrArray(tables);
-        byte[] data = genTableService.downloadCode(tableNames);
-        genCode(response, data);
+        if (GenConfig.dbType == DbType.mysql || GenConfig.dbType == null) {
+            byte[] data = genTableService.downloadCode(tableNames);
+            genCode(response, data);
+        } else {
+            byte[] data = genTableService2Oracle.downloadCode(tableNames);
+            genCode(response, data);
+        }
     }
 
     /**

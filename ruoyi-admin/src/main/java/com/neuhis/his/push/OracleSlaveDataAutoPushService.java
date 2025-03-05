@@ -44,11 +44,11 @@ public class OracleSlaveDataAutoPushService {
 
     @Resource(name = "His")
     VpMessageRecordService vpMessageRecordService;
-    @Resource(name = "Db1")
+    @Resource(name = "db1")
     VpMessageRecordService db1vpMessageRecordService;
-    @Resource(name = "Db2")
+    @Resource(name = "db2")
     VpMessageRecordService db2vpMessageRecordService;
-    @Resource(name = "Db3")
+    @Resource(name = "db3")
     VpMessageRecordService db3vpMessageRecordService;
 
     private String url;

@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-@DataSource(value = DataSourceType.Db2)
+@DataSource(value = DataSourceType.DB2)
 public class Db2DataServiceImpl implements Db2DataService {
 
     @Resource

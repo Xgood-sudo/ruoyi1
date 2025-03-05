@@ -9,8 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 // Robin 2024-7-5
-@Service("Db1")
-@DataSource(value = DataSourceType.Db1)
+@Service("db1")
+@DataSource(value = DataSourceType.WINLIS)
 public class Db1VpMessageRecordServiceImpl implements VpMessageRecordService {
     @Autowired
     private VpMessageRecordMapper vpMessageRecordMapper;

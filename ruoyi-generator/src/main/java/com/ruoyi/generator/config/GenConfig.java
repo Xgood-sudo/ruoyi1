@@ -1,5 +1,6 @@
 package com.ruoyi.generator.config;
 
+import com.alibaba.druid.DbType;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.PropertySource;
@@ -29,6 +30,9 @@ public class GenConfig
 
     /** 是否允许生成文件覆盖到本地（自定义路径） */
     public static boolean allowOverwrite;
+
+    /** 数据库类型: mysql、oracle、sqlite、postgresql */
+    public static DbType dbType;
 
     public static String getAuthor()
     {
@@ -83,5 +87,10 @@ public class GenConfig
     public void setAllowOverwrite(boolean allowOverwrite)
     {
         GenConfig.allowOverwrite = allowOverwrite;
+    }
+
+    @Value("${dbType}")
+    public void setDbType(DbType dbType) {
+        GenConfig.dbType = dbType;
     }
 }

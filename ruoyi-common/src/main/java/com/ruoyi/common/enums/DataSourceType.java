@@ -1,9 +1,12 @@
 package com.ruoyi.common.enums;
 
+import com.ruoyi.common.annotation.DataSource;
+
 /**
  * 数据源
  * 
  * @author ruoyi
+ * {@link DataSource}
  */
 public enum DataSourceType
 {
@@ -17,8 +20,20 @@ public enum DataSourceType
      */
     SLAVE,
 
-    Db1,//如：WinLis
-    Db2,//如：Pacs
-    Db3,//如，手麻
+    /**
+     * DruidConfig#winlisDataSource
+     */
+    WINLIS,
+    /**
+     * DruidConfig#pacsDataSource
+     */
+    PACS,
+    /**
+     * DruidConfig#orisDataSource
+     */
+    ORIS,
+    DB1,
+    DB2,
+    DB3,
     ;
 }

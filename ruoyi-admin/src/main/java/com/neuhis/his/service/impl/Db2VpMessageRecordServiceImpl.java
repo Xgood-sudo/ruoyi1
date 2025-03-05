@@ -6,13 +6,11 @@ import com.neuhis.his.domain.entity.VpMessageRecord;
 import com.neuhis.his.mapper.VpMessageRecordMapper;
 import com.neuhis.his.service.VpMessageRecordService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 // Robin 2024-7-5
-@Service("Db2")
-@DataSource(value = DataSourceType.Db2)
+@Service("db2")
+@DataSource(value = DataSourceType.DB2)
 public class Db2VpMessageRecordServiceImpl implements VpMessageRecordService {
     @Autowired
     private VpMessageRecordMapper vpMessageRecordMapper;

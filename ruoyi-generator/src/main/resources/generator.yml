@@ -11,3 +11,5 @@ gen:
   tablePrefix: sys_
   # 是否允许生成文件覆盖到本地（自定义路径），默认不允许
   allowOverwrite: false
+  # 数据库类型，mysql、oracle、sqlite、postgresql
+  dbType: oracle

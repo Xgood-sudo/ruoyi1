@@ -6,7 +6,6 @@ import com.neuhis.his.domain.entity.VpComPatientinfo;
 
 import com.neuhis.his.mapper.Db1DataMapper;
 import com.neuhis.his.service.Db1DataService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -15,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-@DataSource(value = DataSourceType.Db1)
+@DataSource(value = DataSourceType.WINLIS)
 public class Db1DataServiceImpl implements Db1DataService {
 
     @Resource
