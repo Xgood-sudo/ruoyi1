@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.winlis.LasRtResultMapper">
+    
+    <resultMap type="com.neuhis.his.domain.entity.winlis.LasRtResult" id="LasRtResultResult">
+        <result property="testdate"    column="testdate"    />
+        <result property="machineid"    column="machineid"    />
+        <result property="sampleid"    column="sampleid"    />
+        <result property="itemid"    column="itemid"    />
+        <result property="loincid"    column="loincid"    />
+        <result property="engname"    column="engname"    />
+        <result property="itemname"    column="itemname"    />
+        <result property="printseq"    column="printseq"    />
+        <result property="barcode"    column="barcode"    />
+        <result property="testtime"    column="testtime"    />
+        <result property="reportvalue"    column="reportvalue"    />
+        <result property="rerunvalue"    column="rerunvalue"    />
+        <result property="descvalue"    column="descvalue"    />
+        <result property="resultlist"    column="resultlist"    />
+        <result property="orgvalue"    column="orgvalue"    />
+        <result property="valuesrc"    column="valuesrc"    />
+        <result property="rerunflag"    column="rerunflag"    />
+        <result property="rangeinfo"    column="rangeinfo"    />
+        <result property="unit"    column="unit"    />
+        <result property="resultflag"    column="resultflag"    />
+        <result property="patientid"    column="patientid"    />
+        <result property="patienttype"    column="patienttype"    />
+        <result property="sampletype"    column="sampletype"    />
+        <result property="testmachineid"    column="testmachineid"    />
+        <result property="rackcup"    column="rackcup"    />
+        <result property="hisitemid"    column="hisitemid"    />
+        <result property="printrow"    column="printrow"    />
+        <result property="alertflag"    column="alertflag"    />
+        <result property="rangelimit"    column="rangelimit"    />
+        <result property="checkstate"    column="checkstate"    />
+        <result property="commtime"    column="commtime"    />
+        <result property="method"    column="method"    />
+        <result property="cutoff"    column="cutoff"    />
+        <result property="sco"    column="sco"    />
+        <result property="odvalue"    column="odvalue"    />
+        <result property="memovalue"    column="memovalue"    />
+        <result property="valuepro"    column="valuepro"    />
+        <result property="autoconfirmsign"    column="autoconfirmsign"    />
+        <result property="autoconfirminfo"    column="autoconfirminfo"    />
+    </resultMap>
+
+    <sql id="selectLasRtResultVo">
+        select testdate, machineid, sampleid, itemid, loincid, engname, itemname, printseq, barcode, testtime, reportvalue, rerunvalue, descvalue, resultlist, orgvalue, valuesrc, rerunflag, rangeinfo, unit, resultflag, patientid, patienttype, sampletype, testmachineid, rackcup, hisitemid, printrow, alertflag, rangelimit, checkstate, commtime, method, cutoff, sco, odvalue, memovalue, valuepro, autoconfirmsign, autoconfirminfo from las_rt_result
+    </sql>
+
+    <select id="selectLasRtResultList" parameterType="com.neuhis.his.domain.entity.winlis.LasRtResult" resultMap="LasRtResultResult">
+        <include refid="selectLasRtResultVo"/>
+        <where>  
+            <if test="loincid != null  and loincid != ''"> and loincid = #{loincid}</if>
+            <if test="engname != null  and engname != ''"> and engname like concat('%', #{engname}, '%')</if>
+            <if test="itemname != null  and itemname != ''"> and itemname like concat('%', #{itemname}, '%')</if>
+            <if test="printseq != null "> and printseq = #{printseq}</if>
+            <if test="barcode != null  and barcode != ''"> and barcode = #{barcode}</if>
+            <if test="testtime != null "> and testtime = #{testtime}</if>
+            <if test="reportvalue != null  and reportvalue != ''"> and reportvalue = #{reportvalue}</if>
+            <if test="rerunvalue != null  and rerunvalue != ''"> and rerunvalue = #{rerunvalue}</if>
+            <if test="descvalue != null  and descvalue != ''"> and descvalue = #{descvalue}</if>
+            <if test="resultlist != null  and resultlist != ''"> and resultlist = #{resultlist}</if>
+            <if test="orgvalue != null  and orgvalue != ''"> and orgvalue = #{orgvalue}</if>
+            <if test="valuesrc != null  and valuesrc != ''"> and valuesrc = #{valuesrc}</if>
+            <if test="rerunflag != null  and rerunflag != ''"> and rerunflag = #{rerunflag}</if>
+            <if test="rangeinfo != null  and rangeinfo != ''"> and rangeinfo = #{rangeinfo}</if>
+            <if test="unit != null  and unit != ''"> and unit = #{unit}</if>
+            <if test="resultflag != null  and resultflag != ''"> and resultflag = #{resultflag}</if>
+            <if test="patientid != null  and patientid != ''"> and patientid = #{patientid}</if>
+            <if test="patienttype != null  and patienttype != ''"> and patienttype = #{patienttype}</if>
+            <if test="sampletype != null  and sampletype != ''"> and sampletype = #{sampletype}</if>
+            <if test="testmachineid != null  and testmachineid != ''"> and testmachineid = #{testmachineid}</if>
+            <if test="rackcup != null  and rackcup != ''"> and rackcup = #{rackcup}</if>
+            <if test="hisitemid != null  and hisitemid != ''"> and hisitemid = #{hisitemid}</if>
+            <if test="printrow != null "> and printrow = #{printrow}</if>
+            <if test="alertflag != null  and alertflag != ''"> and alertflag = #{alertflag}</if>
+            <if test="rangelimit != null  and rangelimit != ''"> and rangelimit = #{rangelimit}</if>
+            <if test="checkstate != null  and checkstate != ''"> and checkstate = #{checkstate}</if>
+            <if test="commtime != null "> and commtime = #{commtime}</if>
+            <if test="method != null  and method != ''"> and method = #{method}</if>
+            <if test="cutoff != null  and cutoff != ''"> and cutoff = #{cutoff}</if>
+            <if test="sco != null  and sco != ''"> and sco = #{sco}</if>
+            <if test="odvalue != null  and odvalue != ''"> and odvalue = #{odvalue}</if>
+            <if test="memovalue != null  and memovalue != ''"> and memovalue = #{memovalue}</if>
+            <if test="valuepro != null  and valuepro != ''"> and valuepro = #{valuepro}</if>
+            <if test="autoconfirmsign != null  and autoconfirmsign != ''"> and autoconfirmsign = #{autoconfirmsign}</if>
+            <if test="autoconfirminfo != null  and autoconfirminfo != ''"> and autoconfirminfo = #{autoconfirminfo}</if>
+        </where>
+    </select>
+    
+    <select id="selectLasRtResultByTestdate" parameterType="String" resultMap="LasRtResultResult">
+        <include refid="selectLasRtResultVo"/>
+        where testdate = #{testdate}
+    </select>
+
+    <insert id="insertLasRtResult" parameterType="com.neuhis.his.domain.entity.winlis.LasRtResult" useGeneratedKeys="true" keyProperty="testdate">
+        insert into las_rt_result
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="machineid != null">machineid,</if>
+            <if test="sampleid != null">sampleid,</if>
+            <if test="itemid != null">itemid,</if>
+            <if test="loincid != null">loincid,</if>
+            <if test="engname != null">engname,</if>
+            <if test="itemname != null">itemname,</if>
+            <if test="printseq != null">printseq,</if>
+            <if test="barcode != null">barcode,</if>
+            <if test="testtime != null">testtime,</if>
+            <if test="reportvalue != null">reportvalue,</if>
+            <if test="rerunvalue != null">rerunvalue,</if>
+            <if test="descvalue != null">descvalue,</if>
+            <if test="resultlist != null">resultlist,</if>
+            <if test="orgvalue != null">orgvalue,</if>
+            <if test="valuesrc != null">valuesrc,</if>
+            <if test="rerunflag != null">rerunflag,</if>
+            <if test="rangeinfo != null">rangeinfo,</if>
+            <if test="unit != null">unit,</if>
+            <if test="resultflag != null">resultflag,</if>
+            <if test="patientid != null">patientid,</if>
+            <if test="patienttype != null">patienttype,</if>
+            <if test="sampletype != null">sampletype,</if>
+            <if test="testmachineid != null">testmachineid,</if>
+            <if test="rackcup != null">rackcup,</if>
+            <if test="hisitemid != null">hisitemid,</if>
+            <if test="printrow != null">printrow,</if>
+            <if test="alertflag != null">alertflag,</if>
+            <if test="rangelimit != null">rangelimit,</if>
+            <if test="checkstate != null">checkstate,</if>
+            <if test="commtime != null">commtime,</if>
+            <if test="method != null">method,</if>
+            <if test="cutoff != null">cutoff,</if>
+            <if test="sco != null">sco,</if>
+            <if test="odvalue != null">odvalue,</if>
+            <if test="memovalue != null">memovalue,</if>
+            <if test="valuepro != null">valuepro,</if>
+            <if test="autoconfirmsign != null">autoconfirmsign,</if>
+            <if test="autoconfirminfo != null">autoconfirminfo,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="machineid != null">#{machineid},</if>
+            <if test="sampleid != null">#{sampleid},</if>
+            <if test="itemid != null">#{itemid},</if>
+            <if test="loincid != null">#{loincid},</if>
+            <if test="engname != null">#{engname},</if>
+            <if test="itemname != null">#{itemname},</if>
+            <if test="printseq != null">#{printseq},</if>
+            <if test="barcode != null">#{barcode},</if>
+            <if test="testtime != null">#{testtime},</if>
+            <if test="reportvalue != null">#{reportvalue},</if>
+            <if test="rerunvalue != null">#{rerunvalue},</if>
+            <if test="descvalue != null">#{descvalue},</if>
+            <if test="resultlist != null">#{resultlist},</if>
+            <if test="orgvalue != null">#{orgvalue},</if>
+            <if test="valuesrc != null">#{valuesrc},</if>
+            <if test="rerunflag != null">#{rerunflag},</if>
+            <if test="rangeinfo != null">#{rangeinfo},</if>
+            <if test="unit != null">#{unit},</if>
+            <if test="resultflag != null">#{resultflag},</if>
+            <if test="patientid != null">#{patientid},</if>
+            <if test="patienttype != null">#{patienttype},</if>
+            <if test="sampletype != null">#{sampletype},</if>
+            <if test="testmachineid != null">#{testmachineid},</if>
+            <if test="rackcup != null">#{rackcup},</if>
+            <if test="hisitemid != null">#{hisitemid},</if>
+            <if test="printrow != null">#{printrow},</if>
+            <if test="alertflag != null">#{alertflag},</if>
+            <if test="rangelimit != null">#{rangelimit},</if>
+            <if test="checkstate != null">#{checkstate},</if>
+            <if test="commtime != null">#{commtime},</if>
+            <if test="method != null">#{method},</if>
+            <if test="cutoff != null">#{cutoff},</if>
+            <if test="sco != null">#{sco},</if>
+            <if test="odvalue != null">#{odvalue},</if>
+            <if test="memovalue != null">#{memovalue},</if>
+            <if test="valuepro != null">#{valuepro},</if>
+            <if test="autoconfirmsign != null">#{autoconfirmsign},</if>
+            <if test="autoconfirminfo != null">#{autoconfirminfo},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLasRtResult" parameterType="com.neuhis.his.domain.entity.winlis.LasRtResult">
+        update las_rt_result
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="machineid != null">machineid = #{machineid},</if>
+            <if test="sampleid != null">sampleid = #{sampleid},</if>
+            <if test="itemid != null">itemid = #{itemid},</if>
+            <if test="loincid != null">loincid = #{loincid},</if>
+            <if test="engname != null">engname = #{engname},</if>
+            <if test="itemname != null">itemname = #{itemname},</if>
+            <if test="printseq != null">printseq = #{printseq},</if>
+            <if test="barcode != null">barcode = #{barcode},</if>
+            <if test="testtime != null">testtime = #{testtime},</if>
+            <if test="reportvalue != null">reportvalue = #{reportvalue},</if>
+            <if test="rerunvalue != null">rerunvalue = #{rerunvalue},</if>
+            <if test="descvalue != null">descvalue = #{descvalue},</if>
+            <if test="resultlist != null">resultlist = #{resultlist},</if>
+            <if test="orgvalue != null">orgvalue = #{orgvalue},</if>
+            <if test="valuesrc != null">valuesrc = #{valuesrc},</if>
+            <if test="rerunflag != null">rerunflag = #{rerunflag},</if>
+            <if test="rangeinfo != null">rangeinfo = #{rangeinfo},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="resultflag != null">resultflag = #{resultflag},</if>
+            <if test="patientid != null">patientid = #{patientid},</if>
+            <if test="patienttype != null">patienttype = #{patienttype},</if>
+            <if test="sampletype != null">sampletype = #{sampletype},</if>
+            <if test="testmachineid != null">testmachineid = #{testmachineid},</if>
+            <if test="rackcup != null">rackcup = #{rackcup},</if>
+            <if test="hisitemid != null">hisitemid = #{hisitemid},</if>
+            <if test="printrow != null">printrow = #{printrow},</if>
+            <if test="alertflag != null">alertflag = #{alertflag},</if>
+            <if test="rangelimit != null">rangelimit = #{rangelimit},</if>
+            <if test="checkstate != null">checkstate = #{checkstate},</if>
+            <if test="commtime != null">commtime = #{commtime},</if>
+            <if test="method != null">method = #{method},</if>
+            <if test="cutoff != null">cutoff = #{cutoff},</if>
+            <if test="sco != null">sco = #{sco},</if>
+            <if test="odvalue != null">odvalue = #{odvalue},</if>
+            <if test="memovalue != null">memovalue = #{memovalue},</if>
+            <if test="valuepro != null">valuepro = #{valuepro},</if>
+            <if test="autoconfirmsign != null">autoconfirmsign = #{autoconfirmsign},</if>
+            <if test="autoconfirminfo != null">autoconfirminfo = #{autoconfirminfo},</if>
+        </trim>
+        where testdate = #{testdate}
+    </update>
+
+    <delete id="deleteLasRtResultByTestdate" parameterType="String">
+        delete from las_rt_result where testdate = #{testdate}
+    </delete>
+
+    <delete id="deleteLasRtResultByTestdates" parameterType="String">
+        delete from las_rt_result where testdate in 
+        <foreach item="testdate" collection="array" open="(" separator="," close=")">
+            #{testdate}
+        </foreach>
+    </delete>
+
+</mapper>

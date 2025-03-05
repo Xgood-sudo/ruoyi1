@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.winlis.LasSapSampleregMapper">
+    
+    <resultMap type="com.neuhis.his.domain.entity.winlis.LasSapSamplereg" id="LasSapSampleregResult">
+        <result property="testdate"    column="testdate"    />
+        <result property="machineid"    column="machineid"    />
+        <result property="sampleid"    column="sampleid"    />
+        <result property="barcode"    column="barcode"    />
+        <result property="patienttype"    column="patienttype"    />
+        <result property="patientid"    column="patientid"    />
+        <result property="patientseq"    column="patientseq"    />
+        <result property="patientname"    column="patientname"    />
+        <result property="patientsex"    column="patientsex"    />
+        <result property="patientage"    column="patientage"    />
+        <result property="patientageunit"    column="patientageunit"    />
+        <result property="patienttel"    column="patienttel"    />
+        <result property="patientbedno"    column="patientbedno"    />
+        <result property="patientidenno"    column="patientidenno"    />
+        <result property="patientrace"    column="patientrace"    />
+        <result property="patientsite"    column="patientsite"    />
+        <result property="execsqn"    column="execsqn"    />
+        <result property="emc"    column="emc"    />
+        <result property="hisitemidlist"    column="hisitemidlist"    />
+        <result property="hisitemnamelist"    column="hisitemnamelist"    />
+        <result property="hisitemprice"    column="hisitemprice"    />
+        <result property="doctorid"    column="doctorid"    />
+        <result property="doctorname"    column="doctorname"    />
+        <result property="deptid"    column="deptid"    />
+        <result property="deptname"    column="deptname"    />
+        <result property="ordertime"    column="ordertime"    />
+        <result property="execdeptid"    column="execdeptid"    />
+        <result property="execdeptname"    column="execdeptname"    />
+        <result property="wardid"    column="wardid"    />
+        <result property="wardname"    column="wardname"    />
+        <result property="sampletype"    column="sampletype"    />
+        <result property="urineqty"    column="urineqty"    />
+        <result property="samplestate"    column="samplestate"    />
+        <result property="sampleposition"    column="sampleposition"    />
+        <result property="diagnosis"    column="diagnosis"    />
+        <result property="confirmstate"    column="confirmstate"    />
+        <result property="printstate"    column="printstate"    />
+        <result property="alertstate"    column="alertstate"    />
+        <result property="state"    column="state"    />
+        <result property="testtype"    column="testtype"    />
+        <result property="groupid"    column="groupid"    />
+        <result property="nurseid"    column="nurseid"    />
+        <result property="nursename"    column="nursename"    />
+        <result property="sampletime"    column="sampletime"    />
+        <result property="senderid"    column="senderid"    />
+        <result property="sendername"    column="sendername"    />
+        <result property="sendtime"    column="sendtime"    />
+        <result property="sendformid"    column="sendformid"    />
+        <result property="inceptorid"    column="inceptorid"    />
+        <result property="inceptorname"    column="inceptorname"    />
+        <result property="incepttime"    column="incepttime"    />
+        <result property="accepterid"    column="accepterid"    />
+        <result property="acceptername"    column="acceptername"    />
+        <result property="accepttime"    column="accepttime"    />
+        <result property="approverid"    column="approverid"    />
+        <result property="approvername"    column="approvername"    />
+        <result property="approvetime"    column="approvetime"    />
+        <result property="memo"    column="memo"    />
+        <result property="rackcup"    column="rackcup"    />
+        <result property="printedtime"    column="printedtime"    />
+        <result property="printerid"    column="printerid"    />
+        <result property="printername"    column="printername"    />
+        <result property="checktime"    column="checktime"    />
+        <result property="resulttime"    column="resulttime"    />
+        <result property="hospitalid"    column="hospitalid"    />
+        <result property="sampleid2"    column="sampleid2"    />
+        <result property="lismemo"    column="lismemo"    />
+        <result property="birthday"    column="birthday"    />
+        <result property="extrainfo"    column="extrainfo"    />
+        <result property="planitemcount"    column="planitemcount"    />
+        <result property="actualitemcount"    column="actualitemcount"    />
+        <result property="testeditemcount"    column="testeditemcount"    />
+        <result property="ishighrisk"    column="ishighrisk"    />
+        <result property="isgcp"    column="isgcp"    />
+        <result property="barcode2"    column="barcode2"    />
+        <result property="barprinttime"    column="barprinttime"    />
+        <result property="documenttime"    column="documenttime"    />
+        <result property="documentid"    column="documentid"    />
+        <result property="documentname"    column="documentname"    />
+        <result property="reporttime"    column="reporttime"    />
+        <result property="samplegetname"    column="samplegetname"    />
+        <result property="samplegetid"    column="samplegetid"    />
+        <result property="state2"    column="state2"    />
+        <result property="lsptestform"    column="lsptestform"    />
+        <result property="execsqn2"    column="execsqn2"    />
+        <result property="diagnosisid"    column="diagnosisid"    />
+        <result property="patientid2"    column="patientid2"    />
+        <result property="patientid3"    column="patientid3"    />
+        <result property="patientinfo"    column="patientinfo"    />
+        <result property="autoconfirminfo"    column="autoconfirminfo"    />
+        <result property="barcodememo"    column="barcodememo"    />
+        <result property="tjflag"    column="tjflag"    />
+        <result property="menstrualcycle"    column="menstrualcycle"    />
+        <result property="translationinfo"    column="translationinfo"    />
+        <result property="mixcode"    column="mixcode"    />
+        <result property="passportno"    column="passportno"    />
+        <result property="patientnameen"    column="patientnameen"    />
+    </resultMap>
+
+    <sql id="selectLasSapSampleregVo">
+        select testdate, machineid, sampleid, barcode, patienttype, patientid, patientseq, patientname, patientsex, patientage, patientageunit, patienttel, patientbedno, patientidenno, patientrace, patientsite, execsqn, emc, hisitemidlist, hisitemnamelist, hisitemprice, doctorid, doctorname, deptid, deptname, ordertime, execdeptid, execdeptname, wardid, wardname, sampletype, urineqty, samplestate, sampleposition, diagnosis, confirmstate, printstate, alertstate, state, testtype, groupid, nurseid, nursename, sampletime, senderid, sendername, sendtime, sendformid, inceptorid, inceptorname, incepttime, accepterid, acceptername, accepttime, approverid, approvername, approvetime, memo, rackcup, printedtime, printerid, printername, checktime, resulttime, hospitalid, sampleid2, lismemo, birthday, extrainfo, planitemcount, actualitemcount, testeditemcount, ishighrisk, isgcp, barcode2, barprinttime, documenttime, documentid, documentname, reporttime, samplegetname, samplegetid, state2, lsptestform, execsqn2, diagnosisid, patientid2, patientid3, patientinfo, autoconfirminfo, barcodememo, tjflag, menstrualcycle, translationinfo, mixcode, passportno, patientnameen from las_sap_samplereg
+    </sql>
+
+    <select id="selectLasSapSampleregList" parameterType="com.neuhis.his.domain.entity.winlis.LasSapSamplereg" resultMap="LasSapSampleregResult">
+        <include refid="selectLasSapSampleregVo"/>
+        <where>  
+            <if test="barcode != null  and barcode != ''"> and barcode = #{barcode}</if>
+            <if test="patienttype != null  and patienttype != ''"> and patienttype = #{patienttype}</if>
+            <if test="patientid != null  and patientid != ''"> and patientid = #{patientid}</if>
+            <if test="patientseq != null  and patientseq != ''"> and patientseq = #{patientseq}</if>
+            <if test="patientname != null  and patientname != ''"> and patientname like concat('%', #{patientname}, '%')</if>
+            <if test="patientsex != null  and patientsex != ''"> and patientsex = #{patientsex}</if>
+            <if test="patientage != null  and patientage != ''"> and patientage = #{patientage}</if>
+            <if test="patientageunit != null  and patientageunit != ''"> and patientageunit = #{patientageunit}</if>
+            <if test="patienttel != null  and patienttel != ''"> and patienttel = #{patienttel}</if>
+            <if test="patientbedno != null  and patientbedno != ''"> and patientbedno = #{patientbedno}</if>
+            <if test="patientidenno != null  and patientidenno != ''"> and patientidenno = #{patientidenno}</if>
+            <if test="patientrace != null  and patientrace != ''"> and patientrace = #{patientrace}</if>
+            <if test="patientsite != null  and patientsite != ''"> and patientsite = #{patientsite}</if>
+            <if test="execsqn != null  and execsqn != ''"> and execsqn = #{execsqn}</if>
+            <if test="emc != null  and emc != ''"> and emc = #{emc}</if>
+            <if test="hisitemidlist != null  and hisitemidlist != ''"> and hisitemidlist = #{hisitemidlist}</if>
+            <if test="hisitemnamelist != null  and hisitemnamelist != ''"> and hisitemnamelist = #{hisitemnamelist}</if>
+            <if test="hisitemprice != null "> and hisitemprice = #{hisitemprice}</if>
+            <if test="doctorid != null  and doctorid != ''"> and doctorid = #{doctorid}</if>
+            <if test="doctorname != null  and doctorname != ''"> and doctorname like concat('%', #{doctorname}, '%')</if>
+            <if test="deptid != null  and deptid != ''"> and deptid = #{deptid}</if>
+            <if test="deptname != null  and deptname != ''"> and deptname like concat('%', #{deptname}, '%')</if>
+            <if test="ordertime != null "> and ordertime = #{ordertime}</if>
+            <if test="execdeptid != null  and execdeptid != ''"> and execdeptid = #{execdeptid}</if>
+            <if test="execdeptname != null  and execdeptname != ''"> and execdeptname like concat('%', #{execdeptname}, '%')</if>
+            <if test="wardid != null  and wardid != ''"> and wardid = #{wardid}</if>
+            <if test="wardname != null  and wardname != ''"> and wardname like concat('%', #{wardname}, '%')</if>
+            <if test="sampletype != null  and sampletype != ''"> and sampletype = #{sampletype}</if>
+            <if test="urineqty != null  and urineqty != ''"> and urineqty = #{urineqty}</if>
+            <if test="samplestate != null  and samplestate != ''"> and samplestate = #{samplestate}</if>
+            <if test="sampleposition != null  and sampleposition != ''"> and sampleposition = #{sampleposition}</if>
+            <if test="diagnosis != null  and diagnosis != ''"> and diagnosis = #{diagnosis}</if>
+            <if test="confirmstate != null  and confirmstate != ''"> and confirmstate = #{confirmstate}</if>
+            <if test="printstate != null  and printstate != ''"> and printstate = #{printstate}</if>
+            <if test="alertstate != null  and alertstate != ''"> and alertstate = #{alertstate}</if>
+            <if test="state != null  and state != ''"> and state = #{state}</if>
+            <if test="testtype != null  and testtype != ''"> and testtype = #{testtype}</if>
+            <if test="groupid != null  and groupid != ''"> and groupid = #{groupid}</if>
+            <if test="nurseid != null  and nurseid != ''"> and nurseid = #{nurseid}</if>
+            <if test="nursename != null  and nursename != ''"> and nursename like concat('%', #{nursename}, '%')</if>
+            <if test="sampletime != null "> and sampletime = #{sampletime}</if>
+            <if test="senderid != null  and senderid != ''"> and senderid = #{senderid}</if>
+            <if test="sendername != null  and sendername != ''"> and sendername like concat('%', #{sendername}, '%')</if>
+            <if test="sendtime != null "> and sendtime = #{sendtime}</if>
+            <if test="sendformid != null  and sendformid != ''"> and sendformid = #{sendformid}</if>
+            <if test="inceptorid != null  and inceptorid != ''"> and inceptorid = #{inceptorid}</if>
+            <if test="inceptorname != null  and inceptorname != ''"> and inceptorname like concat('%', #{inceptorname}, '%')</if>
+            <if test="incepttime != null "> and incepttime = #{incepttime}</if>
+            <if test="accepterid != null  and accepterid != ''"> and accepterid = #{accepterid}</if>
+            <if test="acceptername != null  and acceptername != ''"> and acceptername like concat('%', #{acceptername}, '%')</if>
+            <if test="accepttime != null "> and accepttime = #{accepttime}</if>
+            <if test="approverid != null  and approverid != ''"> and approverid = #{approverid}</if>
+            <if test="approvername != null  and approvername != ''"> and approvername like concat('%', #{approvername}, '%')</if>
+            <if test="approvetime != null "> and approvetime = #{approvetime}</if>
+            <if test="memo != null  and memo != ''"> and memo = #{memo}</if>
+            <if test="rackcup != null  and rackcup != ''"> and rackcup = #{rackcup}</if>
+            <if test="printedtime != null "> and printedtime = #{printedtime}</if>
+            <if test="printerid != null  and printerid != ''"> and printerid = #{printerid}</if>
+            <if test="printername != null  and printername != ''"> and printername like concat('%', #{printername}, '%')</if>
+            <if test="checktime != null "> and checktime = #{checktime}</if>
+            <if test="resulttime != null "> and resulttime = #{resulttime}</if>
+            <if test="hospitalid != null  and hospitalid != ''"> and hospitalid = #{hospitalid}</if>
+            <if test="sampleid2 != null  and sampleid2 != ''"> and sampleid2 = #{sampleid2}</if>
+            <if test="lismemo != null  and lismemo != ''"> and lismemo = #{lismemo}</if>
+            <if test="birthday != null "> and birthday = #{birthday}</if>
+            <if test="extrainfo != null  and extrainfo != ''"> and extrainfo = #{extrainfo}</if>
+            <if test="planitemcount != null "> and planitemcount = #{planitemcount}</if>
+            <if test="actualitemcount != null "> and actualitemcount = #{actualitemcount}</if>
+            <if test="testeditemcount != null "> and testeditemcount = #{testeditemcount}</if>
+            <if test="ishighrisk != null  and ishighrisk != ''"> and ishighrisk = #{ishighrisk}</if>
+            <if test="isgcp != null  and isgcp != ''"> and isgcp = #{isgcp}</if>
+            <if test="barcode2 != null  and barcode2 != ''"> and barcode2 = #{barcode2}</if>
+            <if test="barprinttime != null "> and barprinttime = #{barprinttime}</if>
+            <if test="documenttime != null "> and documenttime = #{documenttime}</if>
+            <if test="documentid != null  and documentid != ''"> and documentid = #{documentid}</if>
+            <if test="documentname != null  and documentname != ''"> and documentname like concat('%', #{documentname}, '%')</if>
+            <if test="reporttime != null "> and reporttime = #{reporttime}</if>
+            <if test="samplegetname != null  and samplegetname != ''"> and samplegetname like concat('%', #{samplegetname}, '%')</if>
+            <if test="samplegetid != null  and samplegetid != ''"> and samplegetid = #{samplegetid}</if>
+            <if test="state2 != null  and state2 != ''"> and state2 = #{state2}</if>
+            <if test="lsptestform != null  and lsptestform != ''"> and lsptestform = #{lsptestform}</if>
+            <if test="execsqn2 != null  and execsqn2 != ''"> and execsqn2 = #{execsqn2}</if>
+            <if test="diagnosisid != null  and diagnosisid != ''"> and diagnosisid = #{diagnosisid}</if>
+            <if test="patientid2 != null  and patientid2 != ''"> and patientid2 = #{patientid2}</if>
+            <if test="patientid3 != null  and patientid3 != ''"> and patientid3 = #{patientid3}</if>
+            <if test="patientinfo != null  and patientinfo != ''"> and patientinfo = #{patientinfo}</if>
+            <if test="autoconfirminfo != null  and autoconfirminfo != ''"> and autoconfirminfo = #{autoconfirminfo}</if>
+            <if test="barcodememo != null  and barcodememo != ''"> and barcodememo = #{barcodememo}</if>
+            <if test="tjflag != null  and tjflag != ''"> and tjflag = #{tjflag}</if>
+            <if test="menstrualcycle != null  and menstrualcycle != ''"> and menstrualcycle = #{menstrualcycle}</if>
+            <if test="translationinfo != null  and translationinfo != ''"> and translationinfo = #{translationinfo}</if>
+            <if test="mixcode != null  and mixcode != ''"> and mixcode = #{mixcode}</if>
+            <if test="passportno != null  and passportno != ''"> and passportno = #{passportno}</if>
+            <if test="patientnameen != null  and patientnameen != ''"> and patientnameen = #{patientnameen}</if>
+        </where>
+    </select>
+    
+    <select id="selectLasSapSampleregByTestdate" parameterType="String" resultMap="LasSapSampleregResult">
+        <include refid="selectLasSapSampleregVo"/>
+        where testdate = #{testdate}
+    </select>
+
+    <insert id="insertLasSapSamplereg" parameterType="com.neuhis.his.domain.entity.winlis.LasSapSamplereg" useGeneratedKeys="true" keyProperty="testdate">
+        insert into las_sap_samplereg
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="machineid != null">machineid,</if>
+            <if test="sampleid != null">sampleid,</if>
+            <if test="barcode != null and barcode != ''">barcode,</if>
+            <if test="patienttype != null">patienttype,</if>
+            <if test="patientid != null">patientid,</if>
+            <if test="patientseq != null">patientseq,</if>
+            <if test="patientname != null">patientname,</if>
+            <if test="patientsex != null">patientsex,</if>
+            <if test="patientage != null">patientage,</if>
+            <if test="patientageunit != null">patientageunit,</if>
+            <if test="patienttel != null">patienttel,</if>
+            <if test="patientbedno != null">patientbedno,</if>
+            <if test="patientidenno != null">patientidenno,</if>
+            <if test="patientrace != null">patientrace,</if>
+            <if test="patientsite != null">patientsite,</if>
+            <if test="execsqn != null and execsqn != ''">execsqn,</if>
+            <if test="emc != null">emc,</if>
+            <if test="hisitemidlist != null">hisitemidlist,</if>
+            <if test="hisitemnamelist != null">hisitemnamelist,</if>
+            <if test="hisitemprice != null">hisitemprice,</if>
+            <if test="doctorid != null">doctorid,</if>
+            <if test="doctorname != null">doctorname,</if>
+            <if test="deptid != null">deptid,</if>
+            <if test="deptname != null">deptname,</if>
+            <if test="ordertime != null">ordertime,</if>
+            <if test="execdeptid != null">execdeptid,</if>
+            <if test="execdeptname != null">execdeptname,</if>
+            <if test="wardid != null">wardid,</if>
+            <if test="wardname != null">wardname,</if>
+            <if test="sampletype != null">sampletype,</if>
+            <if test="urineqty != null">urineqty,</if>
+            <if test="samplestate != null">samplestate,</if>
+            <if test="sampleposition != null">sampleposition,</if>
+            <if test="diagnosis != null">diagnosis,</if>
+            <if test="confirmstate != null">confirmstate,</if>
+            <if test="printstate != null">printstate,</if>
+            <if test="alertstate != null">alertstate,</if>
+            <if test="state != null">state,</if>
+            <if test="testtype != null">testtype,</if>
+            <if test="groupid != null">groupid,</if>
+            <if test="nurseid != null">nurseid,</if>
+            <if test="nursename != null">nursename,</if>
+            <if test="sampletime != null">sampletime,</if>
+            <if test="senderid != null">senderid,</if>
+            <if test="sendername != null">sendername,</if>
+            <if test="sendtime != null">sendtime,</if>
+            <if test="sendformid != null">sendformid,</if>
+            <if test="inceptorid != null">inceptorid,</if>
+            <if test="inceptorname != null">inceptorname,</if>
+            <if test="incepttime != null">incepttime,</if>
+            <if test="accepterid != null">accepterid,</if>
+            <if test="acceptername != null">acceptername,</if>
+            <if test="accepttime != null">accepttime,</if>
+            <if test="approverid != null">approverid,</if>
+            <if test="approvername != null">approvername,</if>
+            <if test="approvetime != null">approvetime,</if>
+            <if test="memo != null">memo,</if>
+            <if test="rackcup != null">rackcup,</if>
+            <if test="printedtime != null">printedtime,</if>
+            <if test="printerid != null">printerid,</if>
+            <if test="printername != null">printername,</if>
+            <if test="checktime != null">checktime,</if>
+            <if test="resulttime != null">resulttime,</if>
+            <if test="hospitalid != null">hospitalid,</if>
+            <if test="sampleid2 != null">sampleid2,</if>
+            <if test="lismemo != null">lismemo,</if>
+            <if test="birthday != null">birthday,</if>
+            <if test="extrainfo != null">extrainfo,</if>
+            <if test="planitemcount != null">planitemcount,</if>
+            <if test="actualitemcount != null">actualitemcount,</if>
+            <if test="testeditemcount != null">testeditemcount,</if>
+            <if test="ishighrisk != null">ishighrisk,</if>
+            <if test="isgcp != null">isgcp,</if>
+            <if test="barcode2 != null">barcode2,</if>
+            <if test="barprinttime != null">barprinttime,</if>
+            <if test="documenttime != null">documenttime,</if>
+            <if test="documentid != null">documentid,</if>
+            <if test="documentname != null">documentname,</if>
+            <if test="reporttime != null">reporttime,</if>
+            <if test="samplegetname != null">samplegetname,</if>
+            <if test="samplegetid != null">samplegetid,</if>
+            <if test="state2 != null">state2,</if>
+            <if test="lsptestform != null">lsptestform,</if>
+            <if test="execsqn2 != null">execsqn2,</if>
+            <if test="diagnosisid != null">diagnosisid,</if>
+            <if test="patientid2 != null">patientid2,</if>
+            <if test="patientid3 != null">patientid3,</if>
+            <if test="patientinfo != null">patientinfo,</if>
+            <if test="autoconfirminfo != null">autoconfirminfo,</if>
+            <if test="barcodememo != null">barcodememo,</if>
+            <if test="tjflag != null">tjflag,</if>
+            <if test="menstrualcycle != null">menstrualcycle,</if>
+            <if test="translationinfo != null">translationinfo,</if>
+            <if test="mixcode != null">mixcode,</if>
+            <if test="passportno != null">passportno,</if>
+            <if test="patientnameen != null">patientnameen,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="machineid != null">#{machineid},</if>
+            <if test="sampleid != null">#{sampleid},</if>
+            <if test="barcode != null and barcode != ''">#{barcode},</if>
+            <if test="patienttype != null">#{patienttype},</if>
+            <if test="patientid != null">#{patientid},</if>
+            <if test="patientseq != null">#{patientseq},</if>
+            <if test="patientname != null">#{patientname},</if>
+            <if test="patientsex != null">#{patientsex},</if>
+            <if test="patientage != null">#{patientage},</if>
+            <if test="patientageunit != null">#{patientageunit},</if>
+            <if test="patienttel != null">#{patienttel},</if>
+            <if test="patientbedno != null">#{patientbedno},</if>
+            <if test="patientidenno != null">#{patientidenno},</if>
+            <if test="patientrace != null">#{patientrace},</if>
+            <if test="patientsite != null">#{patientsite},</if>
+            <if test="execsqn != null and execsqn != ''">#{execsqn},</if>
+            <if test="emc != null">#{emc},</if>
+            <if test="hisitemidlist != null">#{hisitemidlist},</if>
+            <if test="hisitemnamelist != null">#{hisitemnamelist},</if>
+            <if test="hisitemprice != null">#{hisitemprice},</if>
+            <if test="doctorid != null">#{doctorid},</if>
+            <if test="doctorname != null">#{doctorname},</if>
+            <if test="deptid != null">#{deptid},</if>
+            <if test="deptname != null">#{deptname},</if>
+            <if test="ordertime != null">#{ordertime},</if>
+            <if test="execdeptid != null">#{execdeptid},</if>
+            <if test="execdeptname != null">#{execdeptname},</if>
+            <if test="wardid != null">#{wardid},</if>
+            <if test="wardname != null">#{wardname},</if>
+            <if test="sampletype != null">#{sampletype},</if>
+            <if test="urineqty != null">#{urineqty},</if>
+            <if test="samplestate != null">#{samplestate},</if>
+            <if test="sampleposition != null">#{sampleposition},</if>
+            <if test="diagnosis != null">#{diagnosis},</if>
+            <if test="confirmstate != null">#{confirmstate},</if>
+            <if test="printstate != null">#{printstate},</if>
+            <if test="alertstate != null">#{alertstate},</if>
+            <if test="state != null">#{state},</if>
+            <if test="testtype != null">#{testtype},</if>
+            <if test="groupid != null">#{groupid},</if>
+            <if test="nurseid != null">#{nurseid},</if>
+            <if test="nursename != null">#{nursename},</if>
+            <if test="sampletime != null">#{sampletime},</if>
+            <if test="senderid != null">#{senderid},</if>
+            <if test="sendername != null">#{sendername},</if>
+            <if test="sendtime != null">#{sendtime},</if>
+            <if test="sendformid != null">#{sendformid},</if>
+            <if test="inceptorid != null">#{inceptorid},</if>
+            <if test="inceptorname != null">#{inceptorname},</if>
+            <if test="incepttime != null">#{incepttime},</if>
+            <if test="accepterid != null">#{accepterid},</if>
+            <if test="acceptername != null">#{acceptername},</if>
+            <if test="accepttime != null">#{accepttime},</if>
+            <if test="approverid != null">#{approverid},</if>
+            <if test="approvername != null">#{approvername},</if>
+            <if test="approvetime != null">#{approvetime},</if>
+            <if test="memo != null">#{memo},</if>
+            <if test="rackcup != null">#{rackcup},</if>
+            <if test="printedtime != null">#{printedtime},</if>
+            <if test="printerid != null">#{printerid},</if>
+            <if test="printername != null">#{printername},</if>
+            <if test="checktime != null">#{checktime},</if>
+            <if test="resulttime != null">#{resulttime},</if>
+            <if test="hospitalid != null">#{hospitalid},</if>
+            <if test="sampleid2 != null">#{sampleid2},</if>
+            <if test="lismemo != null">#{lismemo},</if>
+            <if test="birthday != null">#{birthday},</if>
+            <if test="extrainfo != null">#{extrainfo},</if>
+            <if test="planitemcount != null">#{planitemcount},</if>
+            <if test="actualitemcount != null">#{actualitemcount},</if>
+            <if test="testeditemcount != null">#{testeditemcount},</if>
+            <if test="ishighrisk != null">#{ishighrisk},</if>
+            <if test="isgcp != null">#{isgcp},</if>
+            <if test="barcode2 != null">#{barcode2},</if>
+            <if test="barprinttime != null">#{barprinttime},</if>
+            <if test="documenttime != null">#{documenttime},</if>
+            <if test="documentid != null">#{documentid},</if>
+            <if test="documentname != null">#{documentname},</if>
+            <if test="reporttime != null">#{reporttime},</if>
+            <if test="samplegetname != null">#{samplegetname},</if>
+            <if test="samplegetid != null">#{samplegetid},</if>
+            <if test="state2 != null">#{state2},</if>
+            <if test="lsptestform != null">#{lsptestform},</if>
+            <if test="execsqn2 != null">#{execsqn2},</if>
+            <if test="diagnosisid != null">#{diagnosisid},</if>
+            <if test="patientid2 != null">#{patientid2},</if>
+            <if test="patientid3 != null">#{patientid3},</if>
+            <if test="patientinfo != null">#{patientinfo},</if>
+            <if test="autoconfirminfo != null">#{autoconfirminfo},</if>
+            <if test="barcodememo != null">#{barcodememo},</if>
+            <if test="tjflag != null">#{tjflag},</if>
+            <if test="menstrualcycle != null">#{menstrualcycle},</if>
+            <if test="translationinfo != null">#{translationinfo},</if>
+            <if test="mixcode != null">#{mixcode},</if>
+            <if test="passportno != null">#{passportno},</if>
+            <if test="patientnameen != null">#{patientnameen},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLasSapSamplereg" parameterType="com.neuhis.his.domain.entity.winlis.LasSapSamplereg">
+        update las_sap_samplereg
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="machineid != null">machineid = #{machineid},</if>
+            <if test="sampleid != null">sampleid = #{sampleid},</if>
+            <if test="barcode != null and barcode != ''">barcode = #{barcode},</if>
+            <if test="patienttype != null">patienttype = #{patienttype},</if>
+            <if test="patientid != null">patientid = #{patientid},</if>
+            <if test="patientseq != null">patientseq = #{patientseq},</if>
+            <if test="patientname != null">patientname = #{patientname},</if>
+            <if test="patientsex != null">patientsex = #{patientsex},</if>
+            <if test="patientage != null">patientage = #{patientage},</if>
+            <if test="patientageunit != null">patientageunit = #{patientageunit},</if>
+            <if test="patienttel != null">patienttel = #{patienttel},</if>
+            <if test="patientbedno != null">patientbedno = #{patientbedno},</if>
+            <if test="patientidenno != null">patientidenno = #{patientidenno},</if>
+            <if test="patientrace != null">patientrace = #{patientrace},</if>
+            <if test="patientsite != null">patientsite = #{patientsite},</if>
+            <if test="execsqn != null and execsqn != ''">execsqn = #{execsqn},</if>
+            <if test="emc != null">emc = #{emc},</if>
+            <if test="hisitemidlist != null">hisitemidlist = #{hisitemidlist},</if>
+            <if test="hisitemnamelist != null">hisitemnamelist = #{hisitemnamelist},</if>
+            <if test="hisitemprice != null">hisitemprice = #{hisitemprice},</if>
+            <if test="doctorid != null">doctorid = #{doctorid},</if>
+            <if test="doctorname != null">doctorname = #{doctorname},</if>
+            <if test="deptid != null">deptid = #{deptid},</if>
+            <if test="deptname != null">deptname = #{deptname},</if>
+            <if test="ordertime != null">ordertime = #{ordertime},</if>
+            <if test="execdeptid != null">execdeptid = #{execdeptid},</if>
+            <if test="execdeptname != null">execdeptname = #{execdeptname},</if>
+            <if test="wardid != null">wardid = #{wardid},</if>
+            <if test="wardname != null">wardname = #{wardname},</if>
+            <if test="sampletype != null">sampletype = #{sampletype},</if>
+            <if test="urineqty != null">urineqty = #{urineqty},</if>
+            <if test="samplestate != null">samplestate = #{samplestate},</if>
+            <if test="sampleposition != null">sampleposition = #{sampleposition},</if>
+            <if test="diagnosis != null">diagnosis = #{diagnosis},</if>
+            <if test="confirmstate != null">confirmstate = #{confirmstate},</if>
+            <if test="printstate != null">printstate = #{printstate},</if>
+            <if test="alertstate != null">alertstate = #{alertstate},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="testtype != null">testtype = #{testtype},</if>
+            <if test="groupid != null">groupid = #{groupid},</if>
+            <if test="nurseid != null">nurseid = #{nurseid},</if>
+            <if test="nursename != null">nursename = #{nursename},</if>
+            <if test="sampletime != null">sampletime = #{sampletime},</if>
+            <if test="senderid != null">senderid = #{senderid},</if>
+            <if test="sendername != null">sendername = #{sendername},</if>
+            <if test="sendtime != null">sendtime = #{sendtime},</if>
+            <if test="sendformid != null">sendformid = #{sendformid},</if>
+            <if test="inceptorid != null">inceptorid = #{inceptorid},</if>
+            <if test="inceptorname != null">inceptorname = #{inceptorname},</if>
+            <if test="incepttime != null">incepttime = #{incepttime},</if>
+            <if test="accepterid != null">accepterid = #{accepterid},</if>
+            <if test="acceptername != null">acceptername = #{acceptername},</if>
+            <if test="accepttime != null">accepttime = #{accepttime},</if>
+            <if test="approverid != null">approverid = #{approverid},</if>
+            <if test="approvername != null">approvername = #{approvername},</if>
+            <if test="approvetime != null">approvetime = #{approvetime},</if>
+            <if test="memo != null">memo = #{memo},</if>
+            <if test="rackcup != null">rackcup = #{rackcup},</if>
+            <if test="printedtime != null">printedtime = #{printedtime},</if>
+            <if test="printerid != null">printerid = #{printerid},</if>
+            <if test="printername != null">printername = #{printername},</if>
+            <if test="checktime != null">checktime = #{checktime},</if>
+            <if test="resulttime != null">resulttime = #{resulttime},</if>
+            <if test="hospitalid != null">hospitalid = #{hospitalid},</if>
+            <if test="sampleid2 != null">sampleid2 = #{sampleid2},</if>
+            <if test="lismemo != null">lismemo = #{lismemo},</if>
+            <if test="birthday != null">birthday = #{birthday},</if>
+            <if test="extrainfo != null">extrainfo = #{extrainfo},</if>
+            <if test="planitemcount != null">planitemcount = #{planitemcount},</if>
+            <if test="actualitemcount != null">actualitemcount = #{actualitemcount},</if>
+            <if test="testeditemcount != null">testeditemcount = #{testeditemcount},</if>
+            <if test="ishighrisk != null">ishighrisk = #{ishighrisk},</if>
+            <if test="isgcp != null">isgcp = #{isgcp},</if>
+            <if test="barcode2 != null">barcode2 = #{barcode2},</if>
+            <if test="barprinttime != null">barprinttime = #{barprinttime},</if>
+            <if test="documenttime != null">documenttime = #{documenttime},</if>
+            <if test="documentid != null">documentid = #{documentid},</if>
+            <if test="documentname != null">documentname = #{documentname},</if>
+            <if test="reporttime != null">reporttime = #{reporttime},</if>
+            <if test="samplegetname != null">samplegetname = #{samplegetname},</if>
+            <if test="samplegetid != null">samplegetid = #{samplegetid},</if>
+            <if test="state2 != null">state2 = #{state2},</if>
+            <if test="lsptestform != null">lsptestform = #{lsptestform},</if>
+            <if test="execsqn2 != null">execsqn2 = #{execsqn2},</if>
+            <if test="diagnosisid != null">diagnosisid = #{diagnosisid},</if>
+            <if test="patientid2 != null">patientid2 = #{patientid2},</if>
+            <if test="patientid3 != null">patientid3 = #{patientid3},</if>
+            <if test="patientinfo != null">patientinfo = #{patientinfo},</if>
+            <if test="autoconfirminfo != null">autoconfirminfo = #{autoconfirminfo},</if>
+            <if test="barcodememo != null">barcodememo = #{barcodememo},</if>
+            <if test="tjflag != null">tjflag = #{tjflag},</if>
+            <if test="menstrualcycle != null">menstrualcycle = #{menstrualcycle},</if>
+            <if test="translationinfo != null">translationinfo = #{translationinfo},</if>
+            <if test="mixcode != null">mixcode = #{mixcode},</if>
+            <if test="passportno != null">passportno = #{passportno},</if>
+            <if test="patientnameen != null">patientnameen = #{patientnameen},</if>
+        </trim>
+        where testdate = #{testdate}
+    </update>
+
+    <delete id="deleteLasSapSampleregByTestdate" parameterType="String">
+        delete from las_sap_samplereg where testdate = #{testdate}
+    </delete>
+
+    <delete id="deleteLasSapSampleregByTestdates" parameterType="String">
+        delete from las_sap_samplereg where testdate in 
+        <foreach item="testdate" collection="array" open="(" separator="," close=")">
+            #{testdate}
+        </foreach>
+    </delete>
+
+</mapper>

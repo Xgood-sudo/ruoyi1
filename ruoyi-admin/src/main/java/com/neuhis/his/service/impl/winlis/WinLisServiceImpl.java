@@ -1,6 +1,6 @@
 package com.neuhis.his.service.impl.winlis;
 
-import com.neuhis.his.service.lis.IWinLisService;
+import com.neuhis.his.service.winlis.IWinLisService;
 import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
 import org.springframework.stereotype.Service;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
  * @date 2025/3/4 17:38
  **/
 @Service
-@DataSource(value = DataSourceType.DB2)
+@DataSource(value = DataSourceType.WINLIS)
 public class WinLisServiceImpl implements IWinLisService {
     @Override
     public String getLisCaOriginText(String testdate, String barcode, String machineid) {

@@ -5,7 +5,7 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.StringUtils;
 import com.neuhis.his.domain.entity.ComPatientinfo;
-import com.neuhis.his.service.IComPatientinfoService;
+import com.neuhis.his.service.his.IComPatientinfoService;
 import com.neuhis.utils.IdcardUtil;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
 import org.springframework.beans.factory.annotation.Autowired;
