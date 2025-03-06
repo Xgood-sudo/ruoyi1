@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinIpbFeeinfoMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinIpbFeeinfo">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinIpbFeeinfo">
     <!--@mbg.generated-->
     <!--@Table LCHIS.FIN_IPB_FEEINFO-->
     <id column="RECIPE_NO" jdbcType="VARCHAR" property="recipeNo" />
@@ -71,7 +71,7 @@
       and EXECUTE_DEPTCODE = #{executeDeptcode,jdbcType=VARCHAR}
       and BALANCE_NO = #{balanceNo,jdbcType=DECIMAL}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinIpbFeeinfo">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinIpbFeeinfo">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_IPB_FEEINFO (RECIPE_NO, FEE_CODE, EXECUTE_DEPTCODE, 
       BALANCE_NO, TRANS_TYPE, INPATIENT_NO, 
@@ -102,7 +102,7 @@
       #{groupCode,jdbcType=VARCHAR}, #{subspecialtyCode,jdbcType=VARCHAR}, #{subspecialtyName,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinIpbFeeinfo">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinIpbFeeinfo">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_IPB_FEEINFO
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -344,7 +344,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinIpbFeeinfo">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinIpbFeeinfo">
     <!--@mbg.generated-->
     update LCHIS.FIN_IPB_FEEINFO
     <set>
@@ -459,7 +459,7 @@
       and EXECUTE_DEPTCODE = #{executeDeptcode,jdbcType=VARCHAR}
       and BALANCE_NO = #{balanceNo,jdbcType=DECIMAL}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinIpbFeeinfo">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinIpbFeeinfo">
     <!--@mbg.generated-->
     update LCHIS.FIN_IPB_FEEINFO
     set TRANS_TYPE = #{transType,jdbcType=VARCHAR},

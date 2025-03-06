@@ -18,7 +18,7 @@ public interface LasRtResultMapper
      * @param testdate 常规检验结果主键
      * @return 常规检验结果
      */
-    public LasRtResult selectLasRtResultByTestdate(String testdate);
+    List<LasRtResult> selectLasRtResultByTestdate(String testdate, String barcode, String machineid);
 
     /**
      * 查询常规检验结果列表
@@ -26,37 +26,5 @@ public interface LasRtResultMapper
      * @param lasRtResult 常规检验结果
      * @return 常规检验结果集合
      */
-    public List<LasRtResult> selectLasRtResultList(LasRtResult lasRtResult);
-
-    /**
-     * 新增常规检验结果
-     * 
-     * @param lasRtResult 常规检验结果
-     * @return 结果
-     */
-    public int insertLasRtResult(LasRtResult lasRtResult);
-
-    /**
-     * 修改常规检验结果
-     * 
-     * @param lasRtResult 常规检验结果
-     * @return 结果
-     */
-    public int updateLasRtResult(LasRtResult lasRtResult);
-
-    /**
-     * 删除常规检验结果
-     * 
-     * @param testdate 常规检验结果主键
-     * @return 结果
-     */
-    public int deleteLasRtResultByTestdate(String testdate);
-
-    /**
-     * 批量删除常规检验结果
-     * 
-     * @param testdates 需要删除的数据主键集合
-     * @return 结果
-     */
-    public int deleteLasRtResultByTestdates(String[] testdates);
+    List<LasRtResult> selectLasRtResultList(LasRtResult lasRtResult);
 }

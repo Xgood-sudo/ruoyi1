@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetComOperationLocalMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetComOperationLocal">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetComOperationLocal">
     <!--@mbg.generated-->
     <!--@Table LCHIS.MET_COM_OPERATION_LOCAL-->
     <result column="SEQUENCE_NO" jdbcType="VARCHAR" property="sequenceNo" />
@@ -30,7 +30,7 @@
     VALID_STATE, START_DATE, STOP_DATE, OPER_CODE, OPER_DATE, LOCAL_OPS_LEVEL, OPS_NATIONLEVEL, 
     IS_MINIINVASIVE, IS_MINIINVASIVE2, FJM, OPRATION_ATTRIBUTE
   </sql>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetComOperationLocal">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetComOperationLocal">
     <!--@mbg.generated-->
     insert into LCHIS.MET_COM_OPERATION_LOCAL (SEQUENCE_NO, LOCAL_NAME, ICD_CODE, 
       ICD_NAME, DISEASE_CODE, SPELL_CODE, 
@@ -47,7 +47,7 @@
       #{isMiniinvasive,jdbcType=VARCHAR}, #{isMiniinvasive2,jdbcType=VARCHAR}, #{fjm,jdbcType=VARCHAR}, 
       #{oprationAttribute,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetComOperationLocal">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetComOperationLocal">
     <!--@mbg.generated-->
     insert into LCHIS.MET_COM_OPERATION_LOCAL
     <trim prefix="(" suffix=")" suffixOverrides=",">

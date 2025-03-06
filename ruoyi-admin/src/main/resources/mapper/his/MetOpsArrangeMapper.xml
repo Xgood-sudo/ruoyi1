@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetOpsArrangeMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetOpsArrange">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOpsArrange">
     <!--@mbg.generated-->
     <!--@Table LCHIS.MET_OPS_ARRANGE-->
     <id column="OPERATIONNO" jdbcType="VARCHAR" property="operationno" />
@@ -33,7 +33,7 @@
       and ROLE_CODE = #{roleCode,jdbcType=VARCHAR}
       and EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetOpsArrange">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOpsArrange">
     <!--@mbg.generated-->
     insert into LCHIS.MET_OPS_ARRANGE (OPERATIONNO, ROLE_CODE, EMPL_CODE, 
       EMPL_NAME, FORE_FLAG, OPER_CODE, 
@@ -42,7 +42,7 @@
       #{emplName,jdbcType=VARCHAR}, #{foreFlag,jdbcType=VARCHAR}, #{operCode,jdbcType=VARCHAR}, 
       #{operDate,jdbcType=TIMESTAMP}, #{operKind,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetOpsArrange">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsArrange">
     <!--@mbg.generated-->
     insert into LCHIS.MET_OPS_ARRANGE
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -98,7 +98,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetOpsArrange">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsArrange">
     <!--@mbg.generated-->
     update LCHIS.MET_OPS_ARRANGE
     <set>
@@ -122,7 +122,7 @@
       and ROLE_CODE = #{roleCode,jdbcType=VARCHAR}
       and EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetOpsArrange">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOpsArrange">
     <!--@mbg.generated-->
     update LCHIS.MET_OPS_ARRANGE
     set EMPL_NAME = #{emplName,jdbcType=VARCHAR},

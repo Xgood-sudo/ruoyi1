@@ -4,7 +4,7 @@ import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
-import com.neuhis.his.domain.entity.FinOpbAccountrecord;
+import com.neuhis.his.domain.entity.his.FinOpbAccountrecord;
 import com.neuhis.his.mapper.FinOpbAccountrecordMapper;
 import com.neuhis.his.service.his.IFinOpbAccountrecordService;
 import org.springframework.transaction.annotation.Transactional;

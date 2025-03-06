@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.FinOpbAccount;
+import com.neuhis.his.domain.entity.his.FinOpbAccount;
 
 public interface FinOpbAccountMapper {
     int deleteByPrimaryKey(String accountNo);

@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.NsrStandardCode;
+import com.neuhis.his.domain.entity.his.NsrStandardCode;
 
 public interface NsrStandardCodeMapper {
     int deleteByPrimaryKey(String ncode);

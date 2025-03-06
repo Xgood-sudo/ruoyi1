@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetMrsBaseMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetMrsBase">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetMrsBase">
     <!--@mbg.generated-->
     <!--@Table MET_MRS_BASE-->
     <id column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
@@ -216,7 +216,7 @@
     delete from MET_MRS_BASE
     where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetMrsBase">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetMrsBase">
     <!--@mbg.generated-->
     insert into MET_MRS_BASE (INPATIENT_NO, PATIENT_NO, IN_TIMES, 
       CARD_NO, MEDICAL_PAYMENT_TYPE, PACT_CODE, 
@@ -333,7 +333,7 @@
       #{presentProvincelx,jdbcType=VARCHAR}, #{presentCitylx,jdbcType=VARCHAR}, #{presentCountylx,jdbcType=VARCHAR}, 
       #{backDate,jdbcType=TIMESTAMP}, #{backCode,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetMrsBase">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetMrsBase">
     <!--@mbg.generated-->
     insert into MET_MRS_BASE
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -1355,7 +1355,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetMrsBase">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetMrsBase">
     <!--@mbg.generated-->
     update MET_MRS_BASE
     <set>
@@ -1866,7 +1866,7 @@
     </set>
     where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetMrsBase">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetMrsBase">
     <!--@mbg.generated-->
     update MET_MRS_BASE
     set PATIENT_NO = #{patientNo,jdbcType=VARCHAR},

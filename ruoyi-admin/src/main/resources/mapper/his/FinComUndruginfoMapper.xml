@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinComUndruginfoMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinComUndruginfo">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinComUndruginfo">
     <!--@mbg.generated-->
     <!--@Table FIN_COM_UNDRUGINFO-->
     <id column="ITEM_CODE" jdbcType="VARCHAR" property="itemCode" />
@@ -96,7 +96,7 @@
     delete from FIN_COM_UNDRUGINFO
     where ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinComUndruginfo">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinComUndruginfo">
     <!--@mbg.generated-->
     insert into FIN_COM_UNDRUGINFO (ITEM_CODE, ITEM_NAME, SYS_CLASS, 
       FEE_CODE, INPUT_CODE, SPELL_CODE, 
@@ -145,7 +145,7 @@
       #{agerange,jdbcType=VARCHAR}, #{sexrange,jdbcType=VARCHAR}, #{tips,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinComUndruginfo">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinComUndruginfo">
     <!--@mbg.generated-->
     insert into FIN_COM_UNDRUGINFO
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -549,7 +549,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinComUndruginfo">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinComUndruginfo">
     <!--@mbg.generated-->
     update FIN_COM_UNDRUGINFO
     <set>
@@ -751,7 +751,7 @@
     </set>
     where ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinComUndruginfo">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinComUndruginfo">
     <!--@mbg.generated-->
     update FIN_COM_UNDRUGINFO
     set ITEM_NAME = #{itemName,jdbcType=VARCHAR},

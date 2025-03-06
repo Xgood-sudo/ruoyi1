@@ -1,7 +1,7 @@
 package com.neuhis.his.service.his;
 
 import com.neuhis.his.common.ComDictionaryTypeEnum;
-import com.neuhis.his.domain.entity.ComDictionary;
+import com.neuhis.his.domain.entity.his.ComDictionary;
 
 import java.util.List;
 

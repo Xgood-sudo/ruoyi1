@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.PdaBloodCircuitMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.PdaBloodCircuit">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.PdaBloodCircuit">
     <!--@mbg.generated-->
     <!--@Table REALONENIS.PDA_BLOOD_CIRCUIT-->
     <result column="RECORD_ID" jdbcType="VARCHAR" property="recordId" />
@@ -32,7 +32,7 @@
     TEMPERATUR, PULSE_RATE, HEART_RATE, BREATHING_RATE, SYSTOLIC_PRESSURE, DIASTOLIC_PRESSURE, 
     DROP_SPEED, TONGLU, DRUGS, VALID_FLAG, MARK, PDA_VALUE, PDA_CA_VALUE, PDA_CA_VALUEZS
   </sql>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.PdaBloodCircuit">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.PdaBloodCircuit">
     <!--@mbg.generated-->
     insert into REALONENIS.PDA_BLOOD_CIRCUIT (RECORD_ID, BARCODE, CIRCUIT_TYPE, 
       OPERPERSON_CODE, OPERPERSON_NAME, OPER_TIME, 
@@ -51,7 +51,7 @@
       #{pdaValue,jdbcType=VARCHAR}, #{pdaCaValue,jdbcType=VARCHAR}, #{pdaCaValuezs,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.PdaBloodCircuit">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.PdaBloodCircuit">
     <!--@mbg.generated-->
     insert into REALONENIS.PDA_BLOOD_CIRCUIT
     <trim prefix="(" suffix=")" suffixOverrides=",">

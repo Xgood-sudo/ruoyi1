@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetNuiExerecord;
+import com.neuhis.his.domain.entity.his.MetNuiExerecord;
 import org.apache.ibatis.annotations.Param;
 
 public interface MetNuiExerecordMapper {

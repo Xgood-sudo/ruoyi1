@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetNuiCancelitemMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetNuiCancelitem">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
     <!--@mbg.generated-->
     <!--@Table LCHIS.MET_NUI_CANCELITEM-->
     <id column="APPLY_NO" jdbcType="VARCHAR" property="applyNo" />
@@ -68,7 +68,7 @@
     delete from LCHIS.MET_NUI_CANCELITEM
     where APPLY_NO = #{applyNo,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetNuiCancelitem">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
     <!--@mbg.generated-->
     insert into LCHIS.MET_NUI_CANCELITEM (APPLY_NO, BILL_CODE, INPATIENT_NO, 
       "NAME", BABY_FLAG, DEPT_CODE, 
@@ -101,7 +101,7 @@
       #{auditDate2,jdbcType=TIMESTAMP}, #{auditOper3,jdbcType=VARCHAR}, #{auditDate3,jdbcType=TIMESTAMP}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetNuiCancelitem">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
     <!--@mbg.generated-->
     insert into LCHIS.MET_NUI_CANCELITEM
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -361,7 +361,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetNuiCancelitem">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
     <!--@mbg.generated-->
     update LCHIS.MET_NUI_CANCELITEM
     <set>
@@ -491,7 +491,7 @@
     </set>
     where APPLY_NO = #{applyNo,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetNuiCancelitem">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
     <!--@mbg.generated-->
     update LCHIS.MET_NUI_CANCELITEM
     set BILL_CODE = #{billCode,jdbcType=VARCHAR},

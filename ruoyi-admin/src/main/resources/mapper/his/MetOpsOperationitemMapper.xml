@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetOpsOperationitemMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetOpsOperationitem">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
     <!--@mbg.generated-->
     <!--@Table LCHIS.MET_OPS_OPERATIONITEM-->
     <id column="OPERATIONNO" jdbcType="VARCHAR" property="operationno" />
@@ -49,7 +49,7 @@
     where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
       and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetOpsOperationitem">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
     <!--@mbg.generated-->
     insert into LCHIS.MET_OPS_OPERATIONITEM (OPERATIONNO, ITEM_CODE, CLINIC_CODE, 
       DEPT_CODE, ITEM_NAME, UNIT_PRICE, 
@@ -70,7 +70,7 @@
       #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{opsLevel,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetOpsOperationitem">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
     <!--@mbg.generated-->
     insert into LCHIS.MET_OPS_OPERATIONITEM
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -222,7 +222,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetOpsOperationitem">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
     <!--@mbg.generated-->
     update LCHIS.MET_OPS_OPERATIONITEM
     <set>
@@ -296,7 +296,7 @@
     where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
       and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetOpsOperationitem">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
     <!--@mbg.generated-->
     update LCHIS.MET_OPS_OPERATIONITEM
     set CLINIC_CODE = #{clinicCode,jdbcType=VARCHAR},

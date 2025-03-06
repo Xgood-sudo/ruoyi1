@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.NsrNisRecordDetailMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.NsrNisRecordDetail">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
     <!--@mbg.generated-->
     <!--@Table REALONENIS.NSR_NIS_RECORD_DETAIL-->
     <id column="ID" jdbcType="DECIMAL" property="id" />
@@ -38,7 +38,7 @@
     delete from REALONENIS.NSR_NIS_RECORD_DETAIL
     where ID = #{id,jdbcType=DECIMAL}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.NsrNisRecordDetail">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
     <!--@mbg.generated-->
     insert into REALONENIS.NSR_NIS_RECORD_DETAIL (ID, RECORD_ID, INPATIENT_NO, 
       RECORD_TIME, CODE, "VALUE", 
@@ -53,7 +53,7 @@
       #{rName,jdbcType=VARCHAR}, #{showTemperature,jdbcType=DECIMAL}, #{showNurseRecord,jdbcType=DECIMAL}, 
       #{guid,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.NsrNisRecordDetail">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
     <!--@mbg.generated-->
     insert into REALONENIS.NSR_NIS_RECORD_DETAIL
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -157,7 +157,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.NsrNisRecordDetail">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
     <!--@mbg.generated-->
     update REALONENIS.NSR_NIS_RECORD_DETAIL
     <set>
@@ -209,7 +209,7 @@
     </set>
     where ID = #{id,jdbcType=DECIMAL}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.NsrNisRecordDetail">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
     <!--@mbg.generated-->
     update REALONENIS.NSR_NIS_RECORD_DETAIL
     set RECORD_ID = #{recordId,jdbcType=DECIMAL},

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinOpbAccountrecordMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinOpbAccountrecord">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
     <!--@mbg.generated-->
     <!--@Table FIN_OPB_ACCOUNTRECORD-->
     <id column="SEQUENCE_NO" jdbcType="VARCHAR" property="sequenceNo" />
@@ -40,7 +40,7 @@
     delete from FIN_OPB_ACCOUNTRECORD
     where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinOpbAccountrecord">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
     <!--@mbg.generated-->
     insert into FIN_OPB_ACCOUNTRECORD (SEQUENCE_NO, CARD_NO, ACCOUNT_NO, 
       OPERTYPE, MONEY, DEPT_CODE, 
@@ -55,7 +55,7 @@
       #{empowerName,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{empowerCost,jdbcType=DECIMAL}, 
       #{invoiceType,jdbcType=VARCHAR}, #{anticode,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinOpbAccountrecord">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
     <!--@mbg.generated-->
     insert into FIN_OPB_ACCOUNTRECORD
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -165,7 +165,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinOpbAccountrecord">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
     <!--@mbg.generated-->
     update FIN_OPB_ACCOUNTRECORD
     <set>
@@ -220,7 +220,7 @@
     </set>
     where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinOpbAccountrecord">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
     <!--@mbg.generated-->
     update FIN_OPB_ACCOUNTRECORD
     set CARD_NO = #{cardNo,jdbcType=VARCHAR},

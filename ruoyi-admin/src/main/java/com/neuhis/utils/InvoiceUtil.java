@@ -1,7 +1,7 @@
 package com.neuhis.utils;
 
-import com.neuhis.his.domain.entity.FinOpbFeedetail;
-import com.neuhis.his.domain.entity.FinOprRegister;
+import com.neuhis.his.domain.entity.his.FinOpbFeedetail;
+import com.neuhis.his.domain.entity.his.FinOprRegister;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 

@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetCasDiagnose;
+import com.neuhis.his.domain.entity.his.MetCasDiagnose;
 import org.apache.ibatis.annotations.Param;
 
 public interface MetCasDiagnoseMapper {

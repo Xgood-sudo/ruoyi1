@@ -1,8 +1,8 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.FinIprInmaininfo;
-import com.neuhis.his.domain.entity.FinOprRegister;
-import com.neuhis.his.domain.entity.MdcDiPath;
+import com.neuhis.his.domain.entity.his.FinIprInmaininfo;
+import com.neuhis.his.domain.entity.his.FinOprRegister;
+import com.neuhis.his.domain.entity.his.MdcDiPath;
 
 public interface IMdcDiPathService {
 

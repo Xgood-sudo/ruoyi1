@@ -1,6 +1,7 @@
 package com.neuhis.his.service.impl.his;
 
 import cn.hutool.json.JSONUtil;
+import com.neuhis.his.domain.entity.his.*;
 import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
 import com.ruoyi.common.utils.StringUtils;

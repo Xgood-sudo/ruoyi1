@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetCasDiagnoseMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetCasDiagnose">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetCasDiagnose">
     <!--@mbg.generated-->
     <!--@Table MET_CAS_DIAGNOSE-->
     <id column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
@@ -52,7 +52,7 @@
       and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
       and OPER_TYPE = #{operType,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetCasDiagnose">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetCasDiagnose">
     <!--@mbg.generated-->
     insert into MET_CAS_DIAGNOSE (INPATIENT_NO, HAPPEN_NO, OPER_TYPE, 
       DIAG_KIND, LEVEL_CODE, PERIOR_CODE, 
@@ -73,7 +73,7 @@
       #{operDate,jdbcType=TIMESTAMP}, #{operationFlag,jdbcType=VARCHAR}, #{is30disease,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetCasDiagnose">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetCasDiagnose">
     <!--@mbg.generated-->
     insert into MET_CAS_DIAGNOSE
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -225,7 +225,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetCasDiagnose">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetCasDiagnose">
     <!--@mbg.generated-->
     update MET_CAS_DIAGNOSE
     <set>
@@ -297,7 +297,7 @@
       and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
       and OPER_TYPE = #{operType,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetCasDiagnose">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetCasDiagnose">
     <!--@mbg.generated-->
     update MET_CAS_DIAGNOSE
     set DIAG_KIND = #{diagKind,jdbcType=VARCHAR},

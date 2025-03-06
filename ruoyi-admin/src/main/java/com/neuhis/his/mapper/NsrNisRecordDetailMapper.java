@@ -1,7 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.ComEmployee;
-import com.neuhis.his.domain.entity.NsrNisRecordDetail;
+import com.neuhis.his.domain.entity.his.NsrNisRecordDetail;
 
 import java.util.List;
 

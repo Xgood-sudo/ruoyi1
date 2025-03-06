@@ -1,7 +1,5 @@
 package com.neuhis.his.common;
 
-import com.neuhis.his.domain.entity.FinIpbMedicinelist;
-
 public class GlobalConstants {
 
     //推送状态缓存

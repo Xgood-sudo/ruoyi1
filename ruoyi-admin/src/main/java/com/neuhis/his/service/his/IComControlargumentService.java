@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.ComControlargument;
+import com.neuhis.his.domain.entity.his.ComControlargument;
 public interface IComControlargumentService {
 
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.NsrStandardCodeMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.NsrStandardCode">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.NsrStandardCode">
     <!--@mbg.generated-->
     <!--@Table REALONENIS.NSR_STANDARD_CODE-->
     <id column="NCODE" jdbcType="VARCHAR" property="ncode" />
@@ -35,7 +35,7 @@
     delete from REALONENIS.NSR_STANDARD_CODE
     where NCODE = #{ncode,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.NsrStandardCode">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.NsrStandardCode">
     <!--@mbg.generated-->
     insert into REALONENIS.NSR_STANDARD_CODE (NCODE, ID, NCODE_NAME, 
       DATA_TYPE, PARENT_NCODE_ID, NCODE_DESCRIPTION, 
@@ -48,7 +48,7 @@
       #{isValid,jdbcType=DECIMAL}, #{assessmentItemId,jdbcType=VARCHAR}, #{warningMinValue,jdbcType=VARCHAR}, 
       #{warningMaxValue,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.NsrStandardCode">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.NsrStandardCode">
     <!--@mbg.generated-->
     insert into REALONENIS.NSR_STANDARD_CODE
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -134,7 +134,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.NsrStandardCode">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.NsrStandardCode">
     <!--@mbg.generated-->
     update REALONENIS.NSR_STANDARD_CODE
     <set>
@@ -177,7 +177,7 @@
     </set>
     where NCODE = #{ncode,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.NsrStandardCode">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.NsrStandardCode">
     <!--@mbg.generated-->
     update REALONENIS.NSR_STANDARD_CODE
     set ID = #{id,jdbcType=DECIMAL},

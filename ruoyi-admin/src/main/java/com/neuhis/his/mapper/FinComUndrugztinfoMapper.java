@@ -1,7 +1,7 @@
 package com.neuhis.his.mapper;
 
 import com.neuhis.his.domain.dto.ComUndrugZtFeeGroupItem;
-import com.neuhis.his.domain.entity.FinComUndrugztinfo;
+import com.neuhis.his.domain.entity.his.FinComUndrugztinfo;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;

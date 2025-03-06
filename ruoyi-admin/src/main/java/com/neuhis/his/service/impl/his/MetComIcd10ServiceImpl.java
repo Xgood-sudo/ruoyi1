@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.domain.entity.MetComIcd10;
+import com.neuhis.his.domain.entity.his.MetComIcd10;
 import com.neuhis.his.mapper.MetComIcd10Mapper;
 import com.neuhis.his.service.his.IMetComIcd10Service;
 

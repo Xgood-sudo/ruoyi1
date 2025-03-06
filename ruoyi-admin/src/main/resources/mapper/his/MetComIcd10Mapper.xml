@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetComIcd10Mapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetComIcd10">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetComIcd10">
     <!--@mbg.generated-->
     <!--@Table LCHIS.MET_COM_ICD10-->
     <id column="SEQUENCE_NO" jdbcType="VARCHAR" property="sequenceNo" />
@@ -57,7 +57,7 @@
     delete from LCHIS.MET_COM_ICD10
     where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetComIcd10">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetComIcd10">
     <!--@mbg.generated-->
     insert into LCHIS.MET_COM_ICD10 (SEQUENCE_NO, ICD_CODE, SICD, 
       STAT_CODE, SPELL_CODE, WB_CODE, 
@@ -82,7 +82,7 @@
       #{ageType,jdbcType=VARCHAR}, #{ageRange,jdbcType=VARCHAR}, #{opsLevel,jdbcType=VARCHAR}, 
       #{isSpecific,jdbcType=VARCHAR}, #{icdrange,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetComIcd10">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetComIcd10">
     <!--@mbg.generated-->
     insert into LCHIS.MET_COM_ICD10
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -282,7 +282,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetComIcd10">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetComIcd10">
     <!--@mbg.generated-->
     update LCHIS.MET_COM_ICD10
     <set>
@@ -382,7 +382,7 @@
     </set>
     where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetComIcd10">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetComIcd10">
     <!--@mbg.generated-->
     update LCHIS.MET_COM_ICD10
     set ICD_CODE = #{icdCode,jdbcType=VARCHAR},

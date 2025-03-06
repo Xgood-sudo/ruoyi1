@@ -9,7 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import com.neuhis.his.mapper.ComEmployeeMapper;
-import com.neuhis.his.domain.entity.ComEmployee;
+import com.neuhis.his.domain.entity.his.ComEmployee;
 import com.neuhis.his.service.his.IComEmployeeService;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetNuiExerecordMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetNuiExerecord">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetNuiExerecord">
     <!--@mbg.generated-->
     <!--@Table LCHIS.MET_NUI_EXERECORD-->
     <id column="EXEC_SQN" jdbcType="VARCHAR" property="execSqn" />
@@ -70,7 +70,7 @@
     delete from LCHIS.MET_NUI_EXERECORD
     where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetNuiExerecord">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetNuiExerecord">
     <!--@mbg.generated-->
     insert into LCHIS.MET_NUI_EXERECORD (EXEC_SQN, INPATIENT_NO, BARCODE, 
       EXE_STATE, BILL_TYPE, IN_TIME, 
@@ -103,7 +103,7 @@
       #{remark,jdbcType=VARCHAR}, #{extendData1,jdbcType=VARCHAR}, #{extendData2,jdbcType=VARCHAR}, 
       #{extendData3,jdbcType=VARCHAR}, #{extendData4,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetNuiExerecord">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetNuiExerecord">
     <!--@mbg.generated-->
     insert into LCHIS.MET_NUI_EXERECORD
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -375,7 +375,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetNuiExerecord">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetNuiExerecord">
     <!--@mbg.generated-->
     update LCHIS.MET_NUI_EXERECORD
     <set>
@@ -511,7 +511,7 @@
     </set>
     where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetNuiExerecord">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetNuiExerecord">
     <!--@mbg.generated-->
     update LCHIS.MET_NUI_EXERECORD
     set INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},

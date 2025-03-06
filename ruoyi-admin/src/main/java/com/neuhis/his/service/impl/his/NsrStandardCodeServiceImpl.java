@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.domain.entity.NsrStandardCode;
+import com.neuhis.his.domain.entity.his.NsrStandardCode;
 import com.neuhis.his.mapper.NsrStandardCodeMapper;
 import com.neuhis.his.service.his.INsrStandardCodeService;
 import org.springframework.transaction.annotation.Transactional;

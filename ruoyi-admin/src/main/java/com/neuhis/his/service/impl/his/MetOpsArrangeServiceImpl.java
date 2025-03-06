@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.mapper.MetOpsArrangeMapper;
-import com.neuhis.his.domain.entity.MetOpsArrange;
+import com.neuhis.his.domain.entity.his.MetOpsArrange;
 import com.neuhis.his.service.his.IMetOpsArrangeService;
 
 import java.util.List;

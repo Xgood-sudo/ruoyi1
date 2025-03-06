@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.ComDictionaryMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.ComDictionary">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.ComDictionary">
     <!--@mbg.generated-->
     <!--@Table COM_DICTIONARY-->
     <id column="TYPE" jdbcType="VARCHAR" property="type" />
@@ -39,7 +39,7 @@
     where "TYPE" = #{type,jdbcType=VARCHAR}
       and CODE = #{code,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.ComDictionary">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.ComDictionary">
     <!--@mbg.generated-->
     insert into COM_DICTIONARY ("TYPE", CODE, "NAME", 
       MARK, SPELL_CODE, WB_CODE, 
@@ -54,7 +54,7 @@
       #{currentCode,jdbcType=VARCHAR}, #{kindId,jdbcType=VARCHAR}, #{isCommon,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.ComDictionary">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.ComDictionary">
     <!--@mbg.generated-->
     insert into COM_DICTIONARY
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -152,7 +152,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.ComDictionary">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.ComDictionary">
     <!--@mbg.generated-->
     update COM_DICTIONARY
     <set>
@@ -199,7 +199,7 @@
     where "TYPE" = #{type,jdbcType=VARCHAR}
       and CODE = #{code,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.ComDictionary">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.ComDictionary">
     <!--@mbg.generated-->
     update LCHIS.COM_DICTIONARY
     set "NAME" = #{name,jdbcType=VARCHAR},

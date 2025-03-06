@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetIpmBookedMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetIpmBooked">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetIpmBooked">
     <!--@mbg.generated-->
     <!--@Table LCHIS.MET_IPM_BOOKED-->
     <id column="BOOKED_SQN" jdbcType="VARCHAR" property="bookedSqn" />
@@ -51,7 +51,7 @@
     delete from LCHIS.MET_IPM_BOOKED
     where BOOKED_SQN = #{bookedSqn,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetIpmBooked">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetIpmBooked">
     <!--@mbg.generated-->
     insert into LCHIS.MET_IPM_BOOKED (BOOKED_SQN, EXEC_SQN, MO_ORDER, 
       ORDER_SQN, NURSE_CELL_CODE, INPATIENT_NO, 
@@ -74,7 +74,7 @@
       #{emecType,jdbcType=VARCHAR}, #{readFlag,jdbcType=VARCHAR}, #{patientNo,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetIpmBooked">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetIpmBooked">
     <!--@mbg.generated-->
     insert into LCHIS.MET_IPM_BOOKED
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -244,7 +244,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetIpmBooked">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetIpmBooked">
     <!--@mbg.generated-->
     update LCHIS.MET_IPM_BOOKED
     <set>
@@ -329,7 +329,7 @@
     </set>
     where BOOKED_SQN = #{bookedSqn,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetIpmBooked">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetIpmBooked">
     <!--@mbg.generated-->
     update LCHIS.MET_IPM_BOOKED
     set EXEC_SQN = #{execSqn,jdbcType=VARCHAR},

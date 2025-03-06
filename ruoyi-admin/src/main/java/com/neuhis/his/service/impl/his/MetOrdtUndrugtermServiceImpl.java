@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.mapper.MetOrdtUndrugtermMapper;
-import com.neuhis.his.domain.entity.MetOrdtUndrugterm;
+import com.neuhis.his.domain.entity.his.MetOrdtUndrugterm;
 import com.neuhis.his.service.his.IMetOrdtUndrugtermService;
 
 import java.util.List;

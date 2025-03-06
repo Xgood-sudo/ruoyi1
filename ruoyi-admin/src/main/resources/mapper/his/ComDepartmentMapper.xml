@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.ComDepartmentMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.ComDepartment">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.ComDepartment">
     <!--@mbg.generated-->
     <!--@Table COM_DEPARTMENT-->
     <id column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
@@ -52,7 +52,7 @@
     delete from COM_DEPARTMENT
     where DEPT_CODE = #{deptCode,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.ComDepartment">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.ComDepartment">
     <!--@mbg.generated-->
     insert into COM_DEPARTMENT (DEPT_CODE, DEPT_NAME, SPELL_CODE, 
       WB_CODE, DEPT_ENAME, DEPT_TYPE, 
@@ -75,7 +75,7 @@
       #{mainDeptname,jdbcType=VARCHAR}, #{bedNum,jdbcType=DECIMAL}, #{brachCode,jdbcType=VARCHAR}, 
       #{gbCode,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.ComDepartment">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.ComDepartment">
     <!--@mbg.generated-->
     insert into COM_DEPARTMENT
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -251,7 +251,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.ComDepartment">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.ComDepartment">
     <!--@mbg.generated-->
     update COM_DEPARTMENT
     <set>
@@ -339,7 +339,7 @@
     </set>
     where DEPT_CODE = #{deptCode,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.ComDepartment">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.ComDepartment">
     <!--@mbg.generated-->
     update COM_DEPARTMENT
     set DEPT_NAME = #{deptName,jdbcType=VARCHAR},

@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.NsrNisRecordDetail;
+import com.neuhis.his.domain.entity.his.NsrNisRecordDetail;
 
 import java.util.List;
 

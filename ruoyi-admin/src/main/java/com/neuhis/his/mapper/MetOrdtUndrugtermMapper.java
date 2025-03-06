@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetOrdtUndrugterm;
+import com.neuhis.his.domain.entity.his.MetOrdtUndrugterm;
 
 import java.util.List;
 

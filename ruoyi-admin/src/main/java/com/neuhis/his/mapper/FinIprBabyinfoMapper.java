@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.FinIprBabyinfo;
+import com.neuhis.his.domain.entity.his.FinIprBabyinfo;
 import org.apache.ibatis.annotations.Param;
 
 public interface FinIprBabyinfoMapper {

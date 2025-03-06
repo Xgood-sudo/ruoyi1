@@ -1,8 +1,7 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MdcDiPath;
+import com.neuhis.his.domain.entity.his.MdcDiPath;
 
-import javax.validation.constraints.AssertTrue;
 import java.util.List;
 
 public interface MdcDiPathMapper {

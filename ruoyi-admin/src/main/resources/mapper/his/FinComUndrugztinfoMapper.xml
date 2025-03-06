@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinComUndrugztinfoMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinComUndrugztinfo">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
     <!--@mbg.generated-->
     <!--@Table LCHIS.FIN_COM_UNDRUGZTINFO-->
     <id column="PACKAGE_CODE" jdbcType="VARCHAR" property="packageCode" />
@@ -18,7 +18,7 @@
     <result column="ITEM_NAME" jdbcType="VARCHAR" property="itemName" />
     <result column="INPUT_CODE_NEW" jdbcType="VARCHAR" property="inputCodeNew" />
 
-    <association property="finComUndruginfo" column="ITEM_CODE" javaType="com.neuhis.his.domain.entity.FinComUndruginfo"
+    <association property="finComUndruginfo" column="ITEM_CODE" javaType="com.neuhis.his.domain.entity.his.FinComUndruginfo"
                  select="com.neuhis.his.mapper.FinComUndruginfoMapper.selectByPrimaryKey"/>
   </resultMap>
 
@@ -41,7 +41,7 @@
     where PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR}
       and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinComUndrugztinfo">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_COM_UNDRUGZTINFO (PACKAGE_CODE, ITEM_CODE, SORT_ID, 
       OPER_CODE, OPER_DATE, SPELL_CODE, 
@@ -54,7 +54,7 @@
       #{qty,jdbcType=DECIMAL}, #{packageName,jdbcType=VARCHAR}, #{itemName,jdbcType=VARCHAR}, 
       #{inputCodeNew,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinComUndrugztinfo">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_COM_UNDRUGZTINFO
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -140,7 +140,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinComUndrugztinfo">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
     <!--@mbg.generated-->
     update LCHIS.FIN_COM_UNDRUGZTINFO
     <set>
@@ -181,7 +181,7 @@
     where PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR}
       and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinComUndrugztinfo">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
     <!--@mbg.generated-->
     update LCHIS.FIN_COM_UNDRUGZTINFO
     set SORT_ID = #{sortId,jdbcType=DECIMAL},

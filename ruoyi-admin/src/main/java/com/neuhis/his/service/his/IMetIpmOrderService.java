@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.MetIpmOrder;
+import com.neuhis.his.domain.entity.his.MetIpmOrder;
 public interface IMetIpmOrderService {
 
 

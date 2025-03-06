@@ -1,7 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.FinIpbItemlist;
-import com.neuhis.his.domain.entity.FinOpbFeedetail;
+import com.neuhis.his.domain.entity.his.FinIpbItemlist;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;

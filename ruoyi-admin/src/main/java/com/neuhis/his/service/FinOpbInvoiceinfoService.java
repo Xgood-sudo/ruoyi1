@@ -1,6 +1,6 @@
 package com.neuhis.his.service;
 
-import com.neuhis.his.domain.entity.FinOpbInvoiceinfo;
+import com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo;
 public interface FinOpbInvoiceinfoService{
 
     int deleteByPrimaryKey(String invoiceNo,String transType,String invoiceSeq);

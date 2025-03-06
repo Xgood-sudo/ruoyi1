@@ -1,5 +1,10 @@
 package com.neuhis.his.domain.dto;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Setter
+@Getter
 public class ProdureParam {
 
     private  ProdureParamTypeEnum paramTypeEnum;
@@ -7,30 +12,6 @@ public class ProdureParam {
     private String paramType;
 
     private String paramValue;
-
-    public ProdureParamTypeEnum getParamTypeEnum() {
-        return paramTypeEnum;
-    }
-
-    public void setParamTypeEnum(ProdureParamTypeEnum paramTypeEnum) {
-        this.paramTypeEnum = paramTypeEnum;
-    }
-
-    public String getParamType() {
-        return paramType;
-    }
-
-    public void setParamType(String paramType) {
-        this.paramType = paramType;
-    }
-
-    public String getParamValue() {
-        return paramValue;
-    }
-
-    public void setParamValue(String paramValue) {
-        this.paramValue = paramValue;
-    }
 
     public ProdureParam(ProdureParamTypeEnum paramTypeEnum, String paramType,String paramValue){
         this.paramTypeEnum=paramTypeEnum;

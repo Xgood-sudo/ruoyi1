@@ -1,10 +1,9 @@
 package com.neuhis.his.domain.entity.items;
 
 import com.ruoyi.common.utils.DateUtils;
-import com.neuhis.his.domain.entity.FinIprInmaininfo;
-import com.neuhis.his.domain.entity.FinOprRegister;
+import com.neuhis.his.domain.entity.his.FinIprInmaininfo;
+import com.neuhis.his.domain.entity.his.FinOprRegister;
 import lombok.Data;
-import org.apache.commons.lang3.StringUtils;
 
 import java.util.Date;
 import java.util.Objects;

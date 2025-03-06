@@ -2,6 +2,7 @@ package com.neuhis.his.service.impl.his;
 
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.json.JSONUtil;
+import com.neuhis.his.domain.entity.his.ComPatientinfo;
 import com.ruoyi.common.utils.StringUtils;
 import com.neuhis.his.domain.entity.*;
 import com.neuhis.his.service.IBizHandleRecordService;

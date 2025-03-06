@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinIpbItemlistMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinIpbItemlist">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinIpbItemlist">
     <!--@mbg.generated-->
     <!--@Table FIN_IPB_ITEMLIST-->
     <id column="RECIPE_NO" jdbcType="VARCHAR" property="recipeNo" />
@@ -106,7 +106,7 @@
       and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
       and SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinIpbItemlist">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinIpbItemlist">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_IPB_ITEMLIST (RECIPE_NO, TRANS_TYPE, SEQUENCE_NO,
       INPATIENT_NO, "NAME", PAYKIND_CODE, 
@@ -159,7 +159,7 @@
       #{docSubspecialtyCode,jdbcType=VARCHAR}, #{docSubspecialtyName,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinIpbItemlist">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinIpbItemlist">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_IPB_ITEMLIST
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -593,7 +593,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinIpbItemlist">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinIpbItemlist">
     <!--@mbg.generated-->
     update LCHIS.FIN_IPB_ITEMLIST
     <set>
@@ -806,7 +806,7 @@
       and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
       and SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinIpbItemlist">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinIpbItemlist">
     <!--@mbg.generated-->
     update LCHIS.FIN_IPB_ITEMLIST
     set INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},

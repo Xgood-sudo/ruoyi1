@@ -1,7 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.ComPatientinfo;
-import com.neuhis.his.domain.entity.FinOpbAccountrecord;
+import com.neuhis.his.domain.entity.his.FinOpbAccountrecord;
 
 import java.util.List;
 

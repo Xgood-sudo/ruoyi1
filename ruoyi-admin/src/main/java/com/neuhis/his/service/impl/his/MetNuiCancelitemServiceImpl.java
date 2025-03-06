@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.mapper.MetNuiCancelitemMapper;
-import com.neuhis.his.domain.entity.MetNuiCancelitem;
+import com.neuhis.his.domain.entity.his.MetNuiCancelitem;
 
 @DataSource(value = DataSourceType.SLAVE)
 @Service

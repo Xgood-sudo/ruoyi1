@@ -1,7 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.FinComExamorder;
-import com.neuhis.his.domain.entity.FinIpbItemlist;
+import com.neuhis.his.domain.entity.his.FinComExamorder;
 
 import java.util.List;
 

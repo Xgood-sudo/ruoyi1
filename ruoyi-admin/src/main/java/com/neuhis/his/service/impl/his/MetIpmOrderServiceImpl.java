@@ -7,7 +7,7 @@ import com.neuhis.his.common.GlobalConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
-import com.neuhis.his.domain.entity.MetIpmOrder;
+import com.neuhis.his.domain.entity.his.MetIpmOrder;
 import com.neuhis.his.mapper.MetIpmOrderMapper;
 import com.neuhis.his.service.his.IMetIpmOrderService;
 

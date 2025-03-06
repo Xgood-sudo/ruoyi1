@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.mapper.FinComExamorderMapper;
-import com.neuhis.his.domain.entity.FinComExamorder;
+import com.neuhis.his.domain.entity.his.FinComExamorder;
 import com.neuhis.his.service.his.IFinComExamorderService;
 
 import java.util.List;

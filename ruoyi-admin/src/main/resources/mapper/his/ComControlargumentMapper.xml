@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.ComControlargumentMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.ComControlargument">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.ComControlargument">
     <!--@mbg.generated-->
     <!--@Table COM_CONTROLARGUMENT-->
     <id column="CONTROL_CODE" jdbcType="VARCHAR" property="controlCode" />
@@ -30,7 +30,7 @@
     delete from COM_CONTROLARGUMENT
     where CONTROL_CODE = #{controlCode,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.ComControlargument">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.ComControlargument">
     <!--@mbg.generated-->
     insert into COM_CONTROLARGUMENT (CONTROL_CODE, CONTROL_NAME, CONTROL_VALUE, 
       VISIBLE_FLAG, OPER_CODE, OPER_DATE, 
@@ -39,7 +39,7 @@
       #{visibleFlag,jdbcType=VARCHAR}, #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, 
       #{kind,jdbcType=VARCHAR}, #{hosCode,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.ComControlargument">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.ComControlargument">
     <!--@mbg.generated-->
     insert into COM_CONTROLARGUMENT
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -95,7 +95,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.ComControlargument">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.ComControlargument">
     <!--@mbg.generated-->
     update COM_CONTROLARGUMENT
     <set>
@@ -123,7 +123,7 @@
     </set>
     where CONTROL_CODE = #{controlCode,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.ComControlargument">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.ComControlargument">
     <!--@mbg.generated-->
     update COM_CONTROLARGUMENT
     set CONTROL_NAME = #{controlName,jdbcType=VARCHAR},

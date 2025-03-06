@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.FinIprInmaininfo;import java.util.List;
+import com.neuhis.his.domain.entity.his.FinIprInmaininfo;import java.util.List;
 
 public interface FinIprInmaininfoMapper {
     int deleteByPrimaryKey(String inpatientNo);

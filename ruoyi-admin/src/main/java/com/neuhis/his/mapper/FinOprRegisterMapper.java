@@ -1,7 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.FinIprInmaininfo;
-import com.neuhis.his.domain.entity.FinOprRegister;
+import com.neuhis.his.domain.entity.his.FinOprRegister;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;

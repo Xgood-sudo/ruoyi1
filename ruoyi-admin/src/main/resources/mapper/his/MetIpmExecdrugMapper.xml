@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetIpmExecdrugMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetIpmExecdrug">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetIpmExecdrug">
     <!--@mbg.generated-->
     <!--@Table MET_IPM_EXECDRUG-->
     <id column="EXEC_SQN" jdbcType="VARCHAR" property="execSqn" />
@@ -117,7 +117,7 @@
     delete from LCHIS.MET_IPM_EXECDRUG
     where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetIpmExecdrug">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetIpmExecdrug">
     <!--@mbg.generated-->
     insert into LCHIS.MET_IPM_EXECDRUG (EXEC_SQN, DEPT_CODE, NURSE_CELL_CODE,
       LIST_DPCD, INPATIENT_NO, PATIENT_NO, 
@@ -178,7 +178,7 @@
       #{compoundExec,jdbcType=VARCHAR}, #{compoundOper,jdbcType=VARCHAR}, #{compoundDept,jdbcType=VARCHAR}, 
       #{compoundDate,jdbcType=TIMESTAMP})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetIpmExecdrug">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetIpmExecdrug">
     <!--@mbg.generated-->
     insert into LCHIS.MET_IPM_EXECDRUG
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -696,7 +696,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetIpmExecdrug">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetIpmExecdrug">
     <!--@mbg.generated-->
     update LCHIS.MET_IPM_EXECDRUG
     <set>
@@ -955,7 +955,7 @@
     </set>
     where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetIpmExecdrug">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetIpmExecdrug">
     <!--@mbg.generated-->
     update LCHIS.MET_IPM_EXECDRUG
     set DEPT_CODE = #{deptCode,jdbcType=VARCHAR},

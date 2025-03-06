@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinComExamorderMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinComExamorder">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinComExamorder">
     <!--@mbg.generated-->
     <!--@Table LCHIS.FIN_COM_EXAMORDER-->
     <id column="ID" jdbcType="VARCHAR" property="id" />
@@ -26,14 +26,14 @@
     delete from LCHIS.FIN_COM_EXAMORDER
     where ID = #{id,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinComExamorder">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinComExamorder">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_COM_EXAMORDER (ID, ITEMTYPE, ITEMCODE, 
       ISVAILD, LINKATTENTION)
     values (#{id,jdbcType=VARCHAR}, #{itemtype,jdbcType=VARCHAR}, #{itemcode,jdbcType=VARCHAR}, 
       #{isvaild,jdbcType=VARCHAR}, #{linkattention,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinComExamorder">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinComExamorder">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_COM_EXAMORDER
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -71,7 +71,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinComExamorder">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinComExamorder">
     <!--@mbg.generated-->
     update LCHIS.FIN_COM_EXAMORDER
     <set>
@@ -90,7 +90,7 @@
     </set>
     where ID = #{id,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinComExamorder">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinComExamorder">
     <!--@mbg.generated-->
     update LCHIS.FIN_COM_EXAMORDER
     set ITEMTYPE = #{itemtype,jdbcType=VARCHAR},

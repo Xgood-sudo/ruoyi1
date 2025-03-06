@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinOprSchemaMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinOprSchema">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinOprSchema">
     <!--@mbg.generated-->
     <!--@Table LCHIS.FIN_OPR_SCHEMA-->
     <id column="ID" jdbcType="VARCHAR" property="id" />
@@ -56,7 +56,7 @@
     delete from LCHIS.FIN_OPR_SCHEMA
     where ID = #{id,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinOprSchema">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinOprSchema">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_OPR_SCHEMA (ID, SCHEMA_TYPE, SEE_DATE, 
       WEEK, NOON_CODE, BEGIN_TIME, 
@@ -81,7 +81,7 @@
       #{operDate,jdbcType=TIMESTAMP}, #{orderNo,jdbcType=DECIMAL}, #{reglevlCode,jdbcType=VARCHAR}, 
       #{reglevlName,jdbcType=VARCHAR}, #{specialPatientName,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinOprSchema">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinOprSchema">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_OPR_SCHEMA
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -281,7 +281,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinOprSchema">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinOprSchema">
     <!--@mbg.generated-->
     update LCHIS.FIN_OPR_SCHEMA
     <set>
@@ -381,7 +381,7 @@
     </set>
     where ID = #{id,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinOprSchema">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinOprSchema">
     <!--@mbg.generated-->
     update LCHIS.FIN_OPR_SCHEMA
     set SCHEMA_TYPE = #{schemaType,jdbcType=VARCHAR},

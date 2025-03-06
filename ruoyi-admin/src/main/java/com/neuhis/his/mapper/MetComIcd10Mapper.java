@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetComIcd10;
+import com.neuhis.his.domain.entity.his.MetComIcd10;
 
 public interface MetComIcd10Mapper {
     int deleteByPrimaryKey(String sequenceNo);

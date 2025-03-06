@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetIpmExecundrug;
+import com.neuhis.his.domain.entity.his.MetIpmExecundrug;
 
 import java.util.List;
 

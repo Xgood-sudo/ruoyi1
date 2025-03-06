@@ -1,7 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetNuiExerecord;
-import com.neuhis.his.domain.entity.PdaBloodCircuit;
+import com.neuhis.his.domain.entity.his.PdaBloodCircuit;
 import org.apache.ibatis.annotations.Param;
 
 public interface PdaBloodCircuitMapper {

@@ -5,10 +5,7 @@ import com.neuhis.his.domain.entity.winlis.LasSapSamplereg;
 import java.util.List;
 
 /**
- * 样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
+ * 常规检验登记表
 Mapper接口
  * 
  * @author ruoyi
@@ -17,102 +14,22 @@ Mapper接口
 public interface LasSapSampleregMapper 
 {
     /**
-     * 查询样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
+     * 
 
      * 
-     * @param testdate 样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-主键
-     * @return 样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-
+     * @param testdate 常规检验登记表
+     * @return 常规检验登记表
      */
-    public LasSapSamplereg selectLasSapSampleregByTestdate(String testdate);
+    public LasSapSamplereg selectLasSapSampleregByTestdate(String testdate, String barcode, String machineid);
 
     /**
-     * 查询样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
+     * 
 列表
      * 
-     * @param lasSapSamplereg 样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
+     * @param lasSapSamplereg 常规检验登记表
 
-     * @return 样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
+     * @return 常规检验登记表
 集合
      */
     public List<LasSapSamplereg> selectLasSapSampleregList(LasSapSamplereg lasSapSamplereg);
-
-    /**
-     * 新增样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-
-     * 
-     * @param lasSapSamplereg 样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-
-     * @return 结果
-     */
-    public int insertLasSapSamplereg(LasSapSamplereg lasSapSamplereg);
-
-    /**
-     * 修改样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-
-     * 
-     * @param lasSapSamplereg 样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-
-     * @return 结果
-     */
-    public int updateLasSapSamplereg(LasSapSamplereg lasSapSamplereg);
-
-    /**
-     * 删除样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-
-     * 
-     * @param testdate 样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-主键
-     * @return 结果
-     */
-    public int deleteLasSapSampleregByTestdate(String testdate);
-
-    /**
-     * 批量删除样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-
-     * 
-     * @param testdates 需要删除的数据主键集合
-     * @return 结果
-     */
-    public int deleteLasSapSampleregByTestdates(String[] testdates);
 }

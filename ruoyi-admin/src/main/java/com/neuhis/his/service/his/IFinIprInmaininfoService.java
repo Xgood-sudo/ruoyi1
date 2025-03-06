@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.FinIprInmaininfo;
+import com.neuhis.his.domain.entity.his.FinIprInmaininfo;
 
 import java.util.Date;
 

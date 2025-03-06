@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.domain.entity.MetOpsOperationitem;
+import com.neuhis.his.domain.entity.his.MetOpsOperationitem;
 import com.neuhis.his.mapper.MetOpsOperationitemMapper;
 import com.neuhis.his.service.his.IMetOpsOperationitemService;
 

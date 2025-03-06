@@ -4,7 +4,7 @@ import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
-import com.neuhis.his.domain.entity.MetMrsBase;
+import com.neuhis.his.domain.entity.his.MetMrsBase;
 import com.neuhis.his.mapper.MetMrsBaseMapper;
 import com.neuhis.his.service.his.IMetMrsBaseService;
 

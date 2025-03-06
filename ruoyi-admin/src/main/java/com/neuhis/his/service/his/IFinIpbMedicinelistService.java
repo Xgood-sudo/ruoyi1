@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.FinIpbMedicinelist;
+import com.neuhis.his.domain.entity.his.FinIpbMedicinelist;
 
 import java.util.List;
 

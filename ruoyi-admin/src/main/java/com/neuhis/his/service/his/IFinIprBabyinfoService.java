@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.FinIprBabyinfo;
+import com.neuhis.his.domain.entity.his.FinIprBabyinfo;
 public interface IFinIprBabyinfoService {
 
     int deleteByPrimaryKey(String inpatientNo,Integer happenNo);

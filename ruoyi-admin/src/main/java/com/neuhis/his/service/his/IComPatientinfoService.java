@@ -1,6 +1,9 @@
 package com.neuhis.his.service.his;
 
 import com.neuhis.his.domain.entity.*;
+import com.neuhis.his.domain.entity.his.ComPatientinfo;
+import com.neuhis.his.domain.entity.his.FinIprInmaininfo;
+import com.neuhis.his.domain.entity.his.FinOprRegister;
 
 import java.util.Date;
 import java.util.List;

@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.PdaPsrRecord;
+import com.neuhis.his.domain.entity.his.PdaPsrRecord;
 public interface IPdaPsrRecordService {
 
     int deleteByPrimaryKey(String id);

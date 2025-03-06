@@ -3,14 +3,14 @@ package com.neuhis.his.service.impl.his;
 import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
 import com.ruoyi.common.utils.StringUtils;
-import com.neuhis.his.domain.entity.FinIprInmaininfo;
-import com.neuhis.his.domain.entity.FinOprRegister;
+import com.neuhis.his.domain.entity.his.FinIprInmaininfo;
+import com.neuhis.his.domain.entity.his.FinOprRegister;
 import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.mapper.MdcDiPathMapper;
-import com.neuhis.his.domain.entity.MdcDiPath;
+import com.neuhis.his.domain.entity.his.MdcDiPath;
 import com.neuhis.his.service.his.IMdcDiPathService;
 
 import java.util.List;

@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.FinComExamorder;
+import com.neuhis.his.domain.entity.his.FinComExamorder;
 
 import java.util.List;
 

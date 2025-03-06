@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.PhaComBaseinfo;
+import com.neuhis.his.domain.entity.his.PhaComBaseinfo;
 
 import java.util.List;
 import java.util.Map;

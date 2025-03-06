@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.FinIpbFeeinfo;
+import com.neuhis.his.domain.entity.his.FinIpbFeeinfo;
 import org.apache.ibatis.annotations.Param;
 
 public interface FinIpbFeeinfoMapper {

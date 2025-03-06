@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.mapper.MetIpmBookedMapper;
-import com.neuhis.his.domain.entity.MetIpmBooked;
+import com.neuhis.his.domain.entity.his.MetIpmBooked;
 import com.neuhis.his.service.his.IMetIpmBookedService;
 
 @Service

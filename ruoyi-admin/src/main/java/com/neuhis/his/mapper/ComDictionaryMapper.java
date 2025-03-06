@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.ComDictionary;
+import com.neuhis.his.domain.entity.his.ComDictionary;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;

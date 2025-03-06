@@ -1,8 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.ruoyi.common.annotation.DataSource;
-import com.ruoyi.common.enums.DataSourceType;
-import com.neuhis.his.domain.entity.ComPatientinfo;
+import com.neuhis.his.domain.entity.his.ComPatientinfo;
 import com.neuhis.his.domain.entity.HisSqlLogHis;
 
 import java.util.Date;

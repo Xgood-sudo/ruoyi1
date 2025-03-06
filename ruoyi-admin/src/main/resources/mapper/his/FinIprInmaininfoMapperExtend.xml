@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinIprInmaininfoMapper">
-  <select id="selectList" parameterType="com.neuhis.his.domain.entity.FinIprInmaininfo" resultMap="BaseResultMap">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo" resultMap="BaseResultMap">
     select
     <include refid="Base_Column_List" />
     from LCHIS.FIN_IPR_INMAININFO
@@ -18,7 +18,7 @@
     </where>
       order by IN_DATE desc
   </select>
-    <update id="updateCostByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinIprInmaininfo">
+    <update id="updateCostByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
         update LCHIS.FIN_IPR_INMAININFO t
         set t.tot_cost  = t.tot_cost + #{totCost,jdbcType=DECIMAL},
             t.own_cost  = t.own_cost + #{ownCost,jdbcType=DECIMAL},

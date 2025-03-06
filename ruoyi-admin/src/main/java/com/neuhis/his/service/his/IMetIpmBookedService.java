@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.MetIpmBooked;
+import com.neuhis.his.domain.entity.his.MetIpmBooked;
 
 public interface IMetIpmBookedService {
 

@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.FinOprSchema;
+import com.neuhis.his.domain.entity.his.FinOprSchema;
 public interface IFinOprSchemaService {
 
     int deleteByPrimaryKey(String id);

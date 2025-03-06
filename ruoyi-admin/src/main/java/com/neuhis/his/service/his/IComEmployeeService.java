@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.ComEmployee;
+import com.neuhis.his.domain.entity.his.ComEmployee;
 
 import java.util.List;
 

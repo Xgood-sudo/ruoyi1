@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.ComEmployeeMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.ComEmployee">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.ComEmployee">
     <!--@mbg.generated-->
     <!--@Table COM_EMPLOYEE-->
     <id column="EMPL_CODE" jdbcType="VARCHAR" property="emplCode" />
@@ -115,7 +115,7 @@
     delete from COM_EMPLOYEE
     where EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.ComEmployee">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.ComEmployee">
     <!--@mbg.generated-->
     insert into COM_EMPLOYEE (EMPL_CODE, SALARY_ID, EMPL_NAME, 
       SPELL_CODE, WB_CODE, SEX_CODE, 
@@ -174,7 +174,7 @@
       #{jobtitleTime,jdbcType=VARCHAR}, #{emplDesc,jdbcType=VARCHAR}, #{subspecialtyCode,jdbcType=VARCHAR}, 
       #{subspecialtyName,jdbcType=VARCHAR}, #{isvirtual,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.ComEmployee">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.ComEmployee">
     <!--@mbg.generated-->
     insert into COM_EMPLOYEE
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -674,7 +674,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.ComEmployee">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.ComEmployee">
     <!--@mbg.generated-->
     update COM_EMPLOYEE
     <set>
@@ -924,7 +924,7 @@
     </set>
     where EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.ComEmployee">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.ComEmployee">
     <!--@mbg.generated-->
     update COM_EMPLOYEE
     set SALARY_ID = #{salaryId,jdbcType=VARCHAR},

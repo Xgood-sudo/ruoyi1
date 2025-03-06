@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.FinIpbItemlist;
+import com.neuhis.his.domain.entity.his.FinIpbItemlist;
 
 import java.util.List;
 

@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.PdaPsrRecord;
+import com.neuhis.his.domain.entity.his.PdaPsrRecord;
 
 public interface PdaPsrRecordMapper {
     int deleteByPrimaryKey(String id);

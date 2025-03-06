@@ -4,7 +4,7 @@ import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.StringUtils;
-import com.neuhis.his.domain.entity.ComEmployee;
+import com.neuhis.his.domain.entity.his.ComEmployee;
 import com.neuhis.his.service.his.IComEmployeeService;
 import com.neuhis.utils.IdcardUtil;
 import org.apache.shiro.authz.annotation.RequiresPermissions;

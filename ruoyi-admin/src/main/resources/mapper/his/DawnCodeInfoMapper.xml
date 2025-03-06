@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.DawnCodeInfoMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.DawnCodeInfo">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.DawnCodeInfo">
     <!--@mbg.generated-->
     <!--@Table DAWN_TST.DAWN_CODE_INFO-->
     <result column="CONS_INFO_ID" jdbcType="VARCHAR" property="consInfoId" />
@@ -33,7 +33,7 @@
     OPER_DATE, IS_COMMON, KIND_ID, PARENT_CODE, CURRENT_CODE, CONS_ENAME, SYNC_FLAG, 
     DIST_CODE
   </sql>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.DawnCodeInfo">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.DawnCodeInfo">
     <!--@mbg.generated-->
     insert into DAWN_TST.DAWN_CODE_INFO (CONS_INFO_ID, CONS_TYPE_ID, CONS_INFO_PARENT_ID, 
       CONS_INFO_CODE, CONS_INFO_NAME, SORT_NO, 
@@ -52,7 +52,7 @@
       #{consEname,jdbcType=VARCHAR}, #{syncFlag,jdbcType=VARCHAR}, #{distCode,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.DawnCodeInfo">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.DawnCodeInfo">
     <!--@mbg.generated-->
     insert into DAWN_TST.DAWN_CODE_INFO
     <trim prefix="(" suffix=")" suffixOverrides=",">

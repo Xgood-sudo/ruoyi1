@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetIpmBooked;
+import com.neuhis.his.domain.entity.his.MetIpmBooked;
 
 public interface MetIpmBookedMapper {
     int deleteByPrimaryKey(String bookedSqn);

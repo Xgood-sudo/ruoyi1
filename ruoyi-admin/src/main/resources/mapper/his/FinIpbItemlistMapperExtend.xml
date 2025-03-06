@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinIpbItemlistMapper">
-    <select id="selectList" parameterType="com.neuhis.his.domain.entity.ComPatientinfo" resultMap="BaseResultMap">
+    <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
         from LCHIS.FIN_IPB_ITEMLIST
@@ -18,7 +18,7 @@
         </where>
     </select>
 
-    <select id="selectListNeedPush" parameterType="com.neuhis.his.domain.entity.FinOpbFeedetail"
+    <select id="selectListNeedPush" parameterType="com.neuhis.his.domain.entity.his.FinOpbFeedetail"
             resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>

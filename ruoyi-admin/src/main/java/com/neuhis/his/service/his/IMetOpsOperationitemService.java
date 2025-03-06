@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.MetOpsOperationitem;
+import com.neuhis.his.domain.entity.his.MetOpsOperationitem;
 
 import java.util.List;
 

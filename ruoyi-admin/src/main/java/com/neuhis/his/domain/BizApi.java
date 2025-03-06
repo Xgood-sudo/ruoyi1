@@ -2,6 +2,7 @@ package com.neuhis.his.domain;
 
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.ruoyi.common.enums.DataSourceType;
 import lombok.Data;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
@@ -71,7 +72,10 @@ public class BizApi extends BaseEntity
     @Excel(name = "操作时间", width = 30, dateFormat = "yyyy-MM-dd")
     private Date operDate;
 
-    // Robin 2024-7-3
+    /**
+     * Robin 2024-7-3
+     * {@link DataSourceType}
+     */
     private String Db;
 
     /** 是否业务主表 */

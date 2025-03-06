@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.ComPatientinfoMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.ComPatientinfo">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.ComPatientinfo">
     <!--@mbg.generated-->
     <!--@Table COM_PATIENTINFO-->
     <id column="CARD_NO" jdbcType="VARCHAR" property="cardNo" />
@@ -106,7 +106,7 @@
     delete from COM_PATIENTINFO
     where CARD_NO = #{cardNo,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.ComPatientinfo">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo">
     <!--@mbg.generated-->
     insert into COM_PATIENTINFO (CARD_NO, IC_CARDNO, "NAME", 
       SPELL_CODE, WB_CODE, BIRTHDAY, 
@@ -161,7 +161,7 @@
       #{contycode,jdbcType=VARCHAR}, #{mpi,jdbcType=VARCHAR}, #{hisGuid,jdbcType=VARCHAR}, 
       #{tempcard,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.ComPatientinfo">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo">
     <!--@mbg.generated-->
     insert into COM_PATIENTINFO
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -625,7 +625,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.ComPatientinfo">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo">
     <!--@mbg.generated-->
     update lchis.COM_PATIENTINFO
     <set>
@@ -857,7 +857,7 @@
     </set>
     where CARD_NO = #{cardNo,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.ComPatientinfo">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo">
     <!--@mbg.generated-->
     update lchis.COM_PATIENTINFO
     set IC_CARDNO = #{icCardno,jdbcType=VARCHAR},

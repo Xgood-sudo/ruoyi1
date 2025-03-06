@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetOpsArrange;
+import com.neuhis.his.domain.entity.his.MetOpsArrange;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;

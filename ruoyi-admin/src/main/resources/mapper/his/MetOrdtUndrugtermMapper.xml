@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetOrdtUndrugtermMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetOrdtUndrugterm">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
     <!--@mbg.generated-->
     <!--@Table HIS_FSHV1.MET_ORDT_UNDRUGTERM-->
     <id column="TERM_ID" jdbcType="VARCHAR" property="termId" />
@@ -82,7 +82,7 @@
     delete from HIS_FSHV1.MET_ORDT_UNDRUGTERM
     where TERM_ID = #{termId,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetOrdtUndrugterm">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDT_UNDRUGTERM (TERM_ID, TERM_CLASS_ID, TERM_CLASS_NAME, 
       TERM_NAME, SPECS, VISIT_TYPE, 
@@ -123,7 +123,7 @@
       #{siGrade,jdbcType=VARCHAR}, #{englishName,jdbcType=VARCHAR}, #{unit,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetOrdtUndrugterm">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDT_UNDRUGTERM
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -455,7 +455,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetOrdtUndrugterm">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDT_UNDRUGTERM
     <set>
@@ -621,7 +621,7 @@
     </set>
     where TERM_ID = #{termId,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetOrdtUndrugterm">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDT_UNDRUGTERM
     set TERM_CLASS_ID = #{termClassId,jdbcType=VARCHAR},

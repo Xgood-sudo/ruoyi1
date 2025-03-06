@@ -8,7 +8,7 @@ import com.neuhis.his.mapper.ComPatientinfoMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
-import com.neuhis.his.domain.entity.FinIprInmaininfo;
+import com.neuhis.his.domain.entity.his.FinIprInmaininfo;
 import com.neuhis.his.mapper.FinIprInmaininfoMapper;
 import com.neuhis.his.service.his.IFinIprInmaininfoService;
 

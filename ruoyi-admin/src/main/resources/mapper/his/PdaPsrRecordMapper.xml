@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.PdaPsrRecordMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.PdaPsrRecord">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.PdaPsrRecord">
     <!--@mbg.generated-->
     <!--@Table PDA.PDA_PSR_RECORD-->
     <id column="ID" jdbcType="VARCHAR" property="id" />
@@ -61,7 +61,7 @@
     delete from PDA.PDA_PSR_RECORD
     where ID = #{id,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.PdaPsrRecord">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.PdaPsrRecord">
     <!--@mbg.generated-->
     insert into PDA.PDA_PSR_RECORD (ID, OCUR_DATE, WRITE_DATE, 
       PRESSURE_RESOURCE, RATING_TYPE, INPATIENT_NO, 
@@ -90,7 +90,7 @@
       #{isDeptreport,jdbcType=VARCHAR}, #{damagetype,jdbcType=VARCHAR}, #{damagedegree,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.PdaPsrRecord">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.PdaPsrRecord">
     <!--@mbg.generated-->
     insert into PDA.PDA_PSR_RECORD
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -314,7 +314,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.PdaPsrRecord">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.PdaPsrRecord">
     <!--@mbg.generated-->
     update PDA.PDA_PSR_RECORD
     <set>
@@ -426,7 +426,7 @@
     </set>
     where ID = #{id,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.PdaPsrRecord">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.PdaPsrRecord">
     <!--@mbg.generated-->
     update PDA.PDA_PSR_RECORD
     set OCUR_DATE = #{ocurDate,jdbcType=TIMESTAMP},

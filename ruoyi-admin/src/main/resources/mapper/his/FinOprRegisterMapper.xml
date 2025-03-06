@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinOprRegisterMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinOprRegister">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinOprRegister">
     <!--@mbg.generated-->
     <!--@Table FIN_OPR_REGISTER-->
     <id column="CLINIC_CODE" jdbcType="VARCHAR" property="clinicCode" />
@@ -141,7 +141,7 @@
     where CLINIC_CODE = #{clinicCode,jdbcType=VARCHAR}
       and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinOprRegister">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinOprRegister">
     <!--@mbg.generated-->
     insert into FIN_OPR_REGISTER (CLINIC_CODE, TRANS_TYPE, CARD_NO, 
       REG_DATE, NOON_CODE, "NAME", 
@@ -216,7 +216,7 @@
       #{balanceState,jdbcType=VARCHAR}, #{modeCode,jdbcType=VARCHAR}, #{mjclinicCode,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinOprRegister">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinOprRegister">
     <!--@mbg.generated-->
     insert into FIN_OPR_REGISTER
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -848,7 +848,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinOprRegister">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinOprRegister">
     <!--@mbg.generated-->
     update FIN_OPR_REGISTER
     <set>
@@ -1162,7 +1162,7 @@
     where CLINIC_CODE = #{clinicCode,jdbcType=VARCHAR}
       and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinOprRegister">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinOprRegister">
     <!--@mbg.generated-->
     update FIN_OPR_REGISTER
     set CARD_NO = #{cardNo,jdbcType=VARCHAR},

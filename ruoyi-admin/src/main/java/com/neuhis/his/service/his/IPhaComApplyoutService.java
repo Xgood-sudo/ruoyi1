@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.PhaComApplyout;
+import com.neuhis.his.domain.entity.his.PhaComApplyout;
 public interface IPhaComApplyoutService {
 
     int deleteByPrimaryKey(Long applyNumber);

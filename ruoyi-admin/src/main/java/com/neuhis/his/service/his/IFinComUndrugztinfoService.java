@@ -1,7 +1,7 @@
 package com.neuhis.his.service.his;
 
 import com.neuhis.his.domain.dto.ComUndrugZtFeeGroupItem;
-import com.neuhis.his.domain.entity.FinComUndrugztinfo;
+import com.neuhis.his.domain.entity.his.FinComUndrugztinfo;
 
 import java.util.List;
 

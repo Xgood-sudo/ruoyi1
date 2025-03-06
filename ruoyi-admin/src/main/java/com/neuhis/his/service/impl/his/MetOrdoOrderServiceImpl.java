@@ -9,7 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import com.neuhis.his.mapper.MetOrdoOrderMapper;
-import com.neuhis.his.domain.entity.MetOrdoOrder;
+import com.neuhis.his.domain.entity.his.MetOrdoOrder;
 import com.neuhis.his.service.his.IMetOrdoOrderService;
 import org.springframework.transaction.annotation.Transactional;
 

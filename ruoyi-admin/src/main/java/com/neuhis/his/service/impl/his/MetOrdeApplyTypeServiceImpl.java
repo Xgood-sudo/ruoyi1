@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.domain.entity.MetOrdeApplyType;
+import com.neuhis.his.domain.entity.his.MetOrdeApplyType;
 import com.neuhis.his.mapper.MetOrdeApplyTypeMapper;
 import com.neuhis.his.service.his.IMetOrdeApplyTypeService;
 

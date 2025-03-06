@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.MetOrdeBigexampart;
+import com.neuhis.his.domain.entity.his.MetOrdeBigexampart;
 
 import java.util.List;
 

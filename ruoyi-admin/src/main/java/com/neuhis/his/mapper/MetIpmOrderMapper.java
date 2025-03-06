@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetIpmOrder;
+import com.neuhis.his.domain.entity.his.MetIpmOrder;
 
 public interface MetIpmOrderMapper {
     int deleteByPrimaryKey(String moOrder);

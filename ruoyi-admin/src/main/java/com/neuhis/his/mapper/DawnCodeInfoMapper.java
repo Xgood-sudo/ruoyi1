@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.DawnCodeInfo;
+import com.neuhis.his.domain.entity.his.DawnCodeInfo;
 
 import java.util.List;
 

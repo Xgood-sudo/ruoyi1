@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetOrdeApplyTypeMapper">
-  <select id="selectList" parameterType="com.neuhis.his.domain.entity.MetOrdeApplyType" resultMap="BaseResultMap">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.MetOrdeApplyType" resultMap="BaseResultMap">
     select
     a.APPLY_TYPE_ID,b.CONS_INFO_NAME as APPLY_TYPE_NAME, a.FLOW_CLASS, a.PRINT_FLAG, a.SHEET_TYPE_CLASS, a.OP_MODEL_TYPE, a.IP_MODEL_TYPE,
     a.CREATE_DATE, a.OPER_CODE, a.OPER_DATE

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinOpbFeedetailMapper">
-    <select id="selectList" parameterType="com.neuhis.his.domain.entity.ComPatientinfo" resultMap="BaseResultMap">
+    <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
         from LCHIS.FIN_OPB_FEEDETAIL
@@ -15,7 +15,7 @@
         </where>
     </select>
 
-    <select id="selectListNeedPush" parameterType="com.neuhis.his.domain.entity.FinOpbFeedetail" resultMap="BaseResultMap">
+    <select id="selectListNeedPush" parameterType="com.neuhis.his.domain.entity.his.FinOpbFeedetail" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
         from lchis.FIN_OPB_FEEDETAIL a
@@ -23,7 +23,7 @@
           and a.FEE_DATE <![CDATA[>=]]> to_date(TO_CHAR(#{feeDate},'yyyy-MM-dd hh24:mi:ss'),'yyyy-MM-dd hh24:mi:ss')
         order by FEE_DATE asc
     </select>
-    <select id="selectNeedGenerVoinceList" parameterType="com.neuhis.his.domain.entity.FinOpbFeedetail" resultMap="BaseResultMap">
+    <select id="selectNeedGenerVoinceList" parameterType="com.neuhis.his.domain.entity.his.FinOpbFeedetail" resultMap="BaseResultMap">
         select a.card_no, a.recipe_no
         from lchis.fin_opb_feedetail a
         where a.fee_date <![CDATA[>]]> sysdate - 1

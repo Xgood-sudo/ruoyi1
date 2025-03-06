@@ -8,7 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import com.neuhis.his.mapper.FinIpbMedicinelistMapper;
-import com.neuhis.his.domain.entity.FinIpbMedicinelist;
+import com.neuhis.his.domain.entity.his.FinIpbMedicinelist;
 import com.neuhis.his.service.his.IFinIpbMedicinelistService;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -5,7 +5,7 @@ import com.ruoyi.common.enums.DataSourceType;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import com.neuhis.his.mapper.FinOpbAccountMapper;
-import com.neuhis.his.domain.entity.FinOpbAccount;
+import com.neuhis.his.domain.entity.his.FinOpbAccount;
 import com.neuhis.his.service.his.IFinOpbAccountService;
 
 @DataSource(value = DataSourceType.SLAVE)

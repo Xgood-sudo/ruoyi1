@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinOpbInvoiceinfoMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinOpbInvoiceinfo">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
     <!--@mbg.generated-->
     <!--@Table LCHIS.FIN_OPB_INVOICEINFO-->
     <id column="INVOICE_NO" jdbcType="VARCHAR" property="invoiceNo" />
@@ -74,7 +74,7 @@
       and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
       and INVOICE_SEQ = #{invoiceSeq,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinOpbInvoiceinfo">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_OPB_INVOICEINFO (INVOICE_NO, TRANS_TYPE, INVOICE_SEQ, 
       CARD_NO, REG_DATE, "NAME", 
@@ -107,7 +107,7 @@
       #{printOpcd,jdbcType=VARCHAR}, #{printDate,jdbcType=TIMESTAMP}, #{zfCode,jdbcType=VARCHAR}, 
       #{isElectronic,jdbcType=VARCHAR}, #{electStatus,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinOpbInvoiceinfo">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_OPB_INVOICEINFO
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -379,7 +379,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinOpbInvoiceinfo">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
     <!--@mbg.generated-->
     update LCHIS.FIN_OPB_INVOICEINFO
     <set>
@@ -511,7 +511,7 @@
       and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
       and INVOICE_SEQ = #{invoiceSeq,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinOpbInvoiceinfo">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
     <!--@mbg.generated-->
     update LCHIS.FIN_OPB_INVOICEINFO
     set CARD_NO = #{cardNo,jdbcType=VARCHAR},

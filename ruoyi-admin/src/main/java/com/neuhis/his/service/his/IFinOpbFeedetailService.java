@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.FinOpbFeedetail;
+import com.neuhis.his.domain.entity.his.FinOpbFeedetail;
 
 import java.util.List;
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MdcDiPathMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MdcDiPath">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MdcDiPath">
     <!--@mbg.generated-->
     <!--@Table HIT_MDC.MDC_DI_PATH-->
     <id column="ID" jdbcType="DECIMAL" property="id" />
@@ -76,7 +76,7 @@
     delete from HIT_MDC.MDC_DI_PATH
     where ID = #{id,jdbcType=DECIMAL}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MdcDiPath">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MdcDiPath">
     <!--@mbg.generated-->
     insert into HIT_MDC.MDC_DI_PATH (ID, PATIENTNO, CARDNO, 
       VISITTYPE, IS_MAINDIAG, DIAGTYPECODE, 
@@ -113,7 +113,7 @@
       #{isDcupload,jdbcType=DECIMAL}, #{diagName,jdbcType=VARCHAR}, #{invalidReason,jdbcType=VARCHAR}, 
       #{childDiagLevel,jdbcType=DECIMAL})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MdcDiPath">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MdcDiPath">
     <!--@mbg.generated-->
     insert into HIT_MDC.MDC_DI_PATH
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -415,7 +415,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MdcDiPath">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MdcDiPath">
     <!--@mbg.generated-->
     update HIT_MDC.MDC_DI_PATH
     <set>
@@ -566,7 +566,7 @@
     </set>
     where ID = #{id,jdbcType=DECIMAL}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MdcDiPath">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MdcDiPath">
     <!--@mbg.generated-->
     update HIT_MDC.MDC_DI_PATH
     set PATIENTNO = #{patientno,jdbcType=VARCHAR},

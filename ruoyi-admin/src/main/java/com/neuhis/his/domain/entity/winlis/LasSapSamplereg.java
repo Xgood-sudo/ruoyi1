@@ -5,17 +5,11 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.ruoyi.common.annotation.Excel;
 import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
- * 样本核收过程：
-    1、样本基本信息插入此中
-    2、项目核收信息插入LAS_COM_SAMPLEITEM中
-    3、将要收费项目信息插入LAS_SAP_ITEMCHARGE(如果没登记,就向该插入)
-对象 las_sap_samplereg
+ * 常规检验登记表 las_sap_samplereg
  * 
  * @author ruoyi
  * @date 2025-03-05

@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetIpmExecdrug;
+import com.neuhis.his.domain.entity.his.MetIpmExecdrug;
 
 public interface MetIpmExecdrugMapper {
     int deleteByPrimaryKey(String execSqn);

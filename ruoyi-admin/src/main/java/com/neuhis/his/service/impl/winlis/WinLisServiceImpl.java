@@ -1,8 +1,11 @@
 package com.neuhis.his.service.impl.winlis;
 
+import com.neuhis.his.domain.vo.winlis.LasSapSampleregVo;
+import com.neuhis.his.service.winlis.ILasSapSampleregService;
 import com.neuhis.his.service.winlis.IWinLisService;
 import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
@@ -14,9 +17,59 @@ import org.springframework.stereotype.Service;
 @Service
 @DataSource(value = DataSourceType.WINLIS)
 public class WinLisServiceImpl implements IWinLisService {
+    @Autowired
+    private ILasSapSampleregService lasSapSampleregService;
     @Override
     public String getLisCaOriginText(String testdate, String barcode, String machineid) {
-        String srcData1 = "#REG:TESTDATE:20250228" + //reg.testdate
+        LasSapSampleregVo regVo = lasSapSampleregService.selectLasSapSampleregVo(testdate, barcode, machineid);
+        if (regVo == null) {
+            return "";
+        }
+        String srcItem = "ITEMID:IL-6" +
+                ",ITEMNAME:白介素6" +
+                ",REPORTVALUE:5" +
+                ",ORGVALUE:" +
+                ",DESCVALUE:" +
+                ",CUTOFF:" +
+                ",ODVALUE:" +
+                ",SCO:" +
+                ",MEMOVALUE:" +
+                ",ALERTEXPLAIN:" + //ALERTEXPLAIN 不存在
+                ",ALERTFLAG:5" +
+                ",AUTOCONFIRMINFO:" +
+                ",AUTOCONFIRMSIGN:" +
+                ",BARCODE:1010449586" +
+                ",Calfomula:" +
+                ",CHECKSTATE:" +
+                ",COMMTIME:2025-02-28 14:42:49" +
+                ",CONFIRMTIME:" +//CONFIRMTIME 不存在
+                ",DOTNUM:-1" +//DOTNUM 不存在
+                ",ENGNAME:bjs6" +
+                ",EXECSQN:" +//las_sap_samplereg#EXECSQN
+                ",TESTDATE:20250228" +
+                ",MACHINEID:WSW_caris200" +
+                ",HISITEMID:F00000019999" +
+                ",LOINCID:IL-6" +
+                ",SAMPLEID:9999" +
+                ",PRINTSEQ:10000" +
+                ",TESTTIME:2025-02-28 14:42:49" +
+                ",RERUNVALUE:" +
+                ",RESULTLIST:5" +
+                ",VALUESRC:" +
+                ",RERUNFLAG:" +
+                ",RANGEINFO:0--7" +
+                ",UNIT:pg/ml" +
+                ",RESULTFLAG:Normal" +
+                ",PATIENTID:" +
+                ",PATIENTTYPE:其他" +
+                ",SAMPLETYPE:血清" +
+                ",TESTMACHINEID:" +
+                ",RACKCUP:" +
+                ",PRINTROW:1" +
+                ",RANGELIMIT:" +
+                ",METHOD: ";
+
+        String srcRegData = "#REG:TESTDATE:20250228" + //reg.testdate
                 "|MACHINEID:WSW_caris200" +//reg.machineid
                 "|SAMPLEID:9999" +//reg.sampleid
                 "|BARCODE:1010449586" +//reg.barcode
@@ -127,52 +180,8 @@ public class WinLisServiceImpl implements IWinLisService {
                 "|MorphologyDesc4:" +//MorphologyDesc4 没有字段
                 "|#RESULT:ITEMID:IL-6,ITEMNAME:白介素6,REPORTVALUE:5,ORGVALUE:,DESCVALUE:,CUTOFF:,ODVALUE:,SCO:,MEMOVALUE:,ALERTEXPLAIN:,ALERTFLAG:5,AUTOCONFIRMINFO:,AUTOCONFIRMSIGN:,BARCODE:1010449586,Calfomula:,CHECKSTATE:,COMMTIME:2025-02-28 14:42:49,CONFIRMTIME:,DOTNUM:-1,ENGNAME:bjs6,EXECSQN:,TESTDATE:20250228,MACHINEID:WSW_caris200,HISITEMID:F00000019999,LOINCID:IL-6,SAMPLEID:9999,PRINTSEQ:10000,TESTTIME:2025-02-28 14:42:49,RERUNVALUE:,RESULTLIST:5,VALUESRC:,RERUNFLAG:,RANGEINFO:0--7,UNIT:pg/ml,RESULTFLAG:Normal,PATIENTID:,PATIENTTYPE:其他,SAMPLETYPE:血清,TESTMACHINEID:,RACKCUP:,PRINTROW:1,RANGELIMIT:,METHOD:" +
                 "|#APPROVER:PERSONID:003142" +//approverid
-                "|PERSONNAME:雷杨犇" +//approvername
-                "|CACARDID:610524199604101228"; //身份证号码， select t.cacardid from las_rol_person t where t.personid = '003142'
-
-        String srcData2 = "ITEMID:IL-6" +
-                ",ITEMNAME:白介素6" +
-                ",REPORTVALUE:5" +
-                ",ORGVALUE:" +
-                ",DESCVALUE:" +
-                ",CUTOFF:" +
-                ",ODVALUE:" +
-                ",SCO:" +
-                ",MEMOVALUE:" +
-                ",ALERTEXPLAIN:" + //ALERTEXPLAIN 不存在
-                ",ALERTFLAG:5" +
-                ",AUTOCONFIRMINFO:" +
-                ",AUTOCONFIRMSIGN:" +
-                ",BARCODE:1010449586" +
-                ",Calfomula:" +
-                ",CHECKSTATE:" +
-                ",COMMTIME:2025-02-28 14:42:49" +
-                ",CONFIRMTIME:" +//CONFIRMTIME 不存在
-                ",DOTNUM:-1" +//DOTNUM 不存在
-                ",ENGNAME:bjs6" +
-                ",EXECSQN:" +//las_sap_samplereg#EXECSQN
-                ",TESTDATE:20250228" +
-                ",MACHINEID:WSW_caris200" +
-                ",HISITEMID:F00000019999" +
-                ",LOINCID:IL-6" +
-                ",SAMPLEID:9999" +
-                ",PRINTSEQ:10000" +
-                ",TESTTIME:2025-02-28 14:42:49" +
-                ",RERUNVALUE:" +
-                ",RESULTLIST:5" +
-                ",VALUESRC:" +
-                ",RERUNFLAG:" +
-                ",RANGEINFO:0--7" +
-                ",UNIT:pg/ml" +
-                ",RESULTFLAG:Normal" +
-                ",PATIENTID:" +
-                ",PATIENTTYPE:其他" +
-                ",SAMPLETYPE:血清" +
-                ",TESTMACHINEID:" +
-                ",RACKCUP:" +
-                ",PRINTROW:1" +
-                ",RANGELIMIT:" +
-                ",METHOD: ";
+                "|PERSONNAME:" + regVo.getApprovername() +//approvername
+                "|CACARDID:" + ""; //身份证号码， select t.cacardid from las_rol_person t where t.personid = '003142'
         return "";
     }
 }

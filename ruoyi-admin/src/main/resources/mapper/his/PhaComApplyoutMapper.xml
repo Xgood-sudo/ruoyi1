@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.PhaComApplyoutMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.PhaComApplyout">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.PhaComApplyout">
     <!--@mbg.generated-->
     <!--@Table LCHIS.PHA_COM_APPLYOUT-->
     <id column="APPLY_NUMBER" jdbcType="DECIMAL" property="applyNumber" />
@@ -111,7 +111,7 @@
     delete from LCHIS.PHA_COM_APPLYOUT
     where APPLY_NUMBER = #{applyNumber,jdbcType=DECIMAL}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.PhaComApplyout">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.PhaComApplyout">
     <!--@mbg.generated-->
     insert into LCHIS.PHA_COM_APPLYOUT (APPLY_NUMBER, DEPT_CODE, DRUG_DEPT_CODE, 
       CLASS3_MEANING_CODE, GROUP_CODE, DRUG_CODE, 
@@ -168,7 +168,7 @@
       #{auditDate3,jdbcType=TIMESTAMP}, #{exeFlag2,jdbcType=VARCHAR}, #{printNum,jdbcType=DECIMAL}, 
       #{preFlag,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.PhaComApplyout">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.PhaComApplyout">
     <!--@mbg.generated-->
     insert into LCHIS.PHA_COM_APPLYOUT
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -650,7 +650,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.PhaComApplyout">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.PhaComApplyout">
     <!--@mbg.generated-->
     update LCHIS.PHA_COM_APPLYOUT
     <set>
@@ -891,7 +891,7 @@
     </set>
     where APPLY_NUMBER = #{applyNumber,jdbcType=DECIMAL}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.PhaComApplyout">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.PhaComApplyout">
     <!--@mbg.generated-->
     update LCHIS.PHA_COM_APPLYOUT
     set DEPT_CODE = #{deptCode,jdbcType=VARCHAR},

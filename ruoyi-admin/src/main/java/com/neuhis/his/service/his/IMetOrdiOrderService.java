@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.MetOrdiOrder;
+import com.neuhis.his.domain.entity.his.MetOrdiOrder;
 public interface IMetOrdiOrderService {
 
 

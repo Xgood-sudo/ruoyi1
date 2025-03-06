@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetOrdeExampartMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetOrdeExampart">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOrdeExampart">
     <!--@mbg.generated-->
     <!--@Table HIS_FSHV1.MET_ORDE_EXAMPART-->
     <id column="EXAM_PART_ID" jdbcType="VARCHAR" property="examPartId" />
@@ -34,7 +34,7 @@
     delete from HIS_FSHV1.MET_ORDE_EXAMPART
     where EXAM_PART_ID = #{examPartId,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetOrdeExampart">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOrdeExampart">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDE_EXAMPART (EXAM_PART_ID, EXAM_PART_NAME, SORT_NO, 
       APPLY_TYPE_ID, BIG_EXAM_PART_ID, VALID_STATE, 
@@ -47,7 +47,7 @@
       #{spellCode,jdbcType=VARCHAR}, #{wbCode,jdbcType=VARCHAR}, #{englishName,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetOrdeExampart">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeExampart">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDE_EXAMPART
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -127,7 +127,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetOrdeExampart">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeExampart">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDE_EXAMPART
     <set>
@@ -167,7 +167,7 @@
     </set>
     where EXAM_PART_ID = #{examPartId,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetOrdeExampart">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOrdeExampart">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDE_EXAMPART
     set EXAM_PART_NAME = #{examPartName,jdbcType=VARCHAR},

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetOrdoOrderMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetOrdoOrder">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOrdoOrder">
     <!--@mbg.generated-->
     <!--@Table MET_ORDO_ORDER-->
     <id column="MO_ORDER" jdbcType="VARCHAR" property="moOrder" />
@@ -125,7 +125,7 @@
     delete from HIS_FSHV1.MET_ORDO_ORDER
     where MO_ORDER = #{moOrder,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetOrdoOrder">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOrdoOrder">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDO_ORDER (MO_ORDER, CLINIC_NO, PATIENT_ID,
       MO_STATE, ITEM_TYPE, FLOW_CLASS, 
@@ -190,7 +190,7 @@
       #{needConfirmFlag,jdbcType=VARCHAR}, #{confirmQty,jdbcType=DECIMAL}, #{execDays,jdbcType=VARCHAR}, 
       #{ipoKind,jdbcType=VARCHAR}, #{moOper,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetOrdoOrder">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdoOrder">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDO_ORDER
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -750,7 +750,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetOrdoOrder">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdoOrder">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDO_ORDER
     <set>
@@ -1030,7 +1030,7 @@
     </set>
     where MO_ORDER = #{moOrder,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetOrdoOrder">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOrdoOrder">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDO_ORDER
     set CLINIC_NO = #{clinicNo,jdbcType=VARCHAR},

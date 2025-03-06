@@ -2,7 +2,7 @@ package com.neuhis.his.mapper;
 
 import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
-import com.neuhis.his.domain.entity.ComEmployee;
+import com.neuhis.his.domain.entity.his.ComEmployee;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

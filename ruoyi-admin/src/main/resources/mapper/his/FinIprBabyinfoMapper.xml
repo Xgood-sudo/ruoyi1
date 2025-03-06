@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinIprBabyinfoMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinIprBabyinfo">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
     <!--@mbg.generated-->
     <!--@Table LCHIS.FIN_IPR_BABYINFO-->
     <id column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
@@ -64,7 +64,7 @@
     where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
       and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinIprBabyinfo">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_IPR_BABYINFO (INPATIENT_NO, HAPPEN_NO, "NAME", 
       SEX_CODE, BIRTHDAY, HEIGHT, 
@@ -93,7 +93,7 @@
       #{status,jdbcType=VARCHAR}, #{receiver,jdbcType=VARCHAR}, #{birthAddress,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinIprBabyinfo">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
     <!--@mbg.generated-->
     insert into LCHIS.FIN_IPR_BABYINFO
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -317,7 +317,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinIprBabyinfo">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
     <!--@mbg.generated-->
     update LCHIS.FIN_IPR_BABYINFO
     <set>
@@ -427,7 +427,7 @@
     where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
       and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinIprBabyinfo">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
     <!--@mbg.generated-->
     update LCHIS.FIN_IPR_BABYINFO
     set "NAME" = #{name,jdbcType=VARCHAR},

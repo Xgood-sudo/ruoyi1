@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.MetNuiCancelitem;
+import com.neuhis.his.domain.entity.his.MetNuiCancelitem;
 
 public interface MetNuiCancelitemMapper {
     int deleteByPrimaryKey(String applyNo);

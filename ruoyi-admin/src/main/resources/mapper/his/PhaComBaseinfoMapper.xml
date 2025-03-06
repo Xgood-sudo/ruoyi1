@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.PhaComBaseinfoMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.PhaComBaseinfo">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
     <!--@mbg.generated-->
     <!--@Table PHA_COM_BASEINFO-->
     <id column="DRUG_CODE" jdbcType="VARCHAR" property="drugCode" />
@@ -155,7 +155,7 @@
     delete from lchis.PHA_COM_BASEINFO
     where DRUG_CODE = #{drugCode,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.PhaComBaseinfo">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
     <!--@mbg.generated-->
     insert into lchis.PHA_COM_BASEINFO (DRUG_CODE, TRADE_NAME, SPELL_CODE,
       WB_CODE, CUSTOM_CODE, REGULAR_NAME, 
@@ -238,7 +238,7 @@
       #{ccfyy,jdbcType=VARCHAR}, #{hjbyy,jdbcType=VARCHAR}, #{zdjk2,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.PhaComBaseinfo">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
     <!--@mbg.generated-->
     insert into lchis.PHA_COM_BASEINFO
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -954,7 +954,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.PhaComBaseinfo">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
     <!--@mbg.generated-->
     update lchis.PHA_COM_BASEINFO
     <set>
@@ -1312,7 +1312,7 @@
     </set>
     where DRUG_CODE = #{drugCode,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.PhaComBaseinfo">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
     <!--@mbg.generated-->
     update lchis.PHA_COM_BASEINFO
     set TRADE_NAME = #{tradeName,jdbcType=VARCHAR},

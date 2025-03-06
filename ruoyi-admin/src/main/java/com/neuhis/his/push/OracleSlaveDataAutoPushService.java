@@ -3,6 +3,7 @@ package com.neuhis.his.push;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.json.JSONUtil;
 import com.ruoyi.common.core.domain.AjaxResult;
+import com.ruoyi.common.enums.DataSourceType;
 import com.ruoyi.common.utils.StringUtils;
 import com.neuhis.his.domain.BizApi;
 import com.neuhis.his.domain.BizApiFieldMapping;
@@ -50,6 +51,10 @@ public class OracleSlaveDataAutoPushService {
     VpMessageRecordService db2vpMessageRecordService;
     @Resource(name = "db3")
     VpMessageRecordService db3vpMessageRecordService;
+    @Resource(name = "winlis")
+    VpMessageRecordService dbWinlisVpMessageRecordService;
+    @Resource(name = "pacs")
+    VpMessageRecordService dbPacsVpMessageRecordService;
 
     private String url;
 
@@ -140,6 +145,10 @@ public class OracleSlaveDataAutoPushService {
                             db2vpMessageRecordService.insertOrUpdateByPrimaryKey(vpMessageRecord);
                         else if ("3".equals(bizApi.getDb()))
                             db3vpMessageRecordService.insertOrUpdateByPrimaryKey(vpMessageRecord);
+                        else if (DataSourceType.WINLIS.name().equals(bizApi.getDb()))
+                            dbWinlisVpMessageRecordService.insertOrUpdateByPrimaryKey(vpMessageRecord);
+                        else if (DataSourceType.PACS.name().equals(bizApi.getDb()))
+                            dbPacsVpMessageRecordService.insertOrUpdateByPrimaryKey(vpMessageRecord);
                         else
                             vpMessageRecordService.insertOrUpdateByPrimaryKey(vpMessageRecord);
 

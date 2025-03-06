@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.domain.entity.NsrNisRecordDetail;
+import com.neuhis.his.domain.entity.his.NsrNisRecordDetail;
 import com.neuhis.his.mapper.NsrNisRecordDetailMapper;
 import com.neuhis.his.service.his.INsrNisRecordDetailService;
 import org.springframework.transaction.annotation.Transactional;

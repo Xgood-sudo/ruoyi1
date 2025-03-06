@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.domain.entity.PdaPsrRecord;
+import com.neuhis.his.domain.entity.his.PdaPsrRecord;
 import com.neuhis.his.mapper.PdaPsrRecordMapper;
 import com.neuhis.his.service.his.IPdaPsrRecordService;
 

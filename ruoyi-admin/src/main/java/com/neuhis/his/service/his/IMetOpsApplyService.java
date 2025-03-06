@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.MetOpsApply;
+import com.neuhis.his.domain.entity.his.MetOpsApply;
 public interface IMetOpsApplyService {
 
     int deleteByPrimaryKey(String operationno);

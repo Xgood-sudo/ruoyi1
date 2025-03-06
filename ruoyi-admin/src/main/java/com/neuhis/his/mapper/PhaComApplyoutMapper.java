@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.PhaComApplyout;
+import com.neuhis.his.domain.entity.his.PhaComApplyout;
 
 public interface PhaComApplyoutMapper {
     int deleteByPrimaryKey(Long applyNumber);

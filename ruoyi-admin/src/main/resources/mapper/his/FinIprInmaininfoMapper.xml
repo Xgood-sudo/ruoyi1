@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.FinIprInmaininfoMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.FinIprInmaininfo">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
     <!--@mbg.generated-->
     <!--@Table FIN_IPR_INMAININFO-->
     <id column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
@@ -171,7 +171,7 @@
     delete from lchis.FIN_IPR_INMAININFO
     where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.FinIprInmaininfo">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
     <!--@mbg.generated-->
     insert into lchis.FIN_IPR_INMAININFO (INPATIENT_NO, MEDICAL_TYPE, PATIENT_NO,
       CARD_NO, MCARD_NO, "NAME", 
@@ -264,7 +264,7 @@
       #{subspecialtyCode,jdbcType=VARCHAR}, #{subspecialtyName,jdbcType=VARCHAR}, #{nisflag,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.FinIprInmaininfo">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
     <!--@mbg.generated-->
     insert into lchis.FIN_IPR_INMAININFO
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -1064,7 +1064,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.FinIprInmaininfo">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
     <!--@mbg.generated-->
     update lchis.FIN_IPR_INMAININFO
     <set>
@@ -1464,7 +1464,7 @@
     </set>
     where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.FinIprInmaininfo">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
     <!--@mbg.generated-->
     update lchis.FIN_IPR_INMAININFO
     set MEDICAL_TYPE = #{medicalType,jdbcType=VARCHAR},

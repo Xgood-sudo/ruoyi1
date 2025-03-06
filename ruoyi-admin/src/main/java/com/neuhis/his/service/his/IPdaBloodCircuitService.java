@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.PdaBloodCircuit;
+import com.neuhis.his.domain.entity.his.PdaBloodCircuit;
 
 public interface IPdaBloodCircuitService {
 

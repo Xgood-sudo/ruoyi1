@@ -4,7 +4,7 @@
     <select id="getSysDateTime" resultType="java.util.Date">
         select sysdate from dual
     </select>
-  <select id="selectList" parameterType="com.neuhis.his.domain.entity.ComPatientinfo" resultMap="BaseResultMap">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
     select
     <include refid="Base_Column_List" />
     from LCHIS.COM_PATIENTINFO
@@ -24,7 +24,7 @@
     </where>
   </select>
 
-  <select id="selectListLimit10" parameterType="com.neuhis.his.domain.entity.ComPatientinfo" resultMap="BaseResultMap">
+  <select id="selectListLimit10" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
     select
     <include refid="Base_Column_List" />
     from LCHIS.COM_PATIENTINFO
@@ -41,7 +41,7 @@
         </if>
     </where>
   </select>
-  <select id="selectInHospitalList" parameterType="com.neuhis.his.domain.entity.ComPatientinfo" resultMap="BaseResultMap">
+  <select id="selectInHospitalList" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
     select
     a.CARD_NO, a.IC_CARDNO, a.NAME, a.SPELL_CODE, a.WB_CODE, a.BIRTHDAY, a.SEX_CODE, a.IDENNO, a.BLOOD_CODE,a.PROF_CODE, a.WORK_HOME, a.WORK_TEL, a.WORK_ZIP, a.HOME, a.HOME_TEL,
     a.HOME_ZIP, a.DISTRICT, a.NATION_CODE, a.LINKMAN_NAME, a.LINKMAN_TEL, a.LINKMAN_ADD, a.RELA_CODE, a.MARI, a.COUN_CODE, a.PAYKIND_CODE, a.PAYKIND_NAME, a.PACT_CODE, a.PACT_NAME,
@@ -64,7 +64,7 @@
         </if>
     </where>
   </select>
-  <select id="selectListNeedPush" parameterType="com.neuhis.his.domain.entity.ComPatientinfo" resultMap="BaseResultMap">
+  <select id="selectListNeedPush" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
         select
         <include refid="Base_Column_List"/>
         from lchis.COM_PATIENTINFO a

@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.MetComIcd10;
+import com.neuhis.his.domain.entity.his.MetComIcd10;
 
 public interface IMetComIcd10Service {
 

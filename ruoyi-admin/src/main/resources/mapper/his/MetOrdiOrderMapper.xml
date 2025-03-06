@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetOrdiOrderMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetOrdiOrder">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOrdiOrder">
     <!--@mbg.generated-->
     <!--@Table MET_ORDI_ORDER-->
     <id column="MO_ORDER" jdbcType="VARCHAR" property="moOrder" />
@@ -133,7 +133,7 @@
     delete from HIS_FSHV1.MET_ORDI_ORDER
     where MO_ORDER = #{moOrder,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetOrdiOrder">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOrdiOrder">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDI_ORDER (MO_ORDER, INPATIENT_NO, DEPT_CODE,
       NURSE_CELL_CODE, MO_STATE, ITEM_TYPE, 
@@ -204,7 +204,7 @@
       #{labPart,jdbcType=VARCHAR}, #{nurseOrderFlag,jdbcType=VARCHAR}, #{execDays,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetOrdiOrder">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdiOrder">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDI_ORDER
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -806,7 +806,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetOrdiOrder">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdiOrder">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDI_ORDER
     <set>
@@ -1107,7 +1107,7 @@
     </set>
     where MO_ORDER = #{moOrder,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetOrdiOrder">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOrdiOrder">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDI_ORDER
     set INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},

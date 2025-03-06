@@ -1,6 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.FinComUndruginfo;
+import com.neuhis.his.domain.entity.his.FinComUndruginfo;
 
 import java.util.List;
 

@@ -1,6 +1,6 @@
 package com.neuhis.his.service.his;
 
-import com.neuhis.his.domain.entity.MetOrdeApplyType;
+import com.neuhis.his.domain.entity.his.MetOrdeApplyType;
 
 import java.util.List;
 

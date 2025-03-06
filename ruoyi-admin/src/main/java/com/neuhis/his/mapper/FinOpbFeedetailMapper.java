@@ -1,8 +1,6 @@
 package com.neuhis.his.mapper;
 
-import com.neuhis.his.domain.entity.ComPatientinfo;
-import com.neuhis.his.domain.entity.FinOpbFeedetail;
-import com.neuhis.his.domain.entity.PushMessageRecorShf;
+import com.neuhis.his.domain.entity.his.FinOpbFeedetail;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;

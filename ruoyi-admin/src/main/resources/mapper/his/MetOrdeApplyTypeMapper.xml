@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.neuhis.his.mapper.MetOrdeApplyTypeMapper">
-  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.MetOrdeApplyType">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
     <!--@mbg.generated-->
     <!--@Table HIS_FSHV1.MET_ORDE_APPLY_TYPE-->
     <id column="APPLY_TYPE_ID" jdbcType="VARCHAR" property="applyTypeId" />
@@ -32,7 +32,7 @@
     delete from HIS_FSHV1.MET_ORDE_APPLY_TYPE
     where APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR}
   </delete>
-  <insert id="insert" parameterType="com.neuhis.his.domain.entity.MetOrdeApplyType">
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDE_APPLY_TYPE (APPLY_TYPE_ID, FLOW_CLASS, PRINT_FLAG, 
       SHEET_TYPE_CLASS, OP_MODEL_TYPE, IP_MODEL_TYPE, 
@@ -43,7 +43,7 @@
       #{createDate,jdbcType=TIMESTAMP}, #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.MetOrdeApplyType">
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
     <!--@mbg.generated-->
     insert into HIS_FSHV1.MET_ORDE_APPLY_TYPE
     <trim prefix="(" suffix=")" suffixOverrides=",">
@@ -105,7 +105,7 @@
       </if>
     </trim>
   </insert>
-  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.MetOrdeApplyType">
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDE_APPLY_TYPE
     <set>
@@ -136,7 +136,7 @@
     </set>
     where APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR}
   </update>
-  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.MetOrdeApplyType">
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
     <!--@mbg.generated-->
     update HIS_FSHV1.MET_ORDE_APPLY_TYPE
     set FLOW_CLASS = #{flowClass,jdbcType=VARCHAR},
