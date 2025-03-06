@@ -1,6 +1,7 @@
 package com.neuhis.his.mapper.winlis;
 
 import com.neuhis.his.domain.entity.winlis.LasRtResult;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -18,7 +19,7 @@ public interface LasRtResultMapper
      * @param testdate 常规检验结果主键
      * @return 常规检验结果
      */
-    List<LasRtResult> selectLasRtResultByTestdate(String testdate, String barcode, String machineid);
+    List<LasRtResult> selectLasRtResultByTestdate(@Param("testdate")String testdate,@Param("machineid") String machineid,@Param("sampleId") String sampleId);
 
     /**
      * 查询常规检验结果列表

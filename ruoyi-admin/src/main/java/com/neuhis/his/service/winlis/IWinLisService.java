@@ -1,5 +1,7 @@
 package com.neuhis.his.service.winlis;
 
+import com.neuhis.his.domain.vo.bjca.CaResultVo;
+
 /**
  * Winlis相关
  *
@@ -8,11 +10,16 @@ package com.neuhis.his.service.winlis;
  **/
 public interface IWinLisService {
     /**
-     *  检验：winlis.las_sap_cadata
+     *  生成Winlis的CA原文，根据检验信息（Winlis.las_sap_samplereg+Winlis.LAS_RT_RESULT）
      * @param testdate 检验日期
-     * @param barcode 条码号码
      * @param machineid 机器id
+     * @param sampleId 样本号
      * @return ORINGIN_TEXT 待签名原文
      */
-    String getLisCaOriginText(String testdate, String barcode, String machineid);
+    String getWinLisCaOriginText(String testdate, String machineid, String sampleId);
+
+    /**
+     * 生成北京CA签名信息
+     */
+    CaResultVo generateBjCaInfo(String testdate, String machineid, String sampleId, String autoSignSignDataId);
 }

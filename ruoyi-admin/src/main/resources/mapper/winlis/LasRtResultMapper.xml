@@ -93,6 +93,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     
     <select id="selectLasRtResultByTestdate" parameterType="String" resultMap="LasRtResultResult">
         <include refid="selectLasRtResultVo"/>
-        where testdate = #{testdate} and barcode = #{barcode} and machineid = #{machineid}
+        where testdate = #{testdate} and machineid = #{machineid} and sampleid = #{sampleId}
     </select>
 </mapper>

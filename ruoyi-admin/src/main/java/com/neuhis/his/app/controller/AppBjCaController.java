@@ -2,8 +2,10 @@ package com.neuhis.his.app.controller;
 
 import cn.hutool.core.codec.Base64;
 import com.neuhis.his.domain.vo.bjca.BjCaResult;
+import com.neuhis.his.domain.vo.bjca.CaResultVo;
 import com.neuhis.his.domain.vo.bjca.CaStartVo;
 import com.neuhis.his.service.IBjCaService;
+import com.neuhis.his.service.winlis.IWinLisService;
 import com.ruoyi.common.core.domain.AjaxResult;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -27,14 +29,17 @@ import javax.annotation.Resource;
 public class AppBjCaController {
     @Resource
     private IBjCaService bjCaService;
+    @Resource
+    private IWinLisService winLisService;
     /**
      * startAutoSign启动自动签名获取的签名数据，[签名任务id]
      */
-    private String autoSignSignDataId = "SD_4c6ec5f6-22e3-4fae-b2aa-681e5beacf1e";
+    private String autoSignSignDataId = "SD_892d8817-4a96-445c-a5c1-2eb9f334fecc";
 
     @GetMapping("/startAutoSign")
     @ApiOperation(value = "步骤A：启动自动签名", notes = "步骤1、启动自动签名，获取签名二维码，让医师使用【协同签名】进行签名")
     public AjaxResult bjcaAuto() {
+        //89003046 自动签未开启或已过期, 如果；提示这个，需要重新【协同签名】app
         autoSignSignDataId = bjCaService.startAutoSign();
         return AjaxResult.success(autoSignSignDataId);
     }
@@ -48,8 +53,16 @@ public class AppBjCaController {
 
     @GetMapping("/createAndGetTssInfo")
     @ApiOperation(value = "步骤C：产生时间戳", notes = "步骤3、产生时间戳")
-    public AjaxResult createAndGetTssInfo() {
-        String caStartVo =  bjCaService.createAndGetTssInfo( Base64.encode("aaaaa"));
+    public AjaxResult createAndGetTssInfo(String signature) {
+        String caStartVo =  bjCaService.createAndGetTssInfo( Base64.encode("aaaaa"), signature);
         return AjaxResult.success(caStartVo);
+    }
+
+    @GetMapping("/getWinLisCaInfo")
+    @ApiOperation(value = "获取：Winlis的CA原文", notes = "获取：Winlis的CA原文;生成CA信息（签名结果、证书、时间戳）")
+    public AjaxResult getWinLisCaInfo() {
+        //String caOriginText =  winLisService.getWinLisCaOriginText("20250228", "WSW_caris200", "9999");
+        CaResultVo caResultVo =  winLisService.generateBjCaInfo("20250228", "WSW_caris200", "9999", autoSignSignDataId);
+        return AjaxResult.success(caResultVo);
     }
 }

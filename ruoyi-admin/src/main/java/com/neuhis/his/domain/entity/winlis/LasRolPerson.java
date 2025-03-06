@@ -12,7 +12,7 @@ import com.ruoyi.common.core.domain.BaseEntity;
 
 /**
  * 人员管理
-  包含人员基本信息,角色,可登录小组,签名,密码等信息.对象 las_rol_person
+  对象 las_rol_person
  * 
  * @author ruoyi
  * @date 2025-03-06
@@ -57,7 +57,7 @@ public class LasRolPerson extends BaseEntity
 
     /** 手写签名 */
     @Excel(name = "手写签名")
-    private String manuscript;
+    private byte[] manuscript;
 
     /** (1)来自HIS等外部系统;(0)自行维护人员 */
     @Excel(name = "(1)来自HIS等外部系统;(0)自行维护人员")
@@ -119,7 +119,7 @@ public class LasRolPerson extends BaseEntity
 
     /** 外语手写签名 */
     @Excel(name = "外语手写签名")
-    private String enmanuscript;
+    private byte[] enmanuscript;
 
     /** 外语姓名 */
     @Excel(name = "外语姓名")

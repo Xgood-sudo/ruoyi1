@@ -76,7 +76,7 @@ public class BjCaServiceImpl implements IBjCaService {
     }
 
     @Override
-    public String createAndGetTssInfo(String oriDataBase64) {
+    public String createAndGetTssInfo(String oriDataBase64, String signature) {
         //region 参数校验
         if (StrUtil.isNotEmpty(oriDataBase64) && !Base64.isBase64(oriDataBase64)) {
             throw new IllegalArgumentException("原文必须是base64编码");
@@ -84,7 +84,8 @@ public class BjCaServiceImpl implements IBjCaService {
         //endregion
         Map<String, String> params = getBjCaCommonParams();
         params.put("oriData", oriDataBase64);//数据原文oriData: 数据原文和自动签名接口里面传的数据原文保持一致就行， 待签数据（必须是 base64编码）
-        params.put("attachCert", "false");//最终产生的时间戳是否带证书 (true/false)
+        params.put("attachCert", StrUtil.isNotEmpty(signature) ? "true" : "false");//最终产生的时间戳是否带证书 (true/false)
+        params.put("signature", signature);//最终产生的时间戳是否带证书 (true/false)
         BjCaResult<CaCreateAndGetTssInfoVo> result = postBjCa(bjCaConfig.getServerTssInfo(), params, CaCreateAndGetTssInfoVo.class);
         return result != null && result.isSuccess() ? result.getData().getTsResp() : "";
     }

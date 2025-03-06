@@ -32,5 +32,5 @@ public interface IBjCaService {
      * 产生时间戳
      * @param oriDataBase64 待签数据（必须是 base64编码）
      */
-    String createAndGetTssInfo(String oriDataBase64);
+    String createAndGetTssInfo(String oriDataBase64, String signature);
 }

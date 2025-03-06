@@ -1,6 +1,7 @@
 package com.neuhis.his.mapper.winlis;
 
 import com.neuhis.his.domain.entity.winlis.LasSapSamplereg;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -20,7 +21,7 @@ public interface LasSapSampleregMapper
      * @param testdate 常规检验登记表
      * @return 常规检验登记表
      */
-    LasSapSamplereg selectLasSapSampleregByTestdate(String testdate, String barcode, String machineid);
+    LasSapSamplereg selectLasSapSampleregByTestdate(@Param("testdate")String testdate,@Param("machineid") String machineid,@Param("sampleId") String sampleId);
 
     /**
      * 

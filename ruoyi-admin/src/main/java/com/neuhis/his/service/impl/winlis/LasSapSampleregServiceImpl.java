@@ -47,29 +47,32 @@ public class LasSapSampleregServiceImpl implements ILasSapSampleregService
 
      */
     @Override
-    public LasSapSamplereg selectLasSapSampleregByTestdate(String testdate, String barcode, String machineid)
+    public LasSapSamplereg selectLasSapSampleregByTestdate(String testdate, String machineid, String sampleId)
     {
-        return lasSapSampleregMapper.selectLasSapSampleregByTestdate(testdate, barcode, machineid);
+        return lasSapSampleregMapper.selectLasSapSampleregByTestdate(testdate, machineid, sampleId);
     }
 
     @Override
-    public LasSapSampleregVo selectLasSapSampleregVo(String testdate, String barcode, String machineid) {
+    public LasSapSampleregVo selectLasSapSampleregVo(String testdate, String machineid, String sampleId) {
         //region 查询1：条码信息 Winlis.las_sap_samplereg
         LasSapSampleregVo vo = new LasSapSampleregVo();
-        LasSapSamplereg entity =  lasSapSampleregMapper.selectLasSapSampleregByTestdate(testdate, barcode, machineid);
+        LasSapSamplereg entity =  lasSapSampleregMapper.selectLasSapSampleregByTestdate(testdate, machineid, sampleId);
+        if (entity == null) {
+            return null;
+        }
         BeanUtil.copyProperties(entity, vo);
         //endregion
 
         //region 查询2：检验结果信息 Winlis.LAS_RT_RESULT
-        List<LasRtResult> rtResults = lasRtResultMapper.selectLasRtResultByTestdate(testdate, barcode, machineid);
+        List<LasRtResult> rtResults = lasRtResultMapper.selectLasRtResultByTestdate(testdate, machineid, sampleId);
         vo.setRtResultList(rtResults);
         //endregion
 
         //region 查询3: 检验人员信息 Winlis.las_rol_person
         String approverid = entity.getApproverid();
-        if (!StrUtil.isEmpty(approverid)) {
+        if (StrUtil.isNotEmpty(approverid)) {
             LasRolPerson lasRolPerson = latestRolPersonMapper.selectLasRolPersonByPersonid(approverid);
-            Opt.of(lasRolPerson).ifPresent(en -> en.setCacardid(en.getCacardid()));
+            Opt.of(lasRolPerson).ifPresent(en -> vo.setCacardid(en.getCacardid()));
         }
         //endregion
         return vo;

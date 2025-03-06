@@ -23,7 +23,7 @@ public interface ILasSapSampleregService
      * @return 常规检验登记表
 
      */
-    LasSapSamplereg selectLasSapSampleregByTestdate(String testdate, String barcode, String machineid);
+    LasSapSamplereg selectLasSapSampleregByTestdate(String testdate, String machineid, String sampleId);
 
     /**
      * 返回一个试管检验条码信息和检验结果明细信息
@@ -31,7 +31,7 @@ public interface ILasSapSampleregService
      * @param barcode 条码
      * @param machineid 机器
      */
-    LasSapSampleregVo selectLasSapSampleregVo(String testdate, String barcode, String machineid);
+    LasSapSampleregVo selectLasSapSampleregVo(String testdate, String machineid, String sampleId);
 
     /**
      *

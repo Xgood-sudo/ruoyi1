@@ -210,6 +210,6 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     
     <select id="selectLasSapSampleregByTestdate" parameterType="String" resultMap="LasSapSampleregResult">
         <include refid="selectLasSapSampleregVo"/>
-        where testdate = #{testdate} and barcode = #{barcode} and machineid = #{machineid}
+        where testdate = #{testdate} and machineid = #{machineid} and sampleid = #{sampleId}
     </select>
 </mapper>
