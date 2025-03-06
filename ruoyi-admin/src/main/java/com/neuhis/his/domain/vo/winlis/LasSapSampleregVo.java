@@ -19,5 +19,9 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 public class LasSapSampleregVo extends LasSapSamplereg {
+    /**
+     * CA唯一码，实际是身份证
+     */
+    private String cacardid;
     private List<LasRtResult> rtResultList = new ArrayList<>();
 }

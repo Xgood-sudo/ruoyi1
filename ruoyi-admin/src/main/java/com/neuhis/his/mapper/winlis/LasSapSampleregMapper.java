@@ -20,7 +20,7 @@ public interface LasSapSampleregMapper
      * @param testdate 常规检验登记表
      * @return 常规检验登记表
      */
-    public LasSapSamplereg selectLasSapSampleregByTestdate(String testdate, String barcode, String machineid);
+    LasSapSamplereg selectLasSapSampleregByTestdate(String testdate, String barcode, String machineid);
 
     /**
      * 
@@ -31,5 +31,5 @@ public interface LasSapSampleregMapper
      * @return 常规检验登记表
 集合
      */
-    public List<LasSapSamplereg> selectLasSapSampleregList(LasSapSamplereg lasSapSamplereg);
+    List<LasSapSamplereg> selectLasSapSampleregList(LasSapSamplereg lasSapSamplereg);
 }

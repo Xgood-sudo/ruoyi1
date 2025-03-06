@@ -3,9 +3,13 @@ package com.neuhis.his.service.impl.winlis;
 import java.util.List;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.lang.Opt;
+import cn.hutool.core.util.StrUtil;
+import com.neuhis.his.domain.entity.winlis.LasRolPerson;
 import com.neuhis.his.domain.entity.winlis.LasRtResult;
 import com.neuhis.his.domain.entity.winlis.LasSapSamplereg;
 import com.neuhis.his.domain.vo.winlis.LasSapSampleregVo;
+import com.neuhis.his.mapper.winlis.LasRolPersonMapper;
 import com.neuhis.his.mapper.winlis.LasRtResultMapper;
 import com.neuhis.his.mapper.winlis.LasSapSampleregMapper;
 import com.neuhis.his.service.winlis.ILasSapSampleregService;
@@ -29,6 +33,8 @@ public class LasSapSampleregServiceImpl implements ILasSapSampleregService
     private LasSapSampleregMapper lasSapSampleregMapper;
     @Autowired
     private LasRtResultMapper lasRtResultMapper;
+    @Autowired
+    private LasRolPersonMapper latestRolPersonMapper;
 
 
     /**
@@ -48,15 +54,23 @@ public class LasSapSampleregServiceImpl implements ILasSapSampleregService
 
     @Override
     public LasSapSampleregVo selectLasSapSampleregVo(String testdate, String barcode, String machineid) {
-        //region 查询1：条码信息
+        //region 查询1：条码信息 Winlis.las_sap_samplereg
         LasSapSampleregVo vo = new LasSapSampleregVo();
         LasSapSamplereg entity =  lasSapSampleregMapper.selectLasSapSampleregByTestdate(testdate, barcode, machineid);
         BeanUtil.copyProperties(entity, vo);
         //endregion
 
-        //region 查询2：检验结果信息
+        //region 查询2：检验结果信息 Winlis.LAS_RT_RESULT
         List<LasRtResult> rtResults = lasRtResultMapper.selectLasRtResultByTestdate(testdate, barcode, machineid);
         vo.setRtResultList(rtResults);
+        //endregion
+
+        //region 查询3: 检验人员信息 Winlis.las_rol_person
+        String approverid = entity.getApproverid();
+        if (!StrUtil.isEmpty(approverid)) {
+            LasRolPerson lasRolPerson = latestRolPersonMapper.selectLasRolPersonByPersonid(approverid);
+            Opt.of(lasRolPerson).ifPresent(en -> en.setCacardid(en.getCacardid()));
+        }
         //endregion
         return vo;
     }

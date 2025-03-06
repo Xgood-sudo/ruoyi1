@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.winlis.LasRolPersonMapper">
+    
+    <resultMap type="com.neuhis.his.domain.entity.winlis.LasRolPerson" id="LasRolPersonResult">
+        <result property="personid"    column="personid"    />
+        <result property="personname"    column="personname"    />
+        <result property="loginname"    column="loginname"    />
+        <result property="loginpass"    column="loginpass"    />
+        <result property="testerpass"    column="testerpass"    />
+        <result property="groupid"    column="groupid"    />
+        <result property="roleid"    column="roleid"    />
+        <result property="logingroup"    column="logingroup"    />
+        <result property="manuscript"    column="manuscript"    />
+        <result property="issourcehis"    column="issourcehis"    />
+        <result property="isopenca"    column="isopenca"    />
+        <result property="isenabled"    column="isenabled"    />
+        <result property="begindate"    column="begindate"    />
+        <result property="enddate"    column="enddate"    />
+        <result property="applylimit"    column="applylimit"    />
+        <result property="persontype"    column="persontype"    />
+        <result property="cacardid"    column="cacardid"    />
+        <result property="isreadedftpcon"    column="isreadedftpcon"    />
+        <result property="pswerrcount"    column="pswerrcount"    />
+        <result property="islock"    column="islock"    />
+        <result property="loginboardtime"    column="loginboardtime"    />
+        <result property="testerboardtime"    column="testerboardtime"    />
+        <result property="logingrouprole"    column="logingrouprole"    />
+        <result property="enmanuscript"    column="enmanuscript"    />
+        <result property="enpersonname"    column="enpersonname"    />
+    </resultMap>
+
+    <sql id="selectLasRolPersonVo">
+        select personid, personname, loginname, loginpass, testerpass, groupid, roleid, logingroup, manuscript, issourcehis, isopenca, isenabled, begindate, enddate, applylimit, persontype, cacardid, isreadedftpcon, pswerrcount, islock, loginboardtime, testerboardtime, logingrouprole, enmanuscript, enpersonname from las_rol_person
+    </sql>
+
+    <select id="selectLasRolPersonList" parameterType="com.neuhis.his.domain.entity.winlis.LasRolPerson" resultMap="LasRolPersonResult">
+        <include refid="selectLasRolPersonVo"/>
+        <where>  
+            <if test="personname != null  and personname != ''"> and personname like concat('%', #{personname}, '%')</if>
+            <if test="loginname != null  and loginname != ''"> and loginname like concat('%', #{loginname}, '%')</if>
+            <if test="loginpass != null  and loginpass != ''"> and loginpass = #{loginpass}</if>
+            <if test="testerpass != null  and testerpass != ''"> and testerpass = #{testerpass}</if>
+            <if test="groupid != null  and groupid != ''"> and groupid = #{groupid}</if>
+            <if test="roleid != null  and roleid != ''"> and roleid = #{roleid}</if>
+            <if test="logingroup != null  and logingroup != ''"> and logingroup = #{logingroup}</if>
+            <if test="manuscript != null  and manuscript != ''"> and manuscript = #{manuscript}</if>
+            <if test="issourcehis != null  and issourcehis != ''"> and issourcehis = #{issourcehis}</if>
+            <if test="isopenca != null  and isopenca != ''"> and isopenca = #{isopenca}</if>
+            <if test="isenabled != null  and isenabled != ''"> and isenabled = #{isenabled}</if>
+            <if test="begindate != null "> and begindate = #{begindate}</if>
+            <if test="enddate != null "> and enddate = #{enddate}</if>
+            <if test="applylimit != null "> and applylimit = #{applylimit}</if>
+            <if test="persontype != null  and persontype != ''"> and persontype = #{persontype}</if>
+            <if test="cacardid != null  and cacardid != ''"> and cacardid = #{cacardid}</if>
+            <if test="isreadedftpcon != null  and isreadedftpcon != ''"> and isreadedftpcon = #{isreadedftpcon}</if>
+            <if test="pswerrcount != null  and pswerrcount != ''"> and pswerrcount = #{pswerrcount}</if>
+            <if test="islock != null  and islock != ''"> and islock = #{islock}</if>
+            <if test="loginboardtime != null "> and loginboardtime = #{loginboardtime}</if>
+            <if test="testerboardtime != null "> and testerboardtime = #{testerboardtime}</if>
+            <if test="logingrouprole != null  and logingrouprole != ''"> and logingrouprole = #{logingrouprole}</if>
+            <if test="enmanuscript != null  and enmanuscript != ''"> and enmanuscript = #{enmanuscript}</if>
+            <if test="enpersonname != null  and enpersonname != ''"> and enpersonname like concat('%', #{enpersonname}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectLasRolPersonByPersonid" parameterType="String" resultMap="LasRolPersonResult">
+        <include refid="selectLasRolPersonVo"/>
+        where personid = #{personid}
+    </select>
+
+    <insert id="insertLasRolPerson" parameterType="com.neuhis.his.domain.entity.winlis.LasRolPerson" useGeneratedKeys="true" keyProperty="personid">
+        insert into las_rol_person
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="personname != null">personname,</if>
+            <if test="loginname != null">loginname,</if>
+            <if test="loginpass != null">loginpass,</if>
+            <if test="testerpass != null">testerpass,</if>
+            <if test="groupid != null">groupid,</if>
+            <if test="roleid != null">roleid,</if>
+            <if test="logingroup != null">logingroup,</if>
+            <if test="manuscript != null">manuscript,</if>
+            <if test="issourcehis != null">issourcehis,</if>
+            <if test="isopenca != null">isopenca,</if>
+            <if test="isenabled != null">isenabled,</if>
+            <if test="begindate != null">begindate,</if>
+            <if test="enddate != null">enddate,</if>
+            <if test="applylimit != null">applylimit,</if>
+            <if test="persontype != null">persontype,</if>
+            <if test="cacardid != null">cacardid,</if>
+            <if test="isreadedftpcon != null">isreadedftpcon,</if>
+            <if test="pswerrcount != null">pswerrcount,</if>
+            <if test="islock != null">islock,</if>
+            <if test="loginboardtime != null">loginboardtime,</if>
+            <if test="testerboardtime != null">testerboardtime,</if>
+            <if test="logingrouprole != null">logingrouprole,</if>
+            <if test="enmanuscript != null">enmanuscript,</if>
+            <if test="enpersonname != null">enpersonname,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="personname != null">#{personname},</if>
+            <if test="loginname != null">#{loginname},</if>
+            <if test="loginpass != null">#{loginpass},</if>
+            <if test="testerpass != null">#{testerpass},</if>
+            <if test="groupid != null">#{groupid},</if>
+            <if test="roleid != null">#{roleid},</if>
+            <if test="logingroup != null">#{logingroup},</if>
+            <if test="manuscript != null">#{manuscript},</if>
+            <if test="issourcehis != null">#{issourcehis},</if>
+            <if test="isopenca != null">#{isopenca},</if>
+            <if test="isenabled != null">#{isenabled},</if>
+            <if test="begindate != null">#{begindate},</if>
+            <if test="enddate != null">#{enddate},</if>
+            <if test="applylimit != null">#{applylimit},</if>
+            <if test="persontype != null">#{persontype},</if>
+            <if test="cacardid != null">#{cacardid},</if>
+            <if test="isreadedftpcon != null">#{isreadedftpcon},</if>
+            <if test="pswerrcount != null">#{pswerrcount},</if>
+            <if test="islock != null">#{islock},</if>
+            <if test="loginboardtime != null">#{loginboardtime},</if>
+            <if test="testerboardtime != null">#{testerboardtime},</if>
+            <if test="logingrouprole != null">#{logingrouprole},</if>
+            <if test="enmanuscript != null">#{enmanuscript},</if>
+            <if test="enpersonname != null">#{enpersonname},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLasRolPerson" parameterType="com.neuhis.his.domain.entity.winlis.LasRolPerson">
+        update las_rol_person
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="personname != null">personname = #{personname},</if>
+            <if test="loginname != null">loginname = #{loginname},</if>
+            <if test="loginpass != null">loginpass = #{loginpass},</if>
+            <if test="testerpass != null">testerpass = #{testerpass},</if>
+            <if test="groupid != null">groupid = #{groupid},</if>
+            <if test="roleid != null">roleid = #{roleid},</if>
+            <if test="logingroup != null">logingroup = #{logingroup},</if>
+            <if test="manuscript != null">manuscript = #{manuscript},</if>
+            <if test="issourcehis != null">issourcehis = #{issourcehis},</if>
+            <if test="isopenca != null">isopenca = #{isopenca},</if>
+            <if test="isenabled != null">isenabled = #{isenabled},</if>
+            <if test="begindate != null">begindate = #{begindate},</if>
+            <if test="enddate != null">enddate = #{enddate},</if>
+            <if test="applylimit != null">applylimit = #{applylimit},</if>
+            <if test="persontype != null">persontype = #{persontype},</if>
+            <if test="cacardid != null">cacardid = #{cacardid},</if>
+            <if test="isreadedftpcon != null">isreadedftpcon = #{isreadedftpcon},</if>
+            <if test="pswerrcount != null">pswerrcount = #{pswerrcount},</if>
+            <if test="islock != null">islock = #{islock},</if>
+            <if test="loginboardtime != null">loginboardtime = #{loginboardtime},</if>
+            <if test="testerboardtime != null">testerboardtime = #{testerboardtime},</if>
+            <if test="logingrouprole != null">logingrouprole = #{logingrouprole},</if>
+            <if test="enmanuscript != null">enmanuscript = #{enmanuscript},</if>
+            <if test="enpersonname != null">enpersonname = #{enpersonname},</if>
+        </trim>
+        where personid = #{personid}
+    </update>
+
+    <delete id="deleteLasRolPersonByPersonid" parameterType="String">
+        delete from las_rol_person where personid = #{personid}
+    </delete>
+
+    <delete id="deleteLasRolPersonByPersonids" parameterType="String">
+        delete from las_rol_person where personid in 
+        <foreach item="personid" collection="array" open="(" separator="," close=")">
+            #{personid}
+        </foreach>
+    </delete>
+
+</mapper>
