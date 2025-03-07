@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 
 import com.neuhis.his.domain.entity.his.ComDictionary;
-import com.neuhis.his.mapper.ComDictionaryMapper;
+import com.neuhis.his.mapper.his.ComDictionaryMapper;
 import com.neuhis.his.service.his.IComDictionaryService;
 import org.springframework.transaction.annotation.Transactional;
 

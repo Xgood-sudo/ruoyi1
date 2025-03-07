@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.domain.entity.his.FinIpbFeeinfo;
-import com.neuhis.his.mapper.FinIpbFeeinfoMapper;
+import com.neuhis.his.mapper.his.FinIpbFeeinfoMapper;
 import com.neuhis.his.service.his.IFinIpbFeeinfoService;
 
 @Service

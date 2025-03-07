@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.mapper.MdcDiPathMapper;
+import com.neuhis.his.mapper.his.MdcDiPathMapper;
 import com.neuhis.his.domain.entity.his.MdcDiPath;
 import com.neuhis.his.service.his.IMdcDiPathService;
 

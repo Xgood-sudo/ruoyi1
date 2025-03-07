@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.neuhis.his.mapper.FinIpbMedicinelistMapper">
+<mapper namespace="com.neuhis.his.mapper.lis.FinIpbMedicinelistMapper">
   <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinIpbMedicinelist">
     <!--@mbg.generated-->
     <!--@Table FIN_IPB_MEDICINELIST-->

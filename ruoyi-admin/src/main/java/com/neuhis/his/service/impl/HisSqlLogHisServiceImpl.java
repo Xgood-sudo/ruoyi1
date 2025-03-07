@@ -8,7 +8,7 @@ import com.neuhis.his.common.GlobalConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.neuhis.his.mapper.HisSqlLogHisMapper;
+import com.neuhis.his.mapper.his.HisSqlLogHisMapper;
 import com.neuhis.his.domain.entity.HisSqlLogHis;
 import com.neuhis.his.service.IHisSqlLogHisService;
 import com.ruoyi.common.core.text.Convert;

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.domain.entity.his.MetOpsApply;
-import com.neuhis.his.mapper.MetOpsApplyMapper;
+import com.neuhis.his.mapper.his.MetOpsApplyMapper;
 import com.neuhis.his.service.his.IMetOpsApplyService;
 @DataSource(value = DataSourceType.SLAVE)
 @Service

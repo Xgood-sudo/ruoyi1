@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.mapper.PhaComApplyoutMapper;
+import com.neuhis.his.mapper.his.PhaComApplyoutMapper;
 import com.neuhis.his.domain.entity.his.PhaComApplyout;
 import org.springframework.transaction.annotation.Transactional;
 

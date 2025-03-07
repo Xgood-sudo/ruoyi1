@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.neuhis.his.mapper.FinIpbFeeinfoMapper">
+<mapper namespace="com.neuhis.his.mapper.lis.FinIpbFeeinfoMapper">
   <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinIpbFeeinfo">
     <!--@mbg.generated-->
     <!--@Table LCHIS.FIN_IPB_FEEINFO-->

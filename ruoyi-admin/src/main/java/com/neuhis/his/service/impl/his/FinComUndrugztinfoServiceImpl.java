@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.domain.entity.his.FinComUndrugztinfo;
-import com.neuhis.his.mapper.FinComUndrugztinfoMapper;
+import com.neuhis.his.mapper.his.FinComUndrugztinfoMapper;
 import com.neuhis.his.service.his.IFinComUndrugztinfoService;
 
 import java.util.List;

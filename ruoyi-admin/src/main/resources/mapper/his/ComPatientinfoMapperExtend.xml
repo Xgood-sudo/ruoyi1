@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.neuhis.his.mapper.ComPatientinfoMapper">
+<mapper namespace="com.neuhis.his.mapper.lis.ComPatientinfoMapper">
     <select id="getSysDateTime" resultType="java.util.Date">
         select sysdate from dual
     </select>
@@ -72,7 +72,7 @@
           and a.OPER_DATE <![CDATA[>=]]> to_date(TO_CHAR(#{operDate},'yyyy-MM-dd hh24:mi:ss'),'yyyy-MM-dd hh24:mi:ss')
         order by OPER_DATE asc
     </select>
-    <select id="selectUpdateLog" resultMap="com.neuhis.his.mapper.HisSqlLogHisMapper.HisSqlLogHisResult">
+    <select id="selectUpdateLog" resultMap="com.neuhis.his.mapper.his.HisSqlLogHisMapper.HisSqlLogHisResult">
         select a.SQL_ID,a.SQL_TEXT,
                a.LAST_ACTIVE_TIME,
                a.PARSING_SCHEMA_NAME,

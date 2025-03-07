@@ -6,7 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import com.neuhis.his.domain.entity.his.MetIpmExecundrug;
-import com.neuhis.his.mapper.MetIpmExecundrugMapper;
+import com.neuhis.his.mapper.his.MetIpmExecundrugMapper;
 import com.neuhis.his.service.his.IMetIpmExecundrugService;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -7,7 +7,7 @@ import com.neuhis.his.common.GlobalConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
-import com.neuhis.his.mapper.FinIpbItemlistMapper;
+import com.neuhis.his.mapper.his.FinIpbItemlistMapper;
 import com.neuhis.his.domain.entity.his.FinIpbItemlist;
 import com.neuhis.his.service.his.IFinIpbItemlistService;
 

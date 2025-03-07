@@ -79,13 +79,9 @@ public class LasSapSampleregServiceImpl implements ILasSapSampleregService
     }
 
     /**
-     * 
-列表
-     * 
+     *
      * @param lasSapSamplereg 常规检验登记表
-
      * @return 常规检验登记表
-
      */
     @Override
     public List<LasSapSamplereg> selectLasSapSampleregList(LasSapSamplereg lasSapSamplereg)

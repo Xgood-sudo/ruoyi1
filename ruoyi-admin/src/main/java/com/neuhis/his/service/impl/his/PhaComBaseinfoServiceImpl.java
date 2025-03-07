@@ -9,7 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import com.neuhis.his.domain.entity.his.PhaComBaseinfo;
-import com.neuhis.his.mapper.PhaComBaseinfoMapper;
+import com.neuhis.his.mapper.his.PhaComBaseinfoMapper;
 import com.neuhis.his.service.his.IPhaComBaseinfoService;
 
 import java.util.List;

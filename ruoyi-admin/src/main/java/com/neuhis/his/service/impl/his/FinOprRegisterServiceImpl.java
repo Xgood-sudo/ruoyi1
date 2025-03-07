@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 
 import com.neuhis.his.domain.entity.his.FinOprRegister;
-import com.neuhis.his.mapper.FinOprRegisterMapper;
+import com.neuhis.his.mapper.his.FinOprRegisterMapper;
 import com.neuhis.his.service.his.IFinOprRegisterService;
 
 import java.util.List;

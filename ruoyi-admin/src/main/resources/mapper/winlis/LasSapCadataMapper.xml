@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.winlis.LasSapCadataMapper">
+    
+    <resultMap type="com.neuhis.his.domain.entity.winlis.LasSapCadata" id="LasSapCadataResult">
+        <result property="catime"    column="catime"    />
+        <result property="testdate"    column="testdate"    />
+        <result property="machineid"    column="machineid"    />
+        <result property="sampleid"    column="sampleid"    />
+        <result property="barcode"    column="barcode"    />
+        <result property="srcdata"    column="srcdata"    />
+        <result property="caclobdata"    column="caclobdata"    />
+        <result property="srcclobdata"    column="srcclobdata"    />
+        <result property="caid"    column="caid"    />
+    </resultMap>
+
+    <sql id="selectLasSapCadataVo">
+        select catime, testdate, machineid, sampleid, barcode, srcdata, caclobdata, srcclobdata, caid from las_sap_cadata
+    </sql>
+
+    <select id="selectLasSapCadataList" parameterType="com.neuhis.his.domain.entity.winlis.LasSapCadata" resultMap="LasSapCadataResult">
+        <include refid="selectLasSapCadataVo"/>
+        <where>  
+            <if test="barcode != null  and barcode != ''"> and barcode = #{barcode}</if>
+            <if test="srcdata != null  and srcdata != ''"> and srcdata = #{srcdata}</if>
+            <if test="caclobdata != null  and caclobdata != ''"> and caclobdata = #{caclobdata}</if>
+            <if test="srcclobdata != null  and srcclobdata != ''"> and srcclobdata = #{srcclobdata}</if>
+            <if test="caid != null  and caid != ''"> and caid = #{caid}</if>
+        </where>
+    </select>
+    
+    <select id="selectLasSapCadataByCatime" parameterType="Date" resultMap="LasSapCadataResult">
+        <include refid="selectLasSapCadataVo"/>
+        where catime = #{catime}
+    </select>
+
+    <insert id="insertLasSapCadata" parameterType="com.neuhis.his.domain.entity.winlis.LasSapCadata" useGeneratedKeys="true" keyProperty="catime">
+        insert into las_sap_cadata
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="testdate != null">testdate,</if>
+            <if test="machineid != null">machineid,</if>
+            <if test="sampleid != null">sampleid,</if>
+            <if test="barcode != null and barcode != ''">barcode,</if>
+            <if test="srcdata != null">srcdata,</if>
+            <if test="caclobdata != null">caclobdata,</if>
+            <if test="srcclobdata != null">srcclobdata,</if>
+            <if test="caid != null">caid,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="testdate != null">#{testdate},</if>
+            <if test="machineid != null">#{machineid},</if>
+            <if test="sampleid != null">#{sampleid},</if>
+            <if test="barcode != null and barcode != ''">#{barcode},</if>
+            <if test="srcdata != null">#{srcdata},</if>
+            <if test="caclobdata != null">#{caclobdata},</if>
+            <if test="srcclobdata != null">#{srcclobdata},</if>
+            <if test="caid != null">#{caid},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLasSapCadata" parameterType="com.neuhis.his.domain.entity.winlis.LasSapCadata">
+        update las_sap_cadata
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="testdate != null">testdate = #{testdate},</if>
+            <if test="machineid != null">machineid = #{machineid},</if>
+            <if test="sampleid != null">sampleid = #{sampleid},</if>
+            <if test="barcode != null and barcode != ''">barcode = #{barcode},</if>
+            <if test="srcdata != null">srcdata = #{srcdata},</if>
+            <if test="caclobdata != null">caclobdata = #{caclobdata},</if>
+            <if test="srcclobdata != null">srcclobdata = #{srcclobdata},</if>
+            <if test="caid != null">caid = #{caid},</if>
+        </trim>
+        where catime = #{catime}
+    </update>
+
+    <delete id="deleteLasSapCadataByCatime" parameterType="Date">
+        delete from las_sap_cadata where catime = #{catime}
+    </delete>
+
+    <delete id="deleteLasSapCadataByCatimes" parameterType="String">
+        delete from las_sap_cadata where catime in 
+        <foreach item="catime" collection="array" open="(" separator="," close=")">
+            #{catime}
+        </foreach>
+    </delete>
+
+</mapper>

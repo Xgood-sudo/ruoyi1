@@ -4,7 +4,7 @@ import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
-import com.neuhis.his.mapper.ComControlargumentMapper;
+import com.neuhis.his.mapper.his.ComControlargumentMapper;
 import com.neuhis.his.domain.entity.his.ComControlargument;
 import com.neuhis.his.service.his.IComControlargumentService;
 

@@ -5,7 +5,7 @@ import com.ruoyi.common.enums.DataSourceType;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import com.neuhis.his.domain.entity.his.MetCasDiagnose;
-import com.neuhis.his.mapper.MetCasDiagnoseMapper;
+import com.neuhis.his.mapper.his.MetCasDiagnoseMapper;
 import com.neuhis.his.service.his.IMetCasDiagnoseService;
 
 @Service

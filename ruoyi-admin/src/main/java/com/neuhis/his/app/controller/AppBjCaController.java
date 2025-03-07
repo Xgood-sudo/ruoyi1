@@ -33,8 +33,10 @@ public class AppBjCaController {
     private IWinLisService winLisService;
     /**
      * startAutoSign启动自动签名获取的签名数据，[签名任务id]
+     * 使用过的任务id: SD_4c6ec5f6-22e3-4fae-b2aa-681e5beacf1e
+     * 使用过的任务id: SD_892d8817-4a96-445c-a5c1-2eb9f334fecc
      */
-    private String autoSignSignDataId = "SD_892d8817-4a96-445c-a5c1-2eb9f334fecc";
+    private String autoSignSignDataId = "SD_4c6ec5f6-22e3-4fae-b2aa-681e5beacf1e";
 
     @GetMapping("/startAutoSign")
     @ApiOperation(value = "步骤A：启动自动签名", notes = "步骤1、启动自动签名，获取签名二维码，让医师使用【协同签名】进行签名")

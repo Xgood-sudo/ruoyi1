@@ -6,7 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import com.neuhis.his.domain.entity.his.MetIpmExecdrug;
-import com.neuhis.his.mapper.MetIpmExecdrugMapper;
+import com.neuhis.his.mapper.his.MetIpmExecdrugMapper;
 import com.neuhis.his.service.his.IMetIpmExecdrugService;
 
 @Service

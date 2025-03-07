@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.domain.entity.his.MetComOperationLocal;
-import com.neuhis.his.mapper.MetComOperationLocalMapper;
+import com.neuhis.his.mapper.his.MetComOperationLocalMapper;
 import com.neuhis.his.service.his.IMetComOperationLocalService;
 @Service
 public class MetComOperationLocalServiceImpl implements IMetComOperationLocalService {

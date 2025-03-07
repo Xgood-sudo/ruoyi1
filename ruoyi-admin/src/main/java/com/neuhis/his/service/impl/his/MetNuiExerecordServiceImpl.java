@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.domain.entity.his.MetNuiExerecord;
-import com.neuhis.his.mapper.MetNuiExerecordMapper;
+import com.neuhis.his.mapper.his.MetNuiExerecordMapper;
 import com.neuhis.his.service.his.IMetNuiExerecordService;
 
 @DataSource(value = DataSourceType.SLAVE)

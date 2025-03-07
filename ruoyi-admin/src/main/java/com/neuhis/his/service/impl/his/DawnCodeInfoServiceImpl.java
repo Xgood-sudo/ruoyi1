@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.domain.entity.his.DawnCodeInfo;
-import com.neuhis.his.mapper.DawnCodeInfoMapper;
+import com.neuhis.his.mapper.his.DawnCodeInfoMapper;
 import com.neuhis.his.service.his.IDawnCodeInfoService;
 
 import java.util.List;

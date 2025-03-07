@@ -7,7 +7,7 @@ import com.ruoyi.common.enums.DataSourceType;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.neuhis.his.mapper.PdaPsrRatingRecordMapper;
+import com.neuhis.his.mapper.his.PdaPsrRatingRecordMapper;
 import com.neuhis.his.domain.entity.HisPdaPsrRatingRecord;
 import com.neuhis.his.service.his.IPdaPsrRatingRecordService;
 import com.ruoyi.common.core.text.Convert;

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.neuhis.his.domain.entity.his.FinOprSchema;
-import com.neuhis.his.mapper.FinOprSchemaMapper;
+import com.neuhis.his.mapper.his.FinOprSchemaMapper;
 import com.neuhis.his.service.his.IFinOprSchemaService;
 
 @DataSource(value = DataSourceType.SLAVE)

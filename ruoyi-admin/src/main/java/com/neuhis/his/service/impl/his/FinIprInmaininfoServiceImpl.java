@@ -4,12 +4,12 @@ import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
 import com.neuhis.utils.RedisUtils;
 import com.neuhis.his.common.GlobalConstants;
-import com.neuhis.his.mapper.ComPatientinfoMapper;
+import com.neuhis.his.mapper.his.ComPatientinfoMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 import com.neuhis.his.domain.entity.his.FinIprInmaininfo;
-import com.neuhis.his.mapper.FinIprInmaininfoMapper;
+import com.neuhis.his.mapper.his.FinIprInmaininfoMapper;
 import com.neuhis.his.service.his.IFinIprInmaininfoService;
 
 import java.util.Date;

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
 
 import com.neuhis.his.domain.entity.his.FinOpbFeedetail;
-import com.neuhis.his.mapper.FinOpbFeedetailMapper;
+import com.neuhis.his.mapper.his.FinOpbFeedetailMapper;
 import com.neuhis.his.service.his.IFinOpbFeedetailService;
 
 import java.util.List;

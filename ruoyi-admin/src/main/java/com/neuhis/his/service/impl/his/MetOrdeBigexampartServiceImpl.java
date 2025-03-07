@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.mapper.MetOrdeBigexampartMapper;
+import com.neuhis.his.mapper.his.MetOrdeBigexampartMapper;
 import com.neuhis.his.domain.entity.his.MetOrdeBigexampart;
 
 import java.util.List;

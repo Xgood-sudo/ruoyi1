@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.neuhis.his.mapper.PdaBloodCircuitMapper;
+import com.neuhis.his.mapper.his.PdaBloodCircuitMapper;
 import com.neuhis.his.domain.entity.his.PdaBloodCircuit;
 import com.neuhis.his.service.his.IPdaBloodCircuitService;
 

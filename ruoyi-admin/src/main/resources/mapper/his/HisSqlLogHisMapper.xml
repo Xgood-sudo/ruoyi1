@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.neuhis.his.mapper.HisSqlLogHisMapper">
+<mapper namespace="com.neuhis.his.mapper.lis.HisSqlLogHisMapper">
     
     <resultMap type="com.neuhis.his.domain.entity.HisSqlLogHis" id="HisSqlLogHisResult">
         <result property="sqlId"    column="SQL_ID"    />
