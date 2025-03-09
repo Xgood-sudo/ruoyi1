@@ -5,6 +5,7 @@ import com.neuhis.his.domain.dto.DeadLock;
 import com.neuhis.his.domain.dto.DeadLockRac;
 import com.neuhis.his.push.OracleSlaveDataAutoPushService;
 import com.neuhis.his.service.IOracleSysService;
+import com.neuhis.his.service.winlis.IWinLisService;
 import com.neuhis.quartz.task.common.JobService;
 import com.ruoyi.common.config.RuoYiConfig;
 import com.neuhis.quartz.task.common.JobSwitchConstant;
@@ -31,6 +32,8 @@ public class HisTask {
     private IOracleSysService oracleSysService;
     @Autowired
     private RuoYiConfig ruoYiConfig;
+    @Autowired
+    private IWinLisService winLisService;
 
     public void pushData()
     {
@@ -80,6 +83,15 @@ public class HisTask {
             log.info("日志数据删除开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
             int num = oracleSlaveDataAutoPushService.LogsTimerDel(tableName,colName,days);
             log.info("日志数据删除结束,共删除 "+num+" 条日志。" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
+        }
+    }
+
+    public void winlisCaTask(String testdateLike, Integer limit)
+    {
+        if (ruoYiConfig.isQuzrtzTask()) {
+            log.info("winlisCA数据推送开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
+            winLisService.winlistCaTask(testdateLike,limit);
+            log.info("winlisCA数据推送结束" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
         }
     }
 }

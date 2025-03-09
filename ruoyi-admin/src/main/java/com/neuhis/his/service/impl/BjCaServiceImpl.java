@@ -33,7 +33,6 @@ import java.util.Map;
 public class BjCaServiceImpl implements IBjCaService {
     @Autowired
     private BjCaConfig bjCaConfig;
-
     /**
      * 通过 https://demo-system.isignet.cn/signHelper/sign.html 校验签名值是否正确
      * @return
@@ -87,7 +86,7 @@ public class BjCaServiceImpl implements IBjCaService {
         params.put("attachCert", StrUtil.isNotEmpty(signature) ? "true" : "false");//最终产生的时间戳是否带证书 (true/false)
         params.put("signature", signature);//最终产生的时间戳是否带证书 (true/false)
         BjCaResult<CaCreateAndGetTssInfoVo> result = postBjCa(bjCaConfig.getServerTssInfo(), params, CaCreateAndGetTssInfoVo.class);
-        return result != null && result.isSuccess() ? result.getData().getTsResp() : "";
+        return result.isSuccess() ? result.getData().getTsResp() : "";
     }
 
     @SuppressWarnings("all")
@@ -109,6 +108,10 @@ public class BjCaServiceImpl implements IBjCaService {
                 "北京CA开始HTTP请求，URL：" + (bjCaConfig.getServerBase()+url) + "\n," +
                 "请求入参：" + requestJson + "\n" +
                 "响应结果：" + resultJson);
+        //89003046 自动签未开启或已过期, 如果；提示这个，需要重新【协同签名】app，后续所有的操作都无法进行
+        if (bjCaResult.getStatus() != null && bjCaResult.getStatus().equals(89003046L)) {
+            throw new RuntimeException("错误码：89003046；错误信息：自动签未开启或已过期，请重新【协同签名】app，后续所有的操作都无法进行,所有操作需要中断！");
+        }
         return bjCaResult;
     }
 

@@ -4,10 +4,12 @@ import cn.hutool.core.codec.Base64;
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
+import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import com.neuhis.his.domain.entity.winlis.LasRtResult;
 import com.neuhis.his.domain.vo.bjca.BjCaResult;
 import com.neuhis.his.domain.vo.bjca.CaResultVo;
 import com.neuhis.his.domain.vo.bjca.CaStartVo;
+import com.neuhis.his.domain.vo.winlis.LasSapCadataWatingSignVo;
 import com.neuhis.his.domain.vo.winlis.LasSapSampleregVo;
 import com.neuhis.his.service.IBjCaService;
 import com.neuhis.his.service.winlis.ILasSapSampleregService;
@@ -20,8 +22,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static cn.hutool.core.date.DatePattern.NORM_DATETIME_PATTERN;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Winlis相关
@@ -33,10 +37,27 @@ import static cn.hutool.core.date.DatePattern.NORM_DATETIME_PATTERN;
 @Service
 @DataSource(value = DataSourceType.WINLIS)
 public class WinLisServiceImpl implements IWinLisService {
+    /**
+     * 线程池
+     * Executors.newFixedThreadPool(10);
+     * 这里不限制大小，线程会按照最大能力，开启，限制了大小，比如：10， 就一共只开启这么多线程
+     * 核心线程：60个；当线程超过核心线程会增加到最大线程：120个；当超过队列：500个，就会抛弃掉；
+     * 队列数量不能太多：否则oom
+     */
+    private static ThreadPoolExecutor executorService = new ThreadPoolExecutor(20, 50, 60L, TimeUnit.SECONDS,
+            new ArrayBlockingQueue<>(5000), new ThreadFactoryBuilder().setNameFormat("winlisca-task-thread-pool-%d").build());
     @Autowired
     private ILasSapSampleregService lasSapSampleregService;
     @Autowired
     private IBjCaService bjCaService;
+    /**
+     * startAutoSign启动自动签名获取的签名数据，[签名任务id]
+     * 使用过的任务id: SD_4c6ec5f6-22e3-4fae-b2aa-681e5beacf1e
+     * 使用过的任务id: SD_892d8817-4a96-445c-a5c1-2eb9f334fecc
+     */
+    private String autoSignSignDataId = "SD_4c6ec5f6-22e3-4fae-b2aa-681e5beacf1e";
+
+
     @Override
     public String getWinLisCaOriginText(String testdate, String machineid, String sampleId) {
         LasSapSampleregVo reg = lasSapSampleregService.selectLasSapSampleregVo(testdate, machineid, sampleId);
@@ -230,7 +251,7 @@ public class WinLisServiceImpl implements IWinLisService {
 
         //region 2、北京CA自动签名
         BjCaResult<CaStartVo> autoSignRe = bjCaService.autoSign(autoSignSignDataId, Base64.encode(originText));
-        if (autoSignRe == null || !autoSignRe.isSuccess()) {
+        if (autoSignRe == null) {
             return null;
         }
         //endregion
@@ -253,6 +274,26 @@ public class WinLisServiceImpl implements IWinLisService {
         caResultVo.setTimeciphertext(timestampWithCert);
         //endregion
         return caResultVo;
+    }
+
+    @Override
+    public int winlistCaTask(String testdateLike, Integer limit) {
+        AtomicInteger successNum = new AtomicInteger();
+        List<LasSapCadataWatingSignVo> watingSignVos = lasSapSampleregService.selectWaitingCaSignList(testdateLike, limit);
+        for (LasSapCadataWatingSignVo vo : watingSignVos) {
+            AtomicInteger i = new AtomicInteger();
+            executorService.execute(() -> {
+                log.debug("开始winlistCaTask， index = {}", i.incrementAndGet());
+                String originText = getWinLisCaOriginText(vo.getTestdate(), vo.getMachineid(), vo.getSampleid());
+                CaResultVo caResultVo = generateBjCaInfo(vo.getTestdate(), vo.getMachineid(), vo.getSampleid(), autoSignSignDataId);
+                if (StrUtil.isEmpty(originText) || caResultVo == null) {
+                   return;
+                }
+                int result = lasSapSampleregService.insertLasSapCaData(vo, caResultVo);
+                successNum.addAndGet(result);
+            });
+        }
+        return successNum.get();
     }
 
     private String strDef(String str) {

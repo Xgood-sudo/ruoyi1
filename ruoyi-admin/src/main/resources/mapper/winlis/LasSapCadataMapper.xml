@@ -20,20 +20,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select catime, testdate, machineid, sampleid, barcode, srcdata, caclobdata, srcclobdata, caid from las_sap_cadata
     </sql>
 
-    <select id="selectLasSapCadataList" parameterType="com.neuhis.his.domain.entity.winlis.LasSapCadata" resultMap="LasSapCadataResult">
-        <include refid="selectLasSapCadataVo"/>
-        <where>  
-            <if test="barcode != null  and barcode != ''"> and barcode = #{barcode}</if>
-            <if test="srcdata != null  and srcdata != ''"> and srcdata = #{srcdata}</if>
-            <if test="caclobdata != null  and caclobdata != ''"> and caclobdata = #{caclobdata}</if>
-            <if test="srcclobdata != null  and srcclobdata != ''"> and srcclobdata = #{srcclobdata}</if>
-            <if test="caid != null  and caid != ''"> and caid = #{caid}</if>
-        </where>
-    </select>
-    
-    <select id="selectLasSapCadataByCatime" parameterType="Date" resultMap="LasSapCadataResult">
-        <include refid="selectLasSapCadataVo"/>
-        where catime = #{catime}
+    <select id="selectWaitingCaSignList" resultType="com.neuhis.his.domain.vo.winlis.LasSapCadataWatingSignVo">
+        select r.* from (
+            select t.testdate, t.machineid, t.sampleid, t.barcode from Winlis.las_sap_samplereg  t where not exists
+            (select 1 from winlis.las_sap_cadata c where c.testdate = t.testdate and c.machineid = t.machineid and c.sampleid = t.sampleid)
+            and t.approvetime is not null
+            and t.testdate like  #{srcclobdata}||'%' order by t.testdate desc
+            ) r where rownum <![CDATA[<=]]> #{rownum}
     </select>
 
     <insert id="insertLasSapCadata" parameterType="com.neuhis.his.domain.entity.winlis.LasSapCadata" useGeneratedKeys="true" keyProperty="catime">
@@ -74,16 +67,4 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </trim>
         where catime = #{catime}
     </update>
-
-    <delete id="deleteLasSapCadataByCatime" parameterType="Date">
-        delete from las_sap_cadata where catime = #{catime}
-    </delete>
-
-    <delete id="deleteLasSapCadataByCatimes" parameterType="String">
-        delete from las_sap_cadata where catime in 
-        <foreach item="catime" collection="array" open="(" separator="," close=")">
-            #{catime}
-        </foreach>
-    </delete>
-
 </mapper>

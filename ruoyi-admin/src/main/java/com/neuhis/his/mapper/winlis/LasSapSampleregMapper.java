@@ -15,22 +15,9 @@ Mapper接口
 public interface LasSapSampleregMapper 
 {
     /**
-     * 
-
-     * 
+     * 根据：三要素查询常规检验注册信息
      * @param testdate 常规检验登记表
      * @return 常规检验登记表
      */
     LasSapSamplereg selectLasSapSampleregByTestdate(@Param("testdate")String testdate,@Param("machineid") String machineid,@Param("sampleId") String sampleId);
-
-    /**
-     * 
-列表
-     * 
-     * @param lasSapSamplereg 常规检验登记表
-
-     * @return 常规检验登记表
-集合
-     */
-    List<LasSapSamplereg> selectLasSapSampleregList(LasSapSamplereg lasSapSamplereg);
 }

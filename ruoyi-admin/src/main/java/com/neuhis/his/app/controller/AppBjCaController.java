@@ -5,6 +5,7 @@ import com.neuhis.his.domain.vo.bjca.BjCaResult;
 import com.neuhis.his.domain.vo.bjca.CaResultVo;
 import com.neuhis.his.domain.vo.bjca.CaStartVo;
 import com.neuhis.his.service.IBjCaService;
+import com.neuhis.his.service.winlis.ILasSapSampleregService;
 import com.neuhis.his.service.winlis.IWinLisService;
 import com.ruoyi.common.core.domain.AjaxResult;
 import io.swagger.annotations.Api;
@@ -31,6 +32,8 @@ public class AppBjCaController {
     private IBjCaService bjCaService;
     @Resource
     private IWinLisService winLisService;
+    @Resource
+    private ILasSapSampleregService lasSapSampleregService;
     /**
      * startAutoSign启动自动签名获取的签名数据，[签名任务id]
      * 使用过的任务id: SD_4c6ec5f6-22e3-4fae-b2aa-681e5beacf1e
@@ -64,7 +67,9 @@ public class AppBjCaController {
     @ApiOperation(value = "获取：Winlis的CA原文", notes = "获取：Winlis的CA原文;生成CA信息（签名结果、证书、时间戳）")
     public AjaxResult getWinLisCaInfo() {
         //String caOriginText =  winLisService.getWinLisCaOriginText("20250228", "WSW_caris200", "9999");
-        CaResultVo caResultVo =  winLisService.generateBjCaInfo("20250228", "WSW_caris200", "9999", autoSignSignDataId);
-        return AjaxResult.success(caResultVo);
+        //CaResultVo caResultVo =  winLisService.generateBjCaInfo("20250228", "WSW_caris200", "9999", autoSignSignDataId);
+        //return AjaxResult.success(caResultVo);
+        //return AjaxResult.success(lasSapSampleregService.selectWaitingCaSignList("202503", 10));
+        return AjaxResult.success(winLisService.winlistCaTask("202503", 10));
     }
 }

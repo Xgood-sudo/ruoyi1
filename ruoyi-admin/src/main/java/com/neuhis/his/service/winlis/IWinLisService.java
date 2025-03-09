@@ -22,4 +22,6 @@ public interface IWinLisService {
      * 生成北京CA签名信息
      */
     CaResultVo generateBjCaInfo(String testdate, String machineid, String sampleId, String autoSignSignDataId);
+
+    int winlistCaTask(String testdateLike, Integer limit);
 }

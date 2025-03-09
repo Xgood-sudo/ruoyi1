@@ -1,5 +1,7 @@
 package com.neuhis.his.service.impl.winlis;
 
+import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 import cn.hutool.core.bean.BeanUtil;
@@ -7,10 +9,14 @@ import cn.hutool.core.lang.Opt;
 import cn.hutool.core.util.StrUtil;
 import com.neuhis.his.domain.entity.winlis.LasRolPerson;
 import com.neuhis.his.domain.entity.winlis.LasRtResult;
+import com.neuhis.his.domain.entity.winlis.LasSapCadata;
 import com.neuhis.his.domain.entity.winlis.LasSapSamplereg;
+import com.neuhis.his.domain.vo.bjca.CaResultVo;
+import com.neuhis.his.domain.vo.winlis.LasSapCadataWatingSignVo;
 import com.neuhis.his.domain.vo.winlis.LasSapSampleregVo;
 import com.neuhis.his.mapper.winlis.LasRolPersonMapper;
 import com.neuhis.his.mapper.winlis.LasRtResultMapper;
+import com.neuhis.his.mapper.winlis.LasSapCadataMapper;
 import com.neuhis.his.mapper.winlis.LasSapSampleregMapper;
 import com.neuhis.his.service.winlis.ILasSapSampleregService;
 import com.ruoyi.common.annotation.DataSource;
@@ -35,22 +41,9 @@ public class LasSapSampleregServiceImpl implements ILasSapSampleregService
     private LasRtResultMapper lasRtResultMapper;
     @Autowired
     private LasRolPersonMapper latestRolPersonMapper;
+    @Autowired
+    private LasSapCadataMapper lasSapCadataMapper;
 
-
-    /**
-     * 
-
-     * 
-     * @param testdate 常规检验登记表
-主键
-     * @return 常规检验登记表
-
-     */
-    @Override
-    public LasSapSamplereg selectLasSapSampleregByTestdate(String testdate, String machineid, String sampleId)
-    {
-        return lasSapSampleregMapper.selectLasSapSampleregByTestdate(testdate, machineid, sampleId);
-    }
 
     @Override
     public LasSapSampleregVo selectLasSapSampleregVo(String testdate, String machineid, String sampleId) {
@@ -78,14 +71,39 @@ public class LasSapSampleregServiceImpl implements ILasSapSampleregService
         return vo;
     }
 
-    /**
-     *
-     * @param lasSapSamplereg 常规检验登记表
-     * @return 常规检验登记表
-     */
     @Override
-    public List<LasSapSamplereg> selectLasSapSampleregList(LasSapSamplereg lasSapSamplereg)
-    {
-        return lasSapSampleregMapper.selectLasSapSampleregList(lasSapSamplereg);
+    public List<LasSapCadataWatingSignVo> selectWaitingCaSignList(String testdateLike, Integer limit) {
+        return lasSapCadataMapper.selectWaitingCaSignList(testdateLike, limit);
+    }
+
+    @Override
+    public int insertLasSapCaData(LasSapCadataWatingSignVo watingSignVo, CaResultVo caResultVo) {
+        if (watingSignVo == null || caResultVo == null) {
+            return 0;
+        }
+        LasSapCadata cadata = new LasSapCadata();
+        cadata.setTestdate(watingSignVo.getTestdate());
+        cadata.setMachineid(watingSignVo.getMachineid());
+        cadata.setSampleid(watingSignVo.getSampleid());
+        cadata.setBarcode(watingSignVo.getBarcode());
+
+        cadata.setSrcdata(caResultVo.getOriData());
+        cadata.setSrcclobdata(caResultVo.getOriDataBase64());
+        cadata.setCatime(new Date());
+        cadata.setCaid(caResultVo.getSignDataId());
+
+        /**
+         * CA数据,形如：
+         * 签名结果：
+         * 时间戳：
+         * 证书：
+         */
+        String caclobdata =
+                "签名结果：" + caResultVo.getSignResult() + "\n"
+                +"时间戳：" + caResultVo.getTimeciphertext() + "\n"
+                +"证书：" + caResultVo.getSignCert()
+                ;
+        cadata.setCaclobdata(caclobdata);
+        return lasSapCadataMapper.insertLasSapCadata(cadata);
     }
 }

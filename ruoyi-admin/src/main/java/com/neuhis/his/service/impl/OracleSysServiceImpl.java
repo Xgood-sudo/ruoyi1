@@ -1,6 +1,8 @@
 package com.neuhis.his.service.impl;
 
+import cn.hutool.core.codec.Base64;
 import cn.hutool.core.collection.ListUtil;
+import com.fasterxml.jackson.databind.ser.Serializers;
 import com.neuhis.his.domain.dto.DeadLockRac;
 import com.ruoyi.common.annotation.DataSource;
 import com.ruoyi.common.enums.DataSourceType;
