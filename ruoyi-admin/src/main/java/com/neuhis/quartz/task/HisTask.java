@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -28,8 +29,12 @@ public class HisTask {
     JobService jobService;
     @Autowired
     OracleSlaveDataAutoPushService oracleSlaveDataAutoPushService;
-    @Autowired
+    @Resource(name = "oracleSysService_his")
     private IOracleSysService oracleSysService;
+    @Resource(name = "oracleSysService_winlis")
+    private IOracleSysService oracleSysWinlisService;
+    @Resource(name = "oracleSysService_pacs")
+    private IOracleSysService oracleSysPacsService;
     @Autowired
     private RuoYiConfig ruoYiConfig;
     @Autowired
@@ -66,11 +71,20 @@ public class HisTask {
         if (ruoYiConfig.isQuzrtzTask()) {
             log.info("杀oracle死锁开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
             ///List<DeadLock> deadLocks = oracleSysService.getDeadLockSessionV1();
-            ///deadLocks.forEach(deadLock -> HisTask.this.oracleSysService.killSessionJdbc(deadLock.getSessionStr()));
+            //deadLocks.forEach(deadLock -> HisTask.this.oracleSysService.killSession(deadLock.getSessionStr()));
 
             List<DeadLockRac> sessionV2Rac = oracleSysService.getDeadLockSessionV2Rac();
             sessionV2Rac.forEach(deadLock -> HisTask.this.oracleSysService.killSession(deadLock.getSessionStr()));
-            log.info("杀oracle死锁结束，被杀进程数量：" + sessionV2Rac.size() + "," + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
+            log.info("杀lis oracle死锁结束，被杀进程数量：" + sessionV2Rac.size() + "," + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
+
+            sessionV2Rac = oracleSysWinlisService.getDeadLockSessionV2Rac();
+            sessionV2Rac.forEach(deadLock -> HisTask.this.oracleSysWinlisService.killSession(deadLock.getSessionStr()));
+            log.info("杀winlis oracle死锁结束，被杀进程数量：" + sessionV2Rac.size() + "," + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
+
+
+            sessionV2Rac = oracleSysPacsService.getDeadLockSessionV2Rac();
+            sessionV2Rac.forEach(deadLock -> HisTask.this.oracleSysPacsService.killSession(deadLock.getSessionStr()));
+            log.info("杀pacs oracle死锁结束，被杀进程数量：" + sessionV2Rac.size() + "," + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
         }
     }
 
@@ -83,15 +97,6 @@ public class HisTask {
             log.info("日志数据删除开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
             int num = oracleSlaveDataAutoPushService.LogsTimerDel(tableName,colName,days);
             log.info("日志数据删除结束,共删除 "+num+" 条日志。" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
-        }
-    }
-
-    public void winlisCaTask(String testdateLike, Integer limit)
-    {
-        if (ruoYiConfig.isQuzrtzTask()) {
-            log.info("winlisCA数据推送开始" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
-            winLisService.winlistCaTask(testdateLike,limit);
-            log.info("winlisCA数据推送结束" + DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss"));
         }
     }
 }
