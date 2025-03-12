@@ -65,6 +65,13 @@ spring:
         url: jdbc:oracle:thin:@10.10.10.31:1521/dzbl
         username: winlis
         password: lis0928
+      pacs: #参考类：DruidConfig、DataSourceType
+        # 从数据源开关/默认关闭
+        enabled: true
+        driverClassName: oracle.jdbc.OracleDriver
+        url: jdbc:oracle:thin:@10.10.13.10:1521/pacs
+        username: pacs50
+        password: pacs600718
       # 初始连接数
       initialSize: 5
       # 最小连接池数量
