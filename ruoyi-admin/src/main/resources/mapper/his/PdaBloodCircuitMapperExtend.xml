@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.his.PdaBloodCircuitMapper">
+  <select id="selectByBarcodeAndCircuitType" parameterType="map" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from REALONENIS.PDA_BLOOD_CIRCUIT
+    where barcode = #{barCode,jdbcType=VARCHAR}
+    and circuit_type= #{circuitType,jdbcType=VARCHAR}
+    and VALID_FLAG = '0'
+    and rownum=1
+  </select>
+</mapper>

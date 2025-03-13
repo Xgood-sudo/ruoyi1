@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.BizProcedureMapper">
+    
+    <resultMap type="BizProcedure" id="BizProcedureResult">
+        <result property="id"    column="id"    />
+        <result property="procedureUser"    column="procedure_user"    />
+        <result property="procedureName"    column="procedure_name"    />
+        <result property="procedureNameEn"    column="procedure_name_en"    />
+        <result property="procedureDesc"    column="procedure_desc"    />
+        <result property="param1"    column="param1"    />
+        <result property="paramType1"    column="param_type1"    />
+        <result property="param2"    column="param2"    />
+        <result property="paramType2"    column="param_type2"    />
+        <result property="param3"    column="param3"    />
+        <result property="paramType3"    column="param_type3"    />
+        <result property="param4"    column="param4"    />
+        <result property="paramType4"    column="param_type4"    />
+        <result property="param5"    column="param5"    />
+        <result property="paramType5"    column="param_type5"    />
+        <result property="outParam1"    column="out_param1"    />
+        <result property="outParamType1"    column="out_param_type1"    />
+        <result property="orderNum"    column="order_num"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectBizProcedureVo">
+        select id, procedure_user, procedure_name, procedure_name_en, procedure_desc, param1, param_type1, param2, param_type2, param3, param_type3, param4, param_type4, param5, param_type5,out_param1,out_param_type1, order_num, create_time from biz_procedure
+    </sql>
+
+    <select id="selectBizProcedureList" parameterType="BizProcedure" resultMap="BizProcedureResult">
+        <include refid="selectBizProcedureVo"/>
+        <where>  
+            <if test="procedureUser != null  and procedureUser != ''"> and procedure_user = #{procedureUser}</if>
+            <if test="procedureName != null  and procedureName != ''"> and procedure_name like concat('%', #{procedureName}, '%')</if>
+            <if test="procedureNameEn != null  and procedureNameEn != ''"> and procedure_name_en = #{procedureNameEn}</if>
+            <if test="procedureDesc != null  and procedureDesc != ''"> and procedure_desc = #{procedureDesc}</if>
+        </where>
+    </select>
+    
+    <select id="selectBizProcedureById" parameterType="Long" resultMap="BizProcedureResult">
+        <include refid="selectBizProcedureVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertBizProcedure" parameterType="BizProcedure" useGeneratedKeys="true" keyProperty="id">
+        insert into biz_procedure
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="procedureUser != null and procedureUser != ''">procedure_user,</if>
+            <if test="procedureName != null and procedureName != ''">procedure_name,</if>
+            <if test="procedureNameEn != null and procedureNameEn != ''">procedure_name_en,</if>
+            <if test="procedureDesc != null">procedure_desc,</if>
+            <if test="param1 != null and param1 != ''">param1,</if>
+            <if test="paramType1 != null">param_type1,</if>
+            <if test="param2 != null and param2 != ''">param2,</if>
+            <if test="paramType2 != null">param_type2,</if>
+            <if test="param3 != null and param3 != ''">param3,</if>
+            <if test="paramType3 != null">param_type3,</if>
+            <if test="param4 != null and param4 != ''">param4,</if>
+            <if test="paramType4 != null">param_type4,</if>
+            <if test="param5 != null and param5 != ''">param5,</if>
+            <if test="paramType5 != null">param_type5,</if>
+            <if test="outParam1 != null and outParam1 != ''">out_param1,</if>
+            <if test="outParamType1 != null">out_param_type1,</if>
+            <if test="orderNum != null">order_num,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="procedureUser != null and procedureUser != ''">#{procedureUser},</if>
+            <if test="procedureName != null and procedureName != ''">#{procedureName},</if>
+            <if test="procedureNameEn != null and procedureNameEn != ''">#{procedureNameEn},</if>
+            <if test="procedureDesc != null">#{procedureDesc},</if>
+            <if test="param1 != null and param1 != ''">#{param1},</if>
+            <if test="paramType1 != null">#{paramType1},</if>
+            <if test="param2 != null and param2 != ''">#{param2},</if>
+            <if test="paramType2 != null">#{paramType2},</if>
+            <if test="param3 != null and param3 != ''">#{param3},</if>
+            <if test="paramType3 != null">#{paramType3},</if>
+            <if test="param4 != null and param4 != ''">#{param4},</if>
+            <if test="paramType4 != null">#{paramType4},</if>
+            <if test="param5 != null and param5 != ''">#{param5},</if>
+            <if test="paramType5 != null">#{paramType5},</if>
+            <if test="outParam1 != null and outParam1 != ''">#{outParam1},</if>
+            <if test="outParamType1 != null">#{outParamType1},</if>
+            <if test="orderNum != null">#{orderNum},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBizProcedure" parameterType="BizProcedure">
+        update biz_procedure
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="procedureUser != null and procedureUser != ''">procedure_user = #{procedureUser},</if>
+            <if test="procedureName != null and procedureName != ''">procedure_name = #{procedureName},</if>
+            <if test="procedureNameEn != null and procedureNameEn != ''">procedure_name_en = #{procedureNameEn},</if>
+            <if test="procedureDesc != null">procedure_desc = #{procedureDesc},</if>
+            <if test="param1 != null and param1 != ''">param1 = #{param1},</if>
+            <if test="paramType1 != null">param_type1 = #{paramType1},</if>
+            <if test="param2 != null and param2 != ''">param2 = #{param2},</if>
+            <if test="paramType2 != null">param_type2 = #{paramType2},</if>
+            <if test="param3 != null and param3 != ''">param3 = #{param3},</if>
+            <if test="paramType3 != null">param_type3 = #{paramType3},</if>
+            <if test="param4 != null and param4 != ''">param4 = #{param4},</if>
+            <if test="paramType4 != null">param_type4 = #{paramType4},</if>
+            <if test="param5 != null and param5 != ''">param5 = #{param5},</if>
+            <if test="paramType5 != null">param_type5 = #{paramType5},</if>
+            <if test="outParam1 != null and outParam1 != ''">out_param1 = #{outParam1},</if>
+            <if test="outParamType1 != null">out_param_type1 = #{outParamType1},</if>
+            <if test="orderNum != null">order_num = #{orderNum},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteBizProcedureById" parameterType="Long">
+        delete from biz_procedure where id = #{id}
+    </delete>
+
+    <delete id="deleteBizProcedureByIds" parameterType="String">
+        delete from biz_procedure where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>

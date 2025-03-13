@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOrdeExampartMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOrdeExampart">
+    <!--@mbg.generated-->
+    <!--@Table HIS_FSHV1.MET_ORDE_EXAMPART-->
+    <id column="EXAM_PART_ID" jdbcType="VARCHAR" property="examPartId" />
+    <result column="EXAM_PART_NAME" jdbcType="VARCHAR" property="examPartName" />
+    <result column="SORT_NO" jdbcType="DECIMAL" property="sortNo" />
+    <result column="APPLY_TYPE_ID" jdbcType="VARCHAR" property="applyTypeId" />
+    <result column="BIG_EXAM_PART_ID" jdbcType="VARCHAR" property="bigExamPartId" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="ENGLISH_NAME" jdbcType="VARCHAR" property="englishName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    EXAM_PART_ID, EXAM_PART_NAME, SORT_NO, APPLY_TYPE_ID, BIG_EXAM_PART_ID, VALID_STATE, 
+    CREATE_DATE, OPER_CODE, OPER_DATE, SPELL_CODE, WB_CODE, ENGLISH_NAME
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from HIS_FSHV1.MET_ORDE_EXAMPART
+    where EXAM_PART_ID = #{examPartId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from HIS_FSHV1.MET_ORDE_EXAMPART
+    where EXAM_PART_ID = #{examPartId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOrdeExampart">
+    <!--@mbg.generated-->
+    insert into HIS_FSHV1.MET_ORDE_EXAMPART (EXAM_PART_ID, EXAM_PART_NAME, SORT_NO, 
+      APPLY_TYPE_ID, BIG_EXAM_PART_ID, VALID_STATE, 
+      CREATE_DATE, OPER_CODE, OPER_DATE, 
+      SPELL_CODE, WB_CODE, ENGLISH_NAME
+      )
+    values (#{examPartId,jdbcType=VARCHAR}, #{examPartName,jdbcType=VARCHAR}, #{sortNo,jdbcType=DECIMAL}, 
+      #{applyTypeId,jdbcType=VARCHAR}, #{bigExamPartId,jdbcType=VARCHAR}, #{validState,jdbcType=VARCHAR}, 
+      #{createDate,jdbcType=TIMESTAMP}, #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, 
+      #{spellCode,jdbcType=VARCHAR}, #{wbCode,jdbcType=VARCHAR}, #{englishName,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeExampart">
+    <!--@mbg.generated-->
+    insert into HIS_FSHV1.MET_ORDE_EXAMPART
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="examPartId != null">
+        EXAM_PART_ID,
+      </if>
+      <if test="examPartName != null">
+        EXAM_PART_NAME,
+      </if>
+      <if test="sortNo != null">
+        SORT_NO,
+      </if>
+      <if test="applyTypeId != null">
+        APPLY_TYPE_ID,
+      </if>
+      <if test="bigExamPartId != null">
+        BIG_EXAM_PART_ID,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="englishName != null">
+        ENGLISH_NAME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="examPartId != null">
+        #{examPartId,jdbcType=VARCHAR},
+      </if>
+      <if test="examPartName != null">
+        #{examPartName,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNo != null">
+        #{sortNo,jdbcType=DECIMAL},
+      </if>
+      <if test="applyTypeId != null">
+        #{applyTypeId,jdbcType=VARCHAR},
+      </if>
+      <if test="bigExamPartId != null">
+        #{bigExamPartId,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="englishName != null">
+        #{englishName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeExampart">
+    <!--@mbg.generated-->
+    update HIS_FSHV1.MET_ORDE_EXAMPART
+    <set>
+      <if test="examPartName != null">
+        EXAM_PART_NAME = #{examPartName,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNo != null">
+        SORT_NO = #{sortNo,jdbcType=DECIMAL},
+      </if>
+      <if test="applyTypeId != null">
+        APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR},
+      </if>
+      <if test="bigExamPartId != null">
+        BIG_EXAM_PART_ID = #{bigExamPartId,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        VALID_STATE = #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="englishName != null">
+        ENGLISH_NAME = #{englishName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where EXAM_PART_ID = #{examPartId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOrdeExampart">
+    <!--@mbg.generated-->
+    update HIS_FSHV1.MET_ORDE_EXAMPART
+    set EXAM_PART_NAME = #{examPartName,jdbcType=VARCHAR},
+      SORT_NO = #{sortNo,jdbcType=DECIMAL},
+      APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR},
+      BIG_EXAM_PART_ID = #{bigExamPartId,jdbcType=VARCHAR},
+      VALID_STATE = #{validState,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      ENGLISH_NAME = #{englishName,jdbcType=VARCHAR}
+    where EXAM_PART_ID = #{examPartId,jdbcType=VARCHAR}
+  </update>
+</mapper>

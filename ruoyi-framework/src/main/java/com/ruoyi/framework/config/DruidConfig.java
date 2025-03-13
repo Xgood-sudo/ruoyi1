@@ -26,7 +26,7 @@ import com.ruoyi.framework.datasource.DynamicDataSource;
 
 /**
  * druid 配置多数据源
- * 
+ * {@link DataSourceType#SLAVE}
  * @author ruoyi
  */
 @Configuration
@@ -49,6 +49,67 @@ public class DruidConfig
         return druidProperties.dataSource(dataSource);
     }
 
+    @Bean
+    @ConfigurationProperties("spring.datasource.druid.winlis")
+    @ConditionalOnProperty(
+            prefix = "spring.datasource.druid.winlis",
+            name = {"enabled"},
+            havingValue = "true"
+    )
+    public DataSource winlisDataSource(DruidProperties druidProperties) {
+        DruidDataSource dataSource = DruidDataSourceBuilder.create().build();
+        return druidProperties.dataSource(dataSource);
+    }
+
+    @Bean
+    @ConfigurationProperties("spring.datasource.druid.pacs")
+    @ConditionalOnProperty(
+            prefix = "spring.datasource.druid.pacs",
+            name = {"enabled"},
+            havingValue = "true"
+    )
+    public DataSource pacsDataSource(DruidProperties druidProperties) {
+        DruidDataSource dataSource = DruidDataSourceBuilder.create().build();
+        return druidProperties.dataSource(dataSource);
+    }
+
+    @Bean
+    @ConfigurationProperties("spring.datasource.druid.oris")
+    @ConditionalOnProperty(
+            prefix = "spring.datasource.druid.oris",
+            name = {"enabled"},
+            havingValue = "true"
+    )
+    public DataSource orisDataSource(DruidProperties druidProperties) {
+        DruidDataSource dataSource = DruidDataSourceBuilder.create().build();
+        return druidProperties.dataSource(dataSource);
+    }
+
+    @Bean
+    @ConfigurationProperties("spring.datasource.druid.db1")
+    @ConditionalOnProperty(
+            prefix = "spring.datasource.druid.db1",
+            name = {"enabled"},
+            havingValue = "true"
+    )
+    public DataSource db1DataSource(DruidProperties druidProperties) {
+        DruidDataSource dataSource = DruidDataSourceBuilder.create().build();
+        return druidProperties.dataSource(dataSource);
+    }
+    @Bean
+    @ConfigurationProperties("spring.datasource.druid.db2")
+    @ConditionalOnProperty(
+            prefix = "spring.datasource.druid.db2",
+            name = {"enabled"},
+            havingValue = "true"
+    )
+    public DataSource db2DataSource(DruidProperties druidProperties) {
+        DruidDataSource dataSource = DruidDataSourceBuilder.create().build();
+        return druidProperties.dataSource(dataSource);
+    }
+
+
+
     @Bean(name = "dynamicDataSource")
     @Primary
     public DynamicDataSource dataSource(DataSource masterDataSource)
@@ -56,6 +117,12 @@ public class DruidConfig
         Map<Object, Object> targetDataSources = new HashMap<>();
         targetDataSources.put(DataSourceType.MASTER.name(), masterDataSource);
         setDataSource(targetDataSources, DataSourceType.SLAVE.name(), "slaveDataSource");
+        setDataSource(targetDataSources, DataSourceType.WINLIS.name(), "winlisDataSource");
+        setDataSource(targetDataSources, DataSourceType.PACS.name(), "pacsDataSource");
+        setDataSource(targetDataSources, DataSourceType.ORIS.name(), "orisDataSource");
+        setDataSource(targetDataSources, DataSourceType.DB1.name(), "db1DataSource");
+        setDataSource(targetDataSources, DataSourceType.DB2.name(), "db2DataSource");
+        setDataSource(targetDataSources, DataSourceType.DB3.name(), "db3DataSource");
         return new DynamicDataSource(masterDataSource, targetDataSources);
     }
 

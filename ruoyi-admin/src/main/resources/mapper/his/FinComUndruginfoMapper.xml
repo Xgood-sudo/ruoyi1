@@ -1,0 +1,824 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinComUndruginfoMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinComUndruginfo">
+    <!--@mbg.generated-->
+    <!--@Table FIN_COM_UNDRUGINFO-->
+    <id column="ITEM_CODE" jdbcType="VARCHAR" property="itemCode" />
+    <result column="ITEM_NAME" jdbcType="VARCHAR" property="itemName" />
+    <result column="SYS_CLASS" jdbcType="VARCHAR" property="sysClass" />
+    <result column="FEE_CODE" jdbcType="VARCHAR" property="feeCode" />
+    <result column="INPUT_CODE" jdbcType="VARCHAR" property="inputCode" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="GB_CODE" jdbcType="VARCHAR" property="gbCode" />
+    <result column="INTERNATIONAL_CODE" jdbcType="VARCHAR" property="internationalCode" />
+    <result column="UNIT_PRICE" jdbcType="DECIMAL" property="unitPrice" />
+    <result column="UNIT_PRICE1" jdbcType="DECIMAL" property="unitPrice1" />
+    <result column="UNIT_PRICE2" jdbcType="DECIMAL" property="unitPrice2" />
+    <result column="UNIT_PRICE3" jdbcType="DECIMAL" property="unitPrice3" />
+    <result column="UNIT_PRICE4" jdbcType="DECIMAL" property="unitPrice4" />
+    <result column="EMERG_SCALE" jdbcType="DECIMAL" property="emergScale" />
+    <result column="STOCK_UNIT" jdbcType="VARCHAR" property="stockUnit" />
+    <result column="SPECIAL_FLAG" jdbcType="VARCHAR" property="specialFlag" />
+    <result column="SPECIAL_FLAG1" jdbcType="VARCHAR" property="specialFlag1" />
+    <result column="SPECIAL_FLAG2" jdbcType="VARCHAR" property="specialFlag2" />
+    <result column="SPECIAL_FLAG3" jdbcType="VARCHAR" property="specialFlag3" />
+    <result column="SPECIAL_FLAG4" jdbcType="VARCHAR" property="specialFlag4" />
+    <result column="FAMILY_PLANE" jdbcType="VARCHAR" property="familyPlane" />
+    <result column="SPECIAL_ITEM" jdbcType="VARCHAR" property="specialItem" />
+    <result column="ITEM_GRADE" jdbcType="VARCHAR" property="itemGrade" />
+    <result column="CONFIRM_FLAG" jdbcType="VARCHAR" property="confirmFlag" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="SPECS" jdbcType="VARCHAR" property="specs" />
+    <result column="EXEDEPT_CODE" jdbcType="VARCHAR" property="exedeptCode" />
+    <result column="FACILITY_NO" jdbcType="VARCHAR" property="facilityNo" />
+    <result column="DEFAULT_SAMPLE" jdbcType="VARCHAR" property="defaultSample" />
+    <result column="OPERATE_CODE" jdbcType="VARCHAR" property="operateCode" />
+    <result column="OPERATE_KIND" jdbcType="VARCHAR" property="operateKind" />
+    <result column="OPERATE_TYPE" jdbcType="VARCHAR" property="operateType" />
+    <result column="COLLATE_FLAG" jdbcType="VARCHAR" property="collateFlag" />
+    <result column="MARK" jdbcType="VARCHAR" property="mark" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="DISEASE_CLASS" jdbcType="VARCHAR" property="diseaseClass" />
+    <result column="SPECIAL_DEPT" jdbcType="VARCHAR" property="specialDept" />
+    <result column="CONSENT_FLAG" jdbcType="VARCHAR" property="consentFlag" />
+    <result column="MARK1" jdbcType="VARCHAR" property="mark1" />
+    <result column="MARK2" jdbcType="VARCHAR" property="mark2" />
+    <result column="MARK3" jdbcType="VARCHAR" property="mark3" />
+    <result column="MARK4" jdbcType="VARCHAR" property="mark4" />
+    <result column="NEEDBESPEAK" jdbcType="VARCHAR" property="needbespeak" />
+    <result column="ITEM_AREA" jdbcType="VARCHAR" property="itemArea" />
+    <result column="ITEM_NOAREA" jdbcType="VARCHAR" property="itemNoarea" />
+    <result column="UNITFLAG" jdbcType="VARCHAR" property="unitflag" />
+    <result column="APPLICABILITYAREA" jdbcType="VARCHAR" property="applicabilityarea" />
+    <result column="SI_TYPE" jdbcType="VARCHAR" property="siType" />
+    <result column="SI_LIMIT" jdbcType="DECIMAL" property="siLimit" />
+    <result column="SPEC_OPERATION" jdbcType="VARCHAR" property="specOperation" />
+    <result column="HL_TYPE" jdbcType="VARCHAR" property="hlType" />
+    <result column="HL_LIMIT" jdbcType="DECIMAL" property="hlLimit" />
+    <result column="SPECIAL_FLAG5" jdbcType="VARCHAR" property="specialFlag5" />
+    <result column="UPLOAD_FLAG" jdbcType="VARCHAR" property="uploadFlag" />
+    <result column="MARK5" jdbcType="VARCHAR" property="mark5" />
+    <result column="MARK6" jdbcType="VARCHAR" property="mark6" />
+    <result column="MARK7" jdbcType="VARCHAR" property="mark7" />
+    <result column="OPERATE_LEVEL" jdbcType="VARCHAR" property="operateLevel" />
+    <result column="OPERATE_INCISION" jdbcType="VARCHAR" property="operateIncision" />
+    <result column="OPERATE_ANESTYPE" jdbcType="VARCHAR" property="operateAnestype" />
+    <result column="OPSAPPLYDEPT" jdbcType="VARCHAR" property="opsapplydept" />
+    <result column="AGERANGE" jdbcType="VARCHAR" property="agerange" />
+    <result column="SEXRANGE" jdbcType="VARCHAR" property="sexrange" />
+    <result column="TIPS" jdbcType="VARCHAR" property="tips" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    ITEM_CODE, ITEM_NAME, SYS_CLASS, FEE_CODE, INPUT_CODE, SPELL_CODE, WB_CODE, GB_CODE, 
+    INTERNATIONAL_CODE, UNIT_PRICE, UNIT_PRICE1, UNIT_PRICE2, UNIT_PRICE3, UNIT_PRICE4, 
+    EMERG_SCALE, STOCK_UNIT, SPECIAL_FLAG, SPECIAL_FLAG1, SPECIAL_FLAG2, SPECIAL_FLAG3, 
+    SPECIAL_FLAG4, FAMILY_PLANE, SPECIAL_ITEM, ITEM_GRADE, CONFIRM_FLAG, VALID_STATE, 
+    SPECS, EXEDEPT_CODE, FACILITY_NO, DEFAULT_SAMPLE, OPERATE_CODE, OPERATE_KIND, OPERATE_TYPE, 
+    COLLATE_FLAG, MARK, OPER_CODE, OPER_DATE, DISEASE_CLASS, SPECIAL_DEPT, CONSENT_FLAG, 
+    MARK1, MARK2, MARK3, MARK4, NEEDBESPEAK, ITEM_AREA, ITEM_NOAREA, UNITFLAG, APPLICABILITYAREA, 
+    SI_TYPE, SI_LIMIT, SPEC_OPERATION, HL_TYPE, HL_LIMIT, SPECIAL_FLAG5, UPLOAD_FLAG, 
+    MARK5, MARK6, MARK7, OPERATE_LEVEL, OPERATE_INCISION, OPERATE_ANESTYPE, OPSAPPLYDEPT, 
+    AGERANGE, SEXRANGE, TIPS
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.FIN_COM_UNDRUGINFO
+    where ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from FIN_COM_UNDRUGINFO
+    where ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinComUndruginfo">
+    <!--@mbg.generated-->
+    insert into FIN_COM_UNDRUGINFO (ITEM_CODE, ITEM_NAME, SYS_CLASS, 
+      FEE_CODE, INPUT_CODE, SPELL_CODE, 
+      WB_CODE, GB_CODE, INTERNATIONAL_CODE, 
+      UNIT_PRICE, UNIT_PRICE1, UNIT_PRICE2, 
+      UNIT_PRICE3, UNIT_PRICE4, EMERG_SCALE, 
+      STOCK_UNIT, SPECIAL_FLAG, SPECIAL_FLAG1, 
+      SPECIAL_FLAG2, SPECIAL_FLAG3, SPECIAL_FLAG4, 
+      FAMILY_PLANE, SPECIAL_ITEM, ITEM_GRADE, 
+      CONFIRM_FLAG, VALID_STATE, SPECS, 
+      EXEDEPT_CODE, FACILITY_NO, DEFAULT_SAMPLE, 
+      OPERATE_CODE, OPERATE_KIND, OPERATE_TYPE, 
+      COLLATE_FLAG, MARK, OPER_CODE, 
+      OPER_DATE, DISEASE_CLASS, SPECIAL_DEPT, 
+      CONSENT_FLAG, MARK1, MARK2, 
+      MARK3, MARK4, NEEDBESPEAK, 
+      ITEM_AREA, ITEM_NOAREA, UNITFLAG, 
+      APPLICABILITYAREA, SI_TYPE, SI_LIMIT, 
+      SPEC_OPERATION, HL_TYPE, HL_LIMIT, 
+      SPECIAL_FLAG5, UPLOAD_FLAG, MARK5, 
+      MARK6, MARK7, OPERATE_LEVEL, 
+      OPERATE_INCISION, OPERATE_ANESTYPE, OPSAPPLYDEPT, 
+      AGERANGE, SEXRANGE, TIPS
+      )
+    values (#{itemCode,jdbcType=VARCHAR}, #{itemName,jdbcType=VARCHAR}, #{sysClass,jdbcType=VARCHAR}, 
+      #{feeCode,jdbcType=VARCHAR}, #{inputCode,jdbcType=VARCHAR}, #{spellCode,jdbcType=VARCHAR}, 
+      #{wbCode,jdbcType=VARCHAR}, #{gbCode,jdbcType=VARCHAR}, #{internationalCode,jdbcType=VARCHAR}, 
+      #{unitPrice,jdbcType=DECIMAL}, #{unitPrice1,jdbcType=DECIMAL}, #{unitPrice2,jdbcType=DECIMAL}, 
+      #{unitPrice3,jdbcType=DECIMAL}, #{unitPrice4,jdbcType=DECIMAL}, #{emergScale,jdbcType=DECIMAL}, 
+      #{stockUnit,jdbcType=VARCHAR}, #{specialFlag,jdbcType=VARCHAR}, #{specialFlag1,jdbcType=VARCHAR}, 
+      #{specialFlag2,jdbcType=VARCHAR}, #{specialFlag3,jdbcType=VARCHAR}, #{specialFlag4,jdbcType=VARCHAR}, 
+      #{familyPlane,jdbcType=VARCHAR}, #{specialItem,jdbcType=VARCHAR}, #{itemGrade,jdbcType=VARCHAR}, 
+      #{confirmFlag,jdbcType=VARCHAR}, #{validState,jdbcType=VARCHAR}, #{specs,jdbcType=VARCHAR}, 
+      #{exedeptCode,jdbcType=VARCHAR}, #{facilityNo,jdbcType=VARCHAR}, #{defaultSample,jdbcType=VARCHAR}, 
+      #{operateCode,jdbcType=VARCHAR}, #{operateKind,jdbcType=VARCHAR}, #{operateType,jdbcType=VARCHAR}, 
+      #{collateFlag,jdbcType=VARCHAR}, #{mark,jdbcType=VARCHAR}, #{operCode,jdbcType=VARCHAR}, 
+      #{operDate,jdbcType=TIMESTAMP}, #{diseaseClass,jdbcType=VARCHAR}, #{specialDept,jdbcType=VARCHAR}, 
+      #{consentFlag,jdbcType=VARCHAR}, #{mark1,jdbcType=VARCHAR}, #{mark2,jdbcType=VARCHAR}, 
+      #{mark3,jdbcType=VARCHAR}, #{mark4,jdbcType=VARCHAR}, #{needbespeak,jdbcType=VARCHAR}, 
+      #{itemArea,jdbcType=VARCHAR}, #{itemNoarea,jdbcType=VARCHAR}, #{unitflag,jdbcType=VARCHAR}, 
+      #{applicabilityarea,jdbcType=VARCHAR}, #{siType,jdbcType=VARCHAR}, #{siLimit,jdbcType=DECIMAL}, 
+      #{specOperation,jdbcType=VARCHAR}, #{hlType,jdbcType=VARCHAR}, #{hlLimit,jdbcType=DECIMAL}, 
+      #{specialFlag5,jdbcType=VARCHAR}, #{uploadFlag,jdbcType=VARCHAR}, #{mark5,jdbcType=VARCHAR}, 
+      #{mark6,jdbcType=VARCHAR}, #{mark7,jdbcType=VARCHAR}, #{operateLevel,jdbcType=VARCHAR}, 
+      #{operateIncision,jdbcType=VARCHAR}, #{operateAnestype,jdbcType=VARCHAR}, #{opsapplydept,jdbcType=VARCHAR}, 
+      #{agerange,jdbcType=VARCHAR}, #{sexrange,jdbcType=VARCHAR}, #{tips,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinComUndruginfo">
+    <!--@mbg.generated-->
+    insert into FIN_COM_UNDRUGINFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="itemCode != null">
+        ITEM_CODE,
+      </if>
+      <if test="itemName != null">
+        ITEM_NAME,
+      </if>
+      <if test="sysClass != null">
+        SYS_CLASS,
+      </if>
+      <if test="feeCode != null">
+        FEE_CODE,
+      </if>
+      <if test="inputCode != null">
+        INPUT_CODE,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="gbCode != null">
+        GB_CODE,
+      </if>
+      <if test="internationalCode != null">
+        INTERNATIONAL_CODE,
+      </if>
+      <if test="unitPrice != null">
+        UNIT_PRICE,
+      </if>
+      <if test="unitPrice1 != null">
+        UNIT_PRICE1,
+      </if>
+      <if test="unitPrice2 != null">
+        UNIT_PRICE2,
+      </if>
+      <if test="unitPrice3 != null">
+        UNIT_PRICE3,
+      </if>
+      <if test="unitPrice4 != null">
+        UNIT_PRICE4,
+      </if>
+      <if test="emergScale != null">
+        EMERG_SCALE,
+      </if>
+      <if test="stockUnit != null">
+        STOCK_UNIT,
+      </if>
+      <if test="specialFlag != null">
+        SPECIAL_FLAG,
+      </if>
+      <if test="specialFlag1 != null">
+        SPECIAL_FLAG1,
+      </if>
+      <if test="specialFlag2 != null">
+        SPECIAL_FLAG2,
+      </if>
+      <if test="specialFlag3 != null">
+        SPECIAL_FLAG3,
+      </if>
+      <if test="specialFlag4 != null">
+        SPECIAL_FLAG4,
+      </if>
+      <if test="familyPlane != null">
+        FAMILY_PLANE,
+      </if>
+      <if test="specialItem != null">
+        SPECIAL_ITEM,
+      </if>
+      <if test="itemGrade != null">
+        ITEM_GRADE,
+      </if>
+      <if test="confirmFlag != null">
+        CONFIRM_FLAG,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="specs != null">
+        SPECS,
+      </if>
+      <if test="exedeptCode != null">
+        EXEDEPT_CODE,
+      </if>
+      <if test="facilityNo != null">
+        FACILITY_NO,
+      </if>
+      <if test="defaultSample != null">
+        DEFAULT_SAMPLE,
+      </if>
+      <if test="operateCode != null">
+        OPERATE_CODE,
+      </if>
+      <if test="operateKind != null">
+        OPERATE_KIND,
+      </if>
+      <if test="operateType != null">
+        OPERATE_TYPE,
+      </if>
+      <if test="collateFlag != null">
+        COLLATE_FLAG,
+      </if>
+      <if test="mark != null">
+        MARK,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="diseaseClass != null">
+        DISEASE_CLASS,
+      </if>
+      <if test="specialDept != null">
+        SPECIAL_DEPT,
+      </if>
+      <if test="consentFlag != null">
+        CONSENT_FLAG,
+      </if>
+      <if test="mark1 != null">
+        MARK1,
+      </if>
+      <if test="mark2 != null">
+        MARK2,
+      </if>
+      <if test="mark3 != null">
+        MARK3,
+      </if>
+      <if test="mark4 != null">
+        MARK4,
+      </if>
+      <if test="needbespeak != null">
+        NEEDBESPEAK,
+      </if>
+      <if test="itemArea != null">
+        ITEM_AREA,
+      </if>
+      <if test="itemNoarea != null">
+        ITEM_NOAREA,
+      </if>
+      <if test="unitflag != null">
+        UNITFLAG,
+      </if>
+      <if test="applicabilityarea != null">
+        APPLICABILITYAREA,
+      </if>
+      <if test="siType != null">
+        SI_TYPE,
+      </if>
+      <if test="siLimit != null">
+        SI_LIMIT,
+      </if>
+      <if test="specOperation != null">
+        SPEC_OPERATION,
+      </if>
+      <if test="hlType != null">
+        HL_TYPE,
+      </if>
+      <if test="hlLimit != null">
+        HL_LIMIT,
+      </if>
+      <if test="specialFlag5 != null">
+        SPECIAL_FLAG5,
+      </if>
+      <if test="uploadFlag != null">
+        UPLOAD_FLAG,
+      </if>
+      <if test="mark5 != null">
+        MARK5,
+      </if>
+      <if test="mark6 != null">
+        MARK6,
+      </if>
+      <if test="mark7 != null">
+        MARK7,
+      </if>
+      <if test="operateLevel != null">
+        OPERATE_LEVEL,
+      </if>
+      <if test="operateIncision != null">
+        OPERATE_INCISION,
+      </if>
+      <if test="operateAnestype != null">
+        OPERATE_ANESTYPE,
+      </if>
+      <if test="opsapplydept != null">
+        OPSAPPLYDEPT,
+      </if>
+      <if test="agerange != null">
+        AGERANGE,
+      </if>
+      <if test="sexrange != null">
+        SEXRANGE,
+      </if>
+      <if test="tips != null">
+        TIPS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="itemCode != null">
+        #{itemCode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemName != null">
+        #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="sysClass != null">
+        #{sysClass,jdbcType=VARCHAR},
+      </if>
+      <if test="feeCode != null">
+        #{feeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inputCode != null">
+        #{inputCode,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="gbCode != null">
+        #{gbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="internationalCode != null">
+        #{internationalCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unitPrice != null">
+        #{unitPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="unitPrice1 != null">
+        #{unitPrice1,jdbcType=DECIMAL},
+      </if>
+      <if test="unitPrice2 != null">
+        #{unitPrice2,jdbcType=DECIMAL},
+      </if>
+      <if test="unitPrice3 != null">
+        #{unitPrice3,jdbcType=DECIMAL},
+      </if>
+      <if test="unitPrice4 != null">
+        #{unitPrice4,jdbcType=DECIMAL},
+      </if>
+      <if test="emergScale != null">
+        #{emergScale,jdbcType=DECIMAL},
+      </if>
+      <if test="stockUnit != null">
+        #{stockUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag != null">
+        #{specialFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag1 != null">
+        #{specialFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag2 != null">
+        #{specialFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag3 != null">
+        #{specialFlag3,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag4 != null">
+        #{specialFlag4,jdbcType=VARCHAR},
+      </if>
+      <if test="familyPlane != null">
+        #{familyPlane,jdbcType=VARCHAR},
+      </if>
+      <if test="specialItem != null">
+        #{specialItem,jdbcType=VARCHAR},
+      </if>
+      <if test="itemGrade != null">
+        #{itemGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmFlag != null">
+        #{confirmFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="exedeptCode != null">
+        #{exedeptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="facilityNo != null">
+        #{facilityNo,jdbcType=VARCHAR},
+      </if>
+      <if test="defaultSample != null">
+        #{defaultSample,jdbcType=VARCHAR},
+      </if>
+      <if test="operateCode != null">
+        #{operateCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operateKind != null">
+        #{operateKind,jdbcType=VARCHAR},
+      </if>
+      <if test="operateType != null">
+        #{operateType,jdbcType=VARCHAR},
+      </if>
+      <if test="collateFlag != null">
+        #{collateFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mark != null">
+        #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="diseaseClass != null">
+        #{diseaseClass,jdbcType=VARCHAR},
+      </if>
+      <if test="specialDept != null">
+        #{specialDept,jdbcType=VARCHAR},
+      </if>
+      <if test="consentFlag != null">
+        #{consentFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mark1 != null">
+        #{mark1,jdbcType=VARCHAR},
+      </if>
+      <if test="mark2 != null">
+        #{mark2,jdbcType=VARCHAR},
+      </if>
+      <if test="mark3 != null">
+        #{mark3,jdbcType=VARCHAR},
+      </if>
+      <if test="mark4 != null">
+        #{mark4,jdbcType=VARCHAR},
+      </if>
+      <if test="needbespeak != null">
+        #{needbespeak,jdbcType=VARCHAR},
+      </if>
+      <if test="itemArea != null">
+        #{itemArea,jdbcType=VARCHAR},
+      </if>
+      <if test="itemNoarea != null">
+        #{itemNoarea,jdbcType=VARCHAR},
+      </if>
+      <if test="unitflag != null">
+        #{unitflag,jdbcType=VARCHAR},
+      </if>
+      <if test="applicabilityarea != null">
+        #{applicabilityarea,jdbcType=VARCHAR},
+      </if>
+      <if test="siType != null">
+        #{siType,jdbcType=VARCHAR},
+      </if>
+      <if test="siLimit != null">
+        #{siLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="specOperation != null">
+        #{specOperation,jdbcType=VARCHAR},
+      </if>
+      <if test="hlType != null">
+        #{hlType,jdbcType=VARCHAR},
+      </if>
+      <if test="hlLimit != null">
+        #{hlLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="specialFlag5 != null">
+        #{specialFlag5,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadFlag != null">
+        #{uploadFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mark5 != null">
+        #{mark5,jdbcType=VARCHAR},
+      </if>
+      <if test="mark6 != null">
+        #{mark6,jdbcType=VARCHAR},
+      </if>
+      <if test="mark7 != null">
+        #{mark7,jdbcType=VARCHAR},
+      </if>
+      <if test="operateLevel != null">
+        #{operateLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="operateIncision != null">
+        #{operateIncision,jdbcType=VARCHAR},
+      </if>
+      <if test="operateAnestype != null">
+        #{operateAnestype,jdbcType=VARCHAR},
+      </if>
+      <if test="opsapplydept != null">
+        #{opsapplydept,jdbcType=VARCHAR},
+      </if>
+      <if test="agerange != null">
+        #{agerange,jdbcType=VARCHAR},
+      </if>
+      <if test="sexrange != null">
+        #{sexrange,jdbcType=VARCHAR},
+      </if>
+      <if test="tips != null">
+        #{tips,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinComUndruginfo">
+    <!--@mbg.generated-->
+    update FIN_COM_UNDRUGINFO
+    <set>
+      <if test="itemName != null">
+        ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="sysClass != null">
+        SYS_CLASS = #{sysClass,jdbcType=VARCHAR},
+      </if>
+      <if test="feeCode != null">
+        FEE_CODE = #{feeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inputCode != null">
+        INPUT_CODE = #{inputCode,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="gbCode != null">
+        GB_CODE = #{gbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="internationalCode != null">
+        INTERNATIONAL_CODE = #{internationalCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unitPrice != null">
+        UNIT_PRICE = #{unitPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="unitPrice1 != null">
+        UNIT_PRICE1 = #{unitPrice1,jdbcType=DECIMAL},
+      </if>
+      <if test="unitPrice2 != null">
+        UNIT_PRICE2 = #{unitPrice2,jdbcType=DECIMAL},
+      </if>
+      <if test="unitPrice3 != null">
+        UNIT_PRICE3 = #{unitPrice3,jdbcType=DECIMAL},
+      </if>
+      <if test="unitPrice4 != null">
+        UNIT_PRICE4 = #{unitPrice4,jdbcType=DECIMAL},
+      </if>
+      <if test="emergScale != null">
+        EMERG_SCALE = #{emergScale,jdbcType=DECIMAL},
+      </if>
+      <if test="stockUnit != null">
+        STOCK_UNIT = #{stockUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag != null">
+        SPECIAL_FLAG = #{specialFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag1 != null">
+        SPECIAL_FLAG1 = #{specialFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag2 != null">
+        SPECIAL_FLAG2 = #{specialFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag3 != null">
+        SPECIAL_FLAG3 = #{specialFlag3,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag4 != null">
+        SPECIAL_FLAG4 = #{specialFlag4,jdbcType=VARCHAR},
+      </if>
+      <if test="familyPlane != null">
+        FAMILY_PLANE = #{familyPlane,jdbcType=VARCHAR},
+      </if>
+      <if test="specialItem != null">
+        SPECIAL_ITEM = #{specialItem,jdbcType=VARCHAR},
+      </if>
+      <if test="itemGrade != null">
+        ITEM_GRADE = #{itemGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmFlag != null">
+        CONFIRM_FLAG = #{confirmFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        VALID_STATE = #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        SPECS = #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="exedeptCode != null">
+        EXEDEPT_CODE = #{exedeptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="facilityNo != null">
+        FACILITY_NO = #{facilityNo,jdbcType=VARCHAR},
+      </if>
+      <if test="defaultSample != null">
+        DEFAULT_SAMPLE = #{defaultSample,jdbcType=VARCHAR},
+      </if>
+      <if test="operateCode != null">
+        OPERATE_CODE = #{operateCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operateKind != null">
+        OPERATE_KIND = #{operateKind,jdbcType=VARCHAR},
+      </if>
+      <if test="operateType != null">
+        OPERATE_TYPE = #{operateType,jdbcType=VARCHAR},
+      </if>
+      <if test="collateFlag != null">
+        COLLATE_FLAG = #{collateFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mark != null">
+        MARK = #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="diseaseClass != null">
+        DISEASE_CLASS = #{diseaseClass,jdbcType=VARCHAR},
+      </if>
+      <if test="specialDept != null">
+        SPECIAL_DEPT = #{specialDept,jdbcType=VARCHAR},
+      </if>
+      <if test="consentFlag != null">
+        CONSENT_FLAG = #{consentFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mark1 != null">
+        MARK1 = #{mark1,jdbcType=VARCHAR},
+      </if>
+      <if test="mark2 != null">
+        MARK2 = #{mark2,jdbcType=VARCHAR},
+      </if>
+      <if test="mark3 != null">
+        MARK3 = #{mark3,jdbcType=VARCHAR},
+      </if>
+      <if test="mark4 != null">
+        MARK4 = #{mark4,jdbcType=VARCHAR},
+      </if>
+      <if test="needbespeak != null">
+        NEEDBESPEAK = #{needbespeak,jdbcType=VARCHAR},
+      </if>
+      <if test="itemArea != null">
+        ITEM_AREA = #{itemArea,jdbcType=VARCHAR},
+      </if>
+      <if test="itemNoarea != null">
+        ITEM_NOAREA = #{itemNoarea,jdbcType=VARCHAR},
+      </if>
+      <if test="unitflag != null">
+        UNITFLAG = #{unitflag,jdbcType=VARCHAR},
+      </if>
+      <if test="applicabilityarea != null">
+        APPLICABILITYAREA = #{applicabilityarea,jdbcType=VARCHAR},
+      </if>
+      <if test="siType != null">
+        SI_TYPE = #{siType,jdbcType=VARCHAR},
+      </if>
+      <if test="siLimit != null">
+        SI_LIMIT = #{siLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="specOperation != null">
+        SPEC_OPERATION = #{specOperation,jdbcType=VARCHAR},
+      </if>
+      <if test="hlType != null">
+        HL_TYPE = #{hlType,jdbcType=VARCHAR},
+      </if>
+      <if test="hlLimit != null">
+        HL_LIMIT = #{hlLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="specialFlag5 != null">
+        SPECIAL_FLAG5 = #{specialFlag5,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadFlag != null">
+        UPLOAD_FLAG = #{uploadFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mark5 != null">
+        MARK5 = #{mark5,jdbcType=VARCHAR},
+      </if>
+      <if test="mark6 != null">
+        MARK6 = #{mark6,jdbcType=VARCHAR},
+      </if>
+      <if test="mark7 != null">
+        MARK7 = #{mark7,jdbcType=VARCHAR},
+      </if>
+      <if test="operateLevel != null">
+        OPERATE_LEVEL = #{operateLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="operateIncision != null">
+        OPERATE_INCISION = #{operateIncision,jdbcType=VARCHAR},
+      </if>
+      <if test="operateAnestype != null">
+        OPERATE_ANESTYPE = #{operateAnestype,jdbcType=VARCHAR},
+      </if>
+      <if test="opsapplydept != null">
+        OPSAPPLYDEPT = #{opsapplydept,jdbcType=VARCHAR},
+      </if>
+      <if test="agerange != null">
+        AGERANGE = #{agerange,jdbcType=VARCHAR},
+      </if>
+      <if test="sexrange != null">
+        SEXRANGE = #{sexrange,jdbcType=VARCHAR},
+      </if>
+      <if test="tips != null">
+        TIPS = #{tips,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinComUndruginfo">
+    <!--@mbg.generated-->
+    update FIN_COM_UNDRUGINFO
+    set ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      SYS_CLASS = #{sysClass,jdbcType=VARCHAR},
+      FEE_CODE = #{feeCode,jdbcType=VARCHAR},
+      INPUT_CODE = #{inputCode,jdbcType=VARCHAR},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      GB_CODE = #{gbCode,jdbcType=VARCHAR},
+      INTERNATIONAL_CODE = #{internationalCode,jdbcType=VARCHAR},
+      UNIT_PRICE = #{unitPrice,jdbcType=DECIMAL},
+      UNIT_PRICE1 = #{unitPrice1,jdbcType=DECIMAL},
+      UNIT_PRICE2 = #{unitPrice2,jdbcType=DECIMAL},
+      UNIT_PRICE3 = #{unitPrice3,jdbcType=DECIMAL},
+      UNIT_PRICE4 = #{unitPrice4,jdbcType=DECIMAL},
+      EMERG_SCALE = #{emergScale,jdbcType=DECIMAL},
+      STOCK_UNIT = #{stockUnit,jdbcType=VARCHAR},
+      SPECIAL_FLAG = #{specialFlag,jdbcType=VARCHAR},
+      SPECIAL_FLAG1 = #{specialFlag1,jdbcType=VARCHAR},
+      SPECIAL_FLAG2 = #{specialFlag2,jdbcType=VARCHAR},
+      SPECIAL_FLAG3 = #{specialFlag3,jdbcType=VARCHAR},
+      SPECIAL_FLAG4 = #{specialFlag4,jdbcType=VARCHAR},
+      FAMILY_PLANE = #{familyPlane,jdbcType=VARCHAR},
+      SPECIAL_ITEM = #{specialItem,jdbcType=VARCHAR},
+      ITEM_GRADE = #{itemGrade,jdbcType=VARCHAR},
+      CONFIRM_FLAG = #{confirmFlag,jdbcType=VARCHAR},
+      VALID_STATE = #{validState,jdbcType=VARCHAR},
+      SPECS = #{specs,jdbcType=VARCHAR},
+      EXEDEPT_CODE = #{exedeptCode,jdbcType=VARCHAR},
+      FACILITY_NO = #{facilityNo,jdbcType=VARCHAR},
+      DEFAULT_SAMPLE = #{defaultSample,jdbcType=VARCHAR},
+      OPERATE_CODE = #{operateCode,jdbcType=VARCHAR},
+      OPERATE_KIND = #{operateKind,jdbcType=VARCHAR},
+      OPERATE_TYPE = #{operateType,jdbcType=VARCHAR},
+      COLLATE_FLAG = #{collateFlag,jdbcType=VARCHAR},
+      MARK = #{mark,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      DISEASE_CLASS = #{diseaseClass,jdbcType=VARCHAR},
+      SPECIAL_DEPT = #{specialDept,jdbcType=VARCHAR},
+      CONSENT_FLAG = #{consentFlag,jdbcType=VARCHAR},
+      MARK1 = #{mark1,jdbcType=VARCHAR},
+      MARK2 = #{mark2,jdbcType=VARCHAR},
+      MARK3 = #{mark3,jdbcType=VARCHAR},
+      MARK4 = #{mark4,jdbcType=VARCHAR},
+      NEEDBESPEAK = #{needbespeak,jdbcType=VARCHAR},
+      ITEM_AREA = #{itemArea,jdbcType=VARCHAR},
+      ITEM_NOAREA = #{itemNoarea,jdbcType=VARCHAR},
+      UNITFLAG = #{unitflag,jdbcType=VARCHAR},
+      APPLICABILITYAREA = #{applicabilityarea,jdbcType=VARCHAR},
+      SI_TYPE = #{siType,jdbcType=VARCHAR},
+      SI_LIMIT = #{siLimit,jdbcType=DECIMAL},
+      SPEC_OPERATION = #{specOperation,jdbcType=VARCHAR},
+      HL_TYPE = #{hlType,jdbcType=VARCHAR},
+      HL_LIMIT = #{hlLimit,jdbcType=DECIMAL},
+      SPECIAL_FLAG5 = #{specialFlag5,jdbcType=VARCHAR},
+      UPLOAD_FLAG = #{uploadFlag,jdbcType=VARCHAR},
+      MARK5 = #{mark5,jdbcType=VARCHAR},
+      MARK6 = #{mark6,jdbcType=VARCHAR},
+      MARK7 = #{mark7,jdbcType=VARCHAR},
+      OPERATE_LEVEL = #{operateLevel,jdbcType=VARCHAR},
+      OPERATE_INCISION = #{operateIncision,jdbcType=VARCHAR},
+      OPERATE_ANESTYPE = #{operateAnestype,jdbcType=VARCHAR},
+      OPSAPPLYDEPT = #{opsapplydept,jdbcType=VARCHAR},
+      AGERANGE = #{agerange,jdbcType=VARCHAR},
+      SEXRANGE = #{sexrange,jdbcType=VARCHAR},
+      TIPS = #{tips,jdbcType=VARCHAR}
+    where ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </update>
+</mapper>

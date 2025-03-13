@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinComUndrugztinfoMapper">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.FinComUndrugztinfo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from LCHIS.FIN_COM_UNDRUGZTINFO
+    <where>
+      <if test="packageCode != null and packageCode != ''">
+        and PACKAGE_CODE= #{packageCode,jdbcType=VARCHAR}
+      </if>
+      <if test="validState != null and validState != ''">
+        and VALID_STATE= #{validState,jdbcType=VARCHAR}
+      </if>
+    </where>
+    order by SORT_ID desc
+  </select>
+
+  <resultMap id="ComUndrugZtFeeItem" type="com.neuhis.his.domain.dto.ComUndrugZtFeeGroupItem">
+    <id column="PACKAGE_CODE" jdbcType="VARCHAR" property="packageCode" />
+    <result column="FEE_CODE" jdbcType="VARCHAR" property="feeCode" />
+    <result column="FEE_CODE_PRICE" jdbcType="DECIMAL" property="feeCodePrice" />
+  </resultMap>
+
+  <select id="selectFeeListGroupbyFeeCode" parameterType="map" resultMap="ComUndrugZtFeeItem">
+    SELECT a.PACKAGE_CODE,b.FEE_CODE, NVL(SUM(b.UNIT_PRICE * a.QTY), 0) as FEE_CODE_PRICE
+    FROM FIN_COM_UNDRUGZTINFO a, FIN_COM_UNDRUGINFO b
+    WHERE a.ITEM_CODE = b.ITEM_CODE
+      AND b.VALID_STATE = '1'
+      AND a.VALID_STATE = '1'
+      and a.package_code=#{packageCode,jdbcType=VARCHAR}
+    GROUP BY a.package_code,b.FEE_CODE
+  </select>
+  <select id="selectSeq" resultType="java.lang.String">
+
+  </select>
+</mapper>

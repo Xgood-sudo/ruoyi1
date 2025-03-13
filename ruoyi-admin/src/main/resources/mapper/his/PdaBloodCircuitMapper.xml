@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.his.PdaBloodCircuitMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.PdaBloodCircuit">
+    <!--@mbg.generated-->
+    <!--@Table REALONENIS.PDA_BLOOD_CIRCUIT-->
+    <result column="RECORD_ID" jdbcType="VARCHAR" property="recordId" />
+    <result column="BARCODE" jdbcType="VARCHAR" property="barcode" />
+    <result column="CIRCUIT_TYPE" jdbcType="VARCHAR" property="circuitType" />
+    <result column="OPERPERSON_CODE" jdbcType="VARCHAR" property="operpersonCode" />
+    <result column="OPERPERSON_NAME" jdbcType="VARCHAR" property="operpersonName" />
+    <result column="OPER_TIME" jdbcType="TIMESTAMP" property="operTime" />
+    <result column="ADVERSE_REFLECTION" jdbcType="VARCHAR" property="adverseReflection" />
+    <result column="TEMPERATUR" jdbcType="VARCHAR" property="temperatur" />
+    <result column="PULSE_RATE" jdbcType="VARCHAR" property="pulseRate" />
+    <result column="HEART_RATE" jdbcType="VARCHAR" property="heartRate" />
+    <result column="BREATHING_RATE" jdbcType="VARCHAR" property="breathingRate" />
+    <result column="SYSTOLIC_PRESSURE" jdbcType="VARCHAR" property="systolicPressure" />
+    <result column="DIASTOLIC_PRESSURE" jdbcType="VARCHAR" property="diastolicPressure" />
+    <result column="DROP_SPEED" jdbcType="VARCHAR" property="dropSpeed" />
+    <result column="TONGLU" jdbcType="VARCHAR" property="tonglu" />
+    <result column="DRUGS" jdbcType="VARCHAR" property="drugs" />
+    <result column="VALID_FLAG" jdbcType="VARCHAR" property="validFlag" />
+    <result column="MARK" jdbcType="VARCHAR" property="mark" />
+    <result column="PDA_VALUE" jdbcType="VARCHAR" property="pdaValue" />
+    <result column="PDA_CA_VALUE" jdbcType="VARCHAR" property="pdaCaValue" />
+    <result column="PDA_CA_VALUEZS" jdbcType="VARCHAR" property="pdaCaValuezs" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    RECORD_ID, BARCODE, CIRCUIT_TYPE, OPERPERSON_CODE, OPERPERSON_NAME, OPER_TIME, ADVERSE_REFLECTION, 
+    TEMPERATUR, PULSE_RATE, HEART_RATE, BREATHING_RATE, SYSTOLIC_PRESSURE, DIASTOLIC_PRESSURE, 
+    DROP_SPEED, TONGLU, DRUGS, VALID_FLAG, MARK, PDA_VALUE, PDA_CA_VALUE, PDA_CA_VALUEZS
+  </sql>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.PdaBloodCircuit">
+    <!--@mbg.generated-->
+    insert into REALONENIS.PDA_BLOOD_CIRCUIT (RECORD_ID, BARCODE, CIRCUIT_TYPE, 
+      OPERPERSON_CODE, OPERPERSON_NAME, OPER_TIME, 
+      ADVERSE_REFLECTION, TEMPERATUR, PULSE_RATE, 
+      HEART_RATE, BREATHING_RATE, SYSTOLIC_PRESSURE, 
+      DIASTOLIC_PRESSURE, DROP_SPEED, TONGLU, 
+      DRUGS, VALID_FLAG, MARK, 
+      PDA_VALUE, PDA_CA_VALUE, PDA_CA_VALUEZS
+      )
+    values (#{recordId,jdbcType=VARCHAR}, #{barcode,jdbcType=VARCHAR}, #{circuitType,jdbcType=VARCHAR}, 
+      #{operpersonCode,jdbcType=VARCHAR}, #{operpersonName,jdbcType=VARCHAR}, #{operTime,jdbcType=TIMESTAMP}, 
+      #{adverseReflection,jdbcType=VARCHAR}, #{temperatur,jdbcType=VARCHAR}, #{pulseRate,jdbcType=VARCHAR}, 
+      #{heartRate,jdbcType=VARCHAR}, #{breathingRate,jdbcType=VARCHAR}, #{systolicPressure,jdbcType=VARCHAR}, 
+      #{diastolicPressure,jdbcType=VARCHAR}, #{dropSpeed,jdbcType=VARCHAR}, #{tonglu,jdbcType=VARCHAR}, 
+      #{drugs,jdbcType=VARCHAR}, #{validFlag,jdbcType=VARCHAR}, #{mark,jdbcType=VARCHAR}, 
+      #{pdaValue,jdbcType=VARCHAR}, #{pdaCaValue,jdbcType=VARCHAR}, #{pdaCaValuezs,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.PdaBloodCircuit">
+    <!--@mbg.generated-->
+    insert into REALONENIS.PDA_BLOOD_CIRCUIT
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="recordId != null">
+        RECORD_ID,
+      </if>
+      <if test="barcode != null">
+        BARCODE,
+      </if>
+      <if test="circuitType != null">
+        CIRCUIT_TYPE,
+      </if>
+      <if test="operpersonCode != null">
+        OPERPERSON_CODE,
+      </if>
+      <if test="operpersonName != null">
+        OPERPERSON_NAME,
+      </if>
+      <if test="operTime != null">
+        OPER_TIME,
+      </if>
+      <if test="adverseReflection != null">
+        ADVERSE_REFLECTION,
+      </if>
+      <if test="temperatur != null">
+        TEMPERATUR,
+      </if>
+      <if test="pulseRate != null">
+        PULSE_RATE,
+      </if>
+      <if test="heartRate != null">
+        HEART_RATE,
+      </if>
+      <if test="breathingRate != null">
+        BREATHING_RATE,
+      </if>
+      <if test="systolicPressure != null">
+        SYSTOLIC_PRESSURE,
+      </if>
+      <if test="diastolicPressure != null">
+        DIASTOLIC_PRESSURE,
+      </if>
+      <if test="dropSpeed != null">
+        DROP_SPEED,
+      </if>
+      <if test="tonglu != null">
+        TONGLU,
+      </if>
+      <if test="drugs != null">
+        DRUGS,
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG,
+      </if>
+      <if test="mark != null">
+        MARK,
+      </if>
+      <if test="pdaValue != null">
+        PDA_VALUE,
+      </if>
+      <if test="pdaCaValue != null">
+        PDA_CA_VALUE,
+      </if>
+      <if test="pdaCaValuezs != null">
+        PDA_CA_VALUEZS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="recordId != null">
+        #{recordId,jdbcType=VARCHAR},
+      </if>
+      <if test="barcode != null">
+        #{barcode,jdbcType=VARCHAR},
+      </if>
+      <if test="circuitType != null">
+        #{circuitType,jdbcType=VARCHAR},
+      </if>
+      <if test="operpersonCode != null">
+        #{operpersonCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operpersonName != null">
+        #{operpersonName,jdbcType=VARCHAR},
+      </if>
+      <if test="operTime != null">
+        #{operTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="adverseReflection != null">
+        #{adverseReflection,jdbcType=VARCHAR},
+      </if>
+      <if test="temperatur != null">
+        #{temperatur,jdbcType=VARCHAR},
+      </if>
+      <if test="pulseRate != null">
+        #{pulseRate,jdbcType=VARCHAR},
+      </if>
+      <if test="heartRate != null">
+        #{heartRate,jdbcType=VARCHAR},
+      </if>
+      <if test="breathingRate != null">
+        #{breathingRate,jdbcType=VARCHAR},
+      </if>
+      <if test="systolicPressure != null">
+        #{systolicPressure,jdbcType=VARCHAR},
+      </if>
+      <if test="diastolicPressure != null">
+        #{diastolicPressure,jdbcType=VARCHAR},
+      </if>
+      <if test="dropSpeed != null">
+        #{dropSpeed,jdbcType=VARCHAR},
+      </if>
+      <if test="tonglu != null">
+        #{tonglu,jdbcType=VARCHAR},
+      </if>
+      <if test="drugs != null">
+        #{drugs,jdbcType=VARCHAR},
+      </if>
+      <if test="validFlag != null">
+        #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mark != null">
+        #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="pdaValue != null">
+        #{pdaValue,jdbcType=VARCHAR},
+      </if>
+      <if test="pdaCaValue != null">
+        #{pdaCaValue,jdbcType=VARCHAR},
+      </if>
+      <if test="pdaCaValuezs != null">
+        #{pdaCaValuezs,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

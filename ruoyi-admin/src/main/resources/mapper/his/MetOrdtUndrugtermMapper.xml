@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOrdtUndrugtermMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
+    <!--@mbg.generated-->
+    <!--@Table HIS_FSHV1.MET_ORDT_UNDRUGTERM-->
+    <id column="TERM_ID" jdbcType="VARCHAR" property="termId" />
+    <result column="TERM_CLASS_ID" jdbcType="VARCHAR" property="termClassId" />
+    <result column="TERM_CLASS_NAME" jdbcType="VARCHAR" property="termClassName" />
+    <result column="TERM_NAME" jdbcType="VARCHAR" property="termName" />
+    <result column="SPECS" jdbcType="VARCHAR" property="specs" />
+    <result column="VISIT_TYPE" jdbcType="VARCHAR" property="visitType" />
+    <result column="VALID_FLAG" jdbcType="VARCHAR" property="validFlag" />
+    <result column="SORT_NO" jdbcType="DECIMAL" property="sortNo" />
+    <result column="PRICE_REF" jdbcType="DECIMAL" property="priceRef" />
+    <result column="CHARGE_FLAG" jdbcType="VARCHAR" property="chargeFlag" />
+    <result column="PRICING_FLAG" jdbcType="VARCHAR" property="pricingFlag" />
+    <result column="CONSENT_FLAG" jdbcType="VARCHAR" property="consentFlag" />
+    <result column="DRUGIN_FLAG" jdbcType="VARCHAR" property="druginFlag" />
+    <result column="CONFIRM_FLAG" jdbcType="VARCHAR" property="confirmFlag" />
+    <result column="SEX_LIMIT" jdbcType="VARCHAR" property="sexLimit" />
+    <result column="MEMO" jdbcType="VARCHAR" property="memo" />
+    <result column="DOCMO_TIP" jdbcType="VARCHAR" property="docmoTip" />
+    <result column="EXEC_DEPTS" jdbcType="VARCHAR" property="execDepts" />
+    <result column="DEFDEPT_TYPE" jdbcType="VARCHAR" property="defdeptType" />
+    <result column="SHEET_TYPE" jdbcType="VARCHAR" property="sheetType" />
+    <result column="CRITICAL_STATE" jdbcType="VARCHAR" property="criticalState" />
+    <result column="NURSE_GRADE" jdbcType="VARCHAR" property="nurseGrade" />
+    <result column="LAB_TIME" jdbcType="VARCHAR" property="labTime" />
+    <result column="LAB_SPECIMENS" jdbcType="VARCHAR" property="labSpecimens" />
+    <result column="LAB_TUBES" jdbcType="VARCHAR" property="labTubes" />
+    <result column="LAB_MACHINES" jdbcType="VARCHAR" property="labMachines" />
+    <result column="LAB_CLASS" jdbcType="VARCHAR" property="labClass" />
+    <result column="FINCHECK_FLAG" jdbcType="VARCHAR" property="fincheckFlag" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="CUSTOM_CODE" jdbcType="VARCHAR" property="customCode" />
+    <result column="MAPPING_CODE" jdbcType="VARCHAR" property="mappingCode" />
+    <result column="SHORT_NAME" jdbcType="VARCHAR" property="shortName" />
+    <result column="SHORT_SPELL" jdbcType="VARCHAR" property="shortSpell" />
+    <result column="SHORT_WB" jdbcType="VARCHAR" property="shortWb" />
+    <result column="NICK_NAME" jdbcType="VARCHAR" property="nickName" />
+    <result column="NICK_SPELL" jdbcType="VARCHAR" property="nickSpell" />
+    <result column="NICK_WB" jdbcType="VARCHAR" property="nickWb" />
+    <result column="EXT_DATA1" jdbcType="VARCHAR" property="extData1" />
+    <result column="EXT_DATA2" jdbcType="VARCHAR" property="extData2" />
+    <result column="EXT_DATA3" jdbcType="VARCHAR" property="extData3" />
+    <result column="EXT_DATA4" jdbcType="VARCHAR" property="extData4" />
+    <result column="EXT_DATA5" jdbcType="VARCHAR" property="extData5" />
+    <result column="EXT_DATA6" jdbcType="VARCHAR" property="extData6" />
+    <result column="EXT_DATA7" jdbcType="VARCHAR" property="extData7" />
+    <result column="EXT_DATA8" jdbcType="VARCHAR" property="extData8" />
+    <result column="EXT_DATA9" jdbcType="VARCHAR" property="extData9" />
+    <result column="EXT_DATA10" jdbcType="VARCHAR" property="extData10" />
+    <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="SI_GRADE" jdbcType="VARCHAR" property="siGrade" />
+    <result column="ENGLISH_NAME" jdbcType="VARCHAR" property="englishName" />
+    <result column="UNIT" jdbcType="VARCHAR" property="unit" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    TERM_ID, TERM_CLASS_ID, TERM_CLASS_NAME, TERM_NAME, SPECS, VISIT_TYPE, VALID_FLAG, 
+    SORT_NO, PRICE_REF, CHARGE_FLAG, PRICING_FLAG, CONSENT_FLAG, DRUGIN_FLAG, CONFIRM_FLAG, 
+    SEX_LIMIT, MEMO, DOCMO_TIP, EXEC_DEPTS, DEFDEPT_TYPE, SHEET_TYPE, CRITICAL_STATE, 
+    NURSE_GRADE, LAB_TIME, LAB_SPECIMENS, LAB_TUBES, LAB_MACHINES, LAB_CLASS, FINCHECK_FLAG, 
+    SPELL_CODE, WB_CODE, CUSTOM_CODE, MAPPING_CODE, SHORT_NAME, SHORT_SPELL, SHORT_WB, 
+    NICK_NAME, NICK_SPELL, NICK_WB, EXT_DATA1, EXT_DATA2, EXT_DATA3, EXT_DATA4, EXT_DATA5, 
+    EXT_DATA6, EXT_DATA7, EXT_DATA8, EXT_DATA9, EXT_DATA10, CREATE_DATE, OPER_CODE, OPER_DATE, 
+    SI_GRADE, ENGLISH_NAME, UNIT
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from HIS_FSHV1.MET_ORDT_UNDRUGTERM
+    where TERM_ID = #{termId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from HIS_FSHV1.MET_ORDT_UNDRUGTERM
+    where TERM_ID = #{termId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
+    <!--@mbg.generated-->
+    insert into HIS_FSHV1.MET_ORDT_UNDRUGTERM (TERM_ID, TERM_CLASS_ID, TERM_CLASS_NAME, 
+      TERM_NAME, SPECS, VISIT_TYPE, 
+      VALID_FLAG, SORT_NO, PRICE_REF, 
+      CHARGE_FLAG, PRICING_FLAG, CONSENT_FLAG, 
+      DRUGIN_FLAG, CONFIRM_FLAG, SEX_LIMIT, 
+      MEMO, DOCMO_TIP, EXEC_DEPTS, 
+      DEFDEPT_TYPE, SHEET_TYPE, CRITICAL_STATE, 
+      NURSE_GRADE, LAB_TIME, LAB_SPECIMENS, 
+      LAB_TUBES, LAB_MACHINES, LAB_CLASS, 
+      FINCHECK_FLAG, SPELL_CODE, WB_CODE, 
+      CUSTOM_CODE, MAPPING_CODE, SHORT_NAME, 
+      SHORT_SPELL, SHORT_WB, NICK_NAME, 
+      NICK_SPELL, NICK_WB, EXT_DATA1, 
+      EXT_DATA2, EXT_DATA3, EXT_DATA4, 
+      EXT_DATA5, EXT_DATA6, EXT_DATA7, 
+      EXT_DATA8, EXT_DATA9, EXT_DATA10, 
+      CREATE_DATE, OPER_CODE, OPER_DATE, 
+      SI_GRADE, ENGLISH_NAME, UNIT
+      )
+    values (#{termId,jdbcType=VARCHAR}, #{termClassId,jdbcType=VARCHAR}, #{termClassName,jdbcType=VARCHAR}, 
+      #{termName,jdbcType=VARCHAR}, #{specs,jdbcType=VARCHAR}, #{visitType,jdbcType=VARCHAR}, 
+      #{validFlag,jdbcType=VARCHAR}, #{sortNo,jdbcType=DECIMAL}, #{priceRef,jdbcType=DECIMAL}, 
+      #{chargeFlag,jdbcType=VARCHAR}, #{pricingFlag,jdbcType=VARCHAR}, #{consentFlag,jdbcType=VARCHAR}, 
+      #{druginFlag,jdbcType=VARCHAR}, #{confirmFlag,jdbcType=VARCHAR}, #{sexLimit,jdbcType=VARCHAR}, 
+      #{memo,jdbcType=VARCHAR}, #{docmoTip,jdbcType=VARCHAR}, #{execDepts,jdbcType=VARCHAR}, 
+      #{defdeptType,jdbcType=VARCHAR}, #{sheetType,jdbcType=VARCHAR}, #{criticalState,jdbcType=VARCHAR}, 
+      #{nurseGrade,jdbcType=VARCHAR}, #{labTime,jdbcType=VARCHAR}, #{labSpecimens,jdbcType=VARCHAR}, 
+      #{labTubes,jdbcType=VARCHAR}, #{labMachines,jdbcType=VARCHAR}, #{labClass,jdbcType=VARCHAR}, 
+      #{fincheckFlag,jdbcType=VARCHAR}, #{spellCode,jdbcType=VARCHAR}, #{wbCode,jdbcType=VARCHAR}, 
+      #{customCode,jdbcType=VARCHAR}, #{mappingCode,jdbcType=VARCHAR}, #{shortName,jdbcType=VARCHAR}, 
+      #{shortSpell,jdbcType=VARCHAR}, #{shortWb,jdbcType=VARCHAR}, #{nickName,jdbcType=VARCHAR}, 
+      #{nickSpell,jdbcType=VARCHAR}, #{nickWb,jdbcType=VARCHAR}, #{extData1,jdbcType=VARCHAR}, 
+      #{extData2,jdbcType=VARCHAR}, #{extData3,jdbcType=VARCHAR}, #{extData4,jdbcType=VARCHAR}, 
+      #{extData5,jdbcType=VARCHAR}, #{extData6,jdbcType=VARCHAR}, #{extData7,jdbcType=VARCHAR}, 
+      #{extData8,jdbcType=VARCHAR}, #{extData9,jdbcType=VARCHAR}, #{extData10,jdbcType=VARCHAR}, 
+      #{createDate,jdbcType=TIMESTAMP}, #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, 
+      #{siGrade,jdbcType=VARCHAR}, #{englishName,jdbcType=VARCHAR}, #{unit,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
+    <!--@mbg.generated-->
+    insert into HIS_FSHV1.MET_ORDT_UNDRUGTERM
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="termId != null">
+        TERM_ID,
+      </if>
+      <if test="termClassId != null">
+        TERM_CLASS_ID,
+      </if>
+      <if test="termClassName != null">
+        TERM_CLASS_NAME,
+      </if>
+      <if test="termName != null">
+        TERM_NAME,
+      </if>
+      <if test="specs != null">
+        SPECS,
+      </if>
+      <if test="visitType != null">
+        VISIT_TYPE,
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG,
+      </if>
+      <if test="sortNo != null">
+        SORT_NO,
+      </if>
+      <if test="priceRef != null">
+        PRICE_REF,
+      </if>
+      <if test="chargeFlag != null">
+        CHARGE_FLAG,
+      </if>
+      <if test="pricingFlag != null">
+        PRICING_FLAG,
+      </if>
+      <if test="consentFlag != null">
+        CONSENT_FLAG,
+      </if>
+      <if test="druginFlag != null">
+        DRUGIN_FLAG,
+      </if>
+      <if test="confirmFlag != null">
+        CONFIRM_FLAG,
+      </if>
+      <if test="sexLimit != null">
+        SEX_LIMIT,
+      </if>
+      <if test="memo != null">
+        MEMO,
+      </if>
+      <if test="docmoTip != null">
+        DOCMO_TIP,
+      </if>
+      <if test="execDepts != null">
+        EXEC_DEPTS,
+      </if>
+      <if test="defdeptType != null">
+        DEFDEPT_TYPE,
+      </if>
+      <if test="sheetType != null">
+        SHEET_TYPE,
+      </if>
+      <if test="criticalState != null">
+        CRITICAL_STATE,
+      </if>
+      <if test="nurseGrade != null">
+        NURSE_GRADE,
+      </if>
+      <if test="labTime != null">
+        LAB_TIME,
+      </if>
+      <if test="labSpecimens != null">
+        LAB_SPECIMENS,
+      </if>
+      <if test="labTubes != null">
+        LAB_TUBES,
+      </if>
+      <if test="labMachines != null">
+        LAB_MACHINES,
+      </if>
+      <if test="labClass != null">
+        LAB_CLASS,
+      </if>
+      <if test="fincheckFlag != null">
+        FINCHECK_FLAG,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="customCode != null">
+        CUSTOM_CODE,
+      </if>
+      <if test="mappingCode != null">
+        MAPPING_CODE,
+      </if>
+      <if test="shortName != null">
+        SHORT_NAME,
+      </if>
+      <if test="shortSpell != null">
+        SHORT_SPELL,
+      </if>
+      <if test="shortWb != null">
+        SHORT_WB,
+      </if>
+      <if test="nickName != null">
+        NICK_NAME,
+      </if>
+      <if test="nickSpell != null">
+        NICK_SPELL,
+      </if>
+      <if test="nickWb != null">
+        NICK_WB,
+      </if>
+      <if test="extData1 != null">
+        EXT_DATA1,
+      </if>
+      <if test="extData2 != null">
+        EXT_DATA2,
+      </if>
+      <if test="extData3 != null">
+        EXT_DATA3,
+      </if>
+      <if test="extData4 != null">
+        EXT_DATA4,
+      </if>
+      <if test="extData5 != null">
+        EXT_DATA5,
+      </if>
+      <if test="extData6 != null">
+        EXT_DATA6,
+      </if>
+      <if test="extData7 != null">
+        EXT_DATA7,
+      </if>
+      <if test="extData8 != null">
+        EXT_DATA8,
+      </if>
+      <if test="extData9 != null">
+        EXT_DATA9,
+      </if>
+      <if test="extData10 != null">
+        EXT_DATA10,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="siGrade != null">
+        SI_GRADE,
+      </if>
+      <if test="englishName != null">
+        ENGLISH_NAME,
+      </if>
+      <if test="unit != null">
+        UNIT,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="termId != null">
+        #{termId,jdbcType=VARCHAR},
+      </if>
+      <if test="termClassId != null">
+        #{termClassId,jdbcType=VARCHAR},
+      </if>
+      <if test="termClassName != null">
+        #{termClassName,jdbcType=VARCHAR},
+      </if>
+      <if test="termName != null">
+        #{termName,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="visitType != null">
+        #{visitType,jdbcType=VARCHAR},
+      </if>
+      <if test="validFlag != null">
+        #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNo != null">
+        #{sortNo,jdbcType=DECIMAL},
+      </if>
+      <if test="priceRef != null">
+        #{priceRef,jdbcType=DECIMAL},
+      </if>
+      <if test="chargeFlag != null">
+        #{chargeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="pricingFlag != null">
+        #{pricingFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="consentFlag != null">
+        #{consentFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="druginFlag != null">
+        #{druginFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmFlag != null">
+        #{confirmFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="sexLimit != null">
+        #{sexLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="docmoTip != null">
+        #{docmoTip,jdbcType=VARCHAR},
+      </if>
+      <if test="execDepts != null">
+        #{execDepts,jdbcType=VARCHAR},
+      </if>
+      <if test="defdeptType != null">
+        #{defdeptType,jdbcType=VARCHAR},
+      </if>
+      <if test="sheetType != null">
+        #{sheetType,jdbcType=VARCHAR},
+      </if>
+      <if test="criticalState != null">
+        #{criticalState,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseGrade != null">
+        #{nurseGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="labTime != null">
+        #{labTime,jdbcType=VARCHAR},
+      </if>
+      <if test="labSpecimens != null">
+        #{labSpecimens,jdbcType=VARCHAR},
+      </if>
+      <if test="labTubes != null">
+        #{labTubes,jdbcType=VARCHAR},
+      </if>
+      <if test="labMachines != null">
+        #{labMachines,jdbcType=VARCHAR},
+      </if>
+      <if test="labClass != null">
+        #{labClass,jdbcType=VARCHAR},
+      </if>
+      <if test="fincheckFlag != null">
+        #{fincheckFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="customCode != null">
+        #{customCode,jdbcType=VARCHAR},
+      </if>
+      <if test="mappingCode != null">
+        #{mappingCode,jdbcType=VARCHAR},
+      </if>
+      <if test="shortName != null">
+        #{shortName,jdbcType=VARCHAR},
+      </if>
+      <if test="shortSpell != null">
+        #{shortSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="shortWb != null">
+        #{shortWb,jdbcType=VARCHAR},
+      </if>
+      <if test="nickName != null">
+        #{nickName,jdbcType=VARCHAR},
+      </if>
+      <if test="nickSpell != null">
+        #{nickSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="nickWb != null">
+        #{nickWb,jdbcType=VARCHAR},
+      </if>
+      <if test="extData1 != null">
+        #{extData1,jdbcType=VARCHAR},
+      </if>
+      <if test="extData2 != null">
+        #{extData2,jdbcType=VARCHAR},
+      </if>
+      <if test="extData3 != null">
+        #{extData3,jdbcType=VARCHAR},
+      </if>
+      <if test="extData4 != null">
+        #{extData4,jdbcType=VARCHAR},
+      </if>
+      <if test="extData5 != null">
+        #{extData5,jdbcType=VARCHAR},
+      </if>
+      <if test="extData6 != null">
+        #{extData6,jdbcType=VARCHAR},
+      </if>
+      <if test="extData7 != null">
+        #{extData7,jdbcType=VARCHAR},
+      </if>
+      <if test="extData8 != null">
+        #{extData8,jdbcType=VARCHAR},
+      </if>
+      <if test="extData9 != null">
+        #{extData9,jdbcType=VARCHAR},
+      </if>
+      <if test="extData10 != null">
+        #{extData10,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="siGrade != null">
+        #{siGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="englishName != null">
+        #{englishName,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        #{unit,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
+    <!--@mbg.generated-->
+    update HIS_FSHV1.MET_ORDT_UNDRUGTERM
+    <set>
+      <if test="termClassId != null">
+        TERM_CLASS_ID = #{termClassId,jdbcType=VARCHAR},
+      </if>
+      <if test="termClassName != null">
+        TERM_CLASS_NAME = #{termClassName,jdbcType=VARCHAR},
+      </if>
+      <if test="termName != null">
+        TERM_NAME = #{termName,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        SPECS = #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="visitType != null">
+        VISIT_TYPE = #{visitType,jdbcType=VARCHAR},
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNo != null">
+        SORT_NO = #{sortNo,jdbcType=DECIMAL},
+      </if>
+      <if test="priceRef != null">
+        PRICE_REF = #{priceRef,jdbcType=DECIMAL},
+      </if>
+      <if test="chargeFlag != null">
+        CHARGE_FLAG = #{chargeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="pricingFlag != null">
+        PRICING_FLAG = #{pricingFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="consentFlag != null">
+        CONSENT_FLAG = #{consentFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="druginFlag != null">
+        DRUGIN_FLAG = #{druginFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmFlag != null">
+        CONFIRM_FLAG = #{confirmFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="sexLimit != null">
+        SEX_LIMIT = #{sexLimit,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        MEMO = #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="docmoTip != null">
+        DOCMO_TIP = #{docmoTip,jdbcType=VARCHAR},
+      </if>
+      <if test="execDepts != null">
+        EXEC_DEPTS = #{execDepts,jdbcType=VARCHAR},
+      </if>
+      <if test="defdeptType != null">
+        DEFDEPT_TYPE = #{defdeptType,jdbcType=VARCHAR},
+      </if>
+      <if test="sheetType != null">
+        SHEET_TYPE = #{sheetType,jdbcType=VARCHAR},
+      </if>
+      <if test="criticalState != null">
+        CRITICAL_STATE = #{criticalState,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseGrade != null">
+        NURSE_GRADE = #{nurseGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="labTime != null">
+        LAB_TIME = #{labTime,jdbcType=VARCHAR},
+      </if>
+      <if test="labSpecimens != null">
+        LAB_SPECIMENS = #{labSpecimens,jdbcType=VARCHAR},
+      </if>
+      <if test="labTubes != null">
+        LAB_TUBES = #{labTubes,jdbcType=VARCHAR},
+      </if>
+      <if test="labMachines != null">
+        LAB_MACHINES = #{labMachines,jdbcType=VARCHAR},
+      </if>
+      <if test="labClass != null">
+        LAB_CLASS = #{labClass,jdbcType=VARCHAR},
+      </if>
+      <if test="fincheckFlag != null">
+        FINCHECK_FLAG = #{fincheckFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="customCode != null">
+        CUSTOM_CODE = #{customCode,jdbcType=VARCHAR},
+      </if>
+      <if test="mappingCode != null">
+        MAPPING_CODE = #{mappingCode,jdbcType=VARCHAR},
+      </if>
+      <if test="shortName != null">
+        SHORT_NAME = #{shortName,jdbcType=VARCHAR},
+      </if>
+      <if test="shortSpell != null">
+        SHORT_SPELL = #{shortSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="shortWb != null">
+        SHORT_WB = #{shortWb,jdbcType=VARCHAR},
+      </if>
+      <if test="nickName != null">
+        NICK_NAME = #{nickName,jdbcType=VARCHAR},
+      </if>
+      <if test="nickSpell != null">
+        NICK_SPELL = #{nickSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="nickWb != null">
+        NICK_WB = #{nickWb,jdbcType=VARCHAR},
+      </if>
+      <if test="extData1 != null">
+        EXT_DATA1 = #{extData1,jdbcType=VARCHAR},
+      </if>
+      <if test="extData2 != null">
+        EXT_DATA2 = #{extData2,jdbcType=VARCHAR},
+      </if>
+      <if test="extData3 != null">
+        EXT_DATA3 = #{extData3,jdbcType=VARCHAR},
+      </if>
+      <if test="extData4 != null">
+        EXT_DATA4 = #{extData4,jdbcType=VARCHAR},
+      </if>
+      <if test="extData5 != null">
+        EXT_DATA5 = #{extData5,jdbcType=VARCHAR},
+      </if>
+      <if test="extData6 != null">
+        EXT_DATA6 = #{extData6,jdbcType=VARCHAR},
+      </if>
+      <if test="extData7 != null">
+        EXT_DATA7 = #{extData7,jdbcType=VARCHAR},
+      </if>
+      <if test="extData8 != null">
+        EXT_DATA8 = #{extData8,jdbcType=VARCHAR},
+      </if>
+      <if test="extData9 != null">
+        EXT_DATA9 = #{extData9,jdbcType=VARCHAR},
+      </if>
+      <if test="extData10 != null">
+        EXT_DATA10 = #{extData10,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="siGrade != null">
+        SI_GRADE = #{siGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="englishName != null">
+        ENGLISH_NAME = #{englishName,jdbcType=VARCHAR},
+      </if>
+      <if test="unit != null">
+        UNIT = #{unit,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where TERM_ID = #{termId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm">
+    <!--@mbg.generated-->
+    update HIS_FSHV1.MET_ORDT_UNDRUGTERM
+    set TERM_CLASS_ID = #{termClassId,jdbcType=VARCHAR},
+      TERM_CLASS_NAME = #{termClassName,jdbcType=VARCHAR},
+      TERM_NAME = #{termName,jdbcType=VARCHAR},
+      SPECS = #{specs,jdbcType=VARCHAR},
+      VISIT_TYPE = #{visitType,jdbcType=VARCHAR},
+      VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      SORT_NO = #{sortNo,jdbcType=DECIMAL},
+      PRICE_REF = #{priceRef,jdbcType=DECIMAL},
+      CHARGE_FLAG = #{chargeFlag,jdbcType=VARCHAR},
+      PRICING_FLAG = #{pricingFlag,jdbcType=VARCHAR},
+      CONSENT_FLAG = #{consentFlag,jdbcType=VARCHAR},
+      DRUGIN_FLAG = #{druginFlag,jdbcType=VARCHAR},
+      CONFIRM_FLAG = #{confirmFlag,jdbcType=VARCHAR},
+      SEX_LIMIT = #{sexLimit,jdbcType=VARCHAR},
+      MEMO = #{memo,jdbcType=VARCHAR},
+      DOCMO_TIP = #{docmoTip,jdbcType=VARCHAR},
+      EXEC_DEPTS = #{execDepts,jdbcType=VARCHAR},
+      DEFDEPT_TYPE = #{defdeptType,jdbcType=VARCHAR},
+      SHEET_TYPE = #{sheetType,jdbcType=VARCHAR},
+      CRITICAL_STATE = #{criticalState,jdbcType=VARCHAR},
+      NURSE_GRADE = #{nurseGrade,jdbcType=VARCHAR},
+      LAB_TIME = #{labTime,jdbcType=VARCHAR},
+      LAB_SPECIMENS = #{labSpecimens,jdbcType=VARCHAR},
+      LAB_TUBES = #{labTubes,jdbcType=VARCHAR},
+      LAB_MACHINES = #{labMachines,jdbcType=VARCHAR},
+      LAB_CLASS = #{labClass,jdbcType=VARCHAR},
+      FINCHECK_FLAG = #{fincheckFlag,jdbcType=VARCHAR},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      CUSTOM_CODE = #{customCode,jdbcType=VARCHAR},
+      MAPPING_CODE = #{mappingCode,jdbcType=VARCHAR},
+      SHORT_NAME = #{shortName,jdbcType=VARCHAR},
+      SHORT_SPELL = #{shortSpell,jdbcType=VARCHAR},
+      SHORT_WB = #{shortWb,jdbcType=VARCHAR},
+      NICK_NAME = #{nickName,jdbcType=VARCHAR},
+      NICK_SPELL = #{nickSpell,jdbcType=VARCHAR},
+      NICK_WB = #{nickWb,jdbcType=VARCHAR},
+      EXT_DATA1 = #{extData1,jdbcType=VARCHAR},
+      EXT_DATA2 = #{extData2,jdbcType=VARCHAR},
+      EXT_DATA3 = #{extData3,jdbcType=VARCHAR},
+      EXT_DATA4 = #{extData4,jdbcType=VARCHAR},
+      EXT_DATA5 = #{extData5,jdbcType=VARCHAR},
+      EXT_DATA6 = #{extData6,jdbcType=VARCHAR},
+      EXT_DATA7 = #{extData7,jdbcType=VARCHAR},
+      EXT_DATA8 = #{extData8,jdbcType=VARCHAR},
+      EXT_DATA9 = #{extData9,jdbcType=VARCHAR},
+      EXT_DATA10 = #{extData10,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      SI_GRADE = #{siGrade,jdbcType=VARCHAR},
+      ENGLISH_NAME = #{englishName,jdbcType=VARCHAR},
+      UNIT = #{unit,jdbcType=VARCHAR}
+    where TERM_ID = #{termId,jdbcType=VARCHAR}
+  </update>
+</mapper>

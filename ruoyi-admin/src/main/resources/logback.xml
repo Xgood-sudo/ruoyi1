@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
     <!-- 日志存放路径 -->
-	<property name="log.path" value="/home/ruoyi/logs" />
+<!--    不定义日志目录，存放当前目录： log.path_IS_UNDEFINED -->
+    <!--定义日志文件的存储地址(linux 服务器可根据硬盘大小自行更改目录)-->
+    <!--<property name="log.path" value="/home/ruoyi/logs" />-->
+    <!--<property name="log.path" value="/data/log/app" />-->
+
     <!-- 日志输出格式 -->
-	<property name="log.pattern" value="%d{HH:mm:ss.SSS} [%thread] %-5level %logger{20} - [%method,%line] - %msg%n" />
+	<property name="log.pattern" value="%d{yyyy-MM-dd HH:mm:ss.SSSZ} [%thread] %-5level %logger{20} - [%method,%line] - %msg%n" />
 
 	<!-- 控制台输出 -->
 	<appender name="console" class="ch.qos.logback.core.ConsoleAppender">
@@ -73,10 +77,13 @@
 	
 	<!-- 系统模块日志级别控制  -->
 	<logger name="com.ruoyi" level="info" />
+    <!-- 系统模块日志级别控制  -->
+    <logger name="com.neuhis" level="debug" />
 	<!-- Spring日志级别控制  -->
 	<logger name="org.springframework" level="warn" />
 
-	<root level="info">
+	<root level="debug">
+    <!-- 指定控制台的输出级别 -->
 		<appender-ref ref="console" />
 	</root>
 	

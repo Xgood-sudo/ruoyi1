@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetNuiCancelitemMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.MET_NUI_CANCELITEM-->
+    <id column="APPLY_NO" jdbcType="VARCHAR" property="applyNo" />
+    <result column="BILL_CODE" jdbcType="VARCHAR" property="billCode" />
+    <result column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="BABY_FLAG" jdbcType="VARCHAR" property="babyFlag" />
+    <result column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="NURSE_CELL_CODE" jdbcType="VARCHAR" property="nurseCellCode" />
+    <result column="DRUG_FLAG" jdbcType="VARCHAR" property="drugFlag" />
+    <result column="ITEM_CODE" jdbcType="VARCHAR" property="itemCode" />
+    <result column="ITEM_NAME" jdbcType="VARCHAR" property="itemName" />
+    <result column="SPECS" jdbcType="VARCHAR" property="specs" />
+    <result column="SALE_PRICE" jdbcType="DECIMAL" property="salePrice" />
+    <result column="QUANTITY" jdbcType="DECIMAL" property="quantity" />
+    <result column="DAYS" jdbcType="DECIMAL" property="days" />
+    <result column="PRICE_UNIT" jdbcType="VARCHAR" property="priceUnit" />
+    <result column="EXEC_DPCD" jdbcType="VARCHAR" property="execDpcd" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="OPER_DPCD" jdbcType="VARCHAR" property="operDpcd" />
+    <result column="RECIPE_NO" jdbcType="VARCHAR" property="recipeNo" />
+    <result column="SEQUENCE_NO" jdbcType="DECIMAL" property="sequenceNo" />
+    <result column="BILL_NO" jdbcType="VARCHAR" property="billNo" />
+    <result column="CONFIRM_FLAG" jdbcType="VARCHAR" property="confirmFlag" />
+    <result column="CONFIRM_DPCD" jdbcType="VARCHAR" property="confirmDpcd" />
+    <result column="CONFIRM_CODE" jdbcType="VARCHAR" property="confirmCode" />
+    <result column="CONFIRM_DATE" jdbcType="TIMESTAMP" property="confirmDate" />
+    <result column="CHARGE_FLAG" jdbcType="VARCHAR" property="chargeFlag" />
+    <result column="CHARGE_CODE" jdbcType="VARCHAR" property="chargeCode" />
+    <result column="CHARGE_DATE" jdbcType="TIMESTAMP" property="chargeDate" />
+    <result column="EXT_FLAG3" jdbcType="VARCHAR" property="extFlag3" />
+    <result column="QTY" jdbcType="DECIMAL" property="qty" />
+    <result column="PACKAGE_CODE" jdbcType="VARCHAR" property="packageCode" />
+    <result column="PACKAGE_NAME" jdbcType="VARCHAR" property="packageName" />
+    <result column="BACKREASON" jdbcType="VARCHAR" property="backreason" />
+    <result column="EXT_FLAG1" jdbcType="VARCHAR" property="extFlag1" />
+    <result column="EXT_FLAG2" jdbcType="VARCHAR" property="extFlag2" />
+    <result column="AUDIT_OPER1" jdbcType="VARCHAR" property="auditOper1" />
+    <result column="AUDIT_DATE1" jdbcType="TIMESTAMP" property="auditDate1" />
+    <result column="AUDIT_OPER2" jdbcType="VARCHAR" property="auditOper2" />
+    <result column="AUDIT_DATE2" jdbcType="TIMESTAMP" property="auditDate2" />
+    <result column="AUDIT_OPER3" jdbcType="VARCHAR" property="auditOper3" />
+    <result column="AUDIT_DATE3" jdbcType="TIMESTAMP" property="auditDate3" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    APPLY_NO, BILL_CODE, INPATIENT_NO, "NAME", BABY_FLAG, DEPT_CODE, NURSE_CELL_CODE, 
+    DRUG_FLAG, ITEM_CODE, ITEM_NAME, SPECS, SALE_PRICE, QUANTITY, "DAYS", PRICE_UNIT, 
+    EXEC_DPCD, OPER_CODE, OPER_DATE, OPER_DPCD, RECIPE_NO, SEQUENCE_NO, BILL_NO, CONFIRM_FLAG, 
+    CONFIRM_DPCD, CONFIRM_CODE, CONFIRM_DATE, CHARGE_FLAG, CHARGE_CODE, CHARGE_DATE, 
+    EXT_FLAG3, QTY, PACKAGE_CODE, PACKAGE_NAME, BACKREASON, EXT_FLAG1, EXT_FLAG2, AUDIT_OPER1, 
+    AUDIT_DATE1, AUDIT_OPER2, AUDIT_DATE2, AUDIT_OPER3, AUDIT_DATE3
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.MET_NUI_CANCELITEM
+    where APPLY_NO = #{applyNo,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.MET_NUI_CANCELITEM
+    where APPLY_NO = #{applyNo,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_NUI_CANCELITEM (APPLY_NO, BILL_CODE, INPATIENT_NO, 
+      "NAME", BABY_FLAG, DEPT_CODE, 
+      NURSE_CELL_CODE, DRUG_FLAG, ITEM_CODE, 
+      ITEM_NAME, SPECS, SALE_PRICE, 
+      QUANTITY, "DAYS", PRICE_UNIT, 
+      EXEC_DPCD, OPER_CODE, OPER_DATE, 
+      OPER_DPCD, RECIPE_NO, SEQUENCE_NO, 
+      BILL_NO, CONFIRM_FLAG, CONFIRM_DPCD, 
+      CONFIRM_CODE, CONFIRM_DATE, CHARGE_FLAG, 
+      CHARGE_CODE, CHARGE_DATE, EXT_FLAG3, 
+      QTY, PACKAGE_CODE, PACKAGE_NAME, 
+      BACKREASON, EXT_FLAG1, EXT_FLAG2, 
+      AUDIT_OPER1, AUDIT_DATE1, AUDIT_OPER2, 
+      AUDIT_DATE2, AUDIT_OPER3, AUDIT_DATE3
+      )
+    values (#{applyNo,jdbcType=VARCHAR}, #{billCode,jdbcType=VARCHAR}, #{inpatientNo,jdbcType=VARCHAR}, 
+      #{name,jdbcType=VARCHAR}, #{babyFlag,jdbcType=VARCHAR}, #{deptCode,jdbcType=VARCHAR}, 
+      #{nurseCellCode,jdbcType=VARCHAR}, #{drugFlag,jdbcType=VARCHAR}, #{itemCode,jdbcType=VARCHAR}, 
+      #{itemName,jdbcType=VARCHAR}, #{specs,jdbcType=VARCHAR}, #{salePrice,jdbcType=DECIMAL}, 
+      #{quantity,jdbcType=DECIMAL}, #{days,jdbcType=DECIMAL}, #{priceUnit,jdbcType=VARCHAR}, 
+      #{execDpcd,jdbcType=VARCHAR}, #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, 
+      #{operDpcd,jdbcType=VARCHAR}, #{recipeNo,jdbcType=VARCHAR}, #{sequenceNo,jdbcType=DECIMAL}, 
+      #{billNo,jdbcType=VARCHAR}, #{confirmFlag,jdbcType=VARCHAR}, #{confirmDpcd,jdbcType=VARCHAR}, 
+      #{confirmCode,jdbcType=VARCHAR}, #{confirmDate,jdbcType=TIMESTAMP}, #{chargeFlag,jdbcType=VARCHAR}, 
+      #{chargeCode,jdbcType=VARCHAR}, #{chargeDate,jdbcType=TIMESTAMP}, #{extFlag3,jdbcType=VARCHAR}, 
+      #{qty,jdbcType=DECIMAL}, #{packageCode,jdbcType=VARCHAR}, #{packageName,jdbcType=VARCHAR}, 
+      #{backreason,jdbcType=VARCHAR}, #{extFlag1,jdbcType=VARCHAR}, #{extFlag2,jdbcType=VARCHAR}, 
+      #{auditOper1,jdbcType=VARCHAR}, #{auditDate1,jdbcType=TIMESTAMP}, #{auditOper2,jdbcType=VARCHAR}, 
+      #{auditDate2,jdbcType=TIMESTAMP}, #{auditOper3,jdbcType=VARCHAR}, #{auditDate3,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_NUI_CANCELITEM
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="applyNo != null">
+        APPLY_NO,
+      </if>
+      <if test="billCode != null">
+        BILL_CODE,
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="babyFlag != null">
+        BABY_FLAG,
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE,
+      </if>
+      <if test="drugFlag != null">
+        DRUG_FLAG,
+      </if>
+      <if test="itemCode != null">
+        ITEM_CODE,
+      </if>
+      <if test="itemName != null">
+        ITEM_NAME,
+      </if>
+      <if test="specs != null">
+        SPECS,
+      </if>
+      <if test="salePrice != null">
+        SALE_PRICE,
+      </if>
+      <if test="quantity != null">
+        QUANTITY,
+      </if>
+      <if test="days != null">
+        "DAYS",
+      </if>
+      <if test="priceUnit != null">
+        PRICE_UNIT,
+      </if>
+      <if test="execDpcd != null">
+        EXEC_DPCD,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="operDpcd != null">
+        OPER_DPCD,
+      </if>
+      <if test="recipeNo != null">
+        RECIPE_NO,
+      </if>
+      <if test="sequenceNo != null">
+        SEQUENCE_NO,
+      </if>
+      <if test="billNo != null">
+        BILL_NO,
+      </if>
+      <if test="confirmFlag != null">
+        CONFIRM_FLAG,
+      </if>
+      <if test="confirmDpcd != null">
+        CONFIRM_DPCD,
+      </if>
+      <if test="confirmCode != null">
+        CONFIRM_CODE,
+      </if>
+      <if test="confirmDate != null">
+        CONFIRM_DATE,
+      </if>
+      <if test="chargeFlag != null">
+        CHARGE_FLAG,
+      </if>
+      <if test="chargeCode != null">
+        CHARGE_CODE,
+      </if>
+      <if test="chargeDate != null">
+        CHARGE_DATE,
+      </if>
+      <if test="extFlag3 != null">
+        EXT_FLAG3,
+      </if>
+      <if test="qty != null">
+        QTY,
+      </if>
+      <if test="packageCode != null">
+        PACKAGE_CODE,
+      </if>
+      <if test="packageName != null">
+        PACKAGE_NAME,
+      </if>
+      <if test="backreason != null">
+        BACKREASON,
+      </if>
+      <if test="extFlag1 != null">
+        EXT_FLAG1,
+      </if>
+      <if test="extFlag2 != null">
+        EXT_FLAG2,
+      </if>
+      <if test="auditOper1 != null">
+        AUDIT_OPER1,
+      </if>
+      <if test="auditDate1 != null">
+        AUDIT_DATE1,
+      </if>
+      <if test="auditOper2 != null">
+        AUDIT_OPER2,
+      </if>
+      <if test="auditDate2 != null">
+        AUDIT_DATE2,
+      </if>
+      <if test="auditOper3 != null">
+        AUDIT_OPER3,
+      </if>
+      <if test="auditDate3 != null">
+        AUDIT_DATE3,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="applyNo != null">
+        #{applyNo,jdbcType=VARCHAR},
+      </if>
+      <if test="billCode != null">
+        #{billCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="babyFlag != null">
+        #{babyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="drugFlag != null">
+        #{drugFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="itemCode != null">
+        #{itemCode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemName != null">
+        #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="salePrice != null">
+        #{salePrice,jdbcType=DECIMAL},
+      </if>
+      <if test="quantity != null">
+        #{quantity,jdbcType=DECIMAL},
+      </if>
+      <if test="days != null">
+        #{days,jdbcType=DECIMAL},
+      </if>
+      <if test="priceUnit != null">
+        #{priceUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="execDpcd != null">
+        #{execDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operDpcd != null">
+        #{operDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="recipeNo != null">
+        #{recipeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sequenceNo != null">
+        #{sequenceNo,jdbcType=DECIMAL},
+      </if>
+      <if test="billNo != null">
+        #{billNo,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmFlag != null">
+        #{confirmFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDpcd != null">
+        #{confirmDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmCode != null">
+        #{confirmCode,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDate != null">
+        #{confirmDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="chargeFlag != null">
+        #{chargeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeCode != null">
+        #{chargeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDate != null">
+        #{chargeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="extFlag3 != null">
+        #{extFlag3,jdbcType=VARCHAR},
+      </if>
+      <if test="qty != null">
+        #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="packageCode != null">
+        #{packageCode,jdbcType=VARCHAR},
+      </if>
+      <if test="packageName != null">
+        #{packageName,jdbcType=VARCHAR},
+      </if>
+      <if test="backreason != null">
+        #{backreason,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag1 != null">
+        #{extFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag2 != null">
+        #{extFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="auditOper1 != null">
+        #{auditOper1,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate1 != null">
+        #{auditDate1,jdbcType=TIMESTAMP},
+      </if>
+      <if test="auditOper2 != null">
+        #{auditOper2,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate2 != null">
+        #{auditDate2,jdbcType=TIMESTAMP},
+      </if>
+      <if test="auditOper3 != null">
+        #{auditOper3,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate3 != null">
+        #{auditDate3,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
+    <!--@mbg.generated-->
+    update LCHIS.MET_NUI_CANCELITEM
+    <set>
+      <if test="billCode != null">
+        BILL_CODE = #{billCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        "NAME" = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="babyFlag != null">
+        BABY_FLAG = #{babyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="drugFlag != null">
+        DRUG_FLAG = #{drugFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="itemCode != null">
+        ITEM_CODE = #{itemCode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemName != null">
+        ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        SPECS = #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="salePrice != null">
+        SALE_PRICE = #{salePrice,jdbcType=DECIMAL},
+      </if>
+      <if test="quantity != null">
+        QUANTITY = #{quantity,jdbcType=DECIMAL},
+      </if>
+      <if test="days != null">
+        "DAYS" = #{days,jdbcType=DECIMAL},
+      </if>
+      <if test="priceUnit != null">
+        PRICE_UNIT = #{priceUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="execDpcd != null">
+        EXEC_DPCD = #{execDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operDpcd != null">
+        OPER_DPCD = #{operDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="recipeNo != null">
+        RECIPE_NO = #{recipeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sequenceNo != null">
+        SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL},
+      </if>
+      <if test="billNo != null">
+        BILL_NO = #{billNo,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmFlag != null">
+        CONFIRM_FLAG = #{confirmFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDpcd != null">
+        CONFIRM_DPCD = #{confirmDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmCode != null">
+        CONFIRM_CODE = #{confirmCode,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDate != null">
+        CONFIRM_DATE = #{confirmDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="chargeFlag != null">
+        CHARGE_FLAG = #{chargeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeCode != null">
+        CHARGE_CODE = #{chargeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDate != null">
+        CHARGE_DATE = #{chargeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="extFlag3 != null">
+        EXT_FLAG3 = #{extFlag3,jdbcType=VARCHAR},
+      </if>
+      <if test="qty != null">
+        QTY = #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="packageCode != null">
+        PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR},
+      </if>
+      <if test="packageName != null">
+        PACKAGE_NAME = #{packageName,jdbcType=VARCHAR},
+      </if>
+      <if test="backreason != null">
+        BACKREASON = #{backreason,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag1 != null">
+        EXT_FLAG1 = #{extFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag2 != null">
+        EXT_FLAG2 = #{extFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="auditOper1 != null">
+        AUDIT_OPER1 = #{auditOper1,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate1 != null">
+        AUDIT_DATE1 = #{auditDate1,jdbcType=TIMESTAMP},
+      </if>
+      <if test="auditOper2 != null">
+        AUDIT_OPER2 = #{auditOper2,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate2 != null">
+        AUDIT_DATE2 = #{auditDate2,jdbcType=TIMESTAMP},
+      </if>
+      <if test="auditOper3 != null">
+        AUDIT_OPER3 = #{auditOper3,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate3 != null">
+        AUDIT_DATE3 = #{auditDate3,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where APPLY_NO = #{applyNo,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetNuiCancelitem">
+    <!--@mbg.generated-->
+    update LCHIS.MET_NUI_CANCELITEM
+    set BILL_CODE = #{billCode,jdbcType=VARCHAR},
+      INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      "NAME" = #{name,jdbcType=VARCHAR},
+      BABY_FLAG = #{babyFlag,jdbcType=VARCHAR},
+      DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      DRUG_FLAG = #{drugFlag,jdbcType=VARCHAR},
+      ITEM_CODE = #{itemCode,jdbcType=VARCHAR},
+      ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      SPECS = #{specs,jdbcType=VARCHAR},
+      SALE_PRICE = #{salePrice,jdbcType=DECIMAL},
+      QUANTITY = #{quantity,jdbcType=DECIMAL},
+      "DAYS" = #{days,jdbcType=DECIMAL},
+      PRICE_UNIT = #{priceUnit,jdbcType=VARCHAR},
+      EXEC_DPCD = #{execDpcd,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      OPER_DPCD = #{operDpcd,jdbcType=VARCHAR},
+      RECIPE_NO = #{recipeNo,jdbcType=VARCHAR},
+      SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL},
+      BILL_NO = #{billNo,jdbcType=VARCHAR},
+      CONFIRM_FLAG = #{confirmFlag,jdbcType=VARCHAR},
+      CONFIRM_DPCD = #{confirmDpcd,jdbcType=VARCHAR},
+      CONFIRM_CODE = #{confirmCode,jdbcType=VARCHAR},
+      CONFIRM_DATE = #{confirmDate,jdbcType=TIMESTAMP},
+      CHARGE_FLAG = #{chargeFlag,jdbcType=VARCHAR},
+      CHARGE_CODE = #{chargeCode,jdbcType=VARCHAR},
+      CHARGE_DATE = #{chargeDate,jdbcType=TIMESTAMP},
+      EXT_FLAG3 = #{extFlag3,jdbcType=VARCHAR},
+      QTY = #{qty,jdbcType=DECIMAL},
+      PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR},
+      PACKAGE_NAME = #{packageName,jdbcType=VARCHAR},
+      BACKREASON = #{backreason,jdbcType=VARCHAR},
+      EXT_FLAG1 = #{extFlag1,jdbcType=VARCHAR},
+      EXT_FLAG2 = #{extFlag2,jdbcType=VARCHAR},
+      AUDIT_OPER1 = #{auditOper1,jdbcType=VARCHAR},
+      AUDIT_DATE1 = #{auditDate1,jdbcType=TIMESTAMP},
+      AUDIT_OPER2 = #{auditOper2,jdbcType=VARCHAR},
+      AUDIT_DATE2 = #{auditDate2,jdbcType=TIMESTAMP},
+      AUDIT_OPER3 = #{auditOper3,jdbcType=VARCHAR},
+      AUDIT_DATE3 = #{auditDate3,jdbcType=TIMESTAMP}
+    where APPLY_NO = #{applyNo,jdbcType=VARCHAR}
+  </update>
+</mapper>

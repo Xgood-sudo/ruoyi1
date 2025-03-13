@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MdcDiPathMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MdcDiPath">
+    <!--@mbg.generated-->
+    <!--@Table HIT_MDC.MDC_DI_PATH-->
+    <id column="ID" jdbcType="DECIMAL" property="id" />
+    <result column="PATIENTNO" jdbcType="VARCHAR" property="patientno" />
+    <result column="CARDNO" jdbcType="VARCHAR" property="cardno" />
+    <result column="VISITTYPE" jdbcType="VARCHAR" property="visittype" />
+    <result column="IS_MAINDIAG" jdbcType="DECIMAL" property="isMaindiag" />
+    <result column="DIAGTYPECODE" jdbcType="VARCHAR" property="diagtypecode" />
+    <result column="DIAGTYPE" jdbcType="VARCHAR" property="diagtype" />
+    <result column="ICD10CODE" jdbcType="VARCHAR" property="icd10code" />
+    <result column="DIAGCONTENT" jdbcType="VARCHAR" property="diagcontent" />
+    <result column="OPERCODE" jdbcType="VARCHAR" property="opercode" />
+    <result column="OPERNAME" jdbcType="VARCHAR" property="opername" />
+    <result column="DEPTCODE" jdbcType="VARCHAR" property="deptcode" />
+    <result column="DEPTNAME" jdbcType="VARCHAR" property="deptname" />
+    <result column="CREATEDATE" jdbcType="TIMESTAMP" property="createdate" />
+    <result column="IS_VALID" jdbcType="INTEGER" property="isValid" />
+    <result column="SEEDATE" jdbcType="TIMESTAMP" property="seedate" />
+    <result column="SERIAL_NUM" jdbcType="VARCHAR" property="serialNum" />
+    <result column="SEQUELAE_STATE" jdbcType="VARCHAR" property="sequelaeState" />
+    <result column="SORT_NUM" jdbcType="INTEGER" property="sortNum" />
+    <result column="CREATION_ID" jdbcType="DECIMAL" property="creationId" />
+    <result column="SEQUELAE_DATE" jdbcType="TIMESTAMP" property="sequelaeDate" />
+    <result column="IN_STATE" jdbcType="INTEGER" property="inState" />
+    <result column="IS_INFECTION" jdbcType="INTEGER" property="isInfection" />
+    <result column="REMARK_TEXT" jdbcType="VARCHAR" property="remarkText" />
+    <result column="IS_TRADITIONAL" jdbcType="INTEGER" property="isTraditional" />
+    <result column="IS_CHILD" jdbcType="DECIMAL" property="isChild" />
+    <result column="UPDATE_CODE" jdbcType="VARCHAR" property="updateCode" />
+    <result column="UPDATE_NAME" jdbcType="VARCHAR" property="updateName" />
+    <result column="UPDATE_DATE" jdbcType="TIMESTAMP" property="updateDate" />
+    <result column="IS_DOUBTFUL" jdbcType="INTEGER" property="isDoubtful" />
+    <result column="DISEASE_ID" jdbcType="DECIMAL" property="diseaseId" />
+    <result column="PREFIX_NAME" jdbcType="VARCHAR" property="prefixName" />
+    <result column="POSTFIX_NAME" jdbcType="VARCHAR" property="postfixName" />
+    <result column="SYNDROME_ID" jdbcType="DECIMAL" property="syndromeId" />
+    <result column="SYNDROME_NAME" jdbcType="VARCHAR" property="syndromeName" />
+    <result column="STAGE_ID" jdbcType="DECIMAL" property="stageId" />
+    <result column="STAGE_NAME" jdbcType="VARCHAR" property="stageName" />
+    <result column="TREATMENT_ID" jdbcType="DECIMAL" property="treatmentId" />
+    <result column="TREATMENT_NAME" jdbcType="VARCHAR" property="treatmentName" />
+    <result column="TUMOR_CODE" jdbcType="VARCHAR" property="tumorCode" />
+    <result column="TNM_STAGES" jdbcType="VARCHAR" property="tnmStages" />
+    <result column="SPECIALTY_STAGES" jdbcType="VARCHAR" property="specialtyStages" />
+    <result column="DISEASE_TYPE" jdbcType="VARCHAR" property="diseaseType" />
+    <result column="IS_SECRET" jdbcType="INTEGER" property="isSecret" />
+    <result column="IS_UPLOAD" jdbcType="INTEGER" property="isUpload" />
+    <result column="IS_DCUPLOAD" jdbcType="INTEGER" property="isDcupload" />
+    <result column="DIAG_NAME" jdbcType="VARCHAR" property="diagName" />
+    <result column="INVALID_REASON" jdbcType="VARCHAR" property="invalidReason" />
+    <result column="CHILD_DIAG_LEVEL" jdbcType="DECIMAL" property="childDiagLevel" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    ID, PATIENTNO, CARDNO, VISITTYPE, IS_MAINDIAG, DIAGTYPECODE, DIAGTYPE, ICD10CODE, 
+    DIAGCONTENT, OPERCODE, OPERNAME, DEPTCODE, DEPTNAME, CREATEDATE, IS_VALID, SEEDATE, 
+    SERIAL_NUM, SEQUELAE_STATE, SORT_NUM, CREATION_ID, SEQUELAE_DATE, IN_STATE, IS_INFECTION, 
+    REMARK_TEXT, IS_TRADITIONAL, IS_CHILD, UPDATE_CODE, UPDATE_NAME, UPDATE_DATE, IS_DOUBTFUL, 
+    DISEASE_ID, PREFIX_NAME, POSTFIX_NAME, SYNDROME_ID, SYNDROME_NAME, STAGE_ID, STAGE_NAME, 
+    TREATMENT_ID, TREATMENT_NAME, TUMOR_CODE, TNM_STAGES, SPECIALTY_STAGES, DISEASE_TYPE, 
+    IS_SECRET, IS_UPLOAD, IS_DCUPLOAD, DIAG_NAME, INVALID_REASON, CHILD_DIAG_LEVEL
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from HIT_MDC.MDC_DI_PATH
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from HIT_MDC.MDC_DI_PATH
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MdcDiPath">
+    <!--@mbg.generated-->
+    insert into HIT_MDC.MDC_DI_PATH (ID, PATIENTNO, CARDNO, 
+      VISITTYPE, IS_MAINDIAG, DIAGTYPECODE, 
+      DIAGTYPE, ICD10CODE, DIAGCONTENT, 
+      OPERCODE, OPERNAME, DEPTCODE, 
+      DEPTNAME, CREATEDATE, IS_VALID, 
+      SEEDATE, SERIAL_NUM, SEQUELAE_STATE, 
+      SORT_NUM, CREATION_ID, SEQUELAE_DATE, 
+      IN_STATE, IS_INFECTION, REMARK_TEXT, 
+      IS_TRADITIONAL, IS_CHILD, UPDATE_CODE, 
+      UPDATE_NAME, UPDATE_DATE, IS_DOUBTFUL, 
+      DISEASE_ID, PREFIX_NAME, POSTFIX_NAME, 
+      SYNDROME_ID, SYNDROME_NAME, STAGE_ID, 
+      STAGE_NAME, TREATMENT_ID, TREATMENT_NAME, 
+      TUMOR_CODE, TNM_STAGES, SPECIALTY_STAGES, 
+      DISEASE_TYPE, IS_SECRET, IS_UPLOAD, 
+      IS_DCUPLOAD, DIAG_NAME, INVALID_REASON, 
+      CHILD_DIAG_LEVEL)
+    values (#{id,jdbcType=DECIMAL}, #{patientno,jdbcType=VARCHAR}, #{cardno,jdbcType=VARCHAR}, 
+      #{visittype,jdbcType=VARCHAR}, #{isMaindiag,jdbcType=DECIMAL}, #{diagtypecode,jdbcType=VARCHAR}, 
+      #{diagtype,jdbcType=VARCHAR}, #{icd10code,jdbcType=VARCHAR}, #{diagcontent,jdbcType=VARCHAR}, 
+      #{opercode,jdbcType=VARCHAR}, #{opername,jdbcType=VARCHAR}, #{deptcode,jdbcType=VARCHAR}, 
+      #{deptname,jdbcType=VARCHAR}, #{createdate,jdbcType=TIMESTAMP}, #{isValid,jdbcType=DECIMAL}, 
+      #{seedate,jdbcType=TIMESTAMP}, #{serialNum,jdbcType=VARCHAR}, #{sequelaeState,jdbcType=VARCHAR}, 
+      #{sortNum,jdbcType=DECIMAL}, #{creationId,jdbcType=DECIMAL}, #{sequelaeDate,jdbcType=TIMESTAMP}, 
+      #{inState,jdbcType=DECIMAL}, #{isInfection,jdbcType=DECIMAL}, #{remarkText,jdbcType=VARCHAR}, 
+      #{isTraditional,jdbcType=DECIMAL}, #{isChild,jdbcType=DECIMAL}, #{updateCode,jdbcType=VARCHAR}, 
+      #{updateName,jdbcType=VARCHAR}, #{updateDate,jdbcType=TIMESTAMP}, #{isDoubtful,jdbcType=DECIMAL}, 
+      #{diseaseId,jdbcType=DECIMAL}, #{prefixName,jdbcType=VARCHAR}, #{postfixName,jdbcType=VARCHAR}, 
+      #{syndromeId,jdbcType=DECIMAL}, #{syndromeName,jdbcType=VARCHAR}, #{stageId,jdbcType=DECIMAL}, 
+      #{stageName,jdbcType=VARCHAR}, #{treatmentId,jdbcType=DECIMAL}, #{treatmentName,jdbcType=VARCHAR}, 
+      #{tumorCode,jdbcType=VARCHAR}, #{tnmStages,jdbcType=VARCHAR}, #{specialtyStages,jdbcType=VARCHAR}, 
+      #{diseaseType,jdbcType=VARCHAR}, #{isSecret,jdbcType=DECIMAL}, #{isUpload,jdbcType=DECIMAL}, 
+      #{isDcupload,jdbcType=DECIMAL}, #{diagName,jdbcType=VARCHAR}, #{invalidReason,jdbcType=VARCHAR}, 
+      #{childDiagLevel,jdbcType=DECIMAL})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MdcDiPath">
+    <!--@mbg.generated-->
+    insert into HIT_MDC.MDC_DI_PATH
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="patientno != null">
+        PATIENTNO,
+      </if>
+      <if test="cardno != null">
+        CARDNO,
+      </if>
+      <if test="visittype != null">
+        VISITTYPE,
+      </if>
+      <if test="isMaindiag != null">
+        IS_MAINDIAG,
+      </if>
+      <if test="diagtypecode != null">
+        DIAGTYPECODE,
+      </if>
+      <if test="diagtype != null">
+        DIAGTYPE,
+      </if>
+      <if test="icd10code != null">
+        ICD10CODE,
+      </if>
+      <if test="diagcontent != null">
+        DIAGCONTENT,
+      </if>
+      <if test="opercode != null">
+        OPERCODE,
+      </if>
+      <if test="opername != null">
+        OPERNAME,
+      </if>
+      <if test="deptcode != null">
+        DEPTCODE,
+      </if>
+      <if test="deptname != null">
+        DEPTNAME,
+      </if>
+      <if test="createdate != null">
+        CREATEDATE,
+      </if>
+      <if test="isValid != null">
+        IS_VALID,
+      </if>
+      <if test="seedate != null">
+        SEEDATE,
+      </if>
+      <if test="serialNum != null">
+        SERIAL_NUM,
+      </if>
+      <if test="sequelaeState != null">
+        SEQUELAE_STATE,
+      </if>
+      <if test="sortNum != null">
+        SORT_NUM,
+      </if>
+      <if test="creationId != null">
+        CREATION_ID,
+      </if>
+      <if test="sequelaeDate != null">
+        SEQUELAE_DATE,
+      </if>
+      <if test="inState != null">
+        IN_STATE,
+      </if>
+      <if test="isInfection != null">
+        IS_INFECTION,
+      </if>
+      <if test="remarkText != null">
+        REMARK_TEXT,
+      </if>
+      <if test="isTraditional != null">
+        IS_TRADITIONAL,
+      </if>
+      <if test="isChild != null">
+        IS_CHILD,
+      </if>
+      <if test="updateCode != null">
+        UPDATE_CODE,
+      </if>
+      <if test="updateName != null">
+        UPDATE_NAME,
+      </if>
+      <if test="updateDate != null">
+        UPDATE_DATE,
+      </if>
+      <if test="isDoubtful != null">
+        IS_DOUBTFUL,
+      </if>
+      <if test="diseaseId != null">
+        DISEASE_ID,
+      </if>
+      <if test="prefixName != null">
+        PREFIX_NAME,
+      </if>
+      <if test="postfixName != null">
+        POSTFIX_NAME,
+      </if>
+      <if test="syndromeId != null">
+        SYNDROME_ID,
+      </if>
+      <if test="syndromeName != null">
+        SYNDROME_NAME,
+      </if>
+      <if test="stageId != null">
+        STAGE_ID,
+      </if>
+      <if test="stageName != null">
+        STAGE_NAME,
+      </if>
+      <if test="treatmentId != null">
+        TREATMENT_ID,
+      </if>
+      <if test="treatmentName != null">
+        TREATMENT_NAME,
+      </if>
+      <if test="tumorCode != null">
+        TUMOR_CODE,
+      </if>
+      <if test="tnmStages != null">
+        TNM_STAGES,
+      </if>
+      <if test="specialtyStages != null">
+        SPECIALTY_STAGES,
+      </if>
+      <if test="diseaseType != null">
+        DISEASE_TYPE,
+      </if>
+      <if test="isSecret != null">
+        IS_SECRET,
+      </if>
+      <if test="isUpload != null">
+        IS_UPLOAD,
+      </if>
+      <if test="isDcupload != null">
+        IS_DCUPLOAD,
+      </if>
+      <if test="diagName != null">
+        DIAG_NAME,
+      </if>
+      <if test="invalidReason != null">
+        INVALID_REASON,
+      </if>
+      <if test="childDiagLevel != null">
+        CHILD_DIAG_LEVEL,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="patientno != null">
+        #{patientno,jdbcType=VARCHAR},
+      </if>
+      <if test="cardno != null">
+        #{cardno,jdbcType=VARCHAR},
+      </if>
+      <if test="visittype != null">
+        #{visittype,jdbcType=VARCHAR},
+      </if>
+      <if test="isMaindiag != null">
+        #{isMaindiag,jdbcType=DECIMAL},
+      </if>
+      <if test="diagtypecode != null">
+        #{diagtypecode,jdbcType=VARCHAR},
+      </if>
+      <if test="diagtype != null">
+        #{diagtype,jdbcType=VARCHAR},
+      </if>
+      <if test="icd10code != null">
+        #{icd10code,jdbcType=VARCHAR},
+      </if>
+      <if test="diagcontent != null">
+        #{diagcontent,jdbcType=VARCHAR},
+      </if>
+      <if test="opercode != null">
+        #{opercode,jdbcType=VARCHAR},
+      </if>
+      <if test="opername != null">
+        #{opername,jdbcType=VARCHAR},
+      </if>
+      <if test="deptcode != null">
+        #{deptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptname != null">
+        #{deptname,jdbcType=VARCHAR},
+      </if>
+      <if test="createdate != null">
+        #{createdate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isValid != null">
+        #{isValid,jdbcType=DECIMAL},
+      </if>
+      <if test="seedate != null">
+        #{seedate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="serialNum != null">
+        #{serialNum,jdbcType=VARCHAR},
+      </if>
+      <if test="sequelaeState != null">
+        #{sequelaeState,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNum != null">
+        #{sortNum,jdbcType=DECIMAL},
+      </if>
+      <if test="creationId != null">
+        #{creationId,jdbcType=DECIMAL},
+      </if>
+      <if test="sequelaeDate != null">
+        #{sequelaeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inState != null">
+        #{inState,jdbcType=DECIMAL},
+      </if>
+      <if test="isInfection != null">
+        #{isInfection,jdbcType=DECIMAL},
+      </if>
+      <if test="remarkText != null">
+        #{remarkText,jdbcType=VARCHAR},
+      </if>
+      <if test="isTraditional != null">
+        #{isTraditional,jdbcType=DECIMAL},
+      </if>
+      <if test="isChild != null">
+        #{isChild,jdbcType=DECIMAL},
+      </if>
+      <if test="updateCode != null">
+        #{updateCode,jdbcType=VARCHAR},
+      </if>
+      <if test="updateName != null">
+        #{updateName,jdbcType=VARCHAR},
+      </if>
+      <if test="updateDate != null">
+        #{updateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isDoubtful != null">
+        #{isDoubtful,jdbcType=DECIMAL},
+      </if>
+      <if test="diseaseId != null">
+        #{diseaseId,jdbcType=DECIMAL},
+      </if>
+      <if test="prefixName != null">
+        #{prefixName,jdbcType=VARCHAR},
+      </if>
+      <if test="postfixName != null">
+        #{postfixName,jdbcType=VARCHAR},
+      </if>
+      <if test="syndromeId != null">
+        #{syndromeId,jdbcType=DECIMAL},
+      </if>
+      <if test="syndromeName != null">
+        #{syndromeName,jdbcType=VARCHAR},
+      </if>
+      <if test="stageId != null">
+        #{stageId,jdbcType=DECIMAL},
+      </if>
+      <if test="stageName != null">
+        #{stageName,jdbcType=VARCHAR},
+      </if>
+      <if test="treatmentId != null">
+        #{treatmentId,jdbcType=DECIMAL},
+      </if>
+      <if test="treatmentName != null">
+        #{treatmentName,jdbcType=VARCHAR},
+      </if>
+      <if test="tumorCode != null">
+        #{tumorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="tnmStages != null">
+        #{tnmStages,jdbcType=VARCHAR},
+      </if>
+      <if test="specialtyStages != null">
+        #{specialtyStages,jdbcType=VARCHAR},
+      </if>
+      <if test="diseaseType != null">
+        #{diseaseType,jdbcType=VARCHAR},
+      </if>
+      <if test="isSecret != null">
+        #{isSecret,jdbcType=DECIMAL},
+      </if>
+      <if test="isUpload != null">
+        #{isUpload,jdbcType=DECIMAL},
+      </if>
+      <if test="isDcupload != null">
+        #{isDcupload,jdbcType=DECIMAL},
+      </if>
+      <if test="diagName != null">
+        #{diagName,jdbcType=VARCHAR},
+      </if>
+      <if test="invalidReason != null">
+        #{invalidReason,jdbcType=VARCHAR},
+      </if>
+      <if test="childDiagLevel != null">
+        #{childDiagLevel,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MdcDiPath">
+    <!--@mbg.generated-->
+    update HIT_MDC.MDC_DI_PATH
+    <set>
+      <if test="patientno != null">
+        PATIENTNO = #{patientno,jdbcType=VARCHAR},
+      </if>
+      <if test="cardno != null">
+        CARDNO = #{cardno,jdbcType=VARCHAR},
+      </if>
+      <if test="visittype != null">
+        VISITTYPE = #{visittype,jdbcType=VARCHAR},
+      </if>
+      <if test="isMaindiag != null">
+        IS_MAINDIAG = #{isMaindiag,jdbcType=DECIMAL},
+      </if>
+      <if test="diagtypecode != null">
+        DIAGTYPECODE = #{diagtypecode,jdbcType=VARCHAR},
+      </if>
+      <if test="diagtype != null">
+        DIAGTYPE = #{diagtype,jdbcType=VARCHAR},
+      </if>
+      <if test="icd10code != null">
+        ICD10CODE = #{icd10code,jdbcType=VARCHAR},
+      </if>
+      <if test="diagcontent != null">
+        DIAGCONTENT = #{diagcontent,jdbcType=VARCHAR},
+      </if>
+      <if test="opercode != null">
+        OPERCODE = #{opercode,jdbcType=VARCHAR},
+      </if>
+      <if test="opername != null">
+        OPERNAME = #{opername,jdbcType=VARCHAR},
+      </if>
+      <if test="deptcode != null">
+        DEPTCODE = #{deptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptname != null">
+        DEPTNAME = #{deptname,jdbcType=VARCHAR},
+      </if>
+      <if test="createdate != null">
+        CREATEDATE = #{createdate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isValid != null">
+        IS_VALID = #{isValid,jdbcType=DECIMAL},
+      </if>
+      <if test="seedate != null">
+        SEEDATE = #{seedate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="serialNum != null">
+        SERIAL_NUM = #{serialNum,jdbcType=VARCHAR},
+      </if>
+      <if test="sequelaeState != null">
+        SEQUELAE_STATE = #{sequelaeState,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNum != null">
+        SORT_NUM = #{sortNum,jdbcType=DECIMAL},
+      </if>
+      <if test="creationId != null">
+        CREATION_ID = #{creationId,jdbcType=DECIMAL},
+      </if>
+      <if test="sequelaeDate != null">
+        SEQUELAE_DATE = #{sequelaeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inState != null">
+        IN_STATE = #{inState,jdbcType=DECIMAL},
+      </if>
+      <if test="isInfection != null">
+        IS_INFECTION = #{isInfection,jdbcType=DECIMAL},
+      </if>
+      <if test="remarkText != null">
+        REMARK_TEXT = #{remarkText,jdbcType=VARCHAR},
+      </if>
+      <if test="isTraditional != null">
+        IS_TRADITIONAL = #{isTraditional,jdbcType=DECIMAL},
+      </if>
+      <if test="isChild != null">
+        IS_CHILD = #{isChild,jdbcType=DECIMAL},
+      </if>
+      <if test="updateCode != null">
+        UPDATE_CODE = #{updateCode,jdbcType=VARCHAR},
+      </if>
+      <if test="updateName != null">
+        UPDATE_NAME = #{updateName,jdbcType=VARCHAR},
+      </if>
+      <if test="updateDate != null">
+        UPDATE_DATE = #{updateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isDoubtful != null">
+        IS_DOUBTFUL = #{isDoubtful,jdbcType=DECIMAL},
+      </if>
+      <if test="diseaseId != null">
+        DISEASE_ID = #{diseaseId,jdbcType=DECIMAL},
+      </if>
+      <if test="prefixName != null">
+        PREFIX_NAME = #{prefixName,jdbcType=VARCHAR},
+      </if>
+      <if test="postfixName != null">
+        POSTFIX_NAME = #{postfixName,jdbcType=VARCHAR},
+      </if>
+      <if test="syndromeId != null">
+        SYNDROME_ID = #{syndromeId,jdbcType=DECIMAL},
+      </if>
+      <if test="syndromeName != null">
+        SYNDROME_NAME = #{syndromeName,jdbcType=VARCHAR},
+      </if>
+      <if test="stageId != null">
+        STAGE_ID = #{stageId,jdbcType=DECIMAL},
+      </if>
+      <if test="stageName != null">
+        STAGE_NAME = #{stageName,jdbcType=VARCHAR},
+      </if>
+      <if test="treatmentId != null">
+        TREATMENT_ID = #{treatmentId,jdbcType=DECIMAL},
+      </if>
+      <if test="treatmentName != null">
+        TREATMENT_NAME = #{treatmentName,jdbcType=VARCHAR},
+      </if>
+      <if test="tumorCode != null">
+        TUMOR_CODE = #{tumorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="tnmStages != null">
+        TNM_STAGES = #{tnmStages,jdbcType=VARCHAR},
+      </if>
+      <if test="specialtyStages != null">
+        SPECIALTY_STAGES = #{specialtyStages,jdbcType=VARCHAR},
+      </if>
+      <if test="diseaseType != null">
+        DISEASE_TYPE = #{diseaseType,jdbcType=VARCHAR},
+      </if>
+      <if test="isSecret != null">
+        IS_SECRET = #{isSecret,jdbcType=DECIMAL},
+      </if>
+      <if test="isUpload != null">
+        IS_UPLOAD = #{isUpload,jdbcType=DECIMAL},
+      </if>
+      <if test="isDcupload != null">
+        IS_DCUPLOAD = #{isDcupload,jdbcType=DECIMAL},
+      </if>
+      <if test="diagName != null">
+        DIAG_NAME = #{diagName,jdbcType=VARCHAR},
+      </if>
+      <if test="invalidReason != null">
+        INVALID_REASON = #{invalidReason,jdbcType=VARCHAR},
+      </if>
+      <if test="childDiagLevel != null">
+        CHILD_DIAG_LEVEL = #{childDiagLevel,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MdcDiPath">
+    <!--@mbg.generated-->
+    update HIT_MDC.MDC_DI_PATH
+    set PATIENTNO = #{patientno,jdbcType=VARCHAR},
+      CARDNO = #{cardno,jdbcType=VARCHAR},
+      VISITTYPE = #{visittype,jdbcType=VARCHAR},
+      IS_MAINDIAG = #{isMaindiag,jdbcType=DECIMAL},
+      DIAGTYPECODE = #{diagtypecode,jdbcType=VARCHAR},
+      DIAGTYPE = #{diagtype,jdbcType=VARCHAR},
+      ICD10CODE = #{icd10code,jdbcType=VARCHAR},
+      DIAGCONTENT = #{diagcontent,jdbcType=VARCHAR},
+      OPERCODE = #{opercode,jdbcType=VARCHAR},
+      OPERNAME = #{opername,jdbcType=VARCHAR},
+      DEPTCODE = #{deptcode,jdbcType=VARCHAR},
+      DEPTNAME = #{deptname,jdbcType=VARCHAR},
+      CREATEDATE = #{createdate,jdbcType=TIMESTAMP},
+      IS_VALID = #{isValid,jdbcType=DECIMAL},
+      SEEDATE = #{seedate,jdbcType=TIMESTAMP},
+      SERIAL_NUM = #{serialNum,jdbcType=VARCHAR},
+      SEQUELAE_STATE = #{sequelaeState,jdbcType=VARCHAR},
+      SORT_NUM = #{sortNum,jdbcType=DECIMAL},
+      CREATION_ID = #{creationId,jdbcType=DECIMAL},
+      SEQUELAE_DATE = #{sequelaeDate,jdbcType=TIMESTAMP},
+      IN_STATE = #{inState,jdbcType=DECIMAL},
+      IS_INFECTION = #{isInfection,jdbcType=DECIMAL},
+      REMARK_TEXT = #{remarkText,jdbcType=VARCHAR},
+      IS_TRADITIONAL = #{isTraditional,jdbcType=DECIMAL},
+      IS_CHILD = #{isChild,jdbcType=DECIMAL},
+      UPDATE_CODE = #{updateCode,jdbcType=VARCHAR},
+      UPDATE_NAME = #{updateName,jdbcType=VARCHAR},
+      UPDATE_DATE = #{updateDate,jdbcType=TIMESTAMP},
+      IS_DOUBTFUL = #{isDoubtful,jdbcType=DECIMAL},
+      DISEASE_ID = #{diseaseId,jdbcType=DECIMAL},
+      PREFIX_NAME = #{prefixName,jdbcType=VARCHAR},
+      POSTFIX_NAME = #{postfixName,jdbcType=VARCHAR},
+      SYNDROME_ID = #{syndromeId,jdbcType=DECIMAL},
+      SYNDROME_NAME = #{syndromeName,jdbcType=VARCHAR},
+      STAGE_ID = #{stageId,jdbcType=DECIMAL},
+      STAGE_NAME = #{stageName,jdbcType=VARCHAR},
+      TREATMENT_ID = #{treatmentId,jdbcType=DECIMAL},
+      TREATMENT_NAME = #{treatmentName,jdbcType=VARCHAR},
+      TUMOR_CODE = #{tumorCode,jdbcType=VARCHAR},
+      TNM_STAGES = #{tnmStages,jdbcType=VARCHAR},
+      SPECIALTY_STAGES = #{specialtyStages,jdbcType=VARCHAR},
+      DISEASE_TYPE = #{diseaseType,jdbcType=VARCHAR},
+      IS_SECRET = #{isSecret,jdbcType=DECIMAL},
+      IS_UPLOAD = #{isUpload,jdbcType=DECIMAL},
+      IS_DCUPLOAD = #{isDcupload,jdbcType=DECIMAL},
+      DIAG_NAME = #{diagName,jdbcType=VARCHAR},
+      INVALID_REASON = #{invalidReason,jdbcType=VARCHAR},
+      CHILD_DIAG_LEVEL = #{childDiagLevel,jdbcType=DECIMAL}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+</mapper>

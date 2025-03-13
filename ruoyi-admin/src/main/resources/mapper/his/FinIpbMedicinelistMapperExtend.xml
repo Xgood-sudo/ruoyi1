@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinIpbMedicinelistMapper">
+      <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from LCHIS.FIN_IPB_MEDICINELIST
+        <where>
+            <if test="patientNo != null and patientNo != ''">
+                and patient_no = #{patientNo,jdbcType=VARCHAR}
+            </if>
+            <if test="inpatientNo != null and inpatientNo != ''">
+                and inpatient_no = #{inpatientNo,jdbcType=VARCHAR}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectListNeedPush" parameterType="com.neuhis.his.domain.entity.his.FinOpbFeedetail" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from LCHIS.FIN_IPB_MEDICINELIST a
+        where rownum <![CDATA[<=]]> 10000
+          and a.fee_date <![CDATA[>=]]> to_date(TO_CHAR(#{feeDate},'yyyy-MM-dd hh24:mi:ss'),'yyyy-MM-dd hh24:mi:ss')
+        order by fee_date asc
+    </select>
+</mapper>

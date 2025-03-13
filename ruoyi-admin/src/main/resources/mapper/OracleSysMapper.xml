@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.OracleSysMapper">
+    <select id="getDeadLockSessionV1" resultType="com.neuhis.his.domain.dto.DeadLock">
+        SELECT
+            S.SID as sid,
+            s.SERIAL# as serial，
+            S.SID||','||s.SERIAL# as sessionStr
+        FROM V$LOCKED_OBJECT lo,V$SESSION S
+        WHERE lo.SESSION_ID=S.SID
+        and s.lockwait is not null and s.status='ACTIVE'
+        and s.PREV_EXEC_START &lt; sysdate-5/(60*24)
+    </select>
+
+    <select id="getDeadLockSessionV2Rac" resultType="com.neuhis.his.domain.dto.DeadLockRac">
+        <![CDATA[
+            SELECT DISTINCT decode(s.inst_id, 1, 'DB1', 2, 'DB2' ,s.inst_id) "数据库服务器",
+                            decode(s.BLOCKING_SESSION,'',S.USERNAME,'--'||s.USERNAME) "登陆用户名",
+                            O.OWNER || '.' || O.OBJECT_NAME "锁的对象",
+                            S.SID "本进程号SID",
+                            decode(S.BLOCKING_SESSION,
+                                   '',
+                                   '根锁为此会话' ||  '杀我KILL ME or igore',
+                                   '<根锁会话>：' || S.BLOCKING_SESSION || '  【SID=' || S.BLOCKING_SESSION || '】的SQL阻塞了本语句 [' || S.SID || '] 杀掉他<根锁会话>' ) "阻塞SID",
+                            S.BLOCKING_SESSION_STATUS "STATUS",
+                            (CASE
+                                 WHEN SQL_TEXT IS NULL THEN
+                                     '(SID:' || S.SID || ')会话 SQL已跑完'
+                                 ELSE
+                                     '(SID:' || S.SID || ')会话 正执行SQL：' || SQL_.SQL_TEXT
+                                END) "SQL_TEXT",
+                            s.CLIENT_INFO,
+                            s.program,
+                            LO.REQUEST,
+                            S.STATE,
+                            S.EVENT,
+                            S.MACHINE,
+                            S.LOGON_TIME,
+                            S.INST_ID,
+                            decode(S.WAIT_TIME,-2,'不确定',-1,'<0.1s',0,to_char(S.SECONDS_IN_WAIT)||'s',to_char(S.WAIT_TIME)||'s') AS "等待时间",
+                            S.BLOCKING_SESSION,
+                            s.PROGRAM,
+                            S.SID || ',' ||  S.SERIAL# ||',@'||S.inst_id as sessionStr,
+                            DECODE(S.BLOCKING_SESSION,
+                                   '',
+                                   'ALTER SYSTEM KILL SESSION ''' || S.SID || ',' ||
+                                   S.SERIAL# ||''' immediate ;','') AS norac_KILL,
+                            DECODE(S.BLOCKING_SESSION,
+                                   '',
+                                   'ALTER SYSTEM KILL SESSION ''' || S.SID || ',' ||
+                                   S.SERIAL# ||',@'||S.inst_id||''' immediate ;','') rac_KILL
+            FROM GV$SESSION S
+                     LEFT JOIN GV$SQL SQL_
+                               ON SQL_.SQL_ID = S.SQL_ID
+                                   AND SQL_.INST_ID = S.INST_ID
+                     JOIN GV$LOCKED_OBJECT L
+                          ON L.SESSION_ID = S.SID
+                              AND L.INST_ID = S.INST_ID
+                     JOIN ALL_OBJECTS O
+                          ON L.OBJECT_ID = O.OBJECT_ID
+                     JOIN GV$LOCK LO
+                          ON (LO.BLOCK != 0 OR LO.REQUEST != 0)
+            WHERE LO.SID = L.SESSION_ID
+              AND LO.SID = S.SID
+              AND LO.INST_ID = L.INST_ID
+              AND LO.INST_ID = S.INST_ID
+            ORDER BY s.inst_id, S.BLOCKING_SESSION,s.SID DESC
+        ]]>
+    </select>
+
+    <select id="getDeadLockSessionV3Slow" resultType="com.neuhis.his.domain.dto.DeadLock">
+        <![CDATA[
+        select distinct t.sid_serial,t.* from (
+                                                  Select '节点 ' || a.INST_ID || ' session ' || a.sid || ',' || a_s.SERIAL# ||
+                                                         ' 阻塞了 节点 ' || b.INST_ID || ' session ' || b.SID || ',' ||
+                                                         b_s.SERIAL# blockinfo,
+                                                         ('alter system kill session '''||a.sid||','||a_s.SERIAL#||''';') as "批量杀锁表进程",
+                                                         a.sid||','||a_s.SERIAL# as sessionStr,
+                                                         a.sid||a_s.SERIAL# as sid_serial,
+                                                         a_s.SID,
+                                                         a_s.SCHEMANAME,
+                                                         a_s.MODULE,
+                                                         a_s.STATUS,
+                                                         a.type lock_type,
+                                                         a.id1,
+                                                         a.id2,
+                                                         decode(a.lmode,
+                                                                0,
+                                                                'none',
+                                                                1,
+                                                                null,
+                                                                2,
+                                                                'row-S (SS)',
+                                                                3,
+                                                                'row-X (SX)',
+                                                                4,
+                                                                'share (S)',
+                                                                5,
+                                                                'S/Row-X (SSX)',
+                                                                6,
+                                                                'exclusive (X)') lock_mode,
+                                                         '后为被阻塞信息',
+                                                         b.INST_ID blocked_inst_id,
+                                                         b_s.SID blocked_sid,
+                                                         b.TYPE blocked_lock_type,
+                                                         decode(b.request,
+                                                                0,
+                                                                'none',
+                                                                1,
+                                                                null,
+                                                                2,
+                                                                'row-S (SS)',
+                                                                3,
+                                                                'row-X (SX)',
+                                                                4,
+                                                                'share (S)',
+                                                                5,
+                                                                'S/Row-X (SSX)',
+                                                                6,
+                                                                'exclusive (X)') blocked_lock_request,
+                                                         b_s.SCHEMANAME blocked_SCHEMANAME,
+                                                         b_s.MODULE blocked_module,
+                                                         b_s.STATUS blocked_status,
+                                                         b_s.SQL_ID blocked_sql_id,
+                                                         obj.owner blocked_owner,
+                                                         obj.object_name blocked_object_name,
+                                                         obj.OBJECT_TYPE blocked_OBJECT_TYPE,
+                                                         case
+                                                             when b_s.ROW_WAIT_OBJ# <> -1 then
+                                                                 dbms_rowid.rowid_create(1,
+                                                                                         obj.DATA_OBJECT_ID,
+                                                                                         b_s.ROW_WAIT_FILE#,
+                                                                                         b_s.ROW_WAIT_BLOCK#,
+                                                                                         b_s.ROW_WAIT_ROW#)
+                                                             else
+                                                                 '-1'
+                                                             end blocked_rowid, --被阻塞数据的rowid
+                                                         decode(obj.object_type,
+                                                                'TABLE',
+                                                                'select * from ' || obj.owner || '.' || obj.object_name ||
+                                                                ' where rowid=''' ||
+                                                                dbms_rowid.rowid_create(1,
+                                                                                        obj.DATA_OBJECT_ID,
+                                                                                        b_s.ROW_WAIT_FILE#,
+                                                                                        b_s.ROW_WAIT_BLOCK#,
+                                                                                        b_s.ROW_WAIT_ROW#) || '''',
+                                                                NULL) blocked_data_querysql
+                                                  from gv$lock     a,
+                                                       gv$lock     b,
+                                                       gv$session  a_s,
+                                                       gv$session  b_s,
+                                                       dba_objects obj
+                                                  where a.id1 = b.id1
+                                                    and a.id2 = b.id2
+                                                    and a.BLOCK > 0 --阻塞了其他人
+                                                    and b.request > 0
+                                                    and ((a.INST_ID = b.INST_ID and a.sid <> b.sid) or
+                                                         (a.INST_ID <> b.INST_ID))
+                                                    and a.sid = a_s.sid
+                                                    and a.INST_ID = a_s.INST_ID
+                                                    and b.sid = b_s.sid
+                                                    and b.INST_ID = b_s.INST_ID
+                                                    and b_s.ROW_WAIT_OBJ# = obj.object_id(+)
+                                                  order by a.inst_id, a.sid
+                                              ) t -- 包裹一层，避免杀进程语句重复
+        ]]>
+    </select>
+    <update id="killSession" parameterType="java.lang.String">
+
+        alter system kill session '${sessionStr}'
+    </update>
+</mapper>

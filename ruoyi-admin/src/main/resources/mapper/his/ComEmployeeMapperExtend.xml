@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.ComEmployeeMapper">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountrecord" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.COM_EMPLOYEE
+    <where>
+        rownum &lt;= 10
+        <if test="emplCode != null and emplCode != ''">
+          and EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+        </if>
+        <if test="emplName != null and emplName != ''">
+          and EMPL_NAME = #{emplName,jdbcType=VARCHAR}
+        </if>
+        <if test="idenno != null and idenno != ''">
+          and IDENNO = #{idenno,jdbcType=VARCHAR}
+        </if>
+    </where>
+  </select>
+  <select id="selectEmpName" parameterType="java.lang.String" resultType="java.lang.String">
+    select
+    EMPL_NAME
+    from LCHIS.COM_EMPLOYEE
+    where EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+  </select>
+</mapper>

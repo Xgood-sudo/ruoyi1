@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.his.PhaComBaseinfoMapper">
+  <select id="selectDrugList" resultType="java.util.Map">
+      SELECT drug_code,          --药品编码
+             trade_name,         --商品名称
+             spell_code,         --商品名拼音码
+             wb_code,            --商品名五笔码
+             custom_code,        --商品名自定义码
+             pack_qty,           --包装数
+             specs,              --规格
+             c.class_code,         --系统类别
+             fee_code,           --最小费用代码
+             regular_name,       --通用名
+             regular_spell,      --通用名拼音码
+             regular_wb,         --通用名五笔码
+             formal_name,        --学名
+             formal_spell,       --学名拼音码
+             formal_wb,          --学名五笔码
+             other_name,         --别名
+             english_name,       --英文名
+             english_regular,    --英文通用名
+             english_other,      --英文别名
+             international_code, --国际编码
+             gb_code,            --国家编码
+             pack_unit,          --包装单位
+             min_unit,           --最小单位
+             base_dose,          --基本剂量
+             dose_unit,          --剂量单位
+             dose_model_code,    --剂型编码
+             drug_type,          --药品类别
+             drug_quality,       --药品性质 1-麻药 , 2-保管药 , 3-普药 , 4-输液
+             retail_price,       --参考零售价
+             wholesale_price,    --参考批发价
+             purchase_price,     --最新够入价
+             top_retailprice,    --最高零售价
+             phy_function1,      --一级药理作用
+             --store_condition,    --储藏条件
+             usage_code,         --用法编码
+             once_dose,          --一次用量
+             frequency_code,     --频次编码
+             producer_code,      --生产厂家
+             approve_info,       --批文信息
+             label,              --商标
+             price_form,         --价格形式
+             valid_state,        --有效性标志 0 在用 1 停用 2 废弃
+             self_flag,          --自制标志 0-非自产，1-自产
+             gmp_flag,           --GMP标志
+             oct_flag,           --OCT标志 0非处方药 1处方药
+             new_flag,           --新药标记，用户维护1－新药，0－非新药
+             lack_flag,          --缺药标志 0-否，1-是
+             show_flag,          --大屏幕显示标记0非屏幕显示 1为大屏幕显示
+             append_flag,        --附材标志 0-否，1-是
+             --caution,            --注意事项
+             item_grade,         --项目等级，1甲类，2乙类，3丙类
+             bar_code,           --条形码
+             producing_area,     --产地
+             company_code,       --最新供药公司(在入库时更新，用于生成药品采购单)
+             ingredient,         --有效成分
+             execute_standard,   --执行标准
+             --brief_introduction, --药品简介
+             --manual,             --说明书内容
+             phy_function2,     --二级药理作用
+             phy_function3,     --三级药理作用
+             tender_flag,        --招标标志 0非招标1招标
+             tender_price,       --招标价
+             contract_code,      --招标采购合同编号
+             tender_begindate,   --中标开始日期
+             tender_enddate,     --中标结束日期
+             tender_company,     --中标公司
+             --mark,               --备注
+             d.oper_code,          --操作员
+             d.oper_date,          --操作时间
+             other_spell,        --别名拼音码
+             other_wb,           --别名五笔码
+             other_custom,       --别名自定义码
+             regular_custom,     --通用名自定义码
+             formal_custom,      --学名自定义码
+             test_flag,          --是否需要试敏
+             special_flag,       --省限制
+             special_flag1,      --市限制
+             special_flag2,      --自费项目
+             special_flag3,      --特殊标记
+             special_flag4,      --特殊标记
+             OLD_DRUG_CODE,      --80旧系统药品编码
+             SHIFT_TYPE,    --81变动类型(0特殊修改,1新药,2停用,3调价)
+             SHIFT_DATE,    --82变动时间
+             SHIFT_MARK,    --83变动原因
+             SPLIT_TYPE,      --84拆分类型:0可拆包装单位,1不能拆包装单位
+             SI_TYPE,        --西安医保类别
+             SI_DRUGTYPE,    --西安医保药品类别
+             SI_LIMIT　　　　--医保限量
+      FROM pha_com_baseinfo c,fin_com_deptitem d
+      WHERE  c.VALID_STATE = fun_get_valid
+        and c.drug_code = d.item_code and d.unit_flag = '0'
+  </select>
+</mapper>

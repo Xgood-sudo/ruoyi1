@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinOpbAccountrecordMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
+    <!--@mbg.generated-->
+    <!--@Table FIN_OPB_ACCOUNTRECORD-->
+    <id column="SEQUENCE_NO" jdbcType="VARCHAR" property="sequenceNo" />
+    <result column="CARD_NO" jdbcType="VARCHAR" property="cardNo" />
+    <result column="ACCOUNT_NO" jdbcType="VARCHAR" property="accountNo" />
+    <result column="OPERTYPE" jdbcType="VARCHAR" property="opertype" />
+    <result column="MONEY" jdbcType="DECIMAL" property="money" />
+    <result column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="VALID" jdbcType="VARCHAR" property="valid" />
+    <result column="VACANCY" jdbcType="DECIMAL" property="vacancy" />
+    <result column="EMPOWER_CARDNO" jdbcType="VARCHAR" property="empowerCardno" />
+    <result column="EMPOWER_NAME" jdbcType="VARCHAR" property="empowerName" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="EMPOWER_COST" jdbcType="DECIMAL" property="empowerCost" />
+    <result column="INVOICE_TYPE" jdbcType="VARCHAR" property="invoiceType" />
+    <result column="ANTICODE" jdbcType="VARCHAR" property="anticode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    SEQUENCE_NO, CARD_NO, ACCOUNT_NO, OPERTYPE, MONEY, DEPT_CODE, OPER_CODE, OPER_DATE, 
+    REMARK, "VALID", VACANCY, EMPOWER_CARDNO, EMPOWER_NAME, "NAME", EMPOWER_COST, INVOICE_TYPE, 
+    ANTICODE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from FIN_OPB_ACCOUNTRECORD
+    where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from FIN_OPB_ACCOUNTRECORD
+    where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
+    <!--@mbg.generated-->
+    insert into FIN_OPB_ACCOUNTRECORD (SEQUENCE_NO, CARD_NO, ACCOUNT_NO, 
+      OPERTYPE, MONEY, DEPT_CODE, 
+      OPER_CODE, OPER_DATE, REMARK, 
+      "VALID", VACANCY, EMPOWER_CARDNO, 
+      EMPOWER_NAME, "NAME", EMPOWER_COST, 
+      INVOICE_TYPE, ANTICODE)
+    values (#{sequenceNo,jdbcType=VARCHAR}, #{cardNo,jdbcType=VARCHAR}, #{accountNo,jdbcType=VARCHAR}, 
+      #{opertype,jdbcType=VARCHAR}, #{money,jdbcType=DECIMAL}, #{deptCode,jdbcType=VARCHAR}, 
+      #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{remark,jdbcType=VARCHAR}, 
+      #{valid,jdbcType=VARCHAR}, #{vacancy,jdbcType=DECIMAL}, #{empowerCardno,jdbcType=VARCHAR}, 
+      #{empowerName,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{empowerCost,jdbcType=DECIMAL}, 
+      #{invoiceType,jdbcType=VARCHAR}, #{anticode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
+    <!--@mbg.generated-->
+    insert into FIN_OPB_ACCOUNTRECORD
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="sequenceNo != null">
+        SEQUENCE_NO,
+      </if>
+      <if test="cardNo != null">
+        CARD_NO,
+      </if>
+      <if test="accountNo != null">
+        ACCOUNT_NO,
+      </if>
+      <if test="opertype != null">
+        OPERTYPE,
+      </if>
+      <if test="money != null">
+        MONEY,
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="valid != null">
+        "VALID",
+      </if>
+      <if test="vacancy != null">
+        VACANCY,
+      </if>
+      <if test="empowerCardno != null">
+        EMPOWER_CARDNO,
+      </if>
+      <if test="empowerName != null">
+        EMPOWER_NAME,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="empowerCost != null">
+        EMPOWER_COST,
+      </if>
+      <if test="invoiceType != null">
+        INVOICE_TYPE,
+      </if>
+      <if test="anticode != null">
+        ANTICODE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="sequenceNo != null">
+        #{sequenceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cardNo != null">
+        #{cardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="accountNo != null">
+        #{accountNo,jdbcType=VARCHAR},
+      </if>
+      <if test="opertype != null">
+        #{opertype,jdbcType=VARCHAR},
+      </if>
+      <if test="money != null">
+        #{money,jdbcType=DECIMAL},
+      </if>
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="valid != null">
+        #{valid,jdbcType=VARCHAR},
+      </if>
+      <if test="vacancy != null">
+        #{vacancy,jdbcType=DECIMAL},
+      </if>
+      <if test="empowerCardno != null">
+        #{empowerCardno,jdbcType=VARCHAR},
+      </if>
+      <if test="empowerName != null">
+        #{empowerName,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="empowerCost != null">
+        #{empowerCost,jdbcType=DECIMAL},
+      </if>
+      <if test="invoiceType != null">
+        #{invoiceType,jdbcType=VARCHAR},
+      </if>
+      <if test="anticode != null">
+        #{anticode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
+    <!--@mbg.generated-->
+    update FIN_OPB_ACCOUNTRECORD
+    <set>
+      <if test="cardNo != null">
+        CARD_NO = #{cardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="accountNo != null">
+        ACCOUNT_NO = #{accountNo,jdbcType=VARCHAR},
+      </if>
+      <if test="opertype != null">
+        OPERTYPE = #{opertype,jdbcType=VARCHAR},
+      </if>
+      <if test="money != null">
+        MONEY = #{money,jdbcType=DECIMAL},
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="valid != null">
+        "VALID" = #{valid,jdbcType=VARCHAR},
+      </if>
+      <if test="vacancy != null">
+        VACANCY = #{vacancy,jdbcType=DECIMAL},
+      </if>
+      <if test="empowerCardno != null">
+        EMPOWER_CARDNO = #{empowerCardno,jdbcType=VARCHAR},
+      </if>
+      <if test="empowerName != null">
+        EMPOWER_NAME = #{empowerName,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        "NAME" = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="empowerCost != null">
+        EMPOWER_COST = #{empowerCost,jdbcType=DECIMAL},
+      </if>
+      <if test="invoiceType != null">
+        INVOICE_TYPE = #{invoiceType,jdbcType=VARCHAR},
+      </if>
+      <if test="anticode != null">
+        ANTICODE = #{anticode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountrecord">
+    <!--@mbg.generated-->
+    update FIN_OPB_ACCOUNTRECORD
+    set CARD_NO = #{cardNo,jdbcType=VARCHAR},
+      ACCOUNT_NO = #{accountNo,jdbcType=VARCHAR},
+      OPERTYPE = #{opertype,jdbcType=VARCHAR},
+      MONEY = #{money,jdbcType=DECIMAL},
+      DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      "VALID" = #{valid,jdbcType=VARCHAR},
+      VACANCY = #{vacancy,jdbcType=DECIMAL},
+      EMPOWER_CARDNO = #{empowerCardno,jdbcType=VARCHAR},
+      EMPOWER_NAME = #{empowerName,jdbcType=VARCHAR},
+      "NAME" = #{name,jdbcType=VARCHAR},
+      EMPOWER_COST = #{empowerCost,jdbcType=DECIMAL},
+      INVOICE_TYPE = #{invoiceType,jdbcType=VARCHAR},
+      ANTICODE = #{anticode,jdbcType=VARCHAR}
+    where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
+  </update>
+</mapper>

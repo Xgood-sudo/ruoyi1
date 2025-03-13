@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.winlis.LasSapSampleregMapper">
+    
+    <resultMap type="com.neuhis.his.domain.entity.winlis.LasSapSamplereg" id="LasSapSampleregResult">
+        <result property="testdate"    column="testdate"    />
+        <result property="machineid"    column="machineid"    />
+        <result property="sampleid"    column="sampleid"    />
+        <result property="barcode"    column="barcode"    />
+        <result property="patienttype"    column="patienttype"    />
+        <result property="patientid"    column="patientid"    />
+        <result property="patientseq"    column="patientseq"    />
+        <result property="patientname"    column="patientname"    />
+        <result property="patientsex"    column="patientsex"    />
+        <result property="patientage"    column="patientage"    />
+        <result property="patientageunit"    column="patientageunit"    />
+        <result property="patienttel"    column="patienttel"    />
+        <result property="patientbedno"    column="patientbedno"    />
+        <result property="patientidenno"    column="patientidenno"    />
+        <result property="patientrace"    column="patientrace"    />
+        <result property="patientsite"    column="patientsite"    />
+        <result property="execsqn"    column="execsqn"    />
+        <result property="emc"    column="emc"    />
+        <result property="hisitemidlist"    column="hisitemidlist"    />
+        <result property="hisitemnamelist"    column="hisitemnamelist"    />
+        <result property="hisitemprice"    column="hisitemprice"    />
+        <result property="doctorid"    column="doctorid"    />
+        <result property="doctorname"    column="doctorname"    />
+        <result property="deptid"    column="deptid"    />
+        <result property="deptname"    column="deptname"    />
+        <result property="ordertime"    column="ordertime"    />
+        <result property="execdeptid"    column="execdeptid"    />
+        <result property="execdeptname"    column="execdeptname"    />
+        <result property="wardid"    column="wardid"    />
+        <result property="wardname"    column="wardname"    />
+        <result property="sampletype"    column="sampletype"    />
+        <result property="urineqty"    column="urineqty"    />
+        <result property="samplestate"    column="samplestate"    />
+        <result property="sampleposition"    column="sampleposition"    />
+        <result property="diagnosis"    column="diagnosis"    />
+        <result property="confirmstate"    column="confirmstate"    />
+        <result property="printstate"    column="printstate"    />
+        <result property="alertstate"    column="alertstate"    />
+        <result property="state"    column="state"    />
+        <result property="testtype"    column="testtype"    />
+        <result property="groupid"    column="groupid"    />
+        <result property="nurseid"    column="nurseid"    />
+        <result property="nursename"    column="nursename"    />
+        <result property="sampletime"    column="sampletime"    />
+        <result property="senderid"    column="senderid"    />
+        <result property="sendername"    column="sendername"    />
+        <result property="sendtime"    column="sendtime"    />
+        <result property="sendformid"    column="sendformid"    />
+        <result property="inceptorid"    column="inceptorid"    />
+        <result property="inceptorname"    column="inceptorname"    />
+        <result property="incepttime"    column="incepttime"    />
+        <result property="accepterid"    column="accepterid"    />
+        <result property="acceptername"    column="acceptername"    />
+        <result property="accepttime"    column="accepttime"    />
+        <result property="approverid"    column="approverid"    />
+        <result property="approvername"    column="approvername"    />
+        <result property="approvetime"    column="approvetime"    />
+        <result property="memo"    column="memo"    />
+        <result property="rackcup"    column="rackcup"    />
+        <result property="printedtime"    column="printedtime"    />
+        <result property="printerid"    column="printerid"    />
+        <result property="printername"    column="printername"    />
+        <result property="checktime"    column="checktime"    />
+        <result property="resulttime"    column="resulttime"    />
+        <result property="hospitalid"    column="hospitalid"    />
+        <result property="sampleid2"    column="sampleid2"    />
+        <result property="lismemo"    column="lismemo"    />
+        <result property="birthday"    column="birthday"    />
+        <result property="extrainfo"    column="extrainfo"    />
+        <result property="planitemcount"    column="planitemcount"    />
+        <result property="actualitemcount"    column="actualitemcount"    />
+        <result property="testeditemcount"    column="testeditemcount"    />
+        <result property="ishighrisk"    column="ishighrisk"    />
+        <result property="isgcp"    column="isgcp"    />
+        <result property="barcode2"    column="barcode2"    />
+        <result property="barprinttime"    column="barprinttime"    />
+        <result property="documenttime"    column="documenttime"    />
+        <result property="documentid"    column="documentid"    />
+        <result property="documentname"    column="documentname"    />
+        <result property="reporttime"    column="reporttime"    />
+        <result property="samplegetname"    column="samplegetname"    />
+        <result property="samplegetid"    column="samplegetid"    />
+        <result property="state2"    column="state2"    />
+        <result property="lsptestform"    column="lsptestform"    />
+        <result property="execsqn2"    column="execsqn2"    />
+        <result property="diagnosisid"    column="diagnosisid"    />
+        <result property="patientid2"    column="patientid2"    />
+        <result property="patientid3"    column="patientid3"    />
+        <result property="patientinfo"    column="patientinfo"    />
+        <result property="autoconfirminfo"    column="autoconfirminfo"    />
+        <result property="barcodememo"    column="barcodememo"    />
+        <result property="tjflag"    column="tjflag"    />
+        <result property="menstrualcycle"    column="menstrualcycle"    />
+        <result property="translationinfo"    column="translationinfo"    />
+        <result property="mixcode"    column="mixcode"    />
+        <result property="passportno"    column="passportno"    />
+        <result property="patientnameen"    column="patientnameen"    />
+    </resultMap>
+
+    <sql id="selectLasSapSampleregVo">
+        select testdate, machineid, sampleid, barcode, patienttype, patientid, patientseq, patientname, patientsex, patientage, patientageunit, patienttel, patientbedno, patientidenno, patientrace, patientsite, execsqn, emc, hisitemidlist, hisitemnamelist, hisitemprice, doctorid, doctorname, deptid, deptname, ordertime, execdeptid, execdeptname, wardid, wardname, sampletype, urineqty, samplestate, sampleposition, diagnosis, confirmstate, printstate, alertstate, state, testtype, groupid, nurseid, nursename, sampletime, senderid, sendername, sendtime, sendformid, inceptorid, inceptorname, incepttime, accepterid, acceptername, accepttime, approverid, approvername, approvetime, memo, rackcup, printedtime, printerid, printername, checktime, resulttime, hospitalid, sampleid2, lismemo, birthday, extrainfo, planitemcount, actualitemcount, testeditemcount, ishighrisk, isgcp, barcode2, barprinttime, documenttime, documentid, documentname, reporttime, samplegetname, samplegetid, state2, lsptestform, execsqn2, diagnosisid, patientid2, patientid3, patientinfo, autoconfirminfo, barcodememo, tjflag, menstrualcycle, translationinfo, mixcode, passportno, patientnameen from las_sap_samplereg
+    </sql>
+
+    <select id="selectLasSapSampleregByTestdate" parameterType="String" resultMap="LasSapSampleregResult">
+        <include refid="selectLasSapSampleregVo"/>
+        where testdate = #{testdate} and machineid = #{machineid} and sampleid = #{sampleId}
+    </select>
+</mapper>

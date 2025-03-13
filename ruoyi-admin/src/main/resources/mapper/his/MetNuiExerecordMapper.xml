@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetNuiExerecordMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetNuiExerecord">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.MET_NUI_EXERECORD-->
+    <id column="EXEC_SQN" jdbcType="VARCHAR" property="execSqn" />
+    <result column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <result column="BARCODE" jdbcType="VARCHAR" property="barcode" />
+    <result column="EXE_STATE" jdbcType="VARCHAR" property="exeState" />
+    <result column="BILL_TYPE" jdbcType="VARCHAR" property="billType" />
+    <result column="IN_TIME" jdbcType="TIMESTAMP" property="inTime" />
+    <result column="IN_OPER" jdbcType="VARCHAR" property="inOper" />
+    <result column="BG_TIME" jdbcType="TIMESTAMP" property="bgTime" />
+    <result column="BG_OPER" jdbcType="VARCHAR" property="bgOper" />
+    <result column="END_TIME" jdbcType="TIMESTAMP" property="endTime" />
+    <result column="END_OPER" jdbcType="VARCHAR" property="endOper" />
+    <result column="EXE_TYPE" jdbcType="VARCHAR" property="exeType" />
+    <result column="USE_TIME" jdbcType="TIMESTAMP" property="useTime" />
+    <result column="EXEC_NAME" jdbcType="VARCHAR" property="execName" />
+    <result column="USE_NAME" jdbcType="VARCHAR" property="useName" />
+    <result column="QTY_TOT" jdbcType="DECIMAL" property="qtyTot" />
+    <result column="FQ_NAME" jdbcType="VARCHAR" property="fqName" />
+    <result column="DOSE_ONCE" jdbcType="DECIMAL" property="doseOnce" />
+    <result column="DOSE_UNIT" jdbcType="VARCHAR" property="doseUnit" />
+    <result column="BG_NAME" jdbcType="VARCHAR" property="bgName" />
+    <result column="END_NAME" jdbcType="VARCHAR" property="endName" />
+    <result column="CON_FLAG" jdbcType="VARCHAR" property="conFlag" />
+    <result column="MUL_FLAG" jdbcType="VARCHAR" property="mulFlag" />
+    <result column="WORK_REMIND" jdbcType="VARCHAR" property="workRemind" />
+    <result column="ESTTIME" jdbcType="DECIMAL" property="esttime" />
+    <result column="VALID_FLAG" jdbcType="VARCHAR" property="validFlag" />
+    <result column="MODIFY_DATE" jdbcType="TIMESTAMP" property="modifyDate" />
+    <result column="SINGLE_FLAG" jdbcType="VARCHAR" property="singleFlag" />
+    <result column="MUL_COUNT" jdbcType="VARCHAR" property="mulCount" />
+    <result column="HIS_EXE_TYPE_CODE" jdbcType="VARCHAR" property="hisExeTypeCode" />
+    <result column="HIS_EXE_TYPE_NAME" jdbcType="VARCHAR" property="hisExeTypeName" />
+    <result column="END_FLAG" jdbcType="VARCHAR" property="endFlag" />
+    <result column="HIS_ORDER_NO" jdbcType="VARCHAR" property="hisOrderNo" />
+    <result column="HIS_ORDER_SEQ" jdbcType="VARCHAR" property="hisOrderSeq" />
+    <result column="OLD_EXEC_SQN" jdbcType="VARCHAR" property="oldExecSqn" />
+    <result column="EXEC_BILL_SPEED" jdbcType="VARCHAR" property="execBillSpeed" />
+    <result column="EXEC_BILL_SPEED_UNIT" jdbcType="VARCHAR" property="execBillSpeedUnit" />
+    <result column="SPECS" jdbcType="VARCHAR" property="specs" />
+    <result column="NURSERECORD_FLAG" jdbcType="VARCHAR" property="nurserecordFlag" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="EXTEND_DATA1" jdbcType="VARCHAR" property="extendData1" />
+    <result column="EXTEND_DATA2" jdbcType="VARCHAR" property="extendData2" />
+    <result column="EXTEND_DATA3" jdbcType="VARCHAR" property="extendData3" />
+    <result column="EXTEND_DATA4" jdbcType="VARCHAR" property="extendData4" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    EXEC_SQN, INPATIENT_NO, BARCODE, EXE_STATE, BILL_TYPE, IN_TIME, IN_OPER, BG_TIME, 
+    BG_OPER, END_TIME, END_OPER, EXE_TYPE, USE_TIME, EXEC_NAME, USE_NAME, QTY_TOT, FQ_NAME, 
+    DOSE_ONCE, DOSE_UNIT, BG_NAME, END_NAME, CON_FLAG, MUL_FLAG, WORK_REMIND, ESTTIME, 
+    VALID_FLAG, MODIFY_DATE, SINGLE_FLAG, MUL_COUNT, HIS_EXE_TYPE_CODE, HIS_EXE_TYPE_NAME, 
+    END_FLAG, HIS_ORDER_NO, HIS_ORDER_SEQ, OLD_EXEC_SQN, EXEC_BILL_SPEED, EXEC_BILL_SPEED_UNIT, 
+    SPECS, NURSERECORD_FLAG, REMARK, EXTEND_DATA1, EXTEND_DATA2, EXTEND_DATA3, EXTEND_DATA4
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.MET_NUI_EXERECORD
+    where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.MET_NUI_EXERECORD
+    where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetNuiExerecord">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_NUI_EXERECORD (EXEC_SQN, INPATIENT_NO, BARCODE, 
+      EXE_STATE, BILL_TYPE, IN_TIME, 
+      IN_OPER, BG_TIME, BG_OPER, 
+      END_TIME, END_OPER, EXE_TYPE, 
+      USE_TIME, EXEC_NAME, USE_NAME, 
+      QTY_TOT, FQ_NAME, DOSE_ONCE, 
+      DOSE_UNIT, BG_NAME, END_NAME, 
+      CON_FLAG, MUL_FLAG, WORK_REMIND, 
+      ESTTIME, VALID_FLAG, MODIFY_DATE, 
+      SINGLE_FLAG, MUL_COUNT, HIS_EXE_TYPE_CODE, 
+      HIS_EXE_TYPE_NAME, END_FLAG, HIS_ORDER_NO, 
+      HIS_ORDER_SEQ, OLD_EXEC_SQN, EXEC_BILL_SPEED, 
+      EXEC_BILL_SPEED_UNIT, SPECS, NURSERECORD_FLAG, 
+      REMARK, EXTEND_DATA1, EXTEND_DATA2, 
+      EXTEND_DATA3, EXTEND_DATA4)
+    values (#{execSqn,jdbcType=VARCHAR}, #{inpatientNo,jdbcType=VARCHAR}, #{barcode,jdbcType=VARCHAR}, 
+      #{exeState,jdbcType=VARCHAR}, #{billType,jdbcType=VARCHAR}, #{inTime,jdbcType=TIMESTAMP}, 
+      #{inOper,jdbcType=VARCHAR}, #{bgTime,jdbcType=TIMESTAMP}, #{bgOper,jdbcType=VARCHAR}, 
+      #{endTime,jdbcType=TIMESTAMP}, #{endOper,jdbcType=VARCHAR}, #{exeType,jdbcType=VARCHAR}, 
+      #{useTime,jdbcType=TIMESTAMP}, #{execName,jdbcType=VARCHAR}, #{useName,jdbcType=VARCHAR}, 
+      #{qtyTot,jdbcType=DECIMAL}, #{fqName,jdbcType=VARCHAR}, #{doseOnce,jdbcType=DECIMAL}, 
+      #{doseUnit,jdbcType=VARCHAR}, #{bgName,jdbcType=VARCHAR}, #{endName,jdbcType=VARCHAR}, 
+      #{conFlag,jdbcType=VARCHAR}, #{mulFlag,jdbcType=VARCHAR}, #{workRemind,jdbcType=VARCHAR}, 
+      #{esttime,jdbcType=DECIMAL}, #{validFlag,jdbcType=VARCHAR}, #{modifyDate,jdbcType=TIMESTAMP}, 
+      #{singleFlag,jdbcType=VARCHAR}, #{mulCount,jdbcType=VARCHAR}, #{hisExeTypeCode,jdbcType=VARCHAR}, 
+      #{hisExeTypeName,jdbcType=VARCHAR}, #{endFlag,jdbcType=VARCHAR}, #{hisOrderNo,jdbcType=VARCHAR}, 
+      #{hisOrderSeq,jdbcType=VARCHAR}, #{oldExecSqn,jdbcType=VARCHAR}, #{execBillSpeed,jdbcType=VARCHAR}, 
+      #{execBillSpeedUnit,jdbcType=VARCHAR}, #{specs,jdbcType=VARCHAR}, #{nurserecordFlag,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{extendData1,jdbcType=VARCHAR}, #{extendData2,jdbcType=VARCHAR}, 
+      #{extendData3,jdbcType=VARCHAR}, #{extendData4,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetNuiExerecord">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_NUI_EXERECORD
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="execSqn != null">
+        EXEC_SQN,
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="barcode != null">
+        BARCODE,
+      </if>
+      <if test="exeState != null">
+        EXE_STATE,
+      </if>
+      <if test="billType != null">
+        BILL_TYPE,
+      </if>
+      <if test="inTime != null">
+        IN_TIME,
+      </if>
+      <if test="inOper != null">
+        IN_OPER,
+      </if>
+      <if test="bgTime != null">
+        BG_TIME,
+      </if>
+      <if test="bgOper != null">
+        BG_OPER,
+      </if>
+      <if test="endTime != null">
+        END_TIME,
+      </if>
+      <if test="endOper != null">
+        END_OPER,
+      </if>
+      <if test="exeType != null">
+        EXE_TYPE,
+      </if>
+      <if test="useTime != null">
+        USE_TIME,
+      </if>
+      <if test="execName != null">
+        EXEC_NAME,
+      </if>
+      <if test="useName != null">
+        USE_NAME,
+      </if>
+      <if test="qtyTot != null">
+        QTY_TOT,
+      </if>
+      <if test="fqName != null">
+        FQ_NAME,
+      </if>
+      <if test="doseOnce != null">
+        DOSE_ONCE,
+      </if>
+      <if test="doseUnit != null">
+        DOSE_UNIT,
+      </if>
+      <if test="bgName != null">
+        BG_NAME,
+      </if>
+      <if test="endName != null">
+        END_NAME,
+      </if>
+      <if test="conFlag != null">
+        CON_FLAG,
+      </if>
+      <if test="mulFlag != null">
+        MUL_FLAG,
+      </if>
+      <if test="workRemind != null">
+        WORK_REMIND,
+      </if>
+      <if test="esttime != null">
+        ESTTIME,
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG,
+      </if>
+      <if test="modifyDate != null">
+        MODIFY_DATE,
+      </if>
+      <if test="singleFlag != null">
+        SINGLE_FLAG,
+      </if>
+      <if test="mulCount != null">
+        MUL_COUNT,
+      </if>
+      <if test="hisExeTypeCode != null">
+        HIS_EXE_TYPE_CODE,
+      </if>
+      <if test="hisExeTypeName != null">
+        HIS_EXE_TYPE_NAME,
+      </if>
+      <if test="endFlag != null">
+        END_FLAG,
+      </if>
+      <if test="hisOrderNo != null">
+        HIS_ORDER_NO,
+      </if>
+      <if test="hisOrderSeq != null">
+        HIS_ORDER_SEQ,
+      </if>
+      <if test="oldExecSqn != null">
+        OLD_EXEC_SQN,
+      </if>
+      <if test="execBillSpeed != null">
+        EXEC_BILL_SPEED,
+      </if>
+      <if test="execBillSpeedUnit != null">
+        EXEC_BILL_SPEED_UNIT,
+      </if>
+      <if test="specs != null">
+        SPECS,
+      </if>
+      <if test="nurserecordFlag != null">
+        NURSERECORD_FLAG,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="extendData1 != null">
+        EXTEND_DATA1,
+      </if>
+      <if test="extendData2 != null">
+        EXTEND_DATA2,
+      </if>
+      <if test="extendData3 != null">
+        EXTEND_DATA3,
+      </if>
+      <if test="extendData4 != null">
+        EXTEND_DATA4,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="execSqn != null">
+        #{execSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="barcode != null">
+        #{barcode,jdbcType=VARCHAR},
+      </if>
+      <if test="exeState != null">
+        #{exeState,jdbcType=VARCHAR},
+      </if>
+      <if test="billType != null">
+        #{billType,jdbcType=VARCHAR},
+      </if>
+      <if test="inTime != null">
+        #{inTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inOper != null">
+        #{inOper,jdbcType=VARCHAR},
+      </if>
+      <if test="bgTime != null">
+        #{bgTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bgOper != null">
+        #{bgOper,jdbcType=VARCHAR},
+      </if>
+      <if test="endTime != null">
+        #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endOper != null">
+        #{endOper,jdbcType=VARCHAR},
+      </if>
+      <if test="exeType != null">
+        #{exeType,jdbcType=VARCHAR},
+      </if>
+      <if test="useTime != null">
+        #{useTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="execName != null">
+        #{execName,jdbcType=VARCHAR},
+      </if>
+      <if test="useName != null">
+        #{useName,jdbcType=VARCHAR},
+      </if>
+      <if test="qtyTot != null">
+        #{qtyTot,jdbcType=DECIMAL},
+      </if>
+      <if test="fqName != null">
+        #{fqName,jdbcType=VARCHAR},
+      </if>
+      <if test="doseOnce != null">
+        #{doseOnce,jdbcType=DECIMAL},
+      </if>
+      <if test="doseUnit != null">
+        #{doseUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="bgName != null">
+        #{bgName,jdbcType=VARCHAR},
+      </if>
+      <if test="endName != null">
+        #{endName,jdbcType=VARCHAR},
+      </if>
+      <if test="conFlag != null">
+        #{conFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mulFlag != null">
+        #{mulFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="workRemind != null">
+        #{workRemind,jdbcType=VARCHAR},
+      </if>
+      <if test="esttime != null">
+        #{esttime,jdbcType=DECIMAL},
+      </if>
+      <if test="validFlag != null">
+        #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="modifyDate != null">
+        #{modifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="singleFlag != null">
+        #{singleFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mulCount != null">
+        #{mulCount,jdbcType=VARCHAR},
+      </if>
+      <if test="hisExeTypeCode != null">
+        #{hisExeTypeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="hisExeTypeName != null">
+        #{hisExeTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="endFlag != null">
+        #{endFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="hisOrderNo != null">
+        #{hisOrderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="hisOrderSeq != null">
+        #{hisOrderSeq,jdbcType=VARCHAR},
+      </if>
+      <if test="oldExecSqn != null">
+        #{oldExecSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="execBillSpeed != null">
+        #{execBillSpeed,jdbcType=VARCHAR},
+      </if>
+      <if test="execBillSpeedUnit != null">
+        #{execBillSpeedUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="nurserecordFlag != null">
+        #{nurserecordFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="extendData1 != null">
+        #{extendData1,jdbcType=VARCHAR},
+      </if>
+      <if test="extendData2 != null">
+        #{extendData2,jdbcType=VARCHAR},
+      </if>
+      <if test="extendData3 != null">
+        #{extendData3,jdbcType=VARCHAR},
+      </if>
+      <if test="extendData4 != null">
+        #{extendData4,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetNuiExerecord">
+    <!--@mbg.generated-->
+    update LCHIS.MET_NUI_EXERECORD
+    <set>
+      <if test="inpatientNo != null">
+        INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="barcode != null">
+        BARCODE = #{barcode,jdbcType=VARCHAR},
+      </if>
+      <if test="exeState != null">
+        EXE_STATE = #{exeState,jdbcType=VARCHAR},
+      </if>
+      <if test="billType != null">
+        BILL_TYPE = #{billType,jdbcType=VARCHAR},
+      </if>
+      <if test="inTime != null">
+        IN_TIME = #{inTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inOper != null">
+        IN_OPER = #{inOper,jdbcType=VARCHAR},
+      </if>
+      <if test="bgTime != null">
+        BG_TIME = #{bgTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bgOper != null">
+        BG_OPER = #{bgOper,jdbcType=VARCHAR},
+      </if>
+      <if test="endTime != null">
+        END_TIME = #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endOper != null">
+        END_OPER = #{endOper,jdbcType=VARCHAR},
+      </if>
+      <if test="exeType != null">
+        EXE_TYPE = #{exeType,jdbcType=VARCHAR},
+      </if>
+      <if test="useTime != null">
+        USE_TIME = #{useTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="execName != null">
+        EXEC_NAME = #{execName,jdbcType=VARCHAR},
+      </if>
+      <if test="useName != null">
+        USE_NAME = #{useName,jdbcType=VARCHAR},
+      </if>
+      <if test="qtyTot != null">
+        QTY_TOT = #{qtyTot,jdbcType=DECIMAL},
+      </if>
+      <if test="fqName != null">
+        FQ_NAME = #{fqName,jdbcType=VARCHAR},
+      </if>
+      <if test="doseOnce != null">
+        DOSE_ONCE = #{doseOnce,jdbcType=DECIMAL},
+      </if>
+      <if test="doseUnit != null">
+        DOSE_UNIT = #{doseUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="bgName != null">
+        BG_NAME = #{bgName,jdbcType=VARCHAR},
+      </if>
+      <if test="endName != null">
+        END_NAME = #{endName,jdbcType=VARCHAR},
+      </if>
+      <if test="conFlag != null">
+        CON_FLAG = #{conFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mulFlag != null">
+        MUL_FLAG = #{mulFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="workRemind != null">
+        WORK_REMIND = #{workRemind,jdbcType=VARCHAR},
+      </if>
+      <if test="esttime != null">
+        ESTTIME = #{esttime,jdbcType=DECIMAL},
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="modifyDate != null">
+        MODIFY_DATE = #{modifyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="singleFlag != null">
+        SINGLE_FLAG = #{singleFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mulCount != null">
+        MUL_COUNT = #{mulCount,jdbcType=VARCHAR},
+      </if>
+      <if test="hisExeTypeCode != null">
+        HIS_EXE_TYPE_CODE = #{hisExeTypeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="hisExeTypeName != null">
+        HIS_EXE_TYPE_NAME = #{hisExeTypeName,jdbcType=VARCHAR},
+      </if>
+      <if test="endFlag != null">
+        END_FLAG = #{endFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="hisOrderNo != null">
+        HIS_ORDER_NO = #{hisOrderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="hisOrderSeq != null">
+        HIS_ORDER_SEQ = #{hisOrderSeq,jdbcType=VARCHAR},
+      </if>
+      <if test="oldExecSqn != null">
+        OLD_EXEC_SQN = #{oldExecSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="execBillSpeed != null">
+        EXEC_BILL_SPEED = #{execBillSpeed,jdbcType=VARCHAR},
+      </if>
+      <if test="execBillSpeedUnit != null">
+        EXEC_BILL_SPEED_UNIT = #{execBillSpeedUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        SPECS = #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="nurserecordFlag != null">
+        NURSERECORD_FLAG = #{nurserecordFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="extendData1 != null">
+        EXTEND_DATA1 = #{extendData1,jdbcType=VARCHAR},
+      </if>
+      <if test="extendData2 != null">
+        EXTEND_DATA2 = #{extendData2,jdbcType=VARCHAR},
+      </if>
+      <if test="extendData3 != null">
+        EXTEND_DATA3 = #{extendData3,jdbcType=VARCHAR},
+      </if>
+      <if test="extendData4 != null">
+        EXTEND_DATA4 = #{extendData4,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetNuiExerecord">
+    <!--@mbg.generated-->
+    update LCHIS.MET_NUI_EXERECORD
+    set INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      BARCODE = #{barcode,jdbcType=VARCHAR},
+      EXE_STATE = #{exeState,jdbcType=VARCHAR},
+      BILL_TYPE = #{billType,jdbcType=VARCHAR},
+      IN_TIME = #{inTime,jdbcType=TIMESTAMP},
+      IN_OPER = #{inOper,jdbcType=VARCHAR},
+      BG_TIME = #{bgTime,jdbcType=TIMESTAMP},
+      BG_OPER = #{bgOper,jdbcType=VARCHAR},
+      END_TIME = #{endTime,jdbcType=TIMESTAMP},
+      END_OPER = #{endOper,jdbcType=VARCHAR},
+      EXE_TYPE = #{exeType,jdbcType=VARCHAR},
+      USE_TIME = #{useTime,jdbcType=TIMESTAMP},
+      EXEC_NAME = #{execName,jdbcType=VARCHAR},
+      USE_NAME = #{useName,jdbcType=VARCHAR},
+      QTY_TOT = #{qtyTot,jdbcType=DECIMAL},
+      FQ_NAME = #{fqName,jdbcType=VARCHAR},
+      DOSE_ONCE = #{doseOnce,jdbcType=DECIMAL},
+      DOSE_UNIT = #{doseUnit,jdbcType=VARCHAR},
+      BG_NAME = #{bgName,jdbcType=VARCHAR},
+      END_NAME = #{endName,jdbcType=VARCHAR},
+      CON_FLAG = #{conFlag,jdbcType=VARCHAR},
+      MUL_FLAG = #{mulFlag,jdbcType=VARCHAR},
+      WORK_REMIND = #{workRemind,jdbcType=VARCHAR},
+      ESTTIME = #{esttime,jdbcType=DECIMAL},
+      VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      MODIFY_DATE = #{modifyDate,jdbcType=TIMESTAMP},
+      SINGLE_FLAG = #{singleFlag,jdbcType=VARCHAR},
+      MUL_COUNT = #{mulCount,jdbcType=VARCHAR},
+      HIS_EXE_TYPE_CODE = #{hisExeTypeCode,jdbcType=VARCHAR},
+      HIS_EXE_TYPE_NAME = #{hisExeTypeName,jdbcType=VARCHAR},
+      END_FLAG = #{endFlag,jdbcType=VARCHAR},
+      HIS_ORDER_NO = #{hisOrderNo,jdbcType=VARCHAR},
+      HIS_ORDER_SEQ = #{hisOrderSeq,jdbcType=VARCHAR},
+      OLD_EXEC_SQN = #{oldExecSqn,jdbcType=VARCHAR},
+      EXEC_BILL_SPEED = #{execBillSpeed,jdbcType=VARCHAR},
+      EXEC_BILL_SPEED_UNIT = #{execBillSpeedUnit,jdbcType=VARCHAR},
+      SPECS = #{specs,jdbcType=VARCHAR},
+      NURSERECORD_FLAG = #{nurserecordFlag,jdbcType=VARCHAR},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      EXTEND_DATA1 = #{extendData1,jdbcType=VARCHAR},
+      EXTEND_DATA2 = #{extendData2,jdbcType=VARCHAR},
+      EXTEND_DATA3 = #{extendData3,jdbcType=VARCHAR},
+      EXTEND_DATA4 = #{extendData4,jdbcType=VARCHAR}
+    where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
+  </update>
+</mapper>

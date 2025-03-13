@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetNuiExerecordMapper">
+  <resultMap id="BaseResultMap2" type="com.neuhis.his.domain.entity.his.MetNuiExerecord">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.MET_NUI_EXERECORD-->
+    <id column="EXEC_SQN" jdbcType="VARCHAR" property="execSqn" />
+    <result column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <result column="BARCODE" jdbcType="VARCHAR" property="barcode" />
+    <result column="EXE_STATE" jdbcType="VARCHAR" property="exeState" />
+    <result column="BILL_TYPE" jdbcType="VARCHAR" property="billType" />
+    <result column="IN_TIME" jdbcType="TIMESTAMP" property="inTime" />
+    <result column="IN_OPER" jdbcType="VARCHAR" property="inOper" />
+    <result column="BG_TIME" jdbcType="TIMESTAMP" property="bgTime" />
+    <result column="BG_OPER" jdbcType="VARCHAR" property="bgOper" />
+    <result column="END_TIME" jdbcType="TIMESTAMP" property="endTime" />
+    <result column="END_OPER" jdbcType="VARCHAR" property="endOper" />
+    <result column="EXE_TYPE" jdbcType="VARCHAR" property="exeType" />
+    <result column="USE_TIME" jdbcType="TIMESTAMP" property="useTime" />
+    <result column="EXEC_NAME" jdbcType="VARCHAR" property="execName" />
+    <result column="USE_NAME" jdbcType="VARCHAR" property="useName" />
+    <result column="QTY_TOT" jdbcType="DECIMAL" property="qtyTot" />
+    <result column="FQ_NAME" jdbcType="VARCHAR" property="fqName" />
+    <result column="DOSE_ONCE" jdbcType="DECIMAL" property="doseOnce" />
+    <result column="DOSE_UNIT" jdbcType="VARCHAR" property="doseUnit" />
+    <result column="BG_NAME" jdbcType="VARCHAR" property="bgName" />
+    <result column="END_NAME" jdbcType="VARCHAR" property="endName" />
+    <result column="CON_FLAG" jdbcType="VARCHAR" property="conFlag" />
+    <result column="MUL_FLAG" jdbcType="VARCHAR" property="mulFlag" />
+    <result column="WORK_REMIND" jdbcType="VARCHAR" property="workRemind" />
+    <result column="ESTTIME" jdbcType="DECIMAL" property="esttime" />
+    <result column="VALID_FLAG" jdbcType="VARCHAR" property="validFlag" />
+    <result column="MODIFY_DATE" jdbcType="TIMESTAMP" property="modifyDate" />
+    <result column="SINGLE_FLAG" jdbcType="VARCHAR" property="singleFlag" />
+    <result column="MUL_COUNT" jdbcType="VARCHAR" property="mulCount" />
+    <result column="HIS_EXE_TYPE_CODE" jdbcType="VARCHAR" property="hisExeTypeCode" />
+    <result column="HIS_EXE_TYPE_NAME" jdbcType="VARCHAR" property="hisExeTypeName" />
+    <result column="END_FLAG" jdbcType="VARCHAR" property="endFlag" />
+    <result column="HIS_ORDER_NO" jdbcType="VARCHAR" property="hisOrderNo" />
+    <result column="HIS_ORDER_SEQ" jdbcType="VARCHAR" property="hisOrderSeq" />
+    <result column="OLD_EXEC_SQN" jdbcType="VARCHAR" property="oldExecSqn" />
+    <result column="EXEC_BILL_SPEED" jdbcType="VARCHAR" property="execBillSpeed" />
+    <result column="EXEC_BILL_SPEED_UNIT" jdbcType="VARCHAR" property="execBillSpeedUnit" />
+    <result column="SPECS" jdbcType="VARCHAR" property="specs" />
+    <result column="NURSERECORD_FLAG" jdbcType="VARCHAR" property="nurserecordFlag" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="EXTEND_DATA1" jdbcType="VARCHAR" property="extendData1" />
+    <result column="EXTEND_DATA2" jdbcType="VARCHAR" property="extendData2" />
+    <result column="EXTEND_DATA3" jdbcType="VARCHAR" property="extendData3" />
+    <result column="EXTEND_DATA4" jdbcType="VARCHAR" property="extendData4" />
+    <result column="REC_TIME" jdbcType="VARCHAR" property="recTime" />
+    <result column="REC_OPER1" jdbcType="VARCHAR" property="recOper1" />
+    <result column="REC_NAME1" jdbcType="VARCHAR" property="recOperName1" />
+    <result column="REC_OPER2" jdbcType="VARCHAR" property="recOper2" />
+    <result column="REC_NAME2" jdbcType="VARCHAR" property="recOperName2" />
+    <result column="EXE_TIME" jdbcType="VARCHAR" property="exeTime" />
+    <result column="EXE_OPER1" jdbcType="VARCHAR" property="exeOper1" />
+    <result column="EXE_NAME1" jdbcType="VARCHAR" property="exeOperName1" />
+    <result column="EXE_OPER2" jdbcType="VARCHAR" property="exeOper2" />
+    <result column="EXE_NAME2" jdbcType="VARCHAR" property="exeOperName2" />
+  </resultMap>
+  <select id="selectByExeTypeAndBarcode" parameterType="map" resultMap="BaseResultMap2">
+    SELECT m.EXEC_SQN,
+    m.INPATIENT_NO,
+    m.BARCODE,
+    m.EXE_STATE,
+    m.BILL_TYPE,
+    m.IN_TIME,
+    m.IN_OPER,
+    m.BG_TIME,
+    m.BG_OPER,
+    m.END_TIME,
+    m.END_OPER,
+    m.EXE_TYPE,
+    m.USE_TIME,
+    m.EXEC_NAME,
+    m.USE_NAME,
+    m.QTY_TOT,
+    m.FQ_NAME,
+    m.DOSE_ONCE,
+    m.DOSE_UNIT,
+    m.BG_NAME,
+    m.END_NAME,
+    m.CON_FLAG,
+    m.MUL_FLAG,
+    m.WORK_REMIND,
+    m.ESTTIME,
+    m.VALID_FLAG,
+    m.MODIFY_DATE,
+    m.SINGLE_FLAG,
+    m.MUL_COUNT,
+    m.HIS_EXE_TYPE_CODE,
+    m.HIS_EXE_TYPE_NAME,
+    m.END_FLAG,
+    m.HIS_ORDER_NO,
+    m.HIS_ORDER_SEQ,
+    m.OLD_EXEC_SQN,
+    m.EXEC_BILL_SPEED,
+    m.EXEC_BILL_SPEED_UNIT,
+    m.SPECS,
+    m.NURSERECORD_FLAG,
+    m.REMARK,
+    m.EXTEND_DATA1,
+    m.EXTEND_DATA2,
+    m.EXTEND_DATA3,
+    m.EXTEND_DATA4,
+    D2.OPETIME             AS REC_TIME,
+    D1.OPERATORNAME        AS REC_OPER1,
+    D1.OPERATOR            AS REC_NAME1,
+    D2.OPERATORNAME        AS REC_OPER2,
+    D2.OPERATOR            AS REC_NAME2,
+    D4.OPETIME             AS EXE_TIME,
+    D3.OPERATOR            AS EXE_OPER1,
+    D3.OPERATORNAME        AS EXE_NAME1,
+    D4.OPERATOR            AS EXE_OPER2,
+    D4.OPERATORNAME        AS EXE_NAME2
+    FROM LCHIS.MET_NUI_EXERECORD M
+    LEFT JOIN REALONENIS.PDA_DOUBLECHECK D1
+    ON M.BARCODE = D1.BARCODE
+    AND D1.TYPE = '输血签收'
+    AND D1.OPEINDEX = 1
+    LEFT JOIN REALONENIS.PDA_DOUBLECHECK D2
+    ON M.BARCODE = D2.BARCODE
+    AND D2.TYPE = '输血签收'
+    AND D2.OPEINDEX = 2
+    LEFT JOIN REALONENIS.PDA_DOUBLECHECK D3
+    ON M.BARCODE = D3.BARCODE
+    AND D3.TYPE = '输血执行'
+    AND D3.OPEINDEX = 1
+    LEFT JOIN REALONENIS.PDA_DOUBLECHECK D4
+    ON M.BARCODE = D4.BARCODE
+    AND D4.TYPE = '输血执行'
+    AND D4.OPEINDEX = 2
+    WHERE M.EXE_TYPE = #{exeType,jdbcType=VARCHAR}
+    and m.barcode = #{barCode,jdbcType=VARCHAR}
+    and rownum=1
+  </select>
+</mapper>

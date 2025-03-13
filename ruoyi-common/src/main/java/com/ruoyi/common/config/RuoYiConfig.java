@@ -13,13 +13,13 @@ import org.springframework.stereotype.Component;
 public class RuoYiConfig
 {
     /** 项目名称 */
-    private static String name;
+    private String name;
 
     /** 版本 */
-    private static String version;
+    private String version;
 
     /** 版权年份 */
-    private static String copyrightYear;
+    private String copyrightYear;
 
     /** 实例演示开关 */
     private static boolean demoEnabled;
@@ -29,35 +29,36 @@ public class RuoYiConfig
 
     /** 获取地址开关 */
     private static boolean addressEnabled;
+    private boolean quzrtzTask;
 
-    public static String getName()
+    public String getName()
     {
         return name;
     }
 
     public void setName(String name)
     {
-        RuoYiConfig.name = name;
+        this.name = name;
     }
 
-    public static String getVersion()
+    public String getVersion()
     {
         return version;
     }
 
     public void setVersion(String version)
     {
-        RuoYiConfig.version = version;
+        this.version = version;
     }
 
-    public static String getCopyrightYear()
+    public String getCopyrightYear()
     {
         return copyrightYear;
     }
 
     public void setCopyrightYear(String copyrightYear)
     {
-        RuoYiConfig.copyrightYear = copyrightYear;
+        this.copyrightYear = copyrightYear;
     }
 
     public static boolean isDemoEnabled()
@@ -85,7 +86,7 @@ public class RuoYiConfig
         return addressEnabled;
     }
 
-    public void setAddressEnabled(boolean addressEnabled)
+    public static void setAddressEnabled(boolean addressEnabled)
     {
         RuoYiConfig.addressEnabled = addressEnabled;
     }
@@ -120,5 +121,13 @@ public class RuoYiConfig
     public static String getUploadPath()
     {
         return getProfile() + "/upload";
+    }
+
+    public boolean isQuzrtzTask() {
+        return quzrtzTask;
+    }
+
+    public void setQuzrtzTask(boolean quzrtzTask) {
+        this.quzrtzTask = quzrtzTask;
     }
 }

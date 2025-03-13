@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.ComControlargumentMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.ComControlargument">
+    <!--@mbg.generated-->
+    <!--@Table COM_CONTROLARGUMENT-->
+    <id column="CONTROL_CODE" jdbcType="VARCHAR" property="controlCode" />
+    <result column="CONTROL_NAME" jdbcType="VARCHAR" property="controlName" />
+    <result column="CONTROL_VALUE" jdbcType="VARCHAR" property="controlValue" />
+    <result column="VISIBLE_FLAG" jdbcType="VARCHAR" property="visibleFlag" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="KIND" jdbcType="VARCHAR" property="kind" />
+    <result column="HOS_CODE" jdbcType="VARCHAR" property="hosCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    CONTROL_CODE, CONTROL_NAME, CONTROL_VALUE, VISIBLE_FLAG, OPER_CODE, OPER_DATE, KIND, 
+    HOS_CODE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from COM_CONTROLARGUMENT
+    where CONTROL_CODE = #{controlCode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from COM_CONTROLARGUMENT
+    where CONTROL_CODE = #{controlCode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.ComControlargument">
+    <!--@mbg.generated-->
+    insert into COM_CONTROLARGUMENT (CONTROL_CODE, CONTROL_NAME, CONTROL_VALUE, 
+      VISIBLE_FLAG, OPER_CODE, OPER_DATE, 
+      KIND, HOS_CODE)
+    values (#{controlCode,jdbcType=VARCHAR}, #{controlName,jdbcType=VARCHAR}, #{controlValue,jdbcType=VARCHAR}, 
+      #{visibleFlag,jdbcType=VARCHAR}, #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, 
+      #{kind,jdbcType=VARCHAR}, #{hosCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.ComControlargument">
+    <!--@mbg.generated-->
+    insert into COM_CONTROLARGUMENT
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="controlCode != null">
+        CONTROL_CODE,
+      </if>
+      <if test="controlName != null">
+        CONTROL_NAME,
+      </if>
+      <if test="controlValue != null">
+        CONTROL_VALUE,
+      </if>
+      <if test="visibleFlag != null">
+        VISIBLE_FLAG,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="kind != null">
+        KIND,
+      </if>
+      <if test="hosCode != null">
+        HOS_CODE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="controlCode != null">
+        #{controlCode,jdbcType=VARCHAR},
+      </if>
+      <if test="controlName != null">
+        #{controlName,jdbcType=VARCHAR},
+      </if>
+      <if test="controlValue != null">
+        #{controlValue,jdbcType=VARCHAR},
+      </if>
+      <if test="visibleFlag != null">
+        #{visibleFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="kind != null">
+        #{kind,jdbcType=VARCHAR},
+      </if>
+      <if test="hosCode != null">
+        #{hosCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.ComControlargument">
+    <!--@mbg.generated-->
+    update COM_CONTROLARGUMENT
+    <set>
+      <if test="controlName != null">
+        CONTROL_NAME = #{controlName,jdbcType=VARCHAR},
+      </if>
+      <if test="controlValue != null">
+        CONTROL_VALUE = #{controlValue,jdbcType=VARCHAR},
+      </if>
+      <if test="visibleFlag != null">
+        VISIBLE_FLAG = #{visibleFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="kind != null">
+        KIND = #{kind,jdbcType=VARCHAR},
+      </if>
+      <if test="hosCode != null">
+        HOS_CODE = #{hosCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where CONTROL_CODE = #{controlCode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.ComControlargument">
+    <!--@mbg.generated-->
+    update COM_CONTROLARGUMENT
+    set CONTROL_NAME = #{controlName,jdbcType=VARCHAR},
+      CONTROL_VALUE = #{controlValue,jdbcType=VARCHAR},
+      VISIBLE_FLAG = #{visibleFlag,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      KIND = #{kind,jdbcType=VARCHAR},
+      HOS_CODE = #{hosCode,jdbcType=VARCHAR}
+    where CONTROL_CODE = #{controlCode,jdbcType=VARCHAR}
+  </update>
+</mapper>

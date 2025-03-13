@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.OracleSlaveDataMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.VpComPatientinfo">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.VP_COM_PATIENTINFO-->
+    <result column="CARD_NO" jdbcType="VARCHAR" property="cardNo" />
+    <result column="IC_CARDNO" jdbcType="VARCHAR" property="icCardno" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="BIRTHDAY" jdbcType="TIMESTAMP" property="birthday" />
+    <result column="SEX_CODE" jdbcType="VARCHAR" property="sexCode" />
+    <result column="IDENNO" jdbcType="VARCHAR" property="idenno" />
+    <result column="BLOOD_CODE" jdbcType="VARCHAR" property="bloodCode" />
+    <result column="PROF_CODE" jdbcType="VARCHAR" property="profCode" />
+    <result column="WORK_HOME" jdbcType="VARCHAR" property="workHome" />
+    <result column="WORK_TEL" jdbcType="VARCHAR" property="workTel" />
+    <result column="WORK_ZIP" jdbcType="VARCHAR" property="workZip" />
+    <result column="HOME" jdbcType="VARCHAR" property="home" />
+    <result column="HOME_TEL" jdbcType="VARCHAR" property="homeTel" />
+    <result column="HOME_ZIP" jdbcType="VARCHAR" property="homeZip" />
+    <result column="DISTRICT" jdbcType="VARCHAR" property="district" />
+    <result column="NATION_CODE" jdbcType="VARCHAR" property="nationCode" />
+    <result column="LINKMAN_NAME" jdbcType="VARCHAR" property="linkmanName" />
+    <result column="LINKMAN_TEL" jdbcType="VARCHAR" property="linkmanTel" />
+    <result column="LINKMAN_ADD" jdbcType="VARCHAR" property="linkmanAdd" />
+    <result column="RELA_CODE" jdbcType="VARCHAR" property="relaCode" />
+    <result column="MARI" jdbcType="VARCHAR" property="mari" />
+    <result column="COUN_CODE" jdbcType="VARCHAR" property="counCode" />
+    <result column="PAYKIND_CODE" jdbcType="VARCHAR" property="paykindCode" />
+    <result column="PAYKIND_NAME" jdbcType="VARCHAR" property="paykindName" />
+    <result column="PACT_CODE" jdbcType="VARCHAR" property="pactCode" />
+    <result column="PACT_NAME" jdbcType="VARCHAR" property="pactName" />
+    <result column="MCARD_NO" jdbcType="VARCHAR" property="mcardNo" />
+    <result column="AREA_CODE" jdbcType="VARCHAR" property="areaCode" />
+    <result column="FRAMT" jdbcType="DECIMAL" property="framt" />
+    <result column="ANAPHY_FLAG" jdbcType="VARCHAR" property="anaphyFlag" />
+    <result column="HEPATITIS_FLAG" jdbcType="VARCHAR" property="hepatitisFlag" />
+    <result column="ACT_CODE" jdbcType="VARCHAR" property="actCode" />
+    <result column="ACT_AMT" jdbcType="DECIMAL" property="actAmt" />
+    <result column="LACT_SUM" jdbcType="DECIMAL" property="lactSum" />
+    <result column="LBANK_SUM" jdbcType="DECIMAL" property="lbankSum" />
+    <result column="ARREAR_TIMES" jdbcType="DECIMAL" property="arrearTimes" />
+    <result column="ARREAR_SUM" jdbcType="DECIMAL" property="arrearSum" />
+    <result column="INHOS_SOURCE" jdbcType="VARCHAR" property="inhosSource" />
+    <result column="LIHOS_DATE" jdbcType="TIMESTAMP" property="lihosDate" />
+    <result column="INHOS_TIMES" jdbcType="DECIMAL" property="inhosTimes" />
+    <result column="LOUTHOS_DATE" jdbcType="TIMESTAMP" property="louthosDate" />
+    <result column="FIR_SEE_DATE" jdbcType="TIMESTAMP" property="firSeeDate" />
+    <result column="LREG_DATE" jdbcType="TIMESTAMP" property="lregDate" />
+    <result column="DISOBY_CNT" jdbcType="DECIMAL" property="disobyCnt" />
+    <result column="END_DATE" jdbcType="TIMESTAMP" property="endDate" />
+    <result column="MARK" jdbcType="VARCHAR" property="mark" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="IS_VALID" jdbcType="VARCHAR" property="isValid" />
+    <result column="FEE_KIND" jdbcType="VARCHAR" property="feeKind" />
+    <result column="OLD_CARDNO" jdbcType="VARCHAR" property="oldCardno" />
+    <result column="IS_ENCRYPTNAME" jdbcType="VARCHAR" property="isEncryptname" />
+    <result column="NORMALNAME" jdbcType="VARCHAR" property="normalname" />
+    <result column="IDCARDTYPE" jdbcType="VARCHAR" property="idcardtype" />
+    <result column="VIP_FLAG" jdbcType="VARCHAR" property="vipFlag" />
+    <result column="MONTHER_NAME" jdbcType="VARCHAR" property="montherName" />
+    <result column="IS_TREATMENT" jdbcType="VARCHAR" property="isTreatment" />
+    <result column="CASE_NO" jdbcType="VARCHAR" property="caseNo" />
+    <result column="INSURANCE_ID" jdbcType="VARCHAR" property="insuranceId" />
+    <result column="INSURANCE_NAME" jdbcType="VARCHAR" property="insuranceName" />
+    <result column="HOME_DOOR_NO" jdbcType="VARCHAR" property="homeDoorNo" />
+    <result column="LINKMAN_DOOR_NO" jdbcType="VARCHAR" property="linkmanDoorNo" />
+    <result column="EMAIL" jdbcType="VARCHAR" property="email" />
+    <result column="HELIAO" jdbcType="VARCHAR" property="heliao" />
+    <result column="SHOUXING" jdbcType="VARCHAR" property="shouxing" />
+    <result column="STAFF" jdbcType="VARCHAR" property="staff" />
+    <result column="ISBANKCARD" jdbcType="VARCHAR" property="isbankcard" />
+    <result column="NOWHOME" jdbcType="VARCHAR" property="nowhome" />
+    <result column="NOWHOME_ZIP" jdbcType="VARCHAR" property="nowhomeZip" />
+    <result column="LINK_IDENO" jdbcType="VARCHAR" property="linkIdeno" />
+    <result column="CONTYCODE" jdbcType="VARCHAR" property="contycode" />
+    <result column="MPI" jdbcType="VARCHAR" property="mpi" />
+    <result column="HIS_GUID" jdbcType="VARCHAR" property="hisGuid" />
+    <result column="TEMPCARD" jdbcType="VARCHAR" property="tempcard" />
+    <result column="ADMISSIONCODE" jdbcType="VARCHAR" property="admissioncode" />
+    <result column="VP_MSG_ID" jdbcType="VARCHAR" property="vpMsgId" />
+    <result column="VP_PUSH_STATUS" jdbcType="DECIMAL" property="vpPushStatus" />
+    <result column="VP_PUSH_MSG" jdbcType="VARCHAR" property="vpPushMsg" />
+    <result column="VP_OPER_DATE" jdbcType="TIMESTAMP" property="vpOperDate" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    CARD_NO, IC_CARDNO, "NAME", SPELL_CODE, WB_CODE, BIRTHDAY, SEX_CODE, IDENNO, BLOOD_CODE, 
+    PROF_CODE, WORK_HOME, WORK_TEL, WORK_ZIP, HOME, HOME_TEL, HOME_ZIP, DISTRICT, NATION_CODE, 
+    LINKMAN_NAME, LINKMAN_TEL, LINKMAN_ADD, RELA_CODE, MARI, COUN_CODE, PAYKIND_CODE, 
+    PAYKIND_NAME, PACT_CODE, PACT_NAME, MCARD_NO, AREA_CODE, FRAMT, ANAPHY_FLAG, HEPATITIS_FLAG, 
+    ACT_CODE, ACT_AMT, LACT_SUM, LBANK_SUM, ARREAR_TIMES, ARREAR_SUM, INHOS_SOURCE, LIHOS_DATE, 
+    INHOS_TIMES, LOUTHOS_DATE, FIR_SEE_DATE, LREG_DATE, DISOBY_CNT, END_DATE, MARK, OPER_CODE, 
+    OPER_DATE, IS_VALID, FEE_KIND, OLD_CARDNO, IS_ENCRYPTNAME, NORMALNAME, IDCARDTYPE, 
+    VIP_FLAG, MONTHER_NAME, IS_TREATMENT, CASE_NO, INSURANCE_ID, INSURANCE_NAME, HOME_DOOR_NO, 
+    LINKMAN_DOOR_NO, EMAIL, HELIAO, SHOUXING, STAFF, ISBANKCARD, NOWHOME, NOWHOME_ZIP, 
+    LINK_IDENO, CONTYCODE, MPI, HIS_GUID, TEMPCARD, ADMISSIONCODE, VP_MSG_ID, VP_PUSH_STATUS, 
+    VP_PUSH_MSG, VP_OPER_DATE
+  </sql>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.VpComPatientinfo">
+    <!--@mbg.generated-->
+    insert into LCHIS.VP_COM_PATIENTINFO (CARD_NO, IC_CARDNO, "NAME", 
+      SPELL_CODE, WB_CODE, BIRTHDAY, 
+      SEX_CODE, IDENNO, BLOOD_CODE, 
+      PROF_CODE, WORK_HOME, WORK_TEL, 
+      WORK_ZIP, HOME, HOME_TEL, 
+      HOME_ZIP, DISTRICT, NATION_CODE, 
+      LINKMAN_NAME, LINKMAN_TEL, LINKMAN_ADD, 
+      RELA_CODE, MARI, COUN_CODE, 
+      PAYKIND_CODE, PAYKIND_NAME, PACT_CODE, 
+      PACT_NAME, MCARD_NO, AREA_CODE, 
+      FRAMT, ANAPHY_FLAG, HEPATITIS_FLAG, 
+      ACT_CODE, ACT_AMT, LACT_SUM, 
+      LBANK_SUM, ARREAR_TIMES, ARREAR_SUM, 
+      INHOS_SOURCE, LIHOS_DATE, INHOS_TIMES, 
+      LOUTHOS_DATE, FIR_SEE_DATE, LREG_DATE, 
+      DISOBY_CNT, END_DATE, MARK, 
+      OPER_CODE, OPER_DATE, IS_VALID, 
+      FEE_KIND, OLD_CARDNO, IS_ENCRYPTNAME, 
+      NORMALNAME, IDCARDTYPE, VIP_FLAG, 
+      MONTHER_NAME, IS_TREATMENT, CASE_NO, 
+      INSURANCE_ID, INSURANCE_NAME, HOME_DOOR_NO, 
+      LINKMAN_DOOR_NO, EMAIL, HELIAO, 
+      SHOUXING, STAFF, ISBANKCARD, 
+      NOWHOME, NOWHOME_ZIP, LINK_IDENO, 
+      CONTYCODE, MPI, HIS_GUID, 
+      TEMPCARD, ADMISSIONCODE, VP_MSG_ID, 
+      VP_PUSH_STATUS, VP_PUSH_MSG, VP_OPER_DATE
+      )
+    values (#{cardNo,jdbcType=VARCHAR}, #{icCardno,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, 
+      #{spellCode,jdbcType=VARCHAR}, #{wbCode,jdbcType=VARCHAR}, #{birthday,jdbcType=TIMESTAMP}, 
+      #{sexCode,jdbcType=VARCHAR}, #{idenno,jdbcType=VARCHAR}, #{bloodCode,jdbcType=VARCHAR}, 
+      #{profCode,jdbcType=VARCHAR}, #{workHome,jdbcType=VARCHAR}, #{workTel,jdbcType=VARCHAR}, 
+      #{workZip,jdbcType=VARCHAR}, #{home,jdbcType=VARCHAR}, #{homeTel,jdbcType=VARCHAR}, 
+      #{homeZip,jdbcType=VARCHAR}, #{district,jdbcType=VARCHAR}, #{nationCode,jdbcType=VARCHAR}, 
+      #{linkmanName,jdbcType=VARCHAR}, #{linkmanTel,jdbcType=VARCHAR}, #{linkmanAdd,jdbcType=VARCHAR}, 
+      #{relaCode,jdbcType=VARCHAR}, #{mari,jdbcType=VARCHAR}, #{counCode,jdbcType=VARCHAR}, 
+      #{paykindCode,jdbcType=VARCHAR}, #{paykindName,jdbcType=VARCHAR}, #{pactCode,jdbcType=VARCHAR}, 
+      #{pactName,jdbcType=VARCHAR}, #{mcardNo,jdbcType=VARCHAR}, #{areaCode,jdbcType=VARCHAR}, 
+      #{framt,jdbcType=DECIMAL}, #{anaphyFlag,jdbcType=VARCHAR}, #{hepatitisFlag,jdbcType=VARCHAR}, 
+      #{actCode,jdbcType=VARCHAR}, #{actAmt,jdbcType=DECIMAL}, #{lactSum,jdbcType=DECIMAL}, 
+      #{lbankSum,jdbcType=DECIMAL}, #{arrearTimes,jdbcType=DECIMAL}, #{arrearSum,jdbcType=DECIMAL}, 
+      #{inhosSource,jdbcType=VARCHAR}, #{lihosDate,jdbcType=TIMESTAMP}, #{inhosTimes,jdbcType=DECIMAL}, 
+      #{louthosDate,jdbcType=TIMESTAMP}, #{firSeeDate,jdbcType=TIMESTAMP}, #{lregDate,jdbcType=TIMESTAMP}, 
+      #{disobyCnt,jdbcType=DECIMAL}, #{endDate,jdbcType=TIMESTAMP}, #{mark,jdbcType=VARCHAR}, 
+      #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{isValid,jdbcType=VARCHAR}, 
+      #{feeKind,jdbcType=VARCHAR}, #{oldCardno,jdbcType=VARCHAR}, #{isEncryptname,jdbcType=VARCHAR}, 
+      #{normalname,jdbcType=VARCHAR}, #{idcardtype,jdbcType=VARCHAR}, #{vipFlag,jdbcType=VARCHAR}, 
+      #{montherName,jdbcType=VARCHAR}, #{isTreatment,jdbcType=VARCHAR}, #{caseNo,jdbcType=VARCHAR}, 
+      #{insuranceId,jdbcType=VARCHAR}, #{insuranceName,jdbcType=VARCHAR}, #{homeDoorNo,jdbcType=VARCHAR}, 
+      #{linkmanDoorNo,jdbcType=VARCHAR}, #{email,jdbcType=VARCHAR}, #{heliao,jdbcType=VARCHAR}, 
+      #{shouxing,jdbcType=VARCHAR}, #{staff,jdbcType=VARCHAR}, #{isbankcard,jdbcType=VARCHAR}, 
+      #{nowhome,jdbcType=VARCHAR}, #{nowhomeZip,jdbcType=VARCHAR}, #{linkIdeno,jdbcType=VARCHAR}, 
+      #{contycode,jdbcType=VARCHAR}, #{mpi,jdbcType=VARCHAR}, #{hisGuid,jdbcType=VARCHAR}, 
+      #{tempcard,jdbcType=VARCHAR}, #{admissioncode,jdbcType=VARCHAR}, #{vpMsgId,jdbcType=VARCHAR}, 
+      #{vpPushStatus,jdbcType=DECIMAL}, #{vpPushMsg,jdbcType=VARCHAR}, #{vpOperDate,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.VpComPatientinfo">
+    <!--@mbg.generated-->
+    insert into LCHIS.VP_COM_PATIENTINFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="cardNo != null">
+        CARD_NO,
+      </if>
+      <if test="icCardno != null">
+        IC_CARDNO,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="birthday != null">
+        BIRTHDAY,
+      </if>
+      <if test="sexCode != null">
+        SEX_CODE,
+      </if>
+      <if test="idenno != null">
+        IDENNO,
+      </if>
+      <if test="bloodCode != null">
+        BLOOD_CODE,
+      </if>
+      <if test="profCode != null">
+        PROF_CODE,
+      </if>
+      <if test="workHome != null">
+        WORK_HOME,
+      </if>
+      <if test="workTel != null">
+        WORK_TEL,
+      </if>
+      <if test="workZip != null">
+        WORK_ZIP,
+      </if>
+      <if test="home != null">
+        HOME,
+      </if>
+      <if test="homeTel != null">
+        HOME_TEL,
+      </if>
+      <if test="homeZip != null">
+        HOME_ZIP,
+      </if>
+      <if test="district != null">
+        DISTRICT,
+      </if>
+      <if test="nationCode != null">
+        NATION_CODE,
+      </if>
+      <if test="linkmanName != null">
+        LINKMAN_NAME,
+      </if>
+      <if test="linkmanTel != null">
+        LINKMAN_TEL,
+      </if>
+      <if test="linkmanAdd != null">
+        LINKMAN_ADD,
+      </if>
+      <if test="relaCode != null">
+        RELA_CODE,
+      </if>
+      <if test="mari != null">
+        MARI,
+      </if>
+      <if test="counCode != null">
+        COUN_CODE,
+      </if>
+      <if test="paykindCode != null">
+        PAYKIND_CODE,
+      </if>
+      <if test="paykindName != null">
+        PAYKIND_NAME,
+      </if>
+      <if test="pactCode != null">
+        PACT_CODE,
+      </if>
+      <if test="pactName != null">
+        PACT_NAME,
+      </if>
+      <if test="mcardNo != null">
+        MCARD_NO,
+      </if>
+      <if test="areaCode != null">
+        AREA_CODE,
+      </if>
+      <if test="framt != null">
+        FRAMT,
+      </if>
+      <if test="anaphyFlag != null">
+        ANAPHY_FLAG,
+      </if>
+      <if test="hepatitisFlag != null">
+        HEPATITIS_FLAG,
+      </if>
+      <if test="actCode != null">
+        ACT_CODE,
+      </if>
+      <if test="actAmt != null">
+        ACT_AMT,
+      </if>
+      <if test="lactSum != null">
+        LACT_SUM,
+      </if>
+      <if test="lbankSum != null">
+        LBANK_SUM,
+      </if>
+      <if test="arrearTimes != null">
+        ARREAR_TIMES,
+      </if>
+      <if test="arrearSum != null">
+        ARREAR_SUM,
+      </if>
+      <if test="inhosSource != null">
+        INHOS_SOURCE,
+      </if>
+      <if test="lihosDate != null">
+        LIHOS_DATE,
+      </if>
+      <if test="inhosTimes != null">
+        INHOS_TIMES,
+      </if>
+      <if test="louthosDate != null">
+        LOUTHOS_DATE,
+      </if>
+      <if test="firSeeDate != null">
+        FIR_SEE_DATE,
+      </if>
+      <if test="lregDate != null">
+        LREG_DATE,
+      </if>
+      <if test="disobyCnt != null">
+        DISOBY_CNT,
+      </if>
+      <if test="endDate != null">
+        END_DATE,
+      </if>
+      <if test="mark != null">
+        MARK,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="isValid != null">
+        IS_VALID,
+      </if>
+      <if test="feeKind != null">
+        FEE_KIND,
+      </if>
+      <if test="oldCardno != null">
+        OLD_CARDNO,
+      </if>
+      <if test="isEncryptname != null">
+        IS_ENCRYPTNAME,
+      </if>
+      <if test="normalname != null">
+        NORMALNAME,
+      </if>
+      <if test="idcardtype != null">
+        IDCARDTYPE,
+      </if>
+      <if test="vipFlag != null">
+        VIP_FLAG,
+      </if>
+      <if test="montherName != null">
+        MONTHER_NAME,
+      </if>
+      <if test="isTreatment != null">
+        IS_TREATMENT,
+      </if>
+      <if test="caseNo != null">
+        CASE_NO,
+      </if>
+      <if test="insuranceId != null">
+        INSURANCE_ID,
+      </if>
+      <if test="insuranceName != null">
+        INSURANCE_NAME,
+      </if>
+      <if test="homeDoorNo != null">
+        HOME_DOOR_NO,
+      </if>
+      <if test="linkmanDoorNo != null">
+        LINKMAN_DOOR_NO,
+      </if>
+      <if test="email != null">
+        EMAIL,
+      </if>
+      <if test="heliao != null">
+        HELIAO,
+      </if>
+      <if test="shouxing != null">
+        SHOUXING,
+      </if>
+      <if test="staff != null">
+        STAFF,
+      </if>
+      <if test="isbankcard != null">
+        ISBANKCARD,
+      </if>
+      <if test="nowhome != null">
+        NOWHOME,
+      </if>
+      <if test="nowhomeZip != null">
+        NOWHOME_ZIP,
+      </if>
+      <if test="linkIdeno != null">
+        LINK_IDENO,
+      </if>
+      <if test="contycode != null">
+        CONTYCODE,
+      </if>
+      <if test="mpi != null">
+        MPI,
+      </if>
+      <if test="hisGuid != null">
+        HIS_GUID,
+      </if>
+      <if test="tempcard != null">
+        TEMPCARD,
+      </if>
+      <if test="admissioncode != null">
+        ADMISSIONCODE,
+      </if>
+      <if test="vpMsgId != null">
+        VP_MSG_ID,
+      </if>
+      <if test="vpPushStatus != null">
+        VP_PUSH_STATUS,
+      </if>
+      <if test="vpPushMsg != null">
+        VP_PUSH_MSG,
+      </if>
+      <if test="vpOperDate != null">
+        VP_OPER_DATE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="cardNo != null">
+        #{cardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="icCardno != null">
+        #{icCardno,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="birthday != null">
+        #{birthday,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sexCode != null">
+        #{sexCode,jdbcType=VARCHAR},
+      </if>
+      <if test="idenno != null">
+        #{idenno,jdbcType=VARCHAR},
+      </if>
+      <if test="bloodCode != null">
+        #{bloodCode,jdbcType=VARCHAR},
+      </if>
+      <if test="profCode != null">
+        #{profCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workHome != null">
+        #{workHome,jdbcType=VARCHAR},
+      </if>
+      <if test="workTel != null">
+        #{workTel,jdbcType=VARCHAR},
+      </if>
+      <if test="workZip != null">
+        #{workZip,jdbcType=VARCHAR},
+      </if>
+      <if test="home != null">
+        #{home,jdbcType=VARCHAR},
+      </if>
+      <if test="homeTel != null">
+        #{homeTel,jdbcType=VARCHAR},
+      </if>
+      <if test="homeZip != null">
+        #{homeZip,jdbcType=VARCHAR},
+      </if>
+      <if test="district != null">
+        #{district,jdbcType=VARCHAR},
+      </if>
+      <if test="nationCode != null">
+        #{nationCode,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanName != null">
+        #{linkmanName,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanTel != null">
+        #{linkmanTel,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanAdd != null">
+        #{linkmanAdd,jdbcType=VARCHAR},
+      </if>
+      <if test="relaCode != null">
+        #{relaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="mari != null">
+        #{mari,jdbcType=VARCHAR},
+      </if>
+      <if test="counCode != null">
+        #{counCode,jdbcType=VARCHAR},
+      </if>
+      <if test="paykindCode != null">
+        #{paykindCode,jdbcType=VARCHAR},
+      </if>
+      <if test="paykindName != null">
+        #{paykindName,jdbcType=VARCHAR},
+      </if>
+      <if test="pactCode != null">
+        #{pactCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactName != null">
+        #{pactName,jdbcType=VARCHAR},
+      </if>
+      <if test="mcardNo != null">
+        #{mcardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="areaCode != null">
+        #{areaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="framt != null">
+        #{framt,jdbcType=DECIMAL},
+      </if>
+      <if test="anaphyFlag != null">
+        #{anaphyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="hepatitisFlag != null">
+        #{hepatitisFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="actCode != null">
+        #{actCode,jdbcType=VARCHAR},
+      </if>
+      <if test="actAmt != null">
+        #{actAmt,jdbcType=DECIMAL},
+      </if>
+      <if test="lactSum != null">
+        #{lactSum,jdbcType=DECIMAL},
+      </if>
+      <if test="lbankSum != null">
+        #{lbankSum,jdbcType=DECIMAL},
+      </if>
+      <if test="arrearTimes != null">
+        #{arrearTimes,jdbcType=DECIMAL},
+      </if>
+      <if test="arrearSum != null">
+        #{arrearSum,jdbcType=DECIMAL},
+      </if>
+      <if test="inhosSource != null">
+        #{inhosSource,jdbcType=VARCHAR},
+      </if>
+      <if test="lihosDate != null">
+        #{lihosDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="inhosTimes != null">
+        #{inhosTimes,jdbcType=DECIMAL},
+      </if>
+      <if test="louthosDate != null">
+        #{louthosDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="firSeeDate != null">
+        #{firSeeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lregDate != null">
+        #{lregDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="disobyCnt != null">
+        #{disobyCnt,jdbcType=DECIMAL},
+      </if>
+      <if test="endDate != null">
+        #{endDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="mark != null">
+        #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isValid != null">
+        #{isValid,jdbcType=VARCHAR},
+      </if>
+      <if test="feeKind != null">
+        #{feeKind,jdbcType=VARCHAR},
+      </if>
+      <if test="oldCardno != null">
+        #{oldCardno,jdbcType=VARCHAR},
+      </if>
+      <if test="isEncryptname != null">
+        #{isEncryptname,jdbcType=VARCHAR},
+      </if>
+      <if test="normalname != null">
+        #{normalname,jdbcType=VARCHAR},
+      </if>
+      <if test="idcardtype != null">
+        #{idcardtype,jdbcType=VARCHAR},
+      </if>
+      <if test="vipFlag != null">
+        #{vipFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="montherName != null">
+        #{montherName,jdbcType=VARCHAR},
+      </if>
+      <if test="isTreatment != null">
+        #{isTreatment,jdbcType=VARCHAR},
+      </if>
+      <if test="caseNo != null">
+        #{caseNo,jdbcType=VARCHAR},
+      </if>
+      <if test="insuranceId != null">
+        #{insuranceId,jdbcType=VARCHAR},
+      </if>
+      <if test="insuranceName != null">
+        #{insuranceName,jdbcType=VARCHAR},
+      </if>
+      <if test="homeDoorNo != null">
+        #{homeDoorNo,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanDoorNo != null">
+        #{linkmanDoorNo,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="heliao != null">
+        #{heliao,jdbcType=VARCHAR},
+      </if>
+      <if test="shouxing != null">
+        #{shouxing,jdbcType=VARCHAR},
+      </if>
+      <if test="staff != null">
+        #{staff,jdbcType=VARCHAR},
+      </if>
+      <if test="isbankcard != null">
+        #{isbankcard,jdbcType=VARCHAR},
+      </if>
+      <if test="nowhome != null">
+        #{nowhome,jdbcType=VARCHAR},
+      </if>
+      <if test="nowhomeZip != null">
+        #{nowhomeZip,jdbcType=VARCHAR},
+      </if>
+      <if test="linkIdeno != null">
+        #{linkIdeno,jdbcType=VARCHAR},
+      </if>
+      <if test="contycode != null">
+        #{contycode,jdbcType=VARCHAR},
+      </if>
+      <if test="mpi != null">
+        #{mpi,jdbcType=VARCHAR},
+      </if>
+      <if test="hisGuid != null">
+        #{hisGuid,jdbcType=VARCHAR},
+      </if>
+      <if test="tempcard != null">
+        #{tempcard,jdbcType=VARCHAR},
+      </if>
+      <if test="admissioncode != null">
+        #{admissioncode,jdbcType=VARCHAR},
+      </if>
+      <if test="vpMsgId != null">
+        #{vpMsgId,jdbcType=VARCHAR},
+      </if>
+      <if test="vpPushStatus != null">
+        #{vpPushStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="vpPushMsg != null">
+        #{vpPushMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="vpOperDate != null">
+        #{vpOperDate,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+</mapper>

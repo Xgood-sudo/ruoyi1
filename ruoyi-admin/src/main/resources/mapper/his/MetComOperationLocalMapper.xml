@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetComOperationLocalMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetComOperationLocal">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.MET_COM_OPERATION_LOCAL-->
+    <result column="SEQUENCE_NO" jdbcType="VARCHAR" property="sequenceNo" />
+    <result column="LOCAL_NAME" jdbcType="VARCHAR" property="localName" />
+    <result column="ICD_CODE" jdbcType="VARCHAR" property="icdCode" />
+    <result column="ICD_NAME" jdbcType="VARCHAR" property="icdName" />
+    <result column="DISEASE_CODE" jdbcType="VARCHAR" property="diseaseCode" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="STANDARD_ICD_CODE" jdbcType="VARCHAR" property="standardIcdCode" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="START_DATE" jdbcType="TIMESTAMP" property="startDate" />
+    <result column="STOP_DATE" jdbcType="TIMESTAMP" property="stopDate" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="LOCAL_OPS_LEVEL" jdbcType="VARCHAR" property="localOpsLevel" />
+    <result column="OPS_NATIONLEVEL" jdbcType="VARCHAR" property="opsNationlevel" />
+    <result column="IS_MINIINVASIVE" jdbcType="VARCHAR" property="isMiniinvasive" />
+    <result column="IS_MINIINVASIVE2" jdbcType="VARCHAR" property="isMiniinvasive2" />
+    <result column="FJM" jdbcType="VARCHAR" property="fjm" />
+    <result column="OPRATION_ATTRIBUTE" jdbcType="VARCHAR" property="oprationAttribute" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    SEQUENCE_NO, LOCAL_NAME, ICD_CODE, ICD_NAME, DISEASE_CODE, SPELL_CODE, WB_CODE, STANDARD_ICD_CODE, 
+    VALID_STATE, START_DATE, STOP_DATE, OPER_CODE, OPER_DATE, LOCAL_OPS_LEVEL, OPS_NATIONLEVEL, 
+    IS_MINIINVASIVE, IS_MINIINVASIVE2, FJM, OPRATION_ATTRIBUTE
+  </sql>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetComOperationLocal">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_COM_OPERATION_LOCAL (SEQUENCE_NO, LOCAL_NAME, ICD_CODE, 
+      ICD_NAME, DISEASE_CODE, SPELL_CODE, 
+      WB_CODE, STANDARD_ICD_CODE, VALID_STATE, 
+      START_DATE, STOP_DATE, OPER_CODE, 
+      OPER_DATE, LOCAL_OPS_LEVEL, OPS_NATIONLEVEL, 
+      IS_MINIINVASIVE, IS_MINIINVASIVE2, FJM, 
+      OPRATION_ATTRIBUTE)
+    values (#{sequenceNo,jdbcType=VARCHAR}, #{localName,jdbcType=VARCHAR}, #{icdCode,jdbcType=VARCHAR}, 
+      #{icdName,jdbcType=VARCHAR}, #{diseaseCode,jdbcType=VARCHAR}, #{spellCode,jdbcType=VARCHAR}, 
+      #{wbCode,jdbcType=VARCHAR}, #{standardIcdCode,jdbcType=VARCHAR}, #{validState,jdbcType=VARCHAR}, 
+      #{startDate,jdbcType=TIMESTAMP}, #{stopDate,jdbcType=TIMESTAMP}, #{operCode,jdbcType=VARCHAR}, 
+      #{operDate,jdbcType=TIMESTAMP}, #{localOpsLevel,jdbcType=VARCHAR}, #{opsNationlevel,jdbcType=VARCHAR}, 
+      #{isMiniinvasive,jdbcType=VARCHAR}, #{isMiniinvasive2,jdbcType=VARCHAR}, #{fjm,jdbcType=VARCHAR}, 
+      #{oprationAttribute,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetComOperationLocal">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_COM_OPERATION_LOCAL
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="sequenceNo != null">
+        SEQUENCE_NO,
+      </if>
+      <if test="localName != null">
+        LOCAL_NAME,
+      </if>
+      <if test="icdCode != null">
+        ICD_CODE,
+      </if>
+      <if test="icdName != null">
+        ICD_NAME,
+      </if>
+      <if test="diseaseCode != null">
+        DISEASE_CODE,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="standardIcdCode != null">
+        STANDARD_ICD_CODE,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="startDate != null">
+        START_DATE,
+      </if>
+      <if test="stopDate != null">
+        STOP_DATE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="localOpsLevel != null">
+        LOCAL_OPS_LEVEL,
+      </if>
+      <if test="opsNationlevel != null">
+        OPS_NATIONLEVEL,
+      </if>
+      <if test="isMiniinvasive != null">
+        IS_MINIINVASIVE,
+      </if>
+      <if test="isMiniinvasive2 != null">
+        IS_MINIINVASIVE2,
+      </if>
+      <if test="fjm != null">
+        FJM,
+      </if>
+      <if test="oprationAttribute != null">
+        OPRATION_ATTRIBUTE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="sequenceNo != null">
+        #{sequenceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="localName != null">
+        #{localName,jdbcType=VARCHAR},
+      </if>
+      <if test="icdCode != null">
+        #{icdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="icdName != null">
+        #{icdName,jdbcType=VARCHAR},
+      </if>
+      <if test="diseaseCode != null">
+        #{diseaseCode,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="standardIcdCode != null">
+        #{standardIcdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="startDate != null">
+        #{startDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopDate != null">
+        #{stopDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="localOpsLevel != null">
+        #{localOpsLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="opsNationlevel != null">
+        #{opsNationlevel,jdbcType=VARCHAR},
+      </if>
+      <if test="isMiniinvasive != null">
+        #{isMiniinvasive,jdbcType=VARCHAR},
+      </if>
+      <if test="isMiniinvasive2 != null">
+        #{isMiniinvasive2,jdbcType=VARCHAR},
+      </if>
+      <if test="fjm != null">
+        #{fjm,jdbcType=VARCHAR},
+      </if>
+      <if test="oprationAttribute != null">
+        #{oprationAttribute,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

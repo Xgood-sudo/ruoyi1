@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MdcDiPathMapper">
+    <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.MdcDiPath" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from HIT_MDC.MDC_DI_PATH
+        <where>
+            <if test="isValid != null">
+                and IS_VALID = #{isValid,jdbcType=INTEGER}
+            </if>
+            <if test="isChild != null">
+                and is_child = #{isChild,jdbcType=INTEGER}
+            </if>
+            <if test="visittype != null and visittype != ''">
+                and VISITTYPE = #{visittype,jdbcType=VARCHAR}
+            </if>
+            <if test="serialNum != null and serialNum != ''">
+                and SERIAL_NUM = #{serialNum,jdbcType=VARCHAR}
+            </if>
+        </where>
+        order by IS_MAINDIAG desc, SORT_NUM asc
+    </select>
+</mapper>

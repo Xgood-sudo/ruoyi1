@@ -1,0 +1,884 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinIpbItemlistMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinIpbItemlist">
+    <!--@mbg.generated-->
+    <!--@Table FIN_IPB_ITEMLIST-->
+    <id column="RECIPE_NO" jdbcType="VARCHAR" property="recipeNo" />
+    <id column="TRANS_TYPE" jdbcType="VARCHAR" property="transType" />
+    <id column="SEQUENCE_NO" jdbcType="INTEGER" property="sequenceNo" />
+    <result column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="PAYKIND_CODE" jdbcType="VARCHAR" property="paykindCode" />
+    <result column="PACT_CODE" jdbcType="VARCHAR" property="pactCode" />
+    <result column="UPDATE_SEQUENCENO" jdbcType="DECIMAL" property="updateSequenceno" />
+    <result column="INHOS_DEPTCODE" jdbcType="VARCHAR" property="inhosDeptcode" />
+    <result column="NURSE_CELL_CODE" jdbcType="VARCHAR" property="nurseCellCode" />
+    <result column="RECIPE_DEPTCODE" jdbcType="VARCHAR" property="recipeDeptcode" />
+    <result column="EXECUTE_DEPTCODE" jdbcType="VARCHAR" property="executeDeptcode" />
+    <result column="STOCK_DEPTCODE" jdbcType="VARCHAR" property="stockDeptcode" />
+    <result column="RECIPE_DOCCODE" jdbcType="VARCHAR" property="recipeDoccode" />
+    <result column="ITEM_CODE" jdbcType="VARCHAR" property="itemCode" />
+    <result column="FEE_CODE" jdbcType="VARCHAR" property="feeCode" />
+    <result column="CENTER_CODE" jdbcType="VARCHAR" property="centerCode" />
+    <result column="ITEM_NAME" jdbcType="VARCHAR" property="itemName" />
+    <result column="UNIT_PRICE" jdbcType="DECIMAL" property="unitPrice" />
+    <result column="QTY" jdbcType="DECIMAL" property="qty" />
+    <result column="CURRENT_UNIT" jdbcType="VARCHAR" property="currentUnit" />
+    <result column="PACKAGE_CODE" jdbcType="VARCHAR" property="packageCode" />
+    <result column="PACKAGE_NAME" jdbcType="VARCHAR" property="packageName" />
+    <result column="TOT_COST" jdbcType="DECIMAL" property="totCost" />
+    <result column="OWN_COST" jdbcType="DECIMAL" property="ownCost" />
+    <result column="PAY_COST" jdbcType="DECIMAL" property="payCost" />
+    <result column="PUB_COST" jdbcType="DECIMAL" property="pubCost" />
+    <result column="ECO_COST" jdbcType="DECIMAL" property="ecoCost" />
+    <result column="SENDMAT_SEQUENCE" jdbcType="DECIMAL" property="sendmatSequence" />
+    <result column="SEND_FLAG" jdbcType="VARCHAR" property="sendFlag" />
+    <result column="BABY_FLAG" jdbcType="VARCHAR" property="babyFlag" />
+    <result column="JZQJ_FLAG" jdbcType="VARCHAR" property="jzqjFlag" />
+    <result column="BROUGHT_FLAG" jdbcType="VARCHAR" property="broughtFlag" />
+    <result column="EXT_FLAG" jdbcType="VARCHAR" property="extFlag" />
+    <result column="INVOICE_NO" jdbcType="VARCHAR" property="invoiceNo" />
+    <result column="BALANCE_NO" jdbcType="DECIMAL" property="balanceNo" />
+    <result column="BALANCE_STATE" jdbcType="VARCHAR" property="balanceState" />
+    <result column="NOBACK_NUM" jdbcType="DECIMAL" property="nobackNum" />
+    <result column="EXT_CODE" jdbcType="VARCHAR" property="extCode" />
+    <result column="EXT_OPERCODE" jdbcType="VARCHAR" property="extOpercode" />
+    <result column="EXT_DATE" jdbcType="TIMESTAMP" property="extDate" />
+    <result column="APPRNO" jdbcType="VARCHAR" property="apprno" />
+    <result column="CHARGE_OPERCODE" jdbcType="VARCHAR" property="chargeOpercode" />
+    <result column="CHARGE_DATE" jdbcType="TIMESTAMP" property="chargeDate" />
+    <result column="CONFIRM_NUM" jdbcType="DECIMAL" property="confirmNum" />
+    <result column="MACHINE_NO" jdbcType="VARCHAR" property="machineNo" />
+    <result column="EXEC_OPERCODE" jdbcType="VARCHAR" property="execOpercode" />
+    <result column="EXEC_DATE" jdbcType="TIMESTAMP" property="execDate" />
+    <result column="SEND_OPERCODE" jdbcType="VARCHAR" property="sendOpercode" />
+    <result column="FEE_OPERCODE" jdbcType="VARCHAR" property="feeOpercode" />
+    <result column="FEE_DATE" jdbcType="TIMESTAMP" property="feeDate" />
+    <result column="SEND_DATE" jdbcType="TIMESTAMP" property="sendDate" />
+    <result column="CHECK_OPERCODE" jdbcType="VARCHAR" property="checkOpercode" />
+    <result column="CHECK_NO" jdbcType="VARCHAR" property="checkNo" />
+    <result column="MO_ORDER" jdbcType="VARCHAR" property="moOrder" />
+    <result column="MO_EXEC_SQN" jdbcType="VARCHAR" property="moExecSqn" />
+    <result column="FEE_RATE" jdbcType="DECIMAL" property="feeRate" />
+    <result column="FEEOPER_DEPTCODE" jdbcType="VARCHAR" property="feeoperDeptcode" />
+    <result column="UPLOAD_FLAG" jdbcType="VARCHAR" property="uploadFlag" />
+    <result column="EXT_FLAG1" jdbcType="VARCHAR" property="extFlag1" />
+    <result column="EXT_FLAG2" jdbcType="VARCHAR" property="extFlag2" />
+    <result column="EXT_FLAG3" jdbcType="VARCHAR" property="extFlag3" />
+    <result column="GROUP_CODE" jdbcType="VARCHAR" property="groupCode" />
+    <result column="EXT_FLAG4" jdbcType="VARCHAR" property="extFlag4" />
+    <result column="BACK_RECIPE_SEQ" jdbcType="DECIMAL" property="backRecipeSeq" />
+    <result column="EXT_FLAG5" jdbcType="VARCHAR" property="extFlag5" />
+    <result column="EXT_FLAG6" jdbcType="VARCHAR" property="extFlag6" />
+    <result column="SUBSPECIALTY_CODE" jdbcType="VARCHAR" property="subspecialtyCode" />
+    <result column="SUBSPECIALTY_NAME" jdbcType="VARCHAR" property="subspecialtyName" />
+    <result column="DOC_SUBSPECIALTY_CODE" jdbcType="VARCHAR" property="docSubspecialtyCode" />
+    <result column="DOC_SUBSPECIALTY_NAME" jdbcType="VARCHAR" property="docSubspecialtyName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    RECIPE_NO, TRANS_TYPE, SEQUENCE_NO, INPATIENT_NO, "NAME", PAYKIND_CODE, PACT_CODE, 
+    UPDATE_SEQUENCENO, INHOS_DEPTCODE, NURSE_CELL_CODE, RECIPE_DEPTCODE, EXECUTE_DEPTCODE, 
+    STOCK_DEPTCODE, RECIPE_DOCCODE, ITEM_CODE, FEE_CODE, CENTER_CODE, ITEM_NAME, UNIT_PRICE, 
+    QTY, CURRENT_UNIT, PACKAGE_CODE, PACKAGE_NAME, TOT_COST, OWN_COST, PAY_COST, PUB_COST, 
+    ECO_COST, SENDMAT_SEQUENCE, SEND_FLAG, BABY_FLAG, JZQJ_FLAG, BROUGHT_FLAG, EXT_FLAG, 
+    INVOICE_NO, BALANCE_NO, BALANCE_STATE, NOBACK_NUM, EXT_CODE, EXT_OPERCODE, EXT_DATE, 
+    APPRNO, CHARGE_OPERCODE, CHARGE_DATE, CONFIRM_NUM, MACHINE_NO, EXEC_OPERCODE, EXEC_DATE, 
+    SEND_OPERCODE, FEE_OPERCODE, FEE_DATE, SEND_DATE, CHECK_OPERCODE, CHECK_NO, MO_ORDER, 
+    MO_EXEC_SQN, FEE_RATE, FEEOPER_DEPTCODE, UPLOAD_FLAG, EXT_FLAG1, EXT_FLAG2, EXT_FLAG3, 
+    GROUP_CODE, EXT_FLAG4, BACK_RECIPE_SEQ, EXT_FLAG5, EXT_FLAG6, SUBSPECIALTY_CODE, 
+    SUBSPECIALTY_NAME, DOC_SUBSPECIALTY_CODE, DOC_SUBSPECIALTY_NAME
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="map" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.FIN_IPB_ITEMLIST
+    where RECIPE_NO = #{recipeNo,jdbcType=VARCHAR}
+      and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
+      and SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="map">
+    <!--@mbg.generated-->
+    delete from LCHIS.FIN_IPB_ITEMLIST
+    where RECIPE_NO = #{recipeNo,jdbcType=VARCHAR}
+      and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
+      and SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinIpbItemlist">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_IPB_ITEMLIST (RECIPE_NO, TRANS_TYPE, SEQUENCE_NO,
+      INPATIENT_NO, "NAME", PAYKIND_CODE, 
+      PACT_CODE, UPDATE_SEQUENCENO, INHOS_DEPTCODE, 
+      NURSE_CELL_CODE, RECIPE_DEPTCODE, EXECUTE_DEPTCODE, 
+      STOCK_DEPTCODE, RECIPE_DOCCODE, ITEM_CODE, 
+      FEE_CODE, CENTER_CODE, ITEM_NAME, 
+      UNIT_PRICE, QTY, CURRENT_UNIT, 
+      PACKAGE_CODE, PACKAGE_NAME, TOT_COST, 
+      OWN_COST, PAY_COST, PUB_COST, 
+      ECO_COST, SENDMAT_SEQUENCE, SEND_FLAG, 
+      BABY_FLAG, JZQJ_FLAG, BROUGHT_FLAG, 
+      EXT_FLAG, INVOICE_NO, BALANCE_NO, 
+      BALANCE_STATE, NOBACK_NUM, EXT_CODE, 
+      EXT_OPERCODE, EXT_DATE, APPRNO, 
+      CHARGE_OPERCODE, CHARGE_DATE, CONFIRM_NUM, 
+      MACHINE_NO, EXEC_OPERCODE, EXEC_DATE, 
+      SEND_OPERCODE, FEE_OPERCODE, FEE_DATE, 
+      SEND_DATE, CHECK_OPERCODE, CHECK_NO, 
+      MO_ORDER, MO_EXEC_SQN, FEE_RATE, 
+      FEEOPER_DEPTCODE, UPLOAD_FLAG, EXT_FLAG1, 
+      EXT_FLAG2, EXT_FLAG3, GROUP_CODE, 
+      EXT_FLAG4, BACK_RECIPE_SEQ, EXT_FLAG5, 
+      EXT_FLAG6, SUBSPECIALTY_CODE, SUBSPECIALTY_NAME, 
+      DOC_SUBSPECIALTY_CODE, DOC_SUBSPECIALTY_NAME
+      )
+    values (#{recipeNo,jdbcType=VARCHAR}, #{transType,jdbcType=VARCHAR}, #{sequenceNo,jdbcType=DECIMAL}, 
+      #{inpatientNo,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{paykindCode,jdbcType=VARCHAR}, 
+      #{pactCode,jdbcType=VARCHAR}, #{updateSequenceno,jdbcType=DECIMAL}, #{inhosDeptcode,jdbcType=VARCHAR}, 
+      #{nurseCellCode,jdbcType=VARCHAR}, #{recipeDeptcode,jdbcType=VARCHAR}, #{executeDeptcode,jdbcType=VARCHAR}, 
+      #{stockDeptcode,jdbcType=VARCHAR}, #{recipeDoccode,jdbcType=VARCHAR}, #{itemCode,jdbcType=VARCHAR}, 
+      #{feeCode,jdbcType=VARCHAR}, #{centerCode,jdbcType=VARCHAR}, #{itemName,jdbcType=VARCHAR}, 
+      #{unitPrice,jdbcType=DECIMAL}, #{qty,jdbcType=DECIMAL}, #{currentUnit,jdbcType=VARCHAR}, 
+      #{packageCode,jdbcType=VARCHAR}, #{packageName,jdbcType=VARCHAR}, #{totCost,jdbcType=DECIMAL}, 
+      #{ownCost,jdbcType=DECIMAL}, #{payCost,jdbcType=DECIMAL}, #{pubCost,jdbcType=DECIMAL}, 
+      #{ecoCost,jdbcType=DECIMAL}, #{sendmatSequence,jdbcType=DECIMAL}, #{sendFlag,jdbcType=VARCHAR}, 
+      #{babyFlag,jdbcType=VARCHAR}, #{jzqjFlag,jdbcType=VARCHAR}, #{broughtFlag,jdbcType=VARCHAR}, 
+      #{extFlag,jdbcType=VARCHAR}, #{invoiceNo,jdbcType=VARCHAR}, #{balanceNo,jdbcType=DECIMAL}, 
+      #{balanceState,jdbcType=VARCHAR}, #{nobackNum,jdbcType=DECIMAL}, #{extCode,jdbcType=VARCHAR}, 
+      #{extOpercode,jdbcType=VARCHAR}, #{extDate,jdbcType=TIMESTAMP}, #{apprno,jdbcType=VARCHAR}, 
+      #{chargeOpercode,jdbcType=VARCHAR}, #{chargeDate,jdbcType=TIMESTAMP}, #{confirmNum,jdbcType=DECIMAL}, 
+      #{machineNo,jdbcType=VARCHAR}, #{execOpercode,jdbcType=VARCHAR}, #{execDate,jdbcType=TIMESTAMP}, 
+      #{sendOpercode,jdbcType=VARCHAR}, #{feeOpercode,jdbcType=VARCHAR}, #{feeDate,jdbcType=TIMESTAMP}, 
+      #{sendDate,jdbcType=TIMESTAMP}, #{checkOpercode,jdbcType=VARCHAR}, #{checkNo,jdbcType=VARCHAR}, 
+      #{moOrder,jdbcType=VARCHAR}, #{moExecSqn,jdbcType=VARCHAR}, #{feeRate,jdbcType=DECIMAL}, 
+      #{feeoperDeptcode,jdbcType=VARCHAR}, #{uploadFlag,jdbcType=VARCHAR}, #{extFlag1,jdbcType=VARCHAR}, 
+      #{extFlag2,jdbcType=VARCHAR}, #{extFlag3,jdbcType=VARCHAR}, #{groupCode,jdbcType=VARCHAR}, 
+      #{extFlag4,jdbcType=VARCHAR}, #{backRecipeSeq,jdbcType=DECIMAL}, #{extFlag5,jdbcType=VARCHAR}, 
+      #{extFlag6,jdbcType=VARCHAR}, #{subspecialtyCode,jdbcType=VARCHAR}, #{subspecialtyName,jdbcType=VARCHAR}, 
+      #{docSubspecialtyCode,jdbcType=VARCHAR}, #{docSubspecialtyName,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinIpbItemlist">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_IPB_ITEMLIST
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="recipeNo != null">
+        RECIPE_NO,
+      </if>
+      <if test="transType != null">
+        TRANS_TYPE,
+      </if>
+      <if test="sequenceNo != null">
+        SEQUENCE_NO,
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="paykindCode != null">
+        PAYKIND_CODE,
+      </if>
+      <if test="pactCode != null">
+        PACT_CODE,
+      </if>
+      <if test="updateSequenceno != null">
+        UPDATE_SEQUENCENO,
+      </if>
+      <if test="inhosDeptcode != null">
+        INHOS_DEPTCODE,
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE,
+      </if>
+      <if test="recipeDeptcode != null">
+        RECIPE_DEPTCODE,
+      </if>
+      <if test="executeDeptcode != null">
+        EXECUTE_DEPTCODE,
+      </if>
+      <if test="stockDeptcode != null">
+        STOCK_DEPTCODE,
+      </if>
+      <if test="recipeDoccode != null">
+        RECIPE_DOCCODE,
+      </if>
+      <if test="itemCode != null">
+        ITEM_CODE,
+      </if>
+      <if test="feeCode != null">
+        FEE_CODE,
+      </if>
+      <if test="centerCode != null">
+        CENTER_CODE,
+      </if>
+      <if test="itemName != null">
+        ITEM_NAME,
+      </if>
+      <if test="unitPrice != null">
+        UNIT_PRICE,
+      </if>
+      <if test="qty != null">
+        QTY,
+      </if>
+      <if test="currentUnit != null">
+        CURRENT_UNIT,
+      </if>
+      <if test="packageCode != null">
+        PACKAGE_CODE,
+      </if>
+      <if test="packageName != null">
+        PACKAGE_NAME,
+      </if>
+      <if test="totCost != null">
+        TOT_COST,
+      </if>
+      <if test="ownCost != null">
+        OWN_COST,
+      </if>
+      <if test="payCost != null">
+        PAY_COST,
+      </if>
+      <if test="pubCost != null">
+        PUB_COST,
+      </if>
+      <if test="ecoCost != null">
+        ECO_COST,
+      </if>
+      <if test="sendmatSequence != null">
+        SENDMAT_SEQUENCE,
+      </if>
+      <if test="sendFlag != null">
+        SEND_FLAG,
+      </if>
+      <if test="babyFlag != null">
+        BABY_FLAG,
+      </if>
+      <if test="jzqjFlag != null">
+        JZQJ_FLAG,
+      </if>
+      <if test="broughtFlag != null">
+        BROUGHT_FLAG,
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG,
+      </if>
+      <if test="invoiceNo != null">
+        INVOICE_NO,
+      </if>
+      <if test="balanceNo != null">
+        BALANCE_NO,
+      </if>
+      <if test="balanceState != null">
+        BALANCE_STATE,
+      </if>
+      <if test="nobackNum != null">
+        NOBACK_NUM,
+      </if>
+      <if test="extCode != null">
+        EXT_CODE,
+      </if>
+      <if test="extOpercode != null">
+        EXT_OPERCODE,
+      </if>
+      <if test="extDate != null">
+        EXT_DATE,
+      </if>
+      <if test="apprno != null">
+        APPRNO,
+      </if>
+      <if test="chargeOpercode != null">
+        CHARGE_OPERCODE,
+      </if>
+      <if test="chargeDate != null">
+        CHARGE_DATE,
+      </if>
+      <if test="confirmNum != null">
+        CONFIRM_NUM,
+      </if>
+      <if test="machineNo != null">
+        MACHINE_NO,
+      </if>
+      <if test="execOpercode != null">
+        EXEC_OPERCODE,
+      </if>
+      <if test="execDate != null">
+        EXEC_DATE,
+      </if>
+      <if test="sendOpercode != null">
+        SEND_OPERCODE,
+      </if>
+      <if test="feeOpercode != null">
+        FEE_OPERCODE,
+      </if>
+      <if test="feeDate != null">
+        FEE_DATE,
+      </if>
+      <if test="sendDate != null">
+        SEND_DATE,
+      </if>
+      <if test="checkOpercode != null">
+        CHECK_OPERCODE,
+      </if>
+      <if test="checkNo != null">
+        CHECK_NO,
+      </if>
+      <if test="moOrder != null">
+        MO_ORDER,
+      </if>
+      <if test="moExecSqn != null">
+        MO_EXEC_SQN,
+      </if>
+      <if test="feeRate != null">
+        FEE_RATE,
+      </if>
+      <if test="feeoperDeptcode != null">
+        FEEOPER_DEPTCODE,
+      </if>
+      <if test="uploadFlag != null">
+        UPLOAD_FLAG,
+      </if>
+      <if test="extFlag1 != null">
+        EXT_FLAG1,
+      </if>
+      <if test="extFlag2 != null">
+        EXT_FLAG2,
+      </if>
+      <if test="extFlag3 != null">
+        EXT_FLAG3,
+      </if>
+      <if test="groupCode != null">
+        GROUP_CODE,
+      </if>
+      <if test="extFlag4 != null">
+        EXT_FLAG4,
+      </if>
+      <if test="backRecipeSeq != null">
+        BACK_RECIPE_SEQ,
+      </if>
+      <if test="extFlag5 != null">
+        EXT_FLAG5,
+      </if>
+      <if test="extFlag6 != null">
+        EXT_FLAG6,
+      </if>
+      <if test="subspecialtyCode != null">
+        SUBSPECIALTY_CODE,
+      </if>
+      <if test="subspecialtyName != null">
+        SUBSPECIALTY_NAME,
+      </if>
+      <if test="docSubspecialtyCode != null">
+        DOC_SUBSPECIALTY_CODE,
+      </if>
+      <if test="docSubspecialtyName != null">
+        DOC_SUBSPECIALTY_NAME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="recipeNo != null">
+        #{recipeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="transType != null">
+        #{transType,jdbcType=VARCHAR},
+      </if>
+      <if test="sequenceNo != null">
+        #{sequenceNo,jdbcType=DECIMAL},
+      </if>
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="paykindCode != null">
+        #{paykindCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactCode != null">
+        #{pactCode,jdbcType=VARCHAR},
+      </if>
+      <if test="updateSequenceno != null">
+        #{updateSequenceno,jdbcType=DECIMAL},
+      </if>
+      <if test="inhosDeptcode != null">
+        #{inhosDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="recipeDeptcode != null">
+        #{recipeDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="executeDeptcode != null">
+        #{executeDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="stockDeptcode != null">
+        #{stockDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="recipeDoccode != null">
+        #{recipeDoccode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemCode != null">
+        #{itemCode,jdbcType=VARCHAR},
+      </if>
+      <if test="feeCode != null">
+        #{feeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="centerCode != null">
+        #{centerCode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemName != null">
+        #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="unitPrice != null">
+        #{unitPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="qty != null">
+        #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="currentUnit != null">
+        #{currentUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="packageCode != null">
+        #{packageCode,jdbcType=VARCHAR},
+      </if>
+      <if test="packageName != null">
+        #{packageName,jdbcType=VARCHAR},
+      </if>
+      <if test="totCost != null">
+        #{totCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ownCost != null">
+        #{ownCost,jdbcType=DECIMAL},
+      </if>
+      <if test="payCost != null">
+        #{payCost,jdbcType=DECIMAL},
+      </if>
+      <if test="pubCost != null">
+        #{pubCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ecoCost != null">
+        #{ecoCost,jdbcType=DECIMAL},
+      </if>
+      <if test="sendmatSequence != null">
+        #{sendmatSequence,jdbcType=DECIMAL},
+      </if>
+      <if test="sendFlag != null">
+        #{sendFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="babyFlag != null">
+        #{babyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="jzqjFlag != null">
+        #{jzqjFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="broughtFlag != null">
+        #{broughtFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag != null">
+        #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="invoiceNo != null">
+        #{invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="balanceNo != null">
+        #{balanceNo,jdbcType=DECIMAL},
+      </if>
+      <if test="balanceState != null">
+        #{balanceState,jdbcType=VARCHAR},
+      </if>
+      <if test="nobackNum != null">
+        #{nobackNum,jdbcType=DECIMAL},
+      </if>
+      <if test="extCode != null">
+        #{extCode,jdbcType=VARCHAR},
+      </if>
+      <if test="extOpercode != null">
+        #{extOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="extDate != null">
+        #{extDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="apprno != null">
+        #{apprno,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeOpercode != null">
+        #{chargeOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDate != null">
+        #{chargeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="confirmNum != null">
+        #{confirmNum,jdbcType=DECIMAL},
+      </if>
+      <if test="machineNo != null">
+        #{machineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="execOpercode != null">
+        #{execOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="execDate != null">
+        #{execDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sendOpercode != null">
+        #{sendOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="feeOpercode != null">
+        #{feeOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="feeDate != null">
+        #{feeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sendDate != null">
+        #{sendDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="checkOpercode != null">
+        #{checkOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="checkNo != null">
+        #{checkNo,jdbcType=VARCHAR},
+      </if>
+      <if test="moOrder != null">
+        #{moOrder,jdbcType=VARCHAR},
+      </if>
+      <if test="moExecSqn != null">
+        #{moExecSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        #{feeRate,jdbcType=DECIMAL},
+      </if>
+      <if test="feeoperDeptcode != null">
+        #{feeoperDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadFlag != null">
+        #{uploadFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag1 != null">
+        #{extFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag2 != null">
+        #{extFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag3 != null">
+        #{extFlag3,jdbcType=VARCHAR},
+      </if>
+      <if test="groupCode != null">
+        #{groupCode,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag4 != null">
+        #{extFlag4,jdbcType=VARCHAR},
+      </if>
+      <if test="backRecipeSeq != null">
+        #{backRecipeSeq,jdbcType=DECIMAL},
+      </if>
+      <if test="extFlag5 != null">
+        #{extFlag5,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag6 != null">
+        #{extFlag6,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyCode != null">
+        #{subspecialtyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyName != null">
+        #{subspecialtyName,jdbcType=VARCHAR},
+      </if>
+      <if test="docSubspecialtyCode != null">
+        #{docSubspecialtyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="docSubspecialtyName != null">
+        #{docSubspecialtyName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinIpbItemlist">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_IPB_ITEMLIST
+    <set>
+      <if test="inpatientNo != null">
+        INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        "NAME" = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="paykindCode != null">
+        PAYKIND_CODE = #{paykindCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactCode != null">
+        PACT_CODE = #{pactCode,jdbcType=VARCHAR},
+      </if>
+      <if test="updateSequenceno != null">
+        UPDATE_SEQUENCENO = #{updateSequenceno,jdbcType=DECIMAL},
+      </if>
+      <if test="inhosDeptcode != null">
+        INHOS_DEPTCODE = #{inhosDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="recipeDeptcode != null">
+        RECIPE_DEPTCODE = #{recipeDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="executeDeptcode != null">
+        EXECUTE_DEPTCODE = #{executeDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="stockDeptcode != null">
+        STOCK_DEPTCODE = #{stockDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="recipeDoccode != null">
+        RECIPE_DOCCODE = #{recipeDoccode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemCode != null">
+        ITEM_CODE = #{itemCode,jdbcType=VARCHAR},
+      </if>
+      <if test="feeCode != null">
+        FEE_CODE = #{feeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="centerCode != null">
+        CENTER_CODE = #{centerCode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemName != null">
+        ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="unitPrice != null">
+        UNIT_PRICE = #{unitPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="qty != null">
+        QTY = #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="currentUnit != null">
+        CURRENT_UNIT = #{currentUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="packageCode != null">
+        PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR},
+      </if>
+      <if test="packageName != null">
+        PACKAGE_NAME = #{packageName,jdbcType=VARCHAR},
+      </if>
+      <if test="totCost != null">
+        TOT_COST = #{totCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ownCost != null">
+        OWN_COST = #{ownCost,jdbcType=DECIMAL},
+      </if>
+      <if test="payCost != null">
+        PAY_COST = #{payCost,jdbcType=DECIMAL},
+      </if>
+      <if test="pubCost != null">
+        PUB_COST = #{pubCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ecoCost != null">
+        ECO_COST = #{ecoCost,jdbcType=DECIMAL},
+      </if>
+      <if test="sendmatSequence != null">
+        SENDMAT_SEQUENCE = #{sendmatSequence,jdbcType=DECIMAL},
+      </if>
+      <if test="sendFlag != null">
+        SEND_FLAG = #{sendFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="babyFlag != null">
+        BABY_FLAG = #{babyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="jzqjFlag != null">
+        JZQJ_FLAG = #{jzqjFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="broughtFlag != null">
+        BROUGHT_FLAG = #{broughtFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="invoiceNo != null">
+        INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="balanceNo != null">
+        BALANCE_NO = #{balanceNo,jdbcType=DECIMAL},
+      </if>
+      <if test="balanceState != null">
+        BALANCE_STATE = #{balanceState,jdbcType=VARCHAR},
+      </if>
+      <if test="nobackNum != null">
+        NOBACK_NUM = #{nobackNum,jdbcType=DECIMAL},
+      </if>
+      <if test="extCode != null">
+        EXT_CODE = #{extCode,jdbcType=VARCHAR},
+      </if>
+      <if test="extOpercode != null">
+        EXT_OPERCODE = #{extOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="extDate != null">
+        EXT_DATE = #{extDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="apprno != null">
+        APPRNO = #{apprno,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeOpercode != null">
+        CHARGE_OPERCODE = #{chargeOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDate != null">
+        CHARGE_DATE = #{chargeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="confirmNum != null">
+        CONFIRM_NUM = #{confirmNum,jdbcType=DECIMAL},
+      </if>
+      <if test="machineNo != null">
+        MACHINE_NO = #{machineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="execOpercode != null">
+        EXEC_OPERCODE = #{execOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="execDate != null">
+        EXEC_DATE = #{execDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sendOpercode != null">
+        SEND_OPERCODE = #{sendOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="feeOpercode != null">
+        FEE_OPERCODE = #{feeOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="feeDate != null">
+        FEE_DATE = #{feeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sendDate != null">
+        SEND_DATE = #{sendDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="checkOpercode != null">
+        CHECK_OPERCODE = #{checkOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="checkNo != null">
+        CHECK_NO = #{checkNo,jdbcType=VARCHAR},
+      </if>
+      <if test="moOrder != null">
+        MO_ORDER = #{moOrder,jdbcType=VARCHAR},
+      </if>
+      <if test="moExecSqn != null">
+        MO_EXEC_SQN = #{moExecSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="feeRate != null">
+        FEE_RATE = #{feeRate,jdbcType=DECIMAL},
+      </if>
+      <if test="feeoperDeptcode != null">
+        FEEOPER_DEPTCODE = #{feeoperDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadFlag != null">
+        UPLOAD_FLAG = #{uploadFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag1 != null">
+        EXT_FLAG1 = #{extFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag2 != null">
+        EXT_FLAG2 = #{extFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag3 != null">
+        EXT_FLAG3 = #{extFlag3,jdbcType=VARCHAR},
+      </if>
+      <if test="groupCode != null">
+        GROUP_CODE = #{groupCode,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag4 != null">
+        EXT_FLAG4 = #{extFlag4,jdbcType=VARCHAR},
+      </if>
+      <if test="backRecipeSeq != null">
+        BACK_RECIPE_SEQ = #{backRecipeSeq,jdbcType=DECIMAL},
+      </if>
+      <if test="extFlag5 != null">
+        EXT_FLAG5 = #{extFlag5,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag6 != null">
+        EXT_FLAG6 = #{extFlag6,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyCode != null">
+        SUBSPECIALTY_CODE = #{subspecialtyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyName != null">
+        SUBSPECIALTY_NAME = #{subspecialtyName,jdbcType=VARCHAR},
+      </if>
+      <if test="docSubspecialtyCode != null">
+        DOC_SUBSPECIALTY_CODE = #{docSubspecialtyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="docSubspecialtyName != null">
+        DOC_SUBSPECIALTY_NAME = #{docSubspecialtyName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where RECIPE_NO = #{recipeNo,jdbcType=VARCHAR}
+      and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
+      and SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinIpbItemlist">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_IPB_ITEMLIST
+    set INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      "NAME" = #{name,jdbcType=VARCHAR},
+      PAYKIND_CODE = #{paykindCode,jdbcType=VARCHAR},
+      PACT_CODE = #{pactCode,jdbcType=VARCHAR},
+      UPDATE_SEQUENCENO = #{updateSequenceno,jdbcType=DECIMAL},
+      INHOS_DEPTCODE = #{inhosDeptcode,jdbcType=VARCHAR},
+      NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      RECIPE_DEPTCODE = #{recipeDeptcode,jdbcType=VARCHAR},
+      EXECUTE_DEPTCODE = #{executeDeptcode,jdbcType=VARCHAR},
+      STOCK_DEPTCODE = #{stockDeptcode,jdbcType=VARCHAR},
+      RECIPE_DOCCODE = #{recipeDoccode,jdbcType=VARCHAR},
+      ITEM_CODE = #{itemCode,jdbcType=VARCHAR},
+      FEE_CODE = #{feeCode,jdbcType=VARCHAR},
+      CENTER_CODE = #{centerCode,jdbcType=VARCHAR},
+      ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      UNIT_PRICE = #{unitPrice,jdbcType=DECIMAL},
+      QTY = #{qty,jdbcType=DECIMAL},
+      CURRENT_UNIT = #{currentUnit,jdbcType=VARCHAR},
+      PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR},
+      PACKAGE_NAME = #{packageName,jdbcType=VARCHAR},
+      TOT_COST = #{totCost,jdbcType=DECIMAL},
+      OWN_COST = #{ownCost,jdbcType=DECIMAL},
+      PAY_COST = #{payCost,jdbcType=DECIMAL},
+      PUB_COST = #{pubCost,jdbcType=DECIMAL},
+      ECO_COST = #{ecoCost,jdbcType=DECIMAL},
+      SENDMAT_SEQUENCE = #{sendmatSequence,jdbcType=DECIMAL},
+      SEND_FLAG = #{sendFlag,jdbcType=VARCHAR},
+      BABY_FLAG = #{babyFlag,jdbcType=VARCHAR},
+      JZQJ_FLAG = #{jzqjFlag,jdbcType=VARCHAR},
+      BROUGHT_FLAG = #{broughtFlag,jdbcType=VARCHAR},
+      EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR},
+      BALANCE_NO = #{balanceNo,jdbcType=DECIMAL},
+      BALANCE_STATE = #{balanceState,jdbcType=VARCHAR},
+      NOBACK_NUM = #{nobackNum,jdbcType=DECIMAL},
+      EXT_CODE = #{extCode,jdbcType=VARCHAR},
+      EXT_OPERCODE = #{extOpercode,jdbcType=VARCHAR},
+      EXT_DATE = #{extDate,jdbcType=TIMESTAMP},
+      APPRNO = #{apprno,jdbcType=VARCHAR},
+      CHARGE_OPERCODE = #{chargeOpercode,jdbcType=VARCHAR},
+      CHARGE_DATE = #{chargeDate,jdbcType=TIMESTAMP},
+      CONFIRM_NUM = #{confirmNum,jdbcType=DECIMAL},
+      MACHINE_NO = #{machineNo,jdbcType=VARCHAR},
+      EXEC_OPERCODE = #{execOpercode,jdbcType=VARCHAR},
+      EXEC_DATE = #{execDate,jdbcType=TIMESTAMP},
+      SEND_OPERCODE = #{sendOpercode,jdbcType=VARCHAR},
+      FEE_OPERCODE = #{feeOpercode,jdbcType=VARCHAR},
+      FEE_DATE = #{feeDate,jdbcType=TIMESTAMP},
+      SEND_DATE = #{sendDate,jdbcType=TIMESTAMP},
+      CHECK_OPERCODE = #{checkOpercode,jdbcType=VARCHAR},
+      CHECK_NO = #{checkNo,jdbcType=VARCHAR},
+      MO_ORDER = #{moOrder,jdbcType=VARCHAR},
+      MO_EXEC_SQN = #{moExecSqn,jdbcType=VARCHAR},
+      FEE_RATE = #{feeRate,jdbcType=DECIMAL},
+      FEEOPER_DEPTCODE = #{feeoperDeptcode,jdbcType=VARCHAR},
+      UPLOAD_FLAG = #{uploadFlag,jdbcType=VARCHAR},
+      EXT_FLAG1 = #{extFlag1,jdbcType=VARCHAR},
+      EXT_FLAG2 = #{extFlag2,jdbcType=VARCHAR},
+      EXT_FLAG3 = #{extFlag3,jdbcType=VARCHAR},
+      GROUP_CODE = #{groupCode,jdbcType=VARCHAR},
+      EXT_FLAG4 = #{extFlag4,jdbcType=VARCHAR},
+      BACK_RECIPE_SEQ = #{backRecipeSeq,jdbcType=DECIMAL},
+      EXT_FLAG5 = #{extFlag5,jdbcType=VARCHAR},
+      EXT_FLAG6 = #{extFlag6,jdbcType=VARCHAR},
+      SUBSPECIALTY_CODE = #{subspecialtyCode,jdbcType=VARCHAR},
+      SUBSPECIALTY_NAME = #{subspecialtyName,jdbcType=VARCHAR},
+      DOC_SUBSPECIALTY_CODE = #{docSubspecialtyCode,jdbcType=VARCHAR},
+      DOC_SUBSPECIALTY_NAME = #{docSubspecialtyName,jdbcType=VARCHAR}
+    where RECIPE_NO = #{recipeNo,jdbcType=VARCHAR}
+      and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
+      and SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL}
+  </update>
+</mapper>

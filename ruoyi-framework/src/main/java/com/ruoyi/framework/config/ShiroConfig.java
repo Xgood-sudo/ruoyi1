@@ -290,6 +290,13 @@ public class ShiroConfig
         filterChainDefinitionMap.put("/js/**", "anon");
         filterChainDefinitionMap.put("/ruoyi/**", "anon");
         filterChainDefinitionMap.put("/captcha/captchaImage**", "anon");
+        //自定义的shiro配置
+        filterChainDefinitionMap.put("/open/**", "anon");//open、app、api接口不需要登录
+        filterChainDefinitionMap.put("/app/**", "anon");
+        filterChainDefinitionMap.put("/api/**", "anon");
+        filterChainDefinitionMap.put("/swagger-resources/**", "anon");//swagger3 ui/resources
+        filterChainDefinitionMap.put("/swagger-ui/**", "anon");//swagger3 ui/resources
+        filterChainDefinitionMap.put("/v3/api-docs**", "anon");//swagger3 api docs
         // 匿名访问不鉴权注解列表
         List<String> permitAllUrl = SpringUtils.getBean(PermitAllUrlProperties.class).getUrls();
         if (StringUtils.isNotEmpty(permitAllUrl))

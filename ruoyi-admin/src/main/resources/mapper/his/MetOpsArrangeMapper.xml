@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOpsArrangeMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOpsArrange">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.MET_OPS_ARRANGE-->
+    <id column="OPERATIONNO" jdbcType="VARCHAR" property="operationno" />
+    <id column="ROLE_CODE" jdbcType="VARCHAR" property="roleCode" />
+    <id column="EMPL_CODE" jdbcType="VARCHAR" property="emplCode" />
+    <result column="EMPL_NAME" jdbcType="VARCHAR" property="emplName" />
+    <result column="FORE_FLAG" jdbcType="VARCHAR" property="foreFlag" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="OPER_KIND" jdbcType="VARCHAR" property="operKind" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    OPERATIONNO, ROLE_CODE, EMPL_CODE, EMPL_NAME, FORE_FLAG, OPER_CODE, OPER_DATE, OPER_KIND
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="map" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.MET_OPS_ARRANGE
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+      and ROLE_CODE = #{roleCode,jdbcType=VARCHAR}
+      and EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="map">
+    <!--@mbg.generated-->
+    delete from LCHIS.MET_OPS_ARRANGE
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+      and ROLE_CODE = #{roleCode,jdbcType=VARCHAR}
+      and EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOpsArrange">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_OPS_ARRANGE (OPERATIONNO, ROLE_CODE, EMPL_CODE, 
+      EMPL_NAME, FORE_FLAG, OPER_CODE, 
+      OPER_DATE, OPER_KIND)
+    values (#{operationno,jdbcType=VARCHAR}, #{roleCode,jdbcType=VARCHAR}, #{emplCode,jdbcType=VARCHAR}, 
+      #{emplName,jdbcType=VARCHAR}, #{foreFlag,jdbcType=VARCHAR}, #{operCode,jdbcType=VARCHAR}, 
+      #{operDate,jdbcType=TIMESTAMP}, #{operKind,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsArrange">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_OPS_ARRANGE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="operationno != null">
+        OPERATIONNO,
+      </if>
+      <if test="roleCode != null">
+        ROLE_CODE,
+      </if>
+      <if test="emplCode != null">
+        EMPL_CODE,
+      </if>
+      <if test="emplName != null">
+        EMPL_NAME,
+      </if>
+      <if test="foreFlag != null">
+        FORE_FLAG,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="operKind != null">
+        OPER_KIND,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="operationno != null">
+        #{operationno,jdbcType=VARCHAR},
+      </if>
+      <if test="roleCode != null">
+        #{roleCode,jdbcType=VARCHAR},
+      </if>
+      <if test="emplCode != null">
+        #{emplCode,jdbcType=VARCHAR},
+      </if>
+      <if test="emplName != null">
+        #{emplName,jdbcType=VARCHAR},
+      </if>
+      <if test="foreFlag != null">
+        #{foreFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operKind != null">
+        #{operKind,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsArrange">
+    <!--@mbg.generated-->
+    update LCHIS.MET_OPS_ARRANGE
+    <set>
+      <if test="emplName != null">
+        EMPL_NAME = #{emplName,jdbcType=VARCHAR},
+      </if>
+      <if test="foreFlag != null">
+        FORE_FLAG = #{foreFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operKind != null">
+        OPER_KIND = #{operKind,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+      and ROLE_CODE = #{roleCode,jdbcType=VARCHAR}
+      and EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOpsArrange">
+    <!--@mbg.generated-->
+    update LCHIS.MET_OPS_ARRANGE
+    set EMPL_NAME = #{emplName,jdbcType=VARCHAR},
+      FORE_FLAG = #{foreFlag,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      OPER_KIND = #{operKind,jdbcType=VARCHAR}
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+      and ROLE_CODE = #{roleCode,jdbcType=VARCHAR}
+      and EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+  </update>
+</mapper>

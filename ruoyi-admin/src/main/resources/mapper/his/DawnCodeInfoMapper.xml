@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.DawnCodeInfoMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.DawnCodeInfo">
+    <!--@mbg.generated-->
+    <!--@Table DAWN_TST.DAWN_CODE_INFO-->
+    <result column="CONS_INFO_ID" jdbcType="VARCHAR" property="consInfoId" />
+    <result column="CONS_TYPE_ID" jdbcType="VARCHAR" property="consTypeId" />
+    <result column="CONS_INFO_PARENT_ID" jdbcType="VARCHAR" property="consInfoParentId" />
+    <result column="CONS_INFO_CODE" jdbcType="VARCHAR" property="consInfoCode" />
+    <result column="CONS_INFO_NAME" jdbcType="VARCHAR" property="consInfoName" />
+    <result column="SORT_NO" jdbcType="DECIMAL" property="sortNo" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="CUSTOM_CODE" jdbcType="VARCHAR" property="customCode" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="IS_COMMON" jdbcType="VARCHAR" property="isCommon" />
+    <result column="KIND_ID" jdbcType="VARCHAR" property="kindId" />
+    <result column="PARENT_CODE" jdbcType="VARCHAR" property="parentCode" />
+    <result column="CURRENT_CODE" jdbcType="VARCHAR" property="currentCode" />
+    <result column="CONS_ENAME" jdbcType="VARCHAR" property="consEname" />
+    <result column="SYNC_FLAG" jdbcType="VARCHAR" property="syncFlag" />
+    <result column="DIST_CODE" jdbcType="VARCHAR" property="distCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    CONS_INFO_ID, CONS_TYPE_ID, CONS_INFO_PARENT_ID, CONS_INFO_CODE, CONS_INFO_NAME, 
+    SORT_NO, VALID_STATE, SPELL_CODE, WB_CODE, CUSTOM_CODE, REMARK, CREATE_DATE, OPER_CODE, 
+    OPER_DATE, IS_COMMON, KIND_ID, PARENT_CODE, CURRENT_CODE, CONS_ENAME, SYNC_FLAG, 
+    DIST_CODE
+  </sql>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.DawnCodeInfo">
+    <!--@mbg.generated-->
+    insert into DAWN_TST.DAWN_CODE_INFO (CONS_INFO_ID, CONS_TYPE_ID, CONS_INFO_PARENT_ID, 
+      CONS_INFO_CODE, CONS_INFO_NAME, SORT_NO, 
+      VALID_STATE, SPELL_CODE, WB_CODE, 
+      CUSTOM_CODE, REMARK, CREATE_DATE, 
+      OPER_CODE, OPER_DATE, IS_COMMON, 
+      KIND_ID, PARENT_CODE, CURRENT_CODE, 
+      CONS_ENAME, SYNC_FLAG, DIST_CODE
+      )
+    values (#{consInfoId,jdbcType=VARCHAR}, #{consTypeId,jdbcType=VARCHAR}, #{consInfoParentId,jdbcType=VARCHAR}, 
+      #{consInfoCode,jdbcType=VARCHAR}, #{consInfoName,jdbcType=VARCHAR}, #{sortNo,jdbcType=DECIMAL}, 
+      #{validState,jdbcType=VARCHAR}, #{spellCode,jdbcType=VARCHAR}, #{wbCode,jdbcType=VARCHAR}, 
+      #{customCode,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{createDate,jdbcType=TIMESTAMP}, 
+      #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{isCommon,jdbcType=VARCHAR}, 
+      #{kindId,jdbcType=VARCHAR}, #{parentCode,jdbcType=VARCHAR}, #{currentCode,jdbcType=VARCHAR}, 
+      #{consEname,jdbcType=VARCHAR}, #{syncFlag,jdbcType=VARCHAR}, #{distCode,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.DawnCodeInfo">
+    <!--@mbg.generated-->
+    insert into DAWN_TST.DAWN_CODE_INFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="consInfoId != null">
+        CONS_INFO_ID,
+      </if>
+      <if test="consTypeId != null">
+        CONS_TYPE_ID,
+      </if>
+      <if test="consInfoParentId != null">
+        CONS_INFO_PARENT_ID,
+      </if>
+      <if test="consInfoCode != null">
+        CONS_INFO_CODE,
+      </if>
+      <if test="consInfoName != null">
+        CONS_INFO_NAME,
+      </if>
+      <if test="sortNo != null">
+        SORT_NO,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="customCode != null">
+        CUSTOM_CODE,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="isCommon != null">
+        IS_COMMON,
+      </if>
+      <if test="kindId != null">
+        KIND_ID,
+      </if>
+      <if test="parentCode != null">
+        PARENT_CODE,
+      </if>
+      <if test="currentCode != null">
+        CURRENT_CODE,
+      </if>
+      <if test="consEname != null">
+        CONS_ENAME,
+      </if>
+      <if test="syncFlag != null">
+        SYNC_FLAG,
+      </if>
+      <if test="distCode != null">
+        DIST_CODE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="consInfoId != null">
+        #{consInfoId,jdbcType=VARCHAR},
+      </if>
+      <if test="consTypeId != null">
+        #{consTypeId,jdbcType=VARCHAR},
+      </if>
+      <if test="consInfoParentId != null">
+        #{consInfoParentId,jdbcType=VARCHAR},
+      </if>
+      <if test="consInfoCode != null">
+        #{consInfoCode,jdbcType=VARCHAR},
+      </if>
+      <if test="consInfoName != null">
+        #{consInfoName,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNo != null">
+        #{sortNo,jdbcType=DECIMAL},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="customCode != null">
+        #{customCode,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isCommon != null">
+        #{isCommon,jdbcType=VARCHAR},
+      </if>
+      <if test="kindId != null">
+        #{kindId,jdbcType=VARCHAR},
+      </if>
+      <if test="parentCode != null">
+        #{parentCode,jdbcType=VARCHAR},
+      </if>
+      <if test="currentCode != null">
+        #{currentCode,jdbcType=VARCHAR},
+      </if>
+      <if test="consEname != null">
+        #{consEname,jdbcType=VARCHAR},
+      </if>
+      <if test="syncFlag != null">
+        #{syncFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="distCode != null">
+        #{distCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

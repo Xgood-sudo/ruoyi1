@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinIprInmaininfoMapper">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from LCHIS.FIN_IPR_INMAININFO
+    <where>
+        <if test="cardNo != null and cardNo != ''">
+            and CARD_NO= #{cardNo,jdbcType=VARCHAR}
+        </if>
+        <if test="idenno != null and idenno != ''">
+            and IDENNO= #{idenno,jdbcType=VARCHAR}
+        </if>
+        <if test="inpatientNo != null and inpatientNo != ''">
+            and INPATIENT_NO= #{inpatientNo,jdbcType=VARCHAR}
+        </if>
+    </where>
+      order by IN_DATE desc
+  </select>
+    <update id="updateCostByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
+        update LCHIS.FIN_IPR_INMAININFO t
+        set t.tot_cost  = t.tot_cost + #{totCost,jdbcType=DECIMAL},
+            t.own_cost  = t.own_cost + #{ownCost,jdbcType=DECIMAL},
+            t.pub_cost  = t.pub_cost + #{pubCost,jdbcType=DECIMAL},
+            t.free_cost = t.prepay_cost - (t.own_cost + #{ownCost,jdbcType=DECIMAL})
+        where t.inpatient_no = #{inpatientNo,jdbcType=VARCHAR}
+          and t.in_state != 'O'
+    </update>
+</mapper>

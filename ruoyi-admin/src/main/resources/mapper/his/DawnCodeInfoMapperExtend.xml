@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.DawnCodeInfoMapper">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.DawnCodeInfo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List"/>
+    from DAWN_TST.DAWN_CODE_INFO
+    <where>
+      VALID_STATE='1'
+      <if test="consTypeId != null">
+        and CONS_TYPE_ID=#{consTypeId,jdbcType=VARCHAR}
+      </if>
+      <if test="consInfoCode != null">
+        and CONS_INFO_CODE=#{consInfoCode,jdbcType=VARCHAR}
+      </if>
+      <if test="consInfoName != null">
+        and CONS_INFO_NAME=#{consInfoName,jdbcType=VARCHAR}
+      </if>
+    </where>
+  </select>
+</mapper>

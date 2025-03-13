@@ -2,12 +2,14 @@ package com.ruoyi.generator.mapper;
 
 import java.util.List;
 import com.ruoyi.generator.domain.GenTable;
+import org.springframework.context.annotation.Primary;
 
 /**
  * 业务 数据层
  * 
  * @author ruoyi
  */
+@Primary
 public interface GenTableMapper
 {
     /**

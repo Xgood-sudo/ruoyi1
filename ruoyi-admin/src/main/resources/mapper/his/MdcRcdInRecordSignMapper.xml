@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.his.MdcRcdInRecordSignMapper">
+    
+    <resultMap type="com.neuhis.his.domain.entity.his.MdcRcdInRecordSign" id="MdcRcdRecordSignResult">
+        <result property="id"    column="id"    />
+        <result property="inpatientRecordId"    column="inpatient_record_id"    />
+        <result property="operCode"    column="oper_code"    />
+        <result property="operName"    column="oper_name"    />
+        <result property="signTime"    column="sign_time"    />
+        <result property="profLevelId"    column="prof_level_id"    />
+        <result property="inpatientRecordLogId"    column="inpatient_record_log_id"    />
+        <result property="privateInfo"    column="private_info"    />
+        <result property="authorizeCode"    column="authorize_code"    />
+        <result property="cert"    column="cert"    />
+        <result property="timeciphertext"    column="timeciphertext"    />
+        <result property="traineeName"    column="trainee_name"    />
+        <result property="sectionId"    column="section_id"    />
+        <result property="oringinText"    column="oringin_text"    />
+    </resultMap>
+
+    <sql id="selectMdcRcdRecordSignVo">
+        select id, inpatient_record_id, oper_code, oper_name, sign_time, prof_level_id, inpatient_record_log_id, private_info, authorize_code, cert, timeciphertext, trainee_name, section_id, oringin_text from mdc_rcd_in_record_sign
+    </sql>
+
+    <select id="selectMdcRcdRecordSignList" parameterType="com.neuhis.his.domain.entity.his.MdcRcdInRecordSign" resultMap="MdcRcdRecordSignResult">
+        <include refid="selectMdcRcdRecordSignVo"/>
+        <where>  
+            <if test="inpatientRecordId != null "> and inpatient_record_id = #{inpatientRecordId}</if>
+            <if test="operCode != null  and operCode != ''"> and oper_code = #{operCode}</if>
+            <if test="operName != null  and operName != ''"> and oper_name like concat('%', #{operName}, '%')</if>
+            <if test="signTime != null "> and sign_time = #{signTime}</if>
+            <if test="profLevelId != null  and profLevelId != ''"> and prof_level_id = #{profLevelId}</if>
+            <if test="inpatientRecordLogId != null "> and inpatient_record_log_id = #{inpatientRecordLogId}</if>
+            <if test="privateInfo != null  and privateInfo != ''"> and private_info = #{privateInfo}</if>
+            <if test="authorizeCode != null  and authorizeCode != ''"> and authorize_code = #{authorizeCode}</if>
+            <if test="cert != null  and cert != ''"> and cert = #{cert}</if>
+            <if test="timeciphertext != null  and timeciphertext != ''"> and timeciphertext = #{timeciphertext}</if>
+            <if test="traineeName != null  and traineeName != ''"> and trainee_name like concat('%', #{traineeName}, '%')</if>
+            <if test="sectionId != null  and sectionId != ''"> and section_id = #{sectionId}</if>
+            <if test="oringinText != null  and oringinText != ''"> and oringin_text = #{oringinText}</if>
+        </where>
+    </select>
+    
+    <select id="selectMdcRcdRecordSignById" parameterType="Long" resultMap="MdcRcdRecordSignResult">
+        <include refid="selectMdcRcdRecordSignVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="getEmrUnTimestampList" resultType="com.neuhis.his.domain.entity.his.MdcRcdInRecordSign">
+        select * from mdc_rcd_in_record_sign d where 1 = 1
+            and d.sign_time  <![CDATA[>]]> #{startTime} and d.sign_time <![CDATA[<]]> #{endTime}
+            and d.TIMECIPHERTEXT is null
+            and rownum <![CDATA[ <= ]]> #{limit}
+        order by sign_time desc
+    </select>
+
+    <insert id="insertMdcRcdRecordSign" parameterType="com.neuhis.his.domain.entity.his.MdcRcdInRecordSign">
+        insert into mdc_rcd_in_record_sign
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="inpatientRecordId != null">inpatient_record_id,</if>
+            <if test="operCode != null">oper_code,</if>
+            <if test="operName != null">oper_name,</if>
+            <if test="signTime != null">sign_time,</if>
+            <if test="profLevelId != null">prof_level_id,</if>
+            <if test="inpatientRecordLogId != null">inpatient_record_log_id,</if>
+            <if test="privateInfo != null">private_info,</if>
+            <if test="authorizeCode != null">authorize_code,</if>
+            <if test="cert != null">cert,</if>
+            <if test="timeciphertext != null">timeciphertext,</if>
+            <if test="traineeName != null">trainee_name,</if>
+            <if test="sectionId != null">section_id,</if>
+            <if test="oringinText != null">oringin_text,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="inpatientRecordId != null">#{inpatientRecordId},</if>
+            <if test="operCode != null">#{operCode},</if>
+            <if test="operName != null">#{operName},</if>
+            <if test="signTime != null">#{signTime},</if>
+            <if test="profLevelId != null">#{profLevelId},</if>
+            <if test="inpatientRecordLogId != null">#{inpatientRecordLogId},</if>
+            <if test="privateInfo != null">#{privateInfo},</if>
+            <if test="authorizeCode != null">#{authorizeCode},</if>
+            <if test="cert != null">#{cert},</if>
+            <if test="timeciphertext != null">#{timeciphertext},</if>
+            <if test="traineeName != null">#{traineeName},</if>
+            <if test="sectionId != null">#{sectionId},</if>
+            <if test="oringinText != null">#{oringinText},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdcRcdRecordSign" parameterType="com.neuhis.his.domain.entity.his.MdcRcdInRecordSign">
+        update mdc_rcd_in_record_sign
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="inpatientRecordId != null">inpatient_record_id = #{inpatientRecordId},</if>
+            <if test="operCode != null">oper_code = #{operCode},</if>
+            <if test="operName != null">oper_name = #{operName},</if>
+            <if test="signTime != null">sign_time = #{signTime},</if>
+            <if test="profLevelId != null">prof_level_id = #{profLevelId},</if>
+            <if test="inpatientRecordLogId != null">inpatient_record_log_id = #{inpatientRecordLogId},</if>
+            <if test="privateInfo != null">private_info = #{privateInfo},</if>
+            <if test="authorizeCode != null">authorize_code = #{authorizeCode},</if>
+            <if test="cert != null">cert = #{cert},</if>
+            <if test="timeciphertext != null">timeciphertext = #{timeciphertext},</if>
+            <if test="traineeName != null">trainee_name = #{traineeName},</if>
+            <if test="sectionId != null">section_id = #{sectionId},</if>
+            <if test="oringinText != null">oringin_text = #{oringinText},</if>
+        </trim>
+        where id = #{id}
+    </update>
+</mapper>

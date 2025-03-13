@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.HisSqlLogHisMapper">
+    
+    <resultMap type="com.neuhis.his.domain.entity.HisSqlLogHis" id="HisSqlLogHisResult">
+        <result property="sqlId"    column="SQL_ID"    />
+        <result property="sqlText"    column="SQL_TEXT"    />
+        <result property="lastActiveTime"    column="LAST_ACTIVE_TIME"    />
+        <result property="parsingSchemaName"    column="PARSING_SCHEMA_NAME"    />
+        <result property="MODULE"    column="MODULE"    />
+        <result property="MACHINE"    column="MACHINE"    />
+        <result property="TERMINAL"    column="TERMINAL"    />
+        <result property="PROGRAM"    column="PROGRAM"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectHisSqlLogHisVo">
+        select SQL_ID, SQL_TEXT, LAST_ACTIVE_TIME, PARSING_SCHEMA_NAME, MODULE, MACHINE, TERMINAL, PROGRAM, create_time from his_sql_log_his
+    </sql>
+
+    <select id="selectHisSqlLogHisList" parameterType="com.neuhis.his.domain.entity.HisSqlLogHis" resultMap="HisSqlLogHisResult">
+        <include refid="selectHisSqlLogHisVo"/>
+        <where>  
+            <if test="sqlText != null  and sqlText != ''"> and SQL_TEXT = #{sqlText}</if>
+            <if test="lastActiveTime != null "> and LAST_ACTIVE_TIME = #{lastActiveTime}</if>
+            <if test="parsingSchemaName != null  and parsingSchemaName != ''"> and PARSING_SCHEMA_NAME like concat('%', #{parsingSchemaName}, '%')</if>
+            <if test="MODULE != null  and MODULE != ''"> and MODULE = #{MODULE}</if>
+            <if test="MACHINE != null  and MACHINE != ''"> and MACHINE = #{MACHINE}</if>
+            <if test="TERMINAL != null  and TERMINAL != ''"> and TERMINAL = #{TERMINAL}</if>
+            <if test="PROGRAM != null  and PROGRAM != ''"> and PROGRAM = #{PROGRAM}</if>
+        </where>
+    </select>
+    
+    <select id="selectHisSqlLogHisBySqlId" parameterType="String" resultMap="HisSqlLogHisResult">
+        <include refid="selectHisSqlLogHisVo"/>
+        where SQL_ID = #{sqlId}
+    </select>
+        
+    <insert id="insertHisSqlLogHis" parameterType="com.neuhis.his.domain.entity.HisSqlLogHis">
+        insert into his_sql_log_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="sqlId != null">SQL_ID,</if>
+            <if test="sqlText != null">SQL_TEXT,</if>
+            <if test="lastActiveTime != null">LAST_ACTIVE_TIME,</if>
+            <if test="parsingSchemaName != null">PARSING_SCHEMA_NAME,</if>
+            <if test="MODULE != null">MODULE,</if>
+            <if test="MACHINE != null">MACHINE,</if>
+            <if test="TERMINAL != null">TERMINAL,</if>
+            <if test="PROGRAM != null">PROGRAM,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="sqlId != null">#{sqlId},</if>
+            <if test="sqlText != null">#{sqlText},</if>
+            <if test="lastActiveTime != null">#{lastActiveTime},</if>
+            <if test="parsingSchemaName != null">#{parsingSchemaName},</if>
+            <if test="MODULE != null">#{MODULE},</if>
+            <if test="MACHINE != null">#{MACHINE},</if>
+            <if test="TERMINAL != null">#{TERMINAL},</if>
+            <if test="PROGRAM != null">#{PROGRAM},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHisSqlLogHis" parameterType="com.neuhis.his.domain.entity.HisSqlLogHis">
+        update his_sql_log_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="sqlText != null">SQL_TEXT = #{sqlText},</if>
+            <if test="lastActiveTime != null">LAST_ACTIVE_TIME = #{lastActiveTime},</if>
+            <if test="parsingSchemaName != null">PARSING_SCHEMA_NAME = #{parsingSchemaName},</if>
+            <if test="MODULE != null">MODULE = #{MODULE},</if>
+            <if test="MACHINE != null">MACHINE = #{MACHINE},</if>
+            <if test="TERMINAL != null">TERMINAL = #{TERMINAL},</if>
+            <if test="PROGRAM != null">PROGRAM = #{PROGRAM},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where SQL_ID = #{sqlId}
+    </update>
+
+    <delete id="deleteHisSqlLogHisBySqlId" parameterType="String">
+        delete from his_sql_log_his where SQL_ID = #{sqlId}
+    </delete>
+
+    <delete id="deleteHisSqlLogHisBySqlIds" parameterType="String">
+        delete from his_sql_log_his where SQL_ID in 
+        <foreach item="sqlId" collection="array" open="(" separator="," close=")">
+            #{sqlId}
+        </foreach>
+    </delete>
+
+</mapper>

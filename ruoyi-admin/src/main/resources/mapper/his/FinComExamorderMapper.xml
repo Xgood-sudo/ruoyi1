@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinComExamorderMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinComExamorder">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.FIN_COM_EXAMORDER-->
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="ITEMTYPE" jdbcType="VARCHAR" property="itemtype" />
+    <result column="ITEMCODE" jdbcType="VARCHAR" property="itemcode" />
+    <result column="ISVAILD" jdbcType="VARCHAR" property="isvaild" />
+    <result column="LINKATTENTION" jdbcType="VARCHAR" property="linkattention" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    ID, ITEMTYPE, ITEMCODE, ISVAILD, LINKATTENTION
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.FIN_COM_EXAMORDER
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.FIN_COM_EXAMORDER
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinComExamorder">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_COM_EXAMORDER (ID, ITEMTYPE, ITEMCODE, 
+      ISVAILD, LINKATTENTION)
+    values (#{id,jdbcType=VARCHAR}, #{itemtype,jdbcType=VARCHAR}, #{itemcode,jdbcType=VARCHAR}, 
+      #{isvaild,jdbcType=VARCHAR}, #{linkattention,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinComExamorder">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_COM_EXAMORDER
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="itemtype != null">
+        ITEMTYPE,
+      </if>
+      <if test="itemcode != null">
+        ITEMCODE,
+      </if>
+      <if test="isvaild != null">
+        ISVAILD,
+      </if>
+      <if test="linkattention != null">
+        LINKATTENTION,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="itemtype != null">
+        #{itemtype,jdbcType=VARCHAR},
+      </if>
+      <if test="itemcode != null">
+        #{itemcode,jdbcType=VARCHAR},
+      </if>
+      <if test="isvaild != null">
+        #{isvaild,jdbcType=VARCHAR},
+      </if>
+      <if test="linkattention != null">
+        #{linkattention,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinComExamorder">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_COM_EXAMORDER
+    <set>
+      <if test="itemtype != null">
+        ITEMTYPE = #{itemtype,jdbcType=VARCHAR},
+      </if>
+      <if test="itemcode != null">
+        ITEMCODE = #{itemcode,jdbcType=VARCHAR},
+      </if>
+      <if test="isvaild != null">
+        ISVAILD = #{isvaild,jdbcType=VARCHAR},
+      </if>
+      <if test="linkattention != null">
+        LINKATTENTION = #{linkattention,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinComExamorder">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_COM_EXAMORDER
+    set ITEMTYPE = #{itemtype,jdbcType=VARCHAR},
+      ITEMCODE = #{itemcode,jdbcType=VARCHAR},
+      ISVAILD = #{isvaild,jdbcType=VARCHAR},
+      LINKATTENTION = #{linkattention,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+</mapper>

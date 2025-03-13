@@ -1,0 +1,1603 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinIprInmaininfoMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
+    <!--@mbg.generated-->
+    <!--@Table FIN_IPR_INMAININFO-->
+    <id column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <result column="MEDICAL_TYPE" jdbcType="VARCHAR" property="medicalType" />
+    <result column="PATIENT_NO" jdbcType="VARCHAR" property="patientNo" />
+    <result column="CARD_NO" jdbcType="VARCHAR" property="cardNo" />
+    <result column="MCARD_NO" jdbcType="VARCHAR" property="mcardNo" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="SEX_CODE" jdbcType="VARCHAR" property="sexCode" />
+    <result column="IDENNO" jdbcType="VARCHAR" property="idenno" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="BIRTHDAY" jdbcType="TIMESTAMP" property="birthday" />
+    <result column="PROF_CODE" jdbcType="VARCHAR" property="profCode" />
+    <result column="WORK_NAME" jdbcType="VARCHAR" property="workName" />
+    <result column="WORK_TEL" jdbcType="VARCHAR" property="workTel" />
+    <result column="WORK_ZIP" jdbcType="VARCHAR" property="workZip" />
+    <result column="HOME" jdbcType="VARCHAR" property="home" />
+    <result column="HOME_TEL" jdbcType="VARCHAR" property="homeTel" />
+    <result column="HOME_ZIP" jdbcType="VARCHAR" property="homeZip" />
+    <result column="DIST" jdbcType="VARCHAR" property="dist" />
+    <result column="BIRTH_AREA" jdbcType="VARCHAR" property="birthArea" />
+    <result column="NATION_CODE" jdbcType="VARCHAR" property="nationCode" />
+    <result column="LINKMAN_NAME" jdbcType="VARCHAR" property="linkmanName" />
+    <result column="LINKMAN_TEL" jdbcType="VARCHAR" property="linkmanTel" />
+    <result column="LINKMAN_ADD" jdbcType="VARCHAR" property="linkmanAdd" />
+    <result column="RELA_CODE" jdbcType="VARCHAR" property="relaCode" />
+    <result column="MARI" jdbcType="VARCHAR" property="mari" />
+    <result column="COUN_CODE" jdbcType="VARCHAR" property="counCode" />
+    <result column="HEIGHT" jdbcType="DECIMAL" property="height" />
+    <result column="WEIGHT" jdbcType="DECIMAL" property="weight" />
+    <result column="BLOOD_DRESS" jdbcType="VARCHAR" property="bloodDress" />
+    <result column="BLOOD_CODE" jdbcType="VARCHAR" property="bloodCode" />
+    <result column="HEPATITIS_FLAG" jdbcType="VARCHAR" property="hepatitisFlag" />
+    <result column="ANAPHY_FLAG" jdbcType="VARCHAR" property="anaphyFlag" />
+    <result column="IN_DATE" jdbcType="TIMESTAMP" property="inDate" />
+    <result column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="DEPT_NAME" jdbcType="VARCHAR" property="deptName" />
+    <result column="PAYKIND_CODE" jdbcType="VARCHAR" property="paykindCode" />
+    <result column="PACT_CODE" jdbcType="VARCHAR" property="pactCode" />
+    <result column="PACT_NAME" jdbcType="VARCHAR" property="pactName" />
+    <result column="BED_NO" jdbcType="VARCHAR" property="bedNo" />
+    <result column="NURSE_CELL_CODE" jdbcType="VARCHAR" property="nurseCellCode" />
+    <result column="NURSE_CELL_NAME" jdbcType="VARCHAR" property="nurseCellName" />
+    <result column="HOUSE_DOC_CODE" jdbcType="VARCHAR" property="houseDocCode" />
+    <result column="HOUSE_DOC_NAME" jdbcType="VARCHAR" property="houseDocName" />
+    <result column="CHARGE_DOC_CODE" jdbcType="VARCHAR" property="chargeDocCode" />
+    <result column="CHARGE_DOC_NAME" jdbcType="VARCHAR" property="chargeDocName" />
+    <result column="CHIEF_DOC_CODE" jdbcType="VARCHAR" property="chiefDocCode" />
+    <result column="CHIEF_DOC_NAME" jdbcType="VARCHAR" property="chiefDocName" />
+    <result column="DUTY_NURSE_CODE" jdbcType="VARCHAR" property="dutyNurseCode" />
+    <result column="DUTY_NURSE_NAME" jdbcType="VARCHAR" property="dutyNurseName" />
+    <result column="IN_CIRCS" jdbcType="VARCHAR" property="inCircs" />
+    <result column="IN_AVENUE" jdbcType="VARCHAR" property="inAvenue" />
+    <result column="IN_SOURCE" jdbcType="VARCHAR" property="inSource" />
+    <result column="IN_TIMES" jdbcType="DECIMAL" property="inTimes" />
+    <result column="PREPAY_COST" jdbcType="DECIMAL" property="prepayCost" />
+    <result column="CHANGE_PREPAYCOST" jdbcType="DECIMAL" property="changePrepaycost" />
+    <result column="MONEY_ALERT" jdbcType="DECIMAL" property="moneyAlert" />
+    <result column="TOT_COST" jdbcType="DECIMAL" property="totCost" />
+    <result column="OWN_COST" jdbcType="DECIMAL" property="ownCost" />
+    <result column="PAY_COST" jdbcType="DECIMAL" property="payCost" />
+    <result column="PUB_COST" jdbcType="DECIMAL" property="pubCost" />
+    <result column="ECO_COST" jdbcType="DECIMAL" property="ecoCost" />
+    <result column="FREE_COST" jdbcType="DECIMAL" property="freeCost" />
+    <result column="CHANGE_TOTCOST" jdbcType="DECIMAL" property="changeTotcost" />
+    <result column="UPPER_LIMIT" jdbcType="DECIMAL" property="upperLimit" />
+    <result column="FEE_INTERVAL" jdbcType="DECIMAL" property="feeInterval" />
+    <result column="BALANCE_NO" jdbcType="DECIMAL" property="balanceNo" />
+    <result column="BALANCE_COST" jdbcType="DECIMAL" property="balanceCost" />
+    <result column="BALANCE_PREPAY" jdbcType="DECIMAL" property="balancePrepay" />
+    <result column="BALANCE_DATE" jdbcType="TIMESTAMP" property="balanceDate" />
+    <result column="STOP_ACOUNT" jdbcType="VARCHAR" property="stopAcount" />
+    <result column="BABY_FLAG" jdbcType="VARCHAR" property="babyFlag" />
+    <result column="CASE_FLAG" jdbcType="VARCHAR" property="caseFlag" />
+    <result column="IN_STATE" jdbcType="VARCHAR" property="inState" />
+    <result column="LEAVE_FLAG" jdbcType="VARCHAR" property="leaveFlag" />
+    <result column="PREPAY_OUTDATE" jdbcType="TIMESTAMP" property="prepayOutdate" />
+    <result column="OUT_DATE" jdbcType="TIMESTAMP" property="outDate" />
+    <result column="ZG" jdbcType="VARCHAR" property="zg" />
+    <result column="EMPL_CODE" jdbcType="VARCHAR" property="emplCode" />
+    <result column="IN_ICU" jdbcType="VARCHAR" property="inIcu" />
+    <result column="CASESEND_FLAG" jdbcType="VARCHAR" property="casesendFlag" />
+    <result column="TEND" jdbcType="VARCHAR" property="tend" />
+    <result column="CRITICAL_FLAG" jdbcType="VARCHAR" property="criticalFlag" />
+    <result column="PREFIXFEE_DATE" jdbcType="TIMESTAMP" property="prefixfeeDate" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="BLOOD_LATEFEE" jdbcType="DECIMAL" property="bloodLatefee" />
+    <result column="DAY_LIMIT" jdbcType="DECIMAL" property="dayLimit" />
+    <result column="LIMIT_TOT" jdbcType="DECIMAL" property="limitTot" />
+    <result column="LIMIT_OVERTOP" jdbcType="DECIMAL" property="limitOvertop" />
+    <result column="CLINIC_DIAGNOSE" jdbcType="VARCHAR" property="clinicDiagnose" />
+    <result column="PROCREATE_PCNO" jdbcType="VARCHAR" property="procreatePcno" />
+    <result column="DIETETIC_MARK" jdbcType="VARCHAR" property="dieteticMark" />
+    <result column="BURSARY_TOTMEDFEE" jdbcType="DECIMAL" property="bursaryTotmedfee" />
+    <result column="MEMO" jdbcType="VARCHAR" property="memo" />
+    <result column="BED_LIMIT" jdbcType="DECIMAL" property="bedLimit" />
+    <result column="AIR_LIMIT" jdbcType="DECIMAL" property="airLimit" />
+    <result column="BEDOVERDEAL" jdbcType="VARCHAR" property="bedoverdeal" />
+    <result column="EXT_FLAG" jdbcType="VARCHAR" property="extFlag" />
+    <result column="EXT_FLAG1" jdbcType="VARCHAR" property="extFlag1" />
+    <result column="EXT_FLAG2" jdbcType="VARCHAR" property="extFlag2" />
+    <result column="BOARD_COST" jdbcType="DECIMAL" property="boardCost" />
+    <result column="BOARD_PREPAY" jdbcType="DECIMAL" property="boardPrepay" />
+    <result column="BOARD_STATE" jdbcType="VARCHAR" property="boardState" />
+    <result column="OWN_RATE" jdbcType="DECIMAL" property="ownRate" />
+    <result column="PAY_RATE" jdbcType="DECIMAL" property="payRate" />
+    <result column="EXT_NUMBER" jdbcType="DECIMAL" property="extNumber" />
+    <result column="EXT_CODE" jdbcType="VARCHAR" property="extCode" />
+    <result column="DIAG_NAME" jdbcType="VARCHAR" property="diagName" />
+    <result column="IS_ENCRYPTNAME" jdbcType="VARCHAR" property="isEncryptname" />
+    <result column="NORMALNAME" jdbcType="VARCHAR" property="normalname" />
+    <result column="AUDIT_DATE" jdbcType="TIMESTAMP" property="auditDate" />
+    <result column="PATCH_DATE" jdbcType="TIMESTAMP" property="patchDate" />
+    <result column="PATCHOR" jdbcType="VARCHAR" property="patchor" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="ASSESSOR" jdbcType="VARCHAR" property="assessor" />
+    <result column="NOWHOME" jdbcType="VARCHAR" property="nowhome" />
+    <result column="NOWHOME_ZIP" jdbcType="VARCHAR" property="nowhomeZip" />
+    <result column="INHOS_DEPTCODE" jdbcType="VARCHAR" property="inhosDeptcode" />
+    <result column="AUDIT_OPERCODE" jdbcType="VARCHAR" property="auditOpercode" />
+    <result column="AUDIT_COFIRMDATE" jdbcType="TIMESTAMP" property="auditCofirmdate" />
+    <result column="FUNDFLAG" jdbcType="VARCHAR" property="fundflag" />
+    <result column="PRINTFLAG" jdbcType="VARCHAR" property="printflag" />
+    <result column="DAYCAREUNIT" jdbcType="VARCHAR" property="daycareunit" />
+    <result column="PREREGISTER" jdbcType="VARCHAR" property="preregister" />
+    <result column="SWPROVINCE" jdbcType="VARCHAR" property="swprovince" />
+    <result column="SWCITY" jdbcType="VARCHAR" property="swcity" />
+    <result column="SWQUY" jdbcType="VARCHAR" property="swquy" />
+    <result column="DAYREMARK" jdbcType="VARCHAR" property="dayremark" />
+    <result column="REALONEFLAG" jdbcType="VARCHAR" property="realoneflag" />
+    <result column="SUBSPECIALTY_CODE" jdbcType="VARCHAR" property="subspecialtyCode" />
+    <result column="SUBSPECIALTY_NAME" jdbcType="VARCHAR" property="subspecialtyName" />
+    <result column="NISFLAG" jdbcType="VARCHAR" property="nisflag" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    INPATIENT_NO, MEDICAL_TYPE, PATIENT_NO, CARD_NO, MCARD_NO, "NAME", SEX_CODE, IDENNO, 
+    SPELL_CODE, BIRTHDAY, PROF_CODE, WORK_NAME, WORK_TEL, WORK_ZIP, HOME, HOME_TEL, HOME_ZIP, 
+    DIST, BIRTH_AREA, NATION_CODE, LINKMAN_NAME, LINKMAN_TEL, LINKMAN_ADD, RELA_CODE, 
+    MARI, COUN_CODE, HEIGHT, WEIGHT, BLOOD_DRESS, BLOOD_CODE, HEPATITIS_FLAG, ANAPHY_FLAG, 
+    IN_DATE, DEPT_CODE, DEPT_NAME, PAYKIND_CODE, PACT_CODE, PACT_NAME, BED_NO, NURSE_CELL_CODE, 
+    NURSE_CELL_NAME, HOUSE_DOC_CODE, HOUSE_DOC_NAME, CHARGE_DOC_CODE, CHARGE_DOC_NAME, 
+    CHIEF_DOC_CODE, CHIEF_DOC_NAME, DUTY_NURSE_CODE, DUTY_NURSE_NAME, IN_CIRCS, IN_AVENUE, 
+    IN_SOURCE, IN_TIMES, PREPAY_COST, CHANGE_PREPAYCOST, MONEY_ALERT, TOT_COST, OWN_COST, 
+    PAY_COST, PUB_COST, ECO_COST, FREE_COST, CHANGE_TOTCOST, UPPER_LIMIT, FEE_INTERVAL, 
+    BALANCE_NO, BALANCE_COST, BALANCE_PREPAY, BALANCE_DATE, STOP_ACOUNT, BABY_FLAG, CASE_FLAG, 
+    IN_STATE, LEAVE_FLAG, PREPAY_OUTDATE, OUT_DATE, ZG, EMPL_CODE, IN_ICU, CASESEND_FLAG, 
+    TEND, CRITICAL_FLAG, PREFIXFEE_DATE, OPER_CODE, OPER_DATE, BLOOD_LATEFEE, DAY_LIMIT, 
+    LIMIT_TOT, LIMIT_OVERTOP, CLINIC_DIAGNOSE, PROCREATE_PCNO, DIETETIC_MARK, BURSARY_TOTMEDFEE, 
+    MEMO, BED_LIMIT, AIR_LIMIT, BEDOVERDEAL, EXT_FLAG, EXT_FLAG1, EXT_FLAG2, BOARD_COST, 
+    BOARD_PREPAY, BOARD_STATE, OWN_RATE, PAY_RATE, EXT_NUMBER, EXT_CODE, DIAG_NAME, IS_ENCRYPTNAME, 
+    NORMALNAME, AUDIT_DATE, PATCH_DATE, PATCHOR, REMARK, ASSESSOR, NOWHOME, NOWHOME_ZIP, 
+    INHOS_DEPTCODE, AUDIT_OPERCODE, AUDIT_COFIRMDATE, FUNDFLAG, PRINTFLAG, DAYCAREUNIT, 
+    PREREGISTER, SWPROVINCE, SWCITY, SWQUY, DAYREMARK, REALONEFLAG, SUBSPECIALTY_CODE, 
+    SUBSPECIALTY_NAME, NISFLAG
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from lchis.FIN_IPR_INMAININFO
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from lchis.FIN_IPR_INMAININFO
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
+    <!--@mbg.generated-->
+    insert into lchis.FIN_IPR_INMAININFO (INPATIENT_NO, MEDICAL_TYPE, PATIENT_NO,
+      CARD_NO, MCARD_NO, "NAME", 
+      SEX_CODE, IDENNO, SPELL_CODE, 
+      BIRTHDAY, PROF_CODE, WORK_NAME, 
+      WORK_TEL, WORK_ZIP, HOME, 
+      HOME_TEL, HOME_ZIP, DIST, 
+      BIRTH_AREA, NATION_CODE, LINKMAN_NAME, 
+      LINKMAN_TEL, LINKMAN_ADD, RELA_CODE, 
+      MARI, COUN_CODE, HEIGHT, 
+      WEIGHT, BLOOD_DRESS, BLOOD_CODE, 
+      HEPATITIS_FLAG, ANAPHY_FLAG, IN_DATE, 
+      DEPT_CODE, DEPT_NAME, PAYKIND_CODE, 
+      PACT_CODE, PACT_NAME, BED_NO, 
+      NURSE_CELL_CODE, NURSE_CELL_NAME, HOUSE_DOC_CODE, 
+      HOUSE_DOC_NAME, CHARGE_DOC_CODE, CHARGE_DOC_NAME, 
+      CHIEF_DOC_CODE, CHIEF_DOC_NAME, DUTY_NURSE_CODE, 
+      DUTY_NURSE_NAME, IN_CIRCS, IN_AVENUE, 
+      IN_SOURCE, IN_TIMES, PREPAY_COST, 
+      CHANGE_PREPAYCOST, MONEY_ALERT, TOT_COST, 
+      OWN_COST, PAY_COST, PUB_COST, 
+      ECO_COST, FREE_COST, CHANGE_TOTCOST, 
+      UPPER_LIMIT, FEE_INTERVAL, BALANCE_NO, 
+      BALANCE_COST, BALANCE_PREPAY, BALANCE_DATE, 
+      STOP_ACOUNT, BABY_FLAG, CASE_FLAG, 
+      IN_STATE, LEAVE_FLAG, PREPAY_OUTDATE, 
+      OUT_DATE, ZG, EMPL_CODE, 
+      IN_ICU, CASESEND_FLAG, TEND, 
+      CRITICAL_FLAG, PREFIXFEE_DATE, OPER_CODE, 
+      OPER_DATE, BLOOD_LATEFEE, DAY_LIMIT, 
+      LIMIT_TOT, LIMIT_OVERTOP, CLINIC_DIAGNOSE, 
+      PROCREATE_PCNO, DIETETIC_MARK, BURSARY_TOTMEDFEE, 
+      MEMO, BED_LIMIT, AIR_LIMIT, 
+      BEDOVERDEAL, EXT_FLAG, EXT_FLAG1, 
+      EXT_FLAG2, BOARD_COST, BOARD_PREPAY, 
+      BOARD_STATE, OWN_RATE, PAY_RATE, 
+      EXT_NUMBER, EXT_CODE, DIAG_NAME, 
+      IS_ENCRYPTNAME, NORMALNAME, AUDIT_DATE, 
+      PATCH_DATE, PATCHOR, REMARK, 
+      ASSESSOR, NOWHOME, NOWHOME_ZIP, 
+      INHOS_DEPTCODE, AUDIT_OPERCODE, AUDIT_COFIRMDATE, 
+      FUNDFLAG, PRINTFLAG, DAYCAREUNIT, 
+      PREREGISTER, SWPROVINCE, SWCITY, 
+      SWQUY, DAYREMARK, REALONEFLAG, 
+      SUBSPECIALTY_CODE, SUBSPECIALTY_NAME, NISFLAG
+      )
+    values (#{inpatientNo,jdbcType=VARCHAR}, #{medicalType,jdbcType=VARCHAR}, #{patientNo,jdbcType=VARCHAR}, 
+      #{cardNo,jdbcType=VARCHAR}, #{mcardNo,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, 
+      #{sexCode,jdbcType=VARCHAR}, #{idenno,jdbcType=VARCHAR}, #{spellCode,jdbcType=VARCHAR}, 
+      #{birthday,jdbcType=TIMESTAMP}, #{profCode,jdbcType=VARCHAR}, #{workName,jdbcType=VARCHAR}, 
+      #{workTel,jdbcType=VARCHAR}, #{workZip,jdbcType=VARCHAR}, #{home,jdbcType=VARCHAR}, 
+      #{homeTel,jdbcType=VARCHAR}, #{homeZip,jdbcType=VARCHAR}, #{dist,jdbcType=VARCHAR}, 
+      #{birthArea,jdbcType=VARCHAR}, #{nationCode,jdbcType=VARCHAR}, #{linkmanName,jdbcType=VARCHAR}, 
+      #{linkmanTel,jdbcType=VARCHAR}, #{linkmanAdd,jdbcType=VARCHAR}, #{relaCode,jdbcType=VARCHAR}, 
+      #{mari,jdbcType=VARCHAR}, #{counCode,jdbcType=VARCHAR}, #{height,jdbcType=DECIMAL}, 
+      #{weight,jdbcType=DECIMAL}, #{bloodDress,jdbcType=VARCHAR}, #{bloodCode,jdbcType=VARCHAR}, 
+      #{hepatitisFlag,jdbcType=VARCHAR}, #{anaphyFlag,jdbcType=VARCHAR}, #{inDate,jdbcType=TIMESTAMP}, 
+      #{deptCode,jdbcType=VARCHAR}, #{deptName,jdbcType=VARCHAR}, #{paykindCode,jdbcType=VARCHAR}, 
+      #{pactCode,jdbcType=VARCHAR}, #{pactName,jdbcType=VARCHAR}, #{bedNo,jdbcType=VARCHAR}, 
+      #{nurseCellCode,jdbcType=VARCHAR}, #{nurseCellName,jdbcType=VARCHAR}, #{houseDocCode,jdbcType=VARCHAR}, 
+      #{houseDocName,jdbcType=VARCHAR}, #{chargeDocCode,jdbcType=VARCHAR}, #{chargeDocName,jdbcType=VARCHAR}, 
+      #{chiefDocCode,jdbcType=VARCHAR}, #{chiefDocName,jdbcType=VARCHAR}, #{dutyNurseCode,jdbcType=VARCHAR}, 
+      #{dutyNurseName,jdbcType=VARCHAR}, #{inCircs,jdbcType=VARCHAR}, #{inAvenue,jdbcType=VARCHAR}, 
+      #{inSource,jdbcType=VARCHAR}, #{inTimes,jdbcType=DECIMAL}, #{prepayCost,jdbcType=DECIMAL}, 
+      #{changePrepaycost,jdbcType=DECIMAL}, #{moneyAlert,jdbcType=DECIMAL}, #{totCost,jdbcType=DECIMAL}, 
+      #{ownCost,jdbcType=DECIMAL}, #{payCost,jdbcType=DECIMAL}, #{pubCost,jdbcType=DECIMAL}, 
+      #{ecoCost,jdbcType=DECIMAL}, #{freeCost,jdbcType=DECIMAL}, #{changeTotcost,jdbcType=DECIMAL}, 
+      #{upperLimit,jdbcType=DECIMAL}, #{feeInterval,jdbcType=DECIMAL}, #{balanceNo,jdbcType=DECIMAL}, 
+      #{balanceCost,jdbcType=DECIMAL}, #{balancePrepay,jdbcType=DECIMAL}, #{balanceDate,jdbcType=TIMESTAMP}, 
+      #{stopAcount,jdbcType=VARCHAR}, #{babyFlag,jdbcType=VARCHAR}, #{caseFlag,jdbcType=VARCHAR}, 
+      #{inState,jdbcType=VARCHAR}, #{leaveFlag,jdbcType=VARCHAR}, #{prepayOutdate,jdbcType=TIMESTAMP}, 
+      #{outDate,jdbcType=TIMESTAMP}, #{zg,jdbcType=VARCHAR}, #{emplCode,jdbcType=VARCHAR}, 
+      #{inIcu,jdbcType=VARCHAR}, #{casesendFlag,jdbcType=VARCHAR}, #{tend,jdbcType=VARCHAR}, 
+      #{criticalFlag,jdbcType=VARCHAR}, #{prefixfeeDate,jdbcType=TIMESTAMP}, #{operCode,jdbcType=VARCHAR}, 
+      #{operDate,jdbcType=TIMESTAMP}, #{bloodLatefee,jdbcType=DECIMAL}, #{dayLimit,jdbcType=DECIMAL}, 
+      #{limitTot,jdbcType=DECIMAL}, #{limitOvertop,jdbcType=DECIMAL}, #{clinicDiagnose,jdbcType=VARCHAR}, 
+      #{procreatePcno,jdbcType=VARCHAR}, #{dieteticMark,jdbcType=VARCHAR}, #{bursaryTotmedfee,jdbcType=DECIMAL}, 
+      #{memo,jdbcType=VARCHAR}, #{bedLimit,jdbcType=DECIMAL}, #{airLimit,jdbcType=DECIMAL}, 
+      #{bedoverdeal,jdbcType=VARCHAR}, #{extFlag,jdbcType=VARCHAR}, #{extFlag1,jdbcType=VARCHAR}, 
+      #{extFlag2,jdbcType=VARCHAR}, #{boardCost,jdbcType=DECIMAL}, #{boardPrepay,jdbcType=DECIMAL}, 
+      #{boardState,jdbcType=VARCHAR}, #{ownRate,jdbcType=DECIMAL}, #{payRate,jdbcType=DECIMAL}, 
+      #{extNumber,jdbcType=DECIMAL}, #{extCode,jdbcType=VARCHAR}, #{diagName,jdbcType=VARCHAR}, 
+      #{isEncryptname,jdbcType=VARCHAR}, #{normalname,jdbcType=VARCHAR}, #{auditDate,jdbcType=TIMESTAMP}, 
+      #{patchDate,jdbcType=TIMESTAMP}, #{patchor,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      #{assessor,jdbcType=VARCHAR}, #{nowhome,jdbcType=VARCHAR}, #{nowhomeZip,jdbcType=VARCHAR}, 
+      #{inhosDeptcode,jdbcType=VARCHAR}, #{auditOpercode,jdbcType=VARCHAR}, #{auditCofirmdate,jdbcType=TIMESTAMP}, 
+      #{fundflag,jdbcType=VARCHAR}, #{printflag,jdbcType=VARCHAR}, #{daycareunit,jdbcType=VARCHAR}, 
+      #{preregister,jdbcType=VARCHAR}, #{swprovince,jdbcType=VARCHAR}, #{swcity,jdbcType=VARCHAR}, 
+      #{swquy,jdbcType=VARCHAR}, #{dayremark,jdbcType=VARCHAR}, #{realoneflag,jdbcType=VARCHAR}, 
+      #{subspecialtyCode,jdbcType=VARCHAR}, #{subspecialtyName,jdbcType=VARCHAR}, #{nisflag,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
+    <!--@mbg.generated-->
+    insert into lchis.FIN_IPR_INMAININFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="medicalType != null">
+        MEDICAL_TYPE,
+      </if>
+      <if test="patientNo != null">
+        PATIENT_NO,
+      </if>
+      <if test="cardNo != null">
+        CARD_NO,
+      </if>
+      <if test="mcardNo != null">
+        MCARD_NO,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="sexCode != null">
+        SEX_CODE,
+      </if>
+      <if test="idenno != null">
+        IDENNO,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="birthday != null">
+        BIRTHDAY,
+      </if>
+      <if test="profCode != null">
+        PROF_CODE,
+      </if>
+      <if test="workName != null">
+        WORK_NAME,
+      </if>
+      <if test="workTel != null">
+        WORK_TEL,
+      </if>
+      <if test="workZip != null">
+        WORK_ZIP,
+      </if>
+      <if test="home != null">
+        HOME,
+      </if>
+      <if test="homeTel != null">
+        HOME_TEL,
+      </if>
+      <if test="homeZip != null">
+        HOME_ZIP,
+      </if>
+      <if test="dist != null">
+        DIST,
+      </if>
+      <if test="birthArea != null">
+        BIRTH_AREA,
+      </if>
+      <if test="nationCode != null">
+        NATION_CODE,
+      </if>
+      <if test="linkmanName != null">
+        LINKMAN_NAME,
+      </if>
+      <if test="linkmanTel != null">
+        LINKMAN_TEL,
+      </if>
+      <if test="linkmanAdd != null">
+        LINKMAN_ADD,
+      </if>
+      <if test="relaCode != null">
+        RELA_CODE,
+      </if>
+      <if test="mari != null">
+        MARI,
+      </if>
+      <if test="counCode != null">
+        COUN_CODE,
+      </if>
+      <if test="height != null">
+        HEIGHT,
+      </if>
+      <if test="weight != null">
+        WEIGHT,
+      </if>
+      <if test="bloodDress != null">
+        BLOOD_DRESS,
+      </if>
+      <if test="bloodCode != null">
+        BLOOD_CODE,
+      </if>
+      <if test="hepatitisFlag != null">
+        HEPATITIS_FLAG,
+      </if>
+      <if test="anaphyFlag != null">
+        ANAPHY_FLAG,
+      </if>
+      <if test="inDate != null">
+        IN_DATE,
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="deptName != null">
+        DEPT_NAME,
+      </if>
+      <if test="paykindCode != null">
+        PAYKIND_CODE,
+      </if>
+      <if test="pactCode != null">
+        PACT_CODE,
+      </if>
+      <if test="pactName != null">
+        PACT_NAME,
+      </if>
+      <if test="bedNo != null">
+        BED_NO,
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE,
+      </if>
+      <if test="nurseCellName != null">
+        NURSE_CELL_NAME,
+      </if>
+      <if test="houseDocCode != null">
+        HOUSE_DOC_CODE,
+      </if>
+      <if test="houseDocName != null">
+        HOUSE_DOC_NAME,
+      </if>
+      <if test="chargeDocCode != null">
+        CHARGE_DOC_CODE,
+      </if>
+      <if test="chargeDocName != null">
+        CHARGE_DOC_NAME,
+      </if>
+      <if test="chiefDocCode != null">
+        CHIEF_DOC_CODE,
+      </if>
+      <if test="chiefDocName != null">
+        CHIEF_DOC_NAME,
+      </if>
+      <if test="dutyNurseCode != null">
+        DUTY_NURSE_CODE,
+      </if>
+      <if test="dutyNurseName != null">
+        DUTY_NURSE_NAME,
+      </if>
+      <if test="inCircs != null">
+        IN_CIRCS,
+      </if>
+      <if test="inAvenue != null">
+        IN_AVENUE,
+      </if>
+      <if test="inSource != null">
+        IN_SOURCE,
+      </if>
+      <if test="inTimes != null">
+        IN_TIMES,
+      </if>
+      <if test="prepayCost != null">
+        PREPAY_COST,
+      </if>
+      <if test="changePrepaycost != null">
+        CHANGE_PREPAYCOST,
+      </if>
+      <if test="moneyAlert != null">
+        MONEY_ALERT,
+      </if>
+      <if test="totCost != null">
+        TOT_COST,
+      </if>
+      <if test="ownCost != null">
+        OWN_COST,
+      </if>
+      <if test="payCost != null">
+        PAY_COST,
+      </if>
+      <if test="pubCost != null">
+        PUB_COST,
+      </if>
+      <if test="ecoCost != null">
+        ECO_COST,
+      </if>
+      <if test="freeCost != null">
+        FREE_COST,
+      </if>
+      <if test="changeTotcost != null">
+        CHANGE_TOTCOST,
+      </if>
+      <if test="upperLimit != null">
+        UPPER_LIMIT,
+      </if>
+      <if test="feeInterval != null">
+        FEE_INTERVAL,
+      </if>
+      <if test="balanceNo != null">
+        BALANCE_NO,
+      </if>
+      <if test="balanceCost != null">
+        BALANCE_COST,
+      </if>
+      <if test="balancePrepay != null">
+        BALANCE_PREPAY,
+      </if>
+      <if test="balanceDate != null">
+        BALANCE_DATE,
+      </if>
+      <if test="stopAcount != null">
+        STOP_ACOUNT,
+      </if>
+      <if test="babyFlag != null">
+        BABY_FLAG,
+      </if>
+      <if test="caseFlag != null">
+        CASE_FLAG,
+      </if>
+      <if test="inState != null">
+        IN_STATE,
+      </if>
+      <if test="leaveFlag != null">
+        LEAVE_FLAG,
+      </if>
+      <if test="prepayOutdate != null">
+        PREPAY_OUTDATE,
+      </if>
+      <if test="outDate != null">
+        OUT_DATE,
+      </if>
+      <if test="zg != null">
+        ZG,
+      </if>
+      <if test="emplCode != null">
+        EMPL_CODE,
+      </if>
+      <if test="inIcu != null">
+        IN_ICU,
+      </if>
+      <if test="casesendFlag != null">
+        CASESEND_FLAG,
+      </if>
+      <if test="tend != null">
+        TEND,
+      </if>
+      <if test="criticalFlag != null">
+        CRITICAL_FLAG,
+      </if>
+      <if test="prefixfeeDate != null">
+        PREFIXFEE_DATE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="bloodLatefee != null">
+        BLOOD_LATEFEE,
+      </if>
+      <if test="dayLimit != null">
+        DAY_LIMIT,
+      </if>
+      <if test="limitTot != null">
+        LIMIT_TOT,
+      </if>
+      <if test="limitOvertop != null">
+        LIMIT_OVERTOP,
+      </if>
+      <if test="clinicDiagnose != null">
+        CLINIC_DIAGNOSE,
+      </if>
+      <if test="procreatePcno != null">
+        PROCREATE_PCNO,
+      </if>
+      <if test="dieteticMark != null">
+        DIETETIC_MARK,
+      </if>
+      <if test="bursaryTotmedfee != null">
+        BURSARY_TOTMEDFEE,
+      </if>
+      <if test="memo != null">
+        MEMO,
+      </if>
+      <if test="bedLimit != null">
+        BED_LIMIT,
+      </if>
+      <if test="airLimit != null">
+        AIR_LIMIT,
+      </if>
+      <if test="bedoverdeal != null">
+        BEDOVERDEAL,
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG,
+      </if>
+      <if test="extFlag1 != null">
+        EXT_FLAG1,
+      </if>
+      <if test="extFlag2 != null">
+        EXT_FLAG2,
+      </if>
+      <if test="boardCost != null">
+        BOARD_COST,
+      </if>
+      <if test="boardPrepay != null">
+        BOARD_PREPAY,
+      </if>
+      <if test="boardState != null">
+        BOARD_STATE,
+      </if>
+      <if test="ownRate != null">
+        OWN_RATE,
+      </if>
+      <if test="payRate != null">
+        PAY_RATE,
+      </if>
+      <if test="extNumber != null">
+        EXT_NUMBER,
+      </if>
+      <if test="extCode != null">
+        EXT_CODE,
+      </if>
+      <if test="diagName != null">
+        DIAG_NAME,
+      </if>
+      <if test="isEncryptname != null">
+        IS_ENCRYPTNAME,
+      </if>
+      <if test="normalname != null">
+        NORMALNAME,
+      </if>
+      <if test="auditDate != null">
+        AUDIT_DATE,
+      </if>
+      <if test="patchDate != null">
+        PATCH_DATE,
+      </if>
+      <if test="patchor != null">
+        PATCHOR,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="assessor != null">
+        ASSESSOR,
+      </if>
+      <if test="nowhome != null">
+        NOWHOME,
+      </if>
+      <if test="nowhomeZip != null">
+        NOWHOME_ZIP,
+      </if>
+      <if test="inhosDeptcode != null">
+        INHOS_DEPTCODE,
+      </if>
+      <if test="auditOpercode != null">
+        AUDIT_OPERCODE,
+      </if>
+      <if test="auditCofirmdate != null">
+        AUDIT_COFIRMDATE,
+      </if>
+      <if test="fundflag != null">
+        FUNDFLAG,
+      </if>
+      <if test="printflag != null">
+        PRINTFLAG,
+      </if>
+      <if test="daycareunit != null">
+        DAYCAREUNIT,
+      </if>
+      <if test="preregister != null">
+        PREREGISTER,
+      </if>
+      <if test="swprovince != null">
+        SWPROVINCE,
+      </if>
+      <if test="swcity != null">
+        SWCITY,
+      </if>
+      <if test="swquy != null">
+        SWQUY,
+      </if>
+      <if test="dayremark != null">
+        DAYREMARK,
+      </if>
+      <if test="realoneflag != null">
+        REALONEFLAG,
+      </if>
+      <if test="subspecialtyCode != null">
+        SUBSPECIALTY_CODE,
+      </if>
+      <if test="subspecialtyName != null">
+        SUBSPECIALTY_NAME,
+      </if>
+      <if test="nisflag != null">
+        NISFLAG,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="medicalType != null">
+        #{medicalType,jdbcType=VARCHAR},
+      </if>
+      <if test="patientNo != null">
+        #{patientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cardNo != null">
+        #{cardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="mcardNo != null">
+        #{mcardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="sexCode != null">
+        #{sexCode,jdbcType=VARCHAR},
+      </if>
+      <if test="idenno != null">
+        #{idenno,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="birthday != null">
+        #{birthday,jdbcType=TIMESTAMP},
+      </if>
+      <if test="profCode != null">
+        #{profCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workName != null">
+        #{workName,jdbcType=VARCHAR},
+      </if>
+      <if test="workTel != null">
+        #{workTel,jdbcType=VARCHAR},
+      </if>
+      <if test="workZip != null">
+        #{workZip,jdbcType=VARCHAR},
+      </if>
+      <if test="home != null">
+        #{home,jdbcType=VARCHAR},
+      </if>
+      <if test="homeTel != null">
+        #{homeTel,jdbcType=VARCHAR},
+      </if>
+      <if test="homeZip != null">
+        #{homeZip,jdbcType=VARCHAR},
+      </if>
+      <if test="dist != null">
+        #{dist,jdbcType=VARCHAR},
+      </if>
+      <if test="birthArea != null">
+        #{birthArea,jdbcType=VARCHAR},
+      </if>
+      <if test="nationCode != null">
+        #{nationCode,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanName != null">
+        #{linkmanName,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanTel != null">
+        #{linkmanTel,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanAdd != null">
+        #{linkmanAdd,jdbcType=VARCHAR},
+      </if>
+      <if test="relaCode != null">
+        #{relaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="mari != null">
+        #{mari,jdbcType=VARCHAR},
+      </if>
+      <if test="counCode != null">
+        #{counCode,jdbcType=VARCHAR},
+      </if>
+      <if test="height != null">
+        #{height,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="bloodDress != null">
+        #{bloodDress,jdbcType=VARCHAR},
+      </if>
+      <if test="bloodCode != null">
+        #{bloodCode,jdbcType=VARCHAR},
+      </if>
+      <if test="hepatitisFlag != null">
+        #{hepatitisFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="anaphyFlag != null">
+        #{anaphyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        #{inDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptName != null">
+        #{deptName,jdbcType=VARCHAR},
+      </if>
+      <if test="paykindCode != null">
+        #{paykindCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactCode != null">
+        #{pactCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactName != null">
+        #{pactName,jdbcType=VARCHAR},
+      </if>
+      <if test="bedNo != null">
+        #{bedNo,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellName != null">
+        #{nurseCellName,jdbcType=VARCHAR},
+      </if>
+      <if test="houseDocCode != null">
+        #{houseDocCode,jdbcType=VARCHAR},
+      </if>
+      <if test="houseDocName != null">
+        #{houseDocName,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDocCode != null">
+        #{chargeDocCode,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDocName != null">
+        #{chargeDocName,jdbcType=VARCHAR},
+      </if>
+      <if test="chiefDocCode != null">
+        #{chiefDocCode,jdbcType=VARCHAR},
+      </if>
+      <if test="chiefDocName != null">
+        #{chiefDocName,jdbcType=VARCHAR},
+      </if>
+      <if test="dutyNurseCode != null">
+        #{dutyNurseCode,jdbcType=VARCHAR},
+      </if>
+      <if test="dutyNurseName != null">
+        #{dutyNurseName,jdbcType=VARCHAR},
+      </if>
+      <if test="inCircs != null">
+        #{inCircs,jdbcType=VARCHAR},
+      </if>
+      <if test="inAvenue != null">
+        #{inAvenue,jdbcType=VARCHAR},
+      </if>
+      <if test="inSource != null">
+        #{inSource,jdbcType=VARCHAR},
+      </if>
+      <if test="inTimes != null">
+        #{inTimes,jdbcType=DECIMAL},
+      </if>
+      <if test="prepayCost != null">
+        #{prepayCost,jdbcType=DECIMAL},
+      </if>
+      <if test="changePrepaycost != null">
+        #{changePrepaycost,jdbcType=DECIMAL},
+      </if>
+      <if test="moneyAlert != null">
+        #{moneyAlert,jdbcType=DECIMAL},
+      </if>
+      <if test="totCost != null">
+        #{totCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ownCost != null">
+        #{ownCost,jdbcType=DECIMAL},
+      </if>
+      <if test="payCost != null">
+        #{payCost,jdbcType=DECIMAL},
+      </if>
+      <if test="pubCost != null">
+        #{pubCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ecoCost != null">
+        #{ecoCost,jdbcType=DECIMAL},
+      </if>
+      <if test="freeCost != null">
+        #{freeCost,jdbcType=DECIMAL},
+      </if>
+      <if test="changeTotcost != null">
+        #{changeTotcost,jdbcType=DECIMAL},
+      </if>
+      <if test="upperLimit != null">
+        #{upperLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="feeInterval != null">
+        #{feeInterval,jdbcType=DECIMAL},
+      </if>
+      <if test="balanceNo != null">
+        #{balanceNo,jdbcType=DECIMAL},
+      </if>
+      <if test="balanceCost != null">
+        #{balanceCost,jdbcType=DECIMAL},
+      </if>
+      <if test="balancePrepay != null">
+        #{balancePrepay,jdbcType=DECIMAL},
+      </if>
+      <if test="balanceDate != null">
+        #{balanceDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopAcount != null">
+        #{stopAcount,jdbcType=VARCHAR},
+      </if>
+      <if test="babyFlag != null">
+        #{babyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="caseFlag != null">
+        #{caseFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="inState != null">
+        #{inState,jdbcType=VARCHAR},
+      </if>
+      <if test="leaveFlag != null">
+        #{leaveFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="prepayOutdate != null">
+        #{prepayOutdate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outDate != null">
+        #{outDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="zg != null">
+        #{zg,jdbcType=VARCHAR},
+      </if>
+      <if test="emplCode != null">
+        #{emplCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inIcu != null">
+        #{inIcu,jdbcType=VARCHAR},
+      </if>
+      <if test="casesendFlag != null">
+        #{casesendFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="tend != null">
+        #{tend,jdbcType=VARCHAR},
+      </if>
+      <if test="criticalFlag != null">
+        #{criticalFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="prefixfeeDate != null">
+        #{prefixfeeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bloodLatefee != null">
+        #{bloodLatefee,jdbcType=DECIMAL},
+      </if>
+      <if test="dayLimit != null">
+        #{dayLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="limitTot != null">
+        #{limitTot,jdbcType=DECIMAL},
+      </if>
+      <if test="limitOvertop != null">
+        #{limitOvertop,jdbcType=DECIMAL},
+      </if>
+      <if test="clinicDiagnose != null">
+        #{clinicDiagnose,jdbcType=VARCHAR},
+      </if>
+      <if test="procreatePcno != null">
+        #{procreatePcno,jdbcType=VARCHAR},
+      </if>
+      <if test="dieteticMark != null">
+        #{dieteticMark,jdbcType=VARCHAR},
+      </if>
+      <if test="bursaryTotmedfee != null">
+        #{bursaryTotmedfee,jdbcType=DECIMAL},
+      </if>
+      <if test="memo != null">
+        #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="bedLimit != null">
+        #{bedLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="airLimit != null">
+        #{airLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="bedoverdeal != null">
+        #{bedoverdeal,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag != null">
+        #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag1 != null">
+        #{extFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag2 != null">
+        #{extFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="boardCost != null">
+        #{boardCost,jdbcType=DECIMAL},
+      </if>
+      <if test="boardPrepay != null">
+        #{boardPrepay,jdbcType=DECIMAL},
+      </if>
+      <if test="boardState != null">
+        #{boardState,jdbcType=VARCHAR},
+      </if>
+      <if test="ownRate != null">
+        #{ownRate,jdbcType=DECIMAL},
+      </if>
+      <if test="payRate != null">
+        #{payRate,jdbcType=DECIMAL},
+      </if>
+      <if test="extNumber != null">
+        #{extNumber,jdbcType=DECIMAL},
+      </if>
+      <if test="extCode != null">
+        #{extCode,jdbcType=VARCHAR},
+      </if>
+      <if test="diagName != null">
+        #{diagName,jdbcType=VARCHAR},
+      </if>
+      <if test="isEncryptname != null">
+        #{isEncryptname,jdbcType=VARCHAR},
+      </if>
+      <if test="normalname != null">
+        #{normalname,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate != null">
+        #{auditDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="patchDate != null">
+        #{patchDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="patchor != null">
+        #{patchor,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="assessor != null">
+        #{assessor,jdbcType=VARCHAR},
+      </if>
+      <if test="nowhome != null">
+        #{nowhome,jdbcType=VARCHAR},
+      </if>
+      <if test="nowhomeZip != null">
+        #{nowhomeZip,jdbcType=VARCHAR},
+      </if>
+      <if test="inhosDeptcode != null">
+        #{inhosDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="auditOpercode != null">
+        #{auditOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="auditCofirmdate != null">
+        #{auditCofirmdate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="fundflag != null">
+        #{fundflag,jdbcType=VARCHAR},
+      </if>
+      <if test="printflag != null">
+        #{printflag,jdbcType=VARCHAR},
+      </if>
+      <if test="daycareunit != null">
+        #{daycareunit,jdbcType=VARCHAR},
+      </if>
+      <if test="preregister != null">
+        #{preregister,jdbcType=VARCHAR},
+      </if>
+      <if test="swprovince != null">
+        #{swprovince,jdbcType=VARCHAR},
+      </if>
+      <if test="swcity != null">
+        #{swcity,jdbcType=VARCHAR},
+      </if>
+      <if test="swquy != null">
+        #{swquy,jdbcType=VARCHAR},
+      </if>
+      <if test="dayremark != null">
+        #{dayremark,jdbcType=VARCHAR},
+      </if>
+      <if test="realoneflag != null">
+        #{realoneflag,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyCode != null">
+        #{subspecialtyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyName != null">
+        #{subspecialtyName,jdbcType=VARCHAR},
+      </if>
+      <if test="nisflag != null">
+        #{nisflag,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
+    <!--@mbg.generated-->
+    update lchis.FIN_IPR_INMAININFO
+    <set>
+      <if test="medicalType != null">
+        MEDICAL_TYPE = #{medicalType,jdbcType=VARCHAR},
+      </if>
+      <if test="patientNo != null">
+        PATIENT_NO = #{patientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="cardNo != null">
+        CARD_NO = #{cardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="mcardNo != null">
+        MCARD_NO = #{mcardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        "NAME" = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="sexCode != null">
+        SEX_CODE = #{sexCode,jdbcType=VARCHAR},
+      </if>
+      <if test="idenno != null">
+        IDENNO = #{idenno,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="birthday != null">
+        BIRTHDAY = #{birthday,jdbcType=TIMESTAMP},
+      </if>
+      <if test="profCode != null">
+        PROF_CODE = #{profCode,jdbcType=VARCHAR},
+      </if>
+      <if test="workName != null">
+        WORK_NAME = #{workName,jdbcType=VARCHAR},
+      </if>
+      <if test="workTel != null">
+        WORK_TEL = #{workTel,jdbcType=VARCHAR},
+      </if>
+      <if test="workZip != null">
+        WORK_ZIP = #{workZip,jdbcType=VARCHAR},
+      </if>
+      <if test="home != null">
+        HOME = #{home,jdbcType=VARCHAR},
+      </if>
+      <if test="homeTel != null">
+        HOME_TEL = #{homeTel,jdbcType=VARCHAR},
+      </if>
+      <if test="homeZip != null">
+        HOME_ZIP = #{homeZip,jdbcType=VARCHAR},
+      </if>
+      <if test="dist != null">
+        DIST = #{dist,jdbcType=VARCHAR},
+      </if>
+      <if test="birthArea != null">
+        BIRTH_AREA = #{birthArea,jdbcType=VARCHAR},
+      </if>
+      <if test="nationCode != null">
+        NATION_CODE = #{nationCode,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanName != null">
+        LINKMAN_NAME = #{linkmanName,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanTel != null">
+        LINKMAN_TEL = #{linkmanTel,jdbcType=VARCHAR},
+      </if>
+      <if test="linkmanAdd != null">
+        LINKMAN_ADD = #{linkmanAdd,jdbcType=VARCHAR},
+      </if>
+      <if test="relaCode != null">
+        RELA_CODE = #{relaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="mari != null">
+        MARI = #{mari,jdbcType=VARCHAR},
+      </if>
+      <if test="counCode != null">
+        COUN_CODE = #{counCode,jdbcType=VARCHAR},
+      </if>
+      <if test="height != null">
+        HEIGHT = #{height,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        WEIGHT = #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="bloodDress != null">
+        BLOOD_DRESS = #{bloodDress,jdbcType=VARCHAR},
+      </if>
+      <if test="bloodCode != null">
+        BLOOD_CODE = #{bloodCode,jdbcType=VARCHAR},
+      </if>
+      <if test="hepatitisFlag != null">
+        HEPATITIS_FLAG = #{hepatitisFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="anaphyFlag != null">
+        ANAPHY_FLAG = #{anaphyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        IN_DATE = #{inDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptName != null">
+        DEPT_NAME = #{deptName,jdbcType=VARCHAR},
+      </if>
+      <if test="paykindCode != null">
+        PAYKIND_CODE = #{paykindCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactCode != null">
+        PACT_CODE = #{pactCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactName != null">
+        PACT_NAME = #{pactName,jdbcType=VARCHAR},
+      </if>
+      <if test="bedNo != null">
+        BED_NO = #{bedNo,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellName != null">
+        NURSE_CELL_NAME = #{nurseCellName,jdbcType=VARCHAR},
+      </if>
+      <if test="houseDocCode != null">
+        HOUSE_DOC_CODE = #{houseDocCode,jdbcType=VARCHAR},
+      </if>
+      <if test="houseDocName != null">
+        HOUSE_DOC_NAME = #{houseDocName,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDocCode != null">
+        CHARGE_DOC_CODE = #{chargeDocCode,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDocName != null">
+        CHARGE_DOC_NAME = #{chargeDocName,jdbcType=VARCHAR},
+      </if>
+      <if test="chiefDocCode != null">
+        CHIEF_DOC_CODE = #{chiefDocCode,jdbcType=VARCHAR},
+      </if>
+      <if test="chiefDocName != null">
+        CHIEF_DOC_NAME = #{chiefDocName,jdbcType=VARCHAR},
+      </if>
+      <if test="dutyNurseCode != null">
+        DUTY_NURSE_CODE = #{dutyNurseCode,jdbcType=VARCHAR},
+      </if>
+      <if test="dutyNurseName != null">
+        DUTY_NURSE_NAME = #{dutyNurseName,jdbcType=VARCHAR},
+      </if>
+      <if test="inCircs != null">
+        IN_CIRCS = #{inCircs,jdbcType=VARCHAR},
+      </if>
+      <if test="inAvenue != null">
+        IN_AVENUE = #{inAvenue,jdbcType=VARCHAR},
+      </if>
+      <if test="inSource != null">
+        IN_SOURCE = #{inSource,jdbcType=VARCHAR},
+      </if>
+      <if test="inTimes != null">
+        IN_TIMES = #{inTimes,jdbcType=DECIMAL},
+      </if>
+      <if test="prepayCost != null">
+        PREPAY_COST = #{prepayCost,jdbcType=DECIMAL},
+      </if>
+      <if test="changePrepaycost != null">
+        CHANGE_PREPAYCOST = #{changePrepaycost,jdbcType=DECIMAL},
+      </if>
+      <if test="moneyAlert != null">
+        MONEY_ALERT = #{moneyAlert,jdbcType=DECIMAL},
+      </if>
+      <if test="totCost != null">
+        TOT_COST = #{totCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ownCost != null">
+        OWN_COST = #{ownCost,jdbcType=DECIMAL},
+      </if>
+      <if test="payCost != null">
+        PAY_COST = #{payCost,jdbcType=DECIMAL},
+      </if>
+      <if test="pubCost != null">
+        PUB_COST = #{pubCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ecoCost != null">
+        ECO_COST = #{ecoCost,jdbcType=DECIMAL},
+      </if>
+      <if test="freeCost != null">
+        FREE_COST = #{freeCost,jdbcType=DECIMAL},
+      </if>
+      <if test="changeTotcost != null">
+        CHANGE_TOTCOST = #{changeTotcost,jdbcType=DECIMAL},
+      </if>
+      <if test="upperLimit != null">
+        UPPER_LIMIT = #{upperLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="feeInterval != null">
+        FEE_INTERVAL = #{feeInterval,jdbcType=DECIMAL},
+      </if>
+      <if test="balanceNo != null">
+        BALANCE_NO = #{balanceNo,jdbcType=DECIMAL},
+      </if>
+      <if test="balanceCost != null">
+        BALANCE_COST = #{balanceCost,jdbcType=DECIMAL},
+      </if>
+      <if test="balancePrepay != null">
+        BALANCE_PREPAY = #{balancePrepay,jdbcType=DECIMAL},
+      </if>
+      <if test="balanceDate != null">
+        BALANCE_DATE = #{balanceDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="stopAcount != null">
+        STOP_ACOUNT = #{stopAcount,jdbcType=VARCHAR},
+      </if>
+      <if test="babyFlag != null">
+        BABY_FLAG = #{babyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="caseFlag != null">
+        CASE_FLAG = #{caseFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="inState != null">
+        IN_STATE = #{inState,jdbcType=VARCHAR},
+      </if>
+      <if test="leaveFlag != null">
+        LEAVE_FLAG = #{leaveFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="prepayOutdate != null">
+        PREPAY_OUTDATE = #{prepayOutdate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outDate != null">
+        OUT_DATE = #{outDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="zg != null">
+        ZG = #{zg,jdbcType=VARCHAR},
+      </if>
+      <if test="emplCode != null">
+        EMPL_CODE = #{emplCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inIcu != null">
+        IN_ICU = #{inIcu,jdbcType=VARCHAR},
+      </if>
+      <if test="casesendFlag != null">
+        CASESEND_FLAG = #{casesendFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="tend != null">
+        TEND = #{tend,jdbcType=VARCHAR},
+      </if>
+      <if test="criticalFlag != null">
+        CRITICAL_FLAG = #{criticalFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="prefixfeeDate != null">
+        PREFIXFEE_DATE = #{prefixfeeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bloodLatefee != null">
+        BLOOD_LATEFEE = #{bloodLatefee,jdbcType=DECIMAL},
+      </if>
+      <if test="dayLimit != null">
+        DAY_LIMIT = #{dayLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="limitTot != null">
+        LIMIT_TOT = #{limitTot,jdbcType=DECIMAL},
+      </if>
+      <if test="limitOvertop != null">
+        LIMIT_OVERTOP = #{limitOvertop,jdbcType=DECIMAL},
+      </if>
+      <if test="clinicDiagnose != null">
+        CLINIC_DIAGNOSE = #{clinicDiagnose,jdbcType=VARCHAR},
+      </if>
+      <if test="procreatePcno != null">
+        PROCREATE_PCNO = #{procreatePcno,jdbcType=VARCHAR},
+      </if>
+      <if test="dieteticMark != null">
+        DIETETIC_MARK = #{dieteticMark,jdbcType=VARCHAR},
+      </if>
+      <if test="bursaryTotmedfee != null">
+        BURSARY_TOTMEDFEE = #{bursaryTotmedfee,jdbcType=DECIMAL},
+      </if>
+      <if test="memo != null">
+        MEMO = #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="bedLimit != null">
+        BED_LIMIT = #{bedLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="airLimit != null">
+        AIR_LIMIT = #{airLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="bedoverdeal != null">
+        BEDOVERDEAL = #{bedoverdeal,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag1 != null">
+        EXT_FLAG1 = #{extFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="extFlag2 != null">
+        EXT_FLAG2 = #{extFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="boardCost != null">
+        BOARD_COST = #{boardCost,jdbcType=DECIMAL},
+      </if>
+      <if test="boardPrepay != null">
+        BOARD_PREPAY = #{boardPrepay,jdbcType=DECIMAL},
+      </if>
+      <if test="boardState != null">
+        BOARD_STATE = #{boardState,jdbcType=VARCHAR},
+      </if>
+      <if test="ownRate != null">
+        OWN_RATE = #{ownRate,jdbcType=DECIMAL},
+      </if>
+      <if test="payRate != null">
+        PAY_RATE = #{payRate,jdbcType=DECIMAL},
+      </if>
+      <if test="extNumber != null">
+        EXT_NUMBER = #{extNumber,jdbcType=DECIMAL},
+      </if>
+      <if test="extCode != null">
+        EXT_CODE = #{extCode,jdbcType=VARCHAR},
+      </if>
+      <if test="diagName != null">
+        DIAG_NAME = #{diagName,jdbcType=VARCHAR},
+      </if>
+      <if test="isEncryptname != null">
+        IS_ENCRYPTNAME = #{isEncryptname,jdbcType=VARCHAR},
+      </if>
+      <if test="normalname != null">
+        NORMALNAME = #{normalname,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate != null">
+        AUDIT_DATE = #{auditDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="patchDate != null">
+        PATCH_DATE = #{patchDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="patchor != null">
+        PATCHOR = #{patchor,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="assessor != null">
+        ASSESSOR = #{assessor,jdbcType=VARCHAR},
+      </if>
+      <if test="nowhome != null">
+        NOWHOME = #{nowhome,jdbcType=VARCHAR},
+      </if>
+      <if test="nowhomeZip != null">
+        NOWHOME_ZIP = #{nowhomeZip,jdbcType=VARCHAR},
+      </if>
+      <if test="inhosDeptcode != null">
+        INHOS_DEPTCODE = #{inhosDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="auditOpercode != null">
+        AUDIT_OPERCODE = #{auditOpercode,jdbcType=VARCHAR},
+      </if>
+      <if test="auditCofirmdate != null">
+        AUDIT_COFIRMDATE = #{auditCofirmdate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="fundflag != null">
+        FUNDFLAG = #{fundflag,jdbcType=VARCHAR},
+      </if>
+      <if test="printflag != null">
+        PRINTFLAG = #{printflag,jdbcType=VARCHAR},
+      </if>
+      <if test="daycareunit != null">
+        DAYCAREUNIT = #{daycareunit,jdbcType=VARCHAR},
+      </if>
+      <if test="preregister != null">
+        PREREGISTER = #{preregister,jdbcType=VARCHAR},
+      </if>
+      <if test="swprovince != null">
+        SWPROVINCE = #{swprovince,jdbcType=VARCHAR},
+      </if>
+      <if test="swcity != null">
+        SWCITY = #{swcity,jdbcType=VARCHAR},
+      </if>
+      <if test="swquy != null">
+        SWQUY = #{swquy,jdbcType=VARCHAR},
+      </if>
+      <if test="dayremark != null">
+        DAYREMARK = #{dayremark,jdbcType=VARCHAR},
+      </if>
+      <if test="realoneflag != null">
+        REALONEFLAG = #{realoneflag,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyCode != null">
+        SUBSPECIALTY_CODE = #{subspecialtyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyName != null">
+        SUBSPECIALTY_NAME = #{subspecialtyName,jdbcType=VARCHAR},
+      </if>
+      <if test="nisflag != null">
+        NISFLAG = #{nisflag,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinIprInmaininfo">
+    <!--@mbg.generated-->
+    update lchis.FIN_IPR_INMAININFO
+    set MEDICAL_TYPE = #{medicalType,jdbcType=VARCHAR},
+      PATIENT_NO = #{patientNo,jdbcType=VARCHAR},
+      CARD_NO = #{cardNo,jdbcType=VARCHAR},
+      MCARD_NO = #{mcardNo,jdbcType=VARCHAR},
+      "NAME" = #{name,jdbcType=VARCHAR},
+      SEX_CODE = #{sexCode,jdbcType=VARCHAR},
+      IDENNO = #{idenno,jdbcType=VARCHAR},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      BIRTHDAY = #{birthday,jdbcType=TIMESTAMP},
+      PROF_CODE = #{profCode,jdbcType=VARCHAR},
+      WORK_NAME = #{workName,jdbcType=VARCHAR},
+      WORK_TEL = #{workTel,jdbcType=VARCHAR},
+      WORK_ZIP = #{workZip,jdbcType=VARCHAR},
+      HOME = #{home,jdbcType=VARCHAR},
+      HOME_TEL = #{homeTel,jdbcType=VARCHAR},
+      HOME_ZIP = #{homeZip,jdbcType=VARCHAR},
+      DIST = #{dist,jdbcType=VARCHAR},
+      BIRTH_AREA = #{birthArea,jdbcType=VARCHAR},
+      NATION_CODE = #{nationCode,jdbcType=VARCHAR},
+      LINKMAN_NAME = #{linkmanName,jdbcType=VARCHAR},
+      LINKMAN_TEL = #{linkmanTel,jdbcType=VARCHAR},
+      LINKMAN_ADD = #{linkmanAdd,jdbcType=VARCHAR},
+      RELA_CODE = #{relaCode,jdbcType=VARCHAR},
+      MARI = #{mari,jdbcType=VARCHAR},
+      COUN_CODE = #{counCode,jdbcType=VARCHAR},
+      HEIGHT = #{height,jdbcType=DECIMAL},
+      WEIGHT = #{weight,jdbcType=DECIMAL},
+      BLOOD_DRESS = #{bloodDress,jdbcType=VARCHAR},
+      BLOOD_CODE = #{bloodCode,jdbcType=VARCHAR},
+      HEPATITIS_FLAG = #{hepatitisFlag,jdbcType=VARCHAR},
+      ANAPHY_FLAG = #{anaphyFlag,jdbcType=VARCHAR},
+      IN_DATE = #{inDate,jdbcType=TIMESTAMP},
+      DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      DEPT_NAME = #{deptName,jdbcType=VARCHAR},
+      PAYKIND_CODE = #{paykindCode,jdbcType=VARCHAR},
+      PACT_CODE = #{pactCode,jdbcType=VARCHAR},
+      PACT_NAME = #{pactName,jdbcType=VARCHAR},
+      BED_NO = #{bedNo,jdbcType=VARCHAR},
+      NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      NURSE_CELL_NAME = #{nurseCellName,jdbcType=VARCHAR},
+      HOUSE_DOC_CODE = #{houseDocCode,jdbcType=VARCHAR},
+      HOUSE_DOC_NAME = #{houseDocName,jdbcType=VARCHAR},
+      CHARGE_DOC_CODE = #{chargeDocCode,jdbcType=VARCHAR},
+      CHARGE_DOC_NAME = #{chargeDocName,jdbcType=VARCHAR},
+      CHIEF_DOC_CODE = #{chiefDocCode,jdbcType=VARCHAR},
+      CHIEF_DOC_NAME = #{chiefDocName,jdbcType=VARCHAR},
+      DUTY_NURSE_CODE = #{dutyNurseCode,jdbcType=VARCHAR},
+      DUTY_NURSE_NAME = #{dutyNurseName,jdbcType=VARCHAR},
+      IN_CIRCS = #{inCircs,jdbcType=VARCHAR},
+      IN_AVENUE = #{inAvenue,jdbcType=VARCHAR},
+      IN_SOURCE = #{inSource,jdbcType=VARCHAR},
+      IN_TIMES = #{inTimes,jdbcType=DECIMAL},
+      PREPAY_COST = #{prepayCost,jdbcType=DECIMAL},
+      CHANGE_PREPAYCOST = #{changePrepaycost,jdbcType=DECIMAL},
+      MONEY_ALERT = #{moneyAlert,jdbcType=DECIMAL},
+      TOT_COST = #{totCost,jdbcType=DECIMAL},
+      OWN_COST = #{ownCost,jdbcType=DECIMAL},
+      PAY_COST = #{payCost,jdbcType=DECIMAL},
+      PUB_COST = #{pubCost,jdbcType=DECIMAL},
+      ECO_COST = #{ecoCost,jdbcType=DECIMAL},
+      FREE_COST = #{freeCost,jdbcType=DECIMAL},
+      CHANGE_TOTCOST = #{changeTotcost,jdbcType=DECIMAL},
+      UPPER_LIMIT = #{upperLimit,jdbcType=DECIMAL},
+      FEE_INTERVAL = #{feeInterval,jdbcType=DECIMAL},
+      BALANCE_NO = #{balanceNo,jdbcType=DECIMAL},
+      BALANCE_COST = #{balanceCost,jdbcType=DECIMAL},
+      BALANCE_PREPAY = #{balancePrepay,jdbcType=DECIMAL},
+      BALANCE_DATE = #{balanceDate,jdbcType=TIMESTAMP},
+      STOP_ACOUNT = #{stopAcount,jdbcType=VARCHAR},
+      BABY_FLAG = #{babyFlag,jdbcType=VARCHAR},
+      CASE_FLAG = #{caseFlag,jdbcType=VARCHAR},
+      IN_STATE = #{inState,jdbcType=VARCHAR},
+      LEAVE_FLAG = #{leaveFlag,jdbcType=VARCHAR},
+      PREPAY_OUTDATE = #{prepayOutdate,jdbcType=TIMESTAMP},
+      OUT_DATE = #{outDate,jdbcType=TIMESTAMP},
+      ZG = #{zg,jdbcType=VARCHAR},
+      EMPL_CODE = #{emplCode,jdbcType=VARCHAR},
+      IN_ICU = #{inIcu,jdbcType=VARCHAR},
+      CASESEND_FLAG = #{casesendFlag,jdbcType=VARCHAR},
+      TEND = #{tend,jdbcType=VARCHAR},
+      CRITICAL_FLAG = #{criticalFlag,jdbcType=VARCHAR},
+      PREFIXFEE_DATE = #{prefixfeeDate,jdbcType=TIMESTAMP},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      BLOOD_LATEFEE = #{bloodLatefee,jdbcType=DECIMAL},
+      DAY_LIMIT = #{dayLimit,jdbcType=DECIMAL},
+      LIMIT_TOT = #{limitTot,jdbcType=DECIMAL},
+      LIMIT_OVERTOP = #{limitOvertop,jdbcType=DECIMAL},
+      CLINIC_DIAGNOSE = #{clinicDiagnose,jdbcType=VARCHAR},
+      PROCREATE_PCNO = #{procreatePcno,jdbcType=VARCHAR},
+      DIETETIC_MARK = #{dieteticMark,jdbcType=VARCHAR},
+      BURSARY_TOTMEDFEE = #{bursaryTotmedfee,jdbcType=DECIMAL},
+      MEMO = #{memo,jdbcType=VARCHAR},
+      BED_LIMIT = #{bedLimit,jdbcType=DECIMAL},
+      AIR_LIMIT = #{airLimit,jdbcType=DECIMAL},
+      BEDOVERDEAL = #{bedoverdeal,jdbcType=VARCHAR},
+      EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      EXT_FLAG1 = #{extFlag1,jdbcType=VARCHAR},
+      EXT_FLAG2 = #{extFlag2,jdbcType=VARCHAR},
+      BOARD_COST = #{boardCost,jdbcType=DECIMAL},
+      BOARD_PREPAY = #{boardPrepay,jdbcType=DECIMAL},
+      BOARD_STATE = #{boardState,jdbcType=VARCHAR},
+      OWN_RATE = #{ownRate,jdbcType=DECIMAL},
+      PAY_RATE = #{payRate,jdbcType=DECIMAL},
+      EXT_NUMBER = #{extNumber,jdbcType=DECIMAL},
+      EXT_CODE = #{extCode,jdbcType=VARCHAR},
+      DIAG_NAME = #{diagName,jdbcType=VARCHAR},
+      IS_ENCRYPTNAME = #{isEncryptname,jdbcType=VARCHAR},
+      NORMALNAME = #{normalname,jdbcType=VARCHAR},
+      AUDIT_DATE = #{auditDate,jdbcType=TIMESTAMP},
+      PATCH_DATE = #{patchDate,jdbcType=TIMESTAMP},
+      PATCHOR = #{patchor,jdbcType=VARCHAR},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      ASSESSOR = #{assessor,jdbcType=VARCHAR},
+      NOWHOME = #{nowhome,jdbcType=VARCHAR},
+      NOWHOME_ZIP = #{nowhomeZip,jdbcType=VARCHAR},
+      INHOS_DEPTCODE = #{inhosDeptcode,jdbcType=VARCHAR},
+      AUDIT_OPERCODE = #{auditOpercode,jdbcType=VARCHAR},
+      AUDIT_COFIRMDATE = #{auditCofirmdate,jdbcType=TIMESTAMP},
+      FUNDFLAG = #{fundflag,jdbcType=VARCHAR},
+      PRINTFLAG = #{printflag,jdbcType=VARCHAR},
+      DAYCAREUNIT = #{daycareunit,jdbcType=VARCHAR},
+      PREREGISTER = #{preregister,jdbcType=VARCHAR},
+      SWPROVINCE = #{swprovince,jdbcType=VARCHAR},
+      SWCITY = #{swcity,jdbcType=VARCHAR},
+      SWQUY = #{swquy,jdbcType=VARCHAR},
+      DAYREMARK = #{dayremark,jdbcType=VARCHAR},
+      REALONEFLAG = #{realoneflag,jdbcType=VARCHAR},
+      SUBSPECIALTY_CODE = #{subspecialtyCode,jdbcType=VARCHAR},
+      SUBSPECIALTY_NAME = #{subspecialtyName,jdbcType=VARCHAR},
+      NISFLAG = #{nisflag,jdbcType=VARCHAR}
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+  </update>
+</mapper>

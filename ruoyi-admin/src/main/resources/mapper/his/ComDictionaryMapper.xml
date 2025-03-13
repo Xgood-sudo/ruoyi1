@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.ComDictionaryMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.ComDictionary">
+    <!--@mbg.generated-->
+    <!--@Table COM_DICTIONARY-->
+    <id column="TYPE" jdbcType="VARCHAR" property="type" />
+    <id column="CODE" jdbcType="VARCHAR" property="code" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="MARK" jdbcType="VARCHAR" property="mark" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="INPUT_CODE" jdbcType="VARCHAR" property="inputCode" />
+    <result column="SORT_ID" jdbcType="DECIMAL" property="sortId" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="PARENT_CODE" jdbcType="VARCHAR" property="parentCode" />
+    <result column="CURRENT_CODE" jdbcType="VARCHAR" property="currentCode" />
+    <result column="KIND_ID" jdbcType="VARCHAR" property="kindId" />
+    <result column="IS_COMMON" jdbcType="VARCHAR" property="isCommon" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    "TYPE", CODE, "NAME", MARK, SPELL_CODE, WB_CODE, INPUT_CODE, SORT_ID, VALID_STATE, 
+    OPER_CODE, OPER_DATE, PARENT_CODE, CURRENT_CODE, KIND_ID, IS_COMMON
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="map" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.COM_DICTIONARY
+    where "TYPE" = #{type,jdbcType=VARCHAR}
+      and CODE = #{code,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="map">
+    <!--@mbg.generated-->
+    delete from COM_DICTIONARY
+    where "TYPE" = #{type,jdbcType=VARCHAR}
+      and CODE = #{code,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.ComDictionary">
+    <!--@mbg.generated-->
+    insert into COM_DICTIONARY ("TYPE", CODE, "NAME", 
+      MARK, SPELL_CODE, WB_CODE, 
+      INPUT_CODE, SORT_ID, VALID_STATE, 
+      OPER_CODE, OPER_DATE, PARENT_CODE, 
+      CURRENT_CODE, KIND_ID, IS_COMMON
+      )
+    values (#{type,jdbcType=VARCHAR}, #{code,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, 
+      #{mark,jdbcType=VARCHAR}, #{spellCode,jdbcType=VARCHAR}, #{wbCode,jdbcType=VARCHAR}, 
+      #{inputCode,jdbcType=VARCHAR}, #{sortId,jdbcType=DECIMAL}, #{validState,jdbcType=VARCHAR}, 
+      #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{parentCode,jdbcType=VARCHAR}, 
+      #{currentCode,jdbcType=VARCHAR}, #{kindId,jdbcType=VARCHAR}, #{isCommon,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.ComDictionary">
+    <!--@mbg.generated-->
+    insert into COM_DICTIONARY
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="type != null">
+        "TYPE",
+      </if>
+      <if test="code != null">
+        CODE,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="mark != null">
+        MARK,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="inputCode != null">
+        INPUT_CODE,
+      </if>
+      <if test="sortId != null">
+        SORT_ID,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="parentCode != null">
+        PARENT_CODE,
+      </if>
+      <if test="currentCode != null">
+        CURRENT_CODE,
+      </if>
+      <if test="kindId != null">
+        KIND_ID,
+      </if>
+      <if test="isCommon != null">
+        IS_COMMON,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="type != null">
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="code != null">
+        #{code,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="mark != null">
+        #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inputCode != null">
+        #{inputCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sortId != null">
+        #{sortId,jdbcType=DECIMAL},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="parentCode != null">
+        #{parentCode,jdbcType=VARCHAR},
+      </if>
+      <if test="currentCode != null">
+        #{currentCode,jdbcType=VARCHAR},
+      </if>
+      <if test="kindId != null">
+        #{kindId,jdbcType=VARCHAR},
+      </if>
+      <if test="isCommon != null">
+        #{isCommon,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.ComDictionary">
+    <!--@mbg.generated-->
+    update COM_DICTIONARY
+    <set>
+      <if test="name != null">
+        "NAME" = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="mark != null">
+        MARK = #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inputCode != null">
+        INPUT_CODE = #{inputCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sortId != null">
+        SORT_ID = #{sortId,jdbcType=DECIMAL},
+      </if>
+      <if test="validState != null">
+        VALID_STATE = #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="parentCode != null">
+        PARENT_CODE = #{parentCode,jdbcType=VARCHAR},
+      </if>
+      <if test="currentCode != null">
+        CURRENT_CODE = #{currentCode,jdbcType=VARCHAR},
+      </if>
+      <if test="kindId != null">
+        KIND_ID = #{kindId,jdbcType=VARCHAR},
+      </if>
+      <if test="isCommon != null">
+        IS_COMMON = #{isCommon,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where "TYPE" = #{type,jdbcType=VARCHAR}
+      and CODE = #{code,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.ComDictionary">
+    <!--@mbg.generated-->
+    update LCHIS.COM_DICTIONARY
+    set "NAME" = #{name,jdbcType=VARCHAR},
+      MARK = #{mark,jdbcType=VARCHAR},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      INPUT_CODE = #{inputCode,jdbcType=VARCHAR},
+      SORT_ID = #{sortId,jdbcType=DECIMAL},
+      VALID_STATE = #{validState,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      PARENT_CODE = #{parentCode,jdbcType=VARCHAR},
+      CURRENT_CODE = #{currentCode,jdbcType=VARCHAR},
+      KIND_ID = #{kindId,jdbcType=VARCHAR},
+      IS_COMMON = #{isCommon,jdbcType=VARCHAR}
+    where "TYPE" = #{type,jdbcType=VARCHAR}
+      and CODE = #{code,jdbcType=VARCHAR}
+  </update>
+</mapper>

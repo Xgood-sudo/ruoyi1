@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.NsrNisRecordDetailMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
+    <!--@mbg.generated-->
+    <!--@Table REALONENIS.NSR_NIS_RECORD_DETAIL-->
+    <id column="ID" jdbcType="DECIMAL" property="id" />
+    <result column="RECORD_ID" jdbcType="DECIMAL" property="recordId" />
+    <result column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <result column="RECORD_TIME" jdbcType="TIMESTAMP" property="recordTime" />
+    <result column="CODE" jdbcType="VARCHAR" property="code" />
+    <result column="VALUE" jdbcType="VARCHAR" property="value" />
+    <result column="SEQ_NO" jdbcType="DECIMAL" property="seqNo" />
+    <result column="DATA_SOURCE" jdbcType="DECIMAL" property="dataSource" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_TIME" jdbcType="TIMESTAMP" property="operTime" />
+    <result column="OPER_NAME" jdbcType="VARCHAR" property="operName" />
+    <result column="OPER_TYPE" jdbcType="DECIMAL" property="operType" />
+    <result column="R_NAME" jdbcType="VARCHAR" property="rName" />
+    <result column="SHOW_TEMPERATURE" jdbcType="DECIMAL" property="showTemperature" />
+    <result column="SHOW_NURSE_RECORD" jdbcType="DECIMAL" property="showNurseRecord" />
+    <result column="GUID" jdbcType="VARCHAR" property="guid" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    ID, RECORD_ID, INPATIENT_NO, RECORD_TIME, CODE, "VALUE", SEQ_NO, DATA_SOURCE, OPER_CODE, 
+    OPER_TIME, OPER_NAME, OPER_TYPE, R_NAME, SHOW_TEMPERATURE, SHOW_NURSE_RECORD, GUID
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from REALONENIS.NSR_NIS_RECORD_DETAIL
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+    <!--@mbg.generated-->
+    delete from REALONENIS.NSR_NIS_RECORD_DETAIL
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
+    <!--@mbg.generated-->
+    insert into REALONENIS.NSR_NIS_RECORD_DETAIL (ID, RECORD_ID, INPATIENT_NO, 
+      RECORD_TIME, CODE, "VALUE", 
+      SEQ_NO, DATA_SOURCE, OPER_CODE, 
+      OPER_TIME, OPER_NAME, OPER_TYPE, 
+      R_NAME, SHOW_TEMPERATURE, SHOW_NURSE_RECORD, 
+      GUID)
+    values (#{id,jdbcType=DECIMAL}, #{recordId,jdbcType=DECIMAL}, #{inpatientNo,jdbcType=VARCHAR}, 
+      #{recordTime,jdbcType=TIMESTAMP}, #{code,jdbcType=VARCHAR}, #{value,jdbcType=VARCHAR}, 
+      #{seqNo,jdbcType=DECIMAL}, #{dataSource,jdbcType=DECIMAL}, #{operCode,jdbcType=VARCHAR}, 
+      #{operTime,jdbcType=TIMESTAMP}, #{operName,jdbcType=VARCHAR}, #{operType,jdbcType=DECIMAL}, 
+      #{rName,jdbcType=VARCHAR}, #{showTemperature,jdbcType=DECIMAL}, #{showNurseRecord,jdbcType=DECIMAL}, 
+      #{guid,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
+    <!--@mbg.generated-->
+    insert into REALONENIS.NSR_NIS_RECORD_DETAIL
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="recordId != null">
+        RECORD_ID,
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="recordTime != null">
+        RECORD_TIME,
+      </if>
+      <if test="code != null">
+        CODE,
+      </if>
+      <if test="value != null">
+        "VALUE",
+      </if>
+      <if test="seqNo != null">
+        SEQ_NO,
+      </if>
+      <if test="dataSource != null">
+        DATA_SOURCE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operTime != null">
+        OPER_TIME,
+      </if>
+      <if test="operName != null">
+        OPER_NAME,
+      </if>
+      <if test="operType != null">
+        OPER_TYPE,
+      </if>
+      <if test="rName != null">
+        R_NAME,
+      </if>
+      <if test="showTemperature != null">
+        SHOW_TEMPERATURE,
+      </if>
+      <if test="showNurseRecord != null">
+        SHOW_NURSE_RECORD,
+      </if>
+      <if test="guid != null">
+        GUID,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="recordId != null">
+        #{recordId,jdbcType=DECIMAL},
+      </if>
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="recordTime != null">
+        #{recordTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="code != null">
+        #{code,jdbcType=VARCHAR},
+      </if>
+      <if test="value != null">
+        #{value,jdbcType=VARCHAR},
+      </if>
+      <if test="seqNo != null">
+        #{seqNo,jdbcType=DECIMAL},
+      </if>
+      <if test="dataSource != null">
+        #{dataSource,jdbcType=DECIMAL},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operTime != null">
+        #{operTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operName != null">
+        #{operName,jdbcType=VARCHAR},
+      </if>
+      <if test="operType != null">
+        #{operType,jdbcType=DECIMAL},
+      </if>
+      <if test="rName != null">
+        #{rName,jdbcType=VARCHAR},
+      </if>
+      <if test="showTemperature != null">
+        #{showTemperature,jdbcType=DECIMAL},
+      </if>
+      <if test="showNurseRecord != null">
+        #{showNurseRecord,jdbcType=DECIMAL},
+      </if>
+      <if test="guid != null">
+        #{guid,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
+    <!--@mbg.generated-->
+    update REALONENIS.NSR_NIS_RECORD_DETAIL
+    <set>
+      <if test="recordId != null">
+        RECORD_ID = #{recordId,jdbcType=DECIMAL},
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="recordTime != null">
+        RECORD_TIME = #{recordTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="code != null">
+        CODE = #{code,jdbcType=VARCHAR},
+      </if>
+      <if test="value != null">
+        "VALUE" = #{value,jdbcType=VARCHAR},
+      </if>
+      <if test="seqNo != null">
+        SEQ_NO = #{seqNo,jdbcType=DECIMAL},
+      </if>
+      <if test="dataSource != null">
+        DATA_SOURCE = #{dataSource,jdbcType=DECIMAL},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operTime != null">
+        OPER_TIME = #{operTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operName != null">
+        OPER_NAME = #{operName,jdbcType=VARCHAR},
+      </if>
+      <if test="operType != null">
+        OPER_TYPE = #{operType,jdbcType=DECIMAL},
+      </if>
+      <if test="rName != null">
+        R_NAME = #{rName,jdbcType=VARCHAR},
+      </if>
+      <if test="showTemperature != null">
+        SHOW_TEMPERATURE = #{showTemperature,jdbcType=DECIMAL},
+      </if>
+      <if test="showNurseRecord != null">
+        SHOW_NURSE_RECORD = #{showNurseRecord,jdbcType=DECIMAL},
+      </if>
+      <if test="guid != null">
+        GUID = #{guid,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.NsrNisRecordDetail">
+    <!--@mbg.generated-->
+    update REALONENIS.NSR_NIS_RECORD_DETAIL
+    set RECORD_ID = #{recordId,jdbcType=DECIMAL},
+      INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      RECORD_TIME = #{recordTime,jdbcType=TIMESTAMP},
+      CODE = #{code,jdbcType=VARCHAR},
+      "VALUE" = #{value,jdbcType=VARCHAR},
+      SEQ_NO = #{seqNo,jdbcType=DECIMAL},
+      DATA_SOURCE = #{dataSource,jdbcType=DECIMAL},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_TIME = #{operTime,jdbcType=TIMESTAMP},
+      OPER_NAME = #{operName,jdbcType=VARCHAR},
+      OPER_TYPE = #{operType,jdbcType=DECIMAL},
+      R_NAME = #{rName,jdbcType=VARCHAR},
+      SHOW_TEMPERATURE = #{showTemperature,jdbcType=DECIMAL},
+      SHOW_NURSE_RECORD = #{showNurseRecord,jdbcType=DECIMAL},
+      GUID = #{guid,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+</mapper>

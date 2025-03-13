@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" >
+<head>
+    <th:block th:include="include :: header('修改接口信息')" />
+    <th:block th:include="include :: datetimepicker-css" />
+</head>
+<body class="white-bg">
+    <div class="wrapper wrapper-content animated fadeInRight ibox-content">
+        <form class="form-horizontal m" id="form-api-edit" th:object="${bizApi}">
+            <input name="apiId" th:field="*{apiId}" type="hidden">
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">系统编码：</label>
+                <div class="col-sm-8">
+                    <input name="system" th:field="*{systemCode}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">系统名称：</label>
+                <div class="col-sm-8">
+                    <input name="system" th:field="*{systemName}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">API编码：</label>
+                <div class="col-sm-8">
+                    <input name="apiCode" th:field="*{apiCode}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">API名称：</label>
+                <div class="col-sm-8">
+                    <input name="apiName" th:field="*{apiName}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">API请求URL：</label>
+                <div class="col-sm-8">
+                    <input name="apiUrl" th:field="*{apiUrl}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">表名：</label>
+                <div class="col-sm-8">
+                    <input name="apiTableName" th:field="*{apiTableName}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">主键：</label>
+                <div class="col-sm-8">
+                    <input name="apiPkColumn" th:field="*{apiPkColumn}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">SQL：</label>
+                <div class="col-sm-8">
+                    <textarea name="apiSql" class="form-control">[[*{apiSql}]]</textarea>
+                </div>
+            </div>
+            <div class="form-group">    
+                <label class="col-sm-3 control-label">有效性：</label>
+                <div class="col-sm-8">
+                    <select name="validFlag" class="form-control m-b" th:with="type=${@dict.getType('validflag')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{validFlag}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">自动推送：</label>
+                <div class="col-sm-8">
+                    <select name="isAutoPush" class="form-control m-b" th:with="type=${@dict.getType('autoexec')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{isAutoPush}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">排序：</label>
+                <div class="col-sm-8">
+                    <input name="sortNum" th:field="*{sortNum}" class="form-control" type="text">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">数据库：</label>
+                <div class="col-sm-8">
+                    <select name="db" class="form-control m-b" th:with="type=${@dict.getType('dbtype')}">
+                        <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}" th:field="*{db}"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">是否业务主表(0 业务主表 1 需要关联主表 2不需要关联主表)：</label>
+                <div class="col-sm-8">
+                    <input name="IsRelatedMasterTable" th:field="*{IsRelatedMasterTable}" class="form-control" type="text">
+                </div>
+            </div>
+        </form>
+    </div>
+    <th:block th:include="include :: footer" />
+    <th:block th:include="include :: datetimepicker-js" />
+    <script th:inline="javascript">
+        var prefix = ctx + "his/api";
+        $("#form-api-edit").validate({
+            focusCleanup: true
+        });
+
+        function submitHandler() {
+            if ($.validate.form()) {
+                $.operate.save(prefix + "/edit", $('#form-api-edit').serialize());
+            }
+        }
+
+        $("input[name='operDate']").datetimepicker({
+            format: "yyyy-mm-dd",
+            minView: "month",
+            autoclose: true
+        });
+    </script>
+</body>
+</html>

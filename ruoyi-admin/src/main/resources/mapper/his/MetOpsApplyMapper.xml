@@ -1,0 +1,916 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOpsApplyMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOpsApply">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.MET_OPS_APPLY-->
+    <id column="OPERATIONNO" jdbcType="VARCHAR" property="operationno" />
+    <result column="CLINIC_CODE" jdbcType="VARCHAR" property="clinicCode" />
+    <result column="PATIENT_NO" jdbcType="VARCHAR" property="patientNo" />
+    <result column="PASOURCE" jdbcType="VARCHAR" property="pasource" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="SEX_CODE" jdbcType="VARCHAR" property="sexCode" />
+    <result column="BIRTHDAY" jdbcType="TIMESTAMP" property="birthday" />
+    <result column="PREPAY_COST" jdbcType="DECIMAL" property="prepayCost" />
+    <result column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="BED_NO" jdbcType="VARCHAR" property="bedNo" />
+    <result column="BLOOD_CODE" jdbcType="VARCHAR" property="bloodCode" />
+    <result column="DIAGNOSE" jdbcType="VARCHAR" property="diagnose" />
+    <result column="OPS_KIND" jdbcType="VARCHAR" property="opsKind" />
+    <result column="OPS_DOCD" jdbcType="VARCHAR" property="opsDocd" />
+    <result column="GUI_DOCD" jdbcType="VARCHAR" property="guiDocd" />
+    <result column="SICK_ROOM" jdbcType="VARCHAR" property="sickRoom" />
+    <result column="PRE_DATE" jdbcType="TIMESTAMP" property="preDate" />
+    <result column="DURATION" jdbcType="DECIMAL" property="duration" />
+    <result column="ANES_TYPE" jdbcType="VARCHAR" property="anesType" />
+    <result column="HELPER_NUM" jdbcType="DECIMAL" property="helperNum" />
+    <result column="WASH_NURSE" jdbcType="DECIMAL" property="washNurse" />
+    <result column="ACCO_NURSE" jdbcType="DECIMAL" property="accoNurse" />
+    <result column="PREP_NURSE" jdbcType="DECIMAL" property="prepNurse" />
+    <result column="EXEC_DEPT" jdbcType="VARCHAR" property="execDept" />
+    <result column="CONSOLE_TYPE" jdbcType="VARCHAR" property="consoleType" />
+    <result column="APPLY_DOCD" jdbcType="VARCHAR" property="applyDocd" />
+    <result column="APPLY_DPCD" jdbcType="VARCHAR" property="applyDpcd" />
+    <result column="APPLY_DATE" jdbcType="TIMESTAMP" property="applyDate" />
+    <result column="APPLY_NOTE" jdbcType="VARCHAR" property="applyNote" />
+    <result column="APPR_DOCD" jdbcType="VARCHAR" property="apprDocd" />
+    <result column="APPR_DATE" jdbcType="TIMESTAMP" property="apprDate" />
+    <result column="APPR_NOTE" jdbcType="VARCHAR" property="apprNote" />
+    <result column="ANES_DOCD" jdbcType="VARCHAR" property="anesDocd" />
+    <result column="DEGREE" jdbcType="VARCHAR" property="degree" />
+    <result column="INCI_TYPE" jdbcType="VARCHAR" property="inciType" />
+    <result column="YNGERM" jdbcType="VARCHAR" property="yngerm" />
+    <result column="SCREENUP" jdbcType="VARCHAR" property="screenup" />
+    <result column="CONSOLE_CODE" jdbcType="VARCHAR" property="consoleCode" />
+    <result column="RECEPT_DATE" jdbcType="TIMESTAMP" property="receptDate" />
+    <result column="BLOOD_TYPE" jdbcType="VARCHAR" property="bloodType" />
+    <result column="BLOOD_NUM" jdbcType="DECIMAL" property="bloodNum" />
+    <result column="BLOOD_UNIT" jdbcType="VARCHAR" property="bloodUnit" />
+    <result column="OPS_NOTE" jdbcType="VARCHAR" property="opsNote" />
+    <result column="ANE_NOTE" jdbcType="VARCHAR" property="aneNote" />
+    <result column="EXECSTATUS" jdbcType="VARCHAR" property="execstatus" />
+    <result column="YNFINISHED" jdbcType="VARCHAR" property="ynfinished" />
+    <result column="YNANESTH" jdbcType="VARCHAR" property="ynanesth" />
+    <result column="FOLK" jdbcType="VARCHAR" property="folk" />
+    <result column="RELA_CODE" jdbcType="VARCHAR" property="relaCode" />
+    <result column="FOLK_COMMENT" jdbcType="VARCHAR" property="folkComment" />
+    <result column="YNURGENT" jdbcType="VARCHAR" property="ynurgent" />
+    <result column="YNCHANGE" jdbcType="VARCHAR" property="ynchange" />
+    <result column="YNHEAVY" jdbcType="VARCHAR" property="ynheavy" />
+    <result column="YNSPECIAL" jdbcType="VARCHAR" property="ynspecial" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="YNVALID" jdbcType="VARCHAR" property="ynvalid" />
+    <result column="YNUNITE" jdbcType="VARCHAR" property="ynunite" />
+    <result column="UNITE_NO" jdbcType="VARCHAR" property="uniteNo" />
+    <result column="ISNEEDACCO" jdbcType="VARCHAR" property="isneedacco" />
+    <result column="ISNEEDPREP" jdbcType="VARCHAR" property="isneedprep" />
+    <result column="ROOM_ID" jdbcType="VARCHAR" property="roomId" />
+    <result column="DOC_DPCD" jdbcType="VARCHAR" property="docDpcd" />
+    <result column="NEEDEQUIPMENT" jdbcType="VARCHAR" property="needequipment" />
+    <result column="OTHERINFO" jdbcType="VARCHAR" property="otherinfo" />
+    <result column="OTHERINFO1" jdbcType="VARCHAR" property="otherinfo1" />
+    <result column="OTHERINFO2" jdbcType="VARCHAR" property="otherinfo2" />
+    <result column="MEMO" jdbcType="VARCHAR" property="memo" />
+    <result column="PRE_FLAG" jdbcType="VARCHAR" property="preFlag" />
+    <result column="RJSS_PRE_FLAG" jdbcType="VARCHAR" property="rjssPreFlag" />
+    <result column="RJXH" jdbcType="VARCHAR" property="rjxh" />
+    <result column="OPS_LEVEL" jdbcType="VARCHAR" property="opsLevel" />
+    <result column="MO_ORDER" jdbcType="VARCHAR" property="moOrder" />
+    <result column="INSERTDATE" jdbcType="TIMESTAMP" property="insertdate" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    OPERATIONNO, CLINIC_CODE, PATIENT_NO, PASOURCE, "NAME", SEX_CODE, BIRTHDAY, PREPAY_COST, 
+    DEPT_CODE, BED_NO, BLOOD_CODE, DIAGNOSE, OPS_KIND, OPS_DOCD, GUI_DOCD, SICK_ROOM, 
+    PRE_DATE, DURATION, ANES_TYPE, HELPER_NUM, WASH_NURSE, ACCO_NURSE, PREP_NURSE, EXEC_DEPT, 
+    CONSOLE_TYPE, APPLY_DOCD, APPLY_DPCD, APPLY_DATE, APPLY_NOTE, APPR_DOCD, APPR_DATE, 
+    APPR_NOTE, ANES_DOCD, "DEGREE", INCI_TYPE, YNGERM, SCREENUP, CONSOLE_CODE, RECEPT_DATE, 
+    BLOOD_TYPE, BLOOD_NUM, BLOOD_UNIT, OPS_NOTE, ANE_NOTE, EXECSTATUS, YNFINISHED, YNANESTH, 
+    FOLK, RELA_CODE, FOLK_COMMENT, YNURGENT, YNCHANGE, YNHEAVY, YNSPECIAL, OPER_CODE, 
+    OPER_DATE, YNVALID, YNUNITE, UNITE_NO, ISNEEDACCO, ISNEEDPREP, ROOM_ID, DOC_DPCD, 
+    NEEDEQUIPMENT, OTHERINFO, OTHERINFO1, OTHERINFO2, MEMO, PRE_FLAG, RJSS_PRE_FLAG, 
+    RJXH, OPS_LEVEL, MO_ORDER, INSERTDATE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.MET_OPS_APPLY
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.MET_OPS_APPLY
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOpsApply">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_OPS_APPLY (OPERATIONNO, CLINIC_CODE, PATIENT_NO, 
+      PASOURCE, "NAME", SEX_CODE, 
+      BIRTHDAY, PREPAY_COST, DEPT_CODE, 
+      BED_NO, BLOOD_CODE, DIAGNOSE, 
+      OPS_KIND, OPS_DOCD, GUI_DOCD, 
+      SICK_ROOM, PRE_DATE, DURATION, 
+      ANES_TYPE, HELPER_NUM, WASH_NURSE, 
+      ACCO_NURSE, PREP_NURSE, EXEC_DEPT, 
+      CONSOLE_TYPE, APPLY_DOCD, APPLY_DPCD, 
+      APPLY_DATE, APPLY_NOTE, APPR_DOCD, 
+      APPR_DATE, APPR_NOTE, ANES_DOCD, 
+      "DEGREE", INCI_TYPE, YNGERM, 
+      SCREENUP, CONSOLE_CODE, RECEPT_DATE, 
+      BLOOD_TYPE, BLOOD_NUM, BLOOD_UNIT, 
+      OPS_NOTE, ANE_NOTE, EXECSTATUS, 
+      YNFINISHED, YNANESTH, FOLK, 
+      RELA_CODE, FOLK_COMMENT, YNURGENT, 
+      YNCHANGE, YNHEAVY, YNSPECIAL, 
+      OPER_CODE, OPER_DATE, YNVALID, 
+      YNUNITE, UNITE_NO, ISNEEDACCO, 
+      ISNEEDPREP, ROOM_ID, DOC_DPCD, 
+      NEEDEQUIPMENT, OTHERINFO, OTHERINFO1, 
+      OTHERINFO2, MEMO, PRE_FLAG, 
+      RJSS_PRE_FLAG, RJXH, OPS_LEVEL, 
+      MO_ORDER, INSERTDATE)
+    values (#{operationno,jdbcType=VARCHAR}, #{clinicCode,jdbcType=VARCHAR}, #{patientNo,jdbcType=VARCHAR}, 
+      #{pasource,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{sexCode,jdbcType=VARCHAR}, 
+      #{birthday,jdbcType=TIMESTAMP}, #{prepayCost,jdbcType=DECIMAL}, #{deptCode,jdbcType=VARCHAR}, 
+      #{bedNo,jdbcType=VARCHAR}, #{bloodCode,jdbcType=VARCHAR}, #{diagnose,jdbcType=VARCHAR}, 
+      #{opsKind,jdbcType=VARCHAR}, #{opsDocd,jdbcType=VARCHAR}, #{guiDocd,jdbcType=VARCHAR}, 
+      #{sickRoom,jdbcType=VARCHAR}, #{preDate,jdbcType=TIMESTAMP}, #{duration,jdbcType=DECIMAL}, 
+      #{anesType,jdbcType=VARCHAR}, #{helperNum,jdbcType=DECIMAL}, #{washNurse,jdbcType=DECIMAL}, 
+      #{accoNurse,jdbcType=DECIMAL}, #{prepNurse,jdbcType=DECIMAL}, #{execDept,jdbcType=VARCHAR}, 
+      #{consoleType,jdbcType=VARCHAR}, #{applyDocd,jdbcType=VARCHAR}, #{applyDpcd,jdbcType=VARCHAR}, 
+      #{applyDate,jdbcType=TIMESTAMP}, #{applyNote,jdbcType=VARCHAR}, #{apprDocd,jdbcType=VARCHAR}, 
+      #{apprDate,jdbcType=TIMESTAMP}, #{apprNote,jdbcType=VARCHAR}, #{anesDocd,jdbcType=VARCHAR}, 
+      #{degree,jdbcType=VARCHAR}, #{inciType,jdbcType=VARCHAR}, #{yngerm,jdbcType=VARCHAR}, 
+      #{screenup,jdbcType=VARCHAR}, #{consoleCode,jdbcType=VARCHAR}, #{receptDate,jdbcType=TIMESTAMP}, 
+      #{bloodType,jdbcType=VARCHAR}, #{bloodNum,jdbcType=DECIMAL}, #{bloodUnit,jdbcType=VARCHAR}, 
+      #{opsNote,jdbcType=VARCHAR}, #{aneNote,jdbcType=VARCHAR}, #{execstatus,jdbcType=VARCHAR}, 
+      #{ynfinished,jdbcType=VARCHAR}, #{ynanesth,jdbcType=VARCHAR}, #{folk,jdbcType=VARCHAR}, 
+      #{relaCode,jdbcType=VARCHAR}, #{folkComment,jdbcType=VARCHAR}, #{ynurgent,jdbcType=VARCHAR}, 
+      #{ynchange,jdbcType=VARCHAR}, #{ynheavy,jdbcType=VARCHAR}, #{ynspecial,jdbcType=VARCHAR}, 
+      #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{ynvalid,jdbcType=VARCHAR}, 
+      #{ynunite,jdbcType=VARCHAR}, #{uniteNo,jdbcType=VARCHAR}, #{isneedacco,jdbcType=VARCHAR}, 
+      #{isneedprep,jdbcType=VARCHAR}, #{roomId,jdbcType=VARCHAR}, #{docDpcd,jdbcType=VARCHAR}, 
+      #{needequipment,jdbcType=VARCHAR}, #{otherinfo,jdbcType=VARCHAR}, #{otherinfo1,jdbcType=VARCHAR}, 
+      #{otherinfo2,jdbcType=VARCHAR}, #{memo,jdbcType=VARCHAR}, #{preFlag,jdbcType=VARCHAR}, 
+      #{rjssPreFlag,jdbcType=VARCHAR}, #{rjxh,jdbcType=VARCHAR}, #{opsLevel,jdbcType=VARCHAR}, 
+      #{moOrder,jdbcType=VARCHAR}, #{insertdate,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsApply">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_OPS_APPLY
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="operationno != null">
+        OPERATIONNO,
+      </if>
+      <if test="clinicCode != null">
+        CLINIC_CODE,
+      </if>
+      <if test="patientNo != null">
+        PATIENT_NO,
+      </if>
+      <if test="pasource != null">
+        PASOURCE,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="sexCode != null">
+        SEX_CODE,
+      </if>
+      <if test="birthday != null">
+        BIRTHDAY,
+      </if>
+      <if test="prepayCost != null">
+        PREPAY_COST,
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="bedNo != null">
+        BED_NO,
+      </if>
+      <if test="bloodCode != null">
+        BLOOD_CODE,
+      </if>
+      <if test="diagnose != null">
+        DIAGNOSE,
+      </if>
+      <if test="opsKind != null">
+        OPS_KIND,
+      </if>
+      <if test="opsDocd != null">
+        OPS_DOCD,
+      </if>
+      <if test="guiDocd != null">
+        GUI_DOCD,
+      </if>
+      <if test="sickRoom != null">
+        SICK_ROOM,
+      </if>
+      <if test="preDate != null">
+        PRE_DATE,
+      </if>
+      <if test="duration != null">
+        DURATION,
+      </if>
+      <if test="anesType != null">
+        ANES_TYPE,
+      </if>
+      <if test="helperNum != null">
+        HELPER_NUM,
+      </if>
+      <if test="washNurse != null">
+        WASH_NURSE,
+      </if>
+      <if test="accoNurse != null">
+        ACCO_NURSE,
+      </if>
+      <if test="prepNurse != null">
+        PREP_NURSE,
+      </if>
+      <if test="execDept != null">
+        EXEC_DEPT,
+      </if>
+      <if test="consoleType != null">
+        CONSOLE_TYPE,
+      </if>
+      <if test="applyDocd != null">
+        APPLY_DOCD,
+      </if>
+      <if test="applyDpcd != null">
+        APPLY_DPCD,
+      </if>
+      <if test="applyDate != null">
+        APPLY_DATE,
+      </if>
+      <if test="applyNote != null">
+        APPLY_NOTE,
+      </if>
+      <if test="apprDocd != null">
+        APPR_DOCD,
+      </if>
+      <if test="apprDate != null">
+        APPR_DATE,
+      </if>
+      <if test="apprNote != null">
+        APPR_NOTE,
+      </if>
+      <if test="anesDocd != null">
+        ANES_DOCD,
+      </if>
+      <if test="degree != null">
+        "DEGREE",
+      </if>
+      <if test="inciType != null">
+        INCI_TYPE,
+      </if>
+      <if test="yngerm != null">
+        YNGERM,
+      </if>
+      <if test="screenup != null">
+        SCREENUP,
+      </if>
+      <if test="consoleCode != null">
+        CONSOLE_CODE,
+      </if>
+      <if test="receptDate != null">
+        RECEPT_DATE,
+      </if>
+      <if test="bloodType != null">
+        BLOOD_TYPE,
+      </if>
+      <if test="bloodNum != null">
+        BLOOD_NUM,
+      </if>
+      <if test="bloodUnit != null">
+        BLOOD_UNIT,
+      </if>
+      <if test="opsNote != null">
+        OPS_NOTE,
+      </if>
+      <if test="aneNote != null">
+        ANE_NOTE,
+      </if>
+      <if test="execstatus != null">
+        EXECSTATUS,
+      </if>
+      <if test="ynfinished != null">
+        YNFINISHED,
+      </if>
+      <if test="ynanesth != null">
+        YNANESTH,
+      </if>
+      <if test="folk != null">
+        FOLK,
+      </if>
+      <if test="relaCode != null">
+        RELA_CODE,
+      </if>
+      <if test="folkComment != null">
+        FOLK_COMMENT,
+      </if>
+      <if test="ynurgent != null">
+        YNURGENT,
+      </if>
+      <if test="ynchange != null">
+        YNCHANGE,
+      </if>
+      <if test="ynheavy != null">
+        YNHEAVY,
+      </if>
+      <if test="ynspecial != null">
+        YNSPECIAL,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="ynvalid != null">
+        YNVALID,
+      </if>
+      <if test="ynunite != null">
+        YNUNITE,
+      </if>
+      <if test="uniteNo != null">
+        UNITE_NO,
+      </if>
+      <if test="isneedacco != null">
+        ISNEEDACCO,
+      </if>
+      <if test="isneedprep != null">
+        ISNEEDPREP,
+      </if>
+      <if test="roomId != null">
+        ROOM_ID,
+      </if>
+      <if test="docDpcd != null">
+        DOC_DPCD,
+      </if>
+      <if test="needequipment != null">
+        NEEDEQUIPMENT,
+      </if>
+      <if test="otherinfo != null">
+        OTHERINFO,
+      </if>
+      <if test="otherinfo1 != null">
+        OTHERINFO1,
+      </if>
+      <if test="otherinfo2 != null">
+        OTHERINFO2,
+      </if>
+      <if test="memo != null">
+        MEMO,
+      </if>
+      <if test="preFlag != null">
+        PRE_FLAG,
+      </if>
+      <if test="rjssPreFlag != null">
+        RJSS_PRE_FLAG,
+      </if>
+      <if test="rjxh != null">
+        RJXH,
+      </if>
+      <if test="opsLevel != null">
+        OPS_LEVEL,
+      </if>
+      <if test="moOrder != null">
+        MO_ORDER,
+      </if>
+      <if test="insertdate != null">
+        INSERTDATE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="operationno != null">
+        #{operationno,jdbcType=VARCHAR},
+      </if>
+      <if test="clinicCode != null">
+        #{clinicCode,jdbcType=VARCHAR},
+      </if>
+      <if test="patientNo != null">
+        #{patientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="pasource != null">
+        #{pasource,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="sexCode != null">
+        #{sexCode,jdbcType=VARCHAR},
+      </if>
+      <if test="birthday != null">
+        #{birthday,jdbcType=TIMESTAMP},
+      </if>
+      <if test="prepayCost != null">
+        #{prepayCost,jdbcType=DECIMAL},
+      </if>
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bedNo != null">
+        #{bedNo,jdbcType=VARCHAR},
+      </if>
+      <if test="bloodCode != null">
+        #{bloodCode,jdbcType=VARCHAR},
+      </if>
+      <if test="diagnose != null">
+        #{diagnose,jdbcType=VARCHAR},
+      </if>
+      <if test="opsKind != null">
+        #{opsKind,jdbcType=VARCHAR},
+      </if>
+      <if test="opsDocd != null">
+        #{opsDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="guiDocd != null">
+        #{guiDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="sickRoom != null">
+        #{sickRoom,jdbcType=VARCHAR},
+      </if>
+      <if test="preDate != null">
+        #{preDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="duration != null">
+        #{duration,jdbcType=DECIMAL},
+      </if>
+      <if test="anesType != null">
+        #{anesType,jdbcType=VARCHAR},
+      </if>
+      <if test="helperNum != null">
+        #{helperNum,jdbcType=DECIMAL},
+      </if>
+      <if test="washNurse != null">
+        #{washNurse,jdbcType=DECIMAL},
+      </if>
+      <if test="accoNurse != null">
+        #{accoNurse,jdbcType=DECIMAL},
+      </if>
+      <if test="prepNurse != null">
+        #{prepNurse,jdbcType=DECIMAL},
+      </if>
+      <if test="execDept != null">
+        #{execDept,jdbcType=VARCHAR},
+      </if>
+      <if test="consoleType != null">
+        #{consoleType,jdbcType=VARCHAR},
+      </if>
+      <if test="applyDocd != null">
+        #{applyDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="applyDpcd != null">
+        #{applyDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="applyDate != null">
+        #{applyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="applyNote != null">
+        #{applyNote,jdbcType=VARCHAR},
+      </if>
+      <if test="apprDocd != null">
+        #{apprDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="apprDate != null">
+        #{apprDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="apprNote != null">
+        #{apprNote,jdbcType=VARCHAR},
+      </if>
+      <if test="anesDocd != null">
+        #{anesDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="degree != null">
+        #{degree,jdbcType=VARCHAR},
+      </if>
+      <if test="inciType != null">
+        #{inciType,jdbcType=VARCHAR},
+      </if>
+      <if test="yngerm != null">
+        #{yngerm,jdbcType=VARCHAR},
+      </if>
+      <if test="screenup != null">
+        #{screenup,jdbcType=VARCHAR},
+      </if>
+      <if test="consoleCode != null">
+        #{consoleCode,jdbcType=VARCHAR},
+      </if>
+      <if test="receptDate != null">
+        #{receptDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bloodType != null">
+        #{bloodType,jdbcType=VARCHAR},
+      </if>
+      <if test="bloodNum != null">
+        #{bloodNum,jdbcType=DECIMAL},
+      </if>
+      <if test="bloodUnit != null">
+        #{bloodUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="opsNote != null">
+        #{opsNote,jdbcType=VARCHAR},
+      </if>
+      <if test="aneNote != null">
+        #{aneNote,jdbcType=VARCHAR},
+      </if>
+      <if test="execstatus != null">
+        #{execstatus,jdbcType=VARCHAR},
+      </if>
+      <if test="ynfinished != null">
+        #{ynfinished,jdbcType=VARCHAR},
+      </if>
+      <if test="ynanesth != null">
+        #{ynanesth,jdbcType=VARCHAR},
+      </if>
+      <if test="folk != null">
+        #{folk,jdbcType=VARCHAR},
+      </if>
+      <if test="relaCode != null">
+        #{relaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="folkComment != null">
+        #{folkComment,jdbcType=VARCHAR},
+      </if>
+      <if test="ynurgent != null">
+        #{ynurgent,jdbcType=VARCHAR},
+      </if>
+      <if test="ynchange != null">
+        #{ynchange,jdbcType=VARCHAR},
+      </if>
+      <if test="ynheavy != null">
+        #{ynheavy,jdbcType=VARCHAR},
+      </if>
+      <if test="ynspecial != null">
+        #{ynspecial,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ynvalid != null">
+        #{ynvalid,jdbcType=VARCHAR},
+      </if>
+      <if test="ynunite != null">
+        #{ynunite,jdbcType=VARCHAR},
+      </if>
+      <if test="uniteNo != null">
+        #{uniteNo,jdbcType=VARCHAR},
+      </if>
+      <if test="isneedacco != null">
+        #{isneedacco,jdbcType=VARCHAR},
+      </if>
+      <if test="isneedprep != null">
+        #{isneedprep,jdbcType=VARCHAR},
+      </if>
+      <if test="roomId != null">
+        #{roomId,jdbcType=VARCHAR},
+      </if>
+      <if test="docDpcd != null">
+        #{docDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="needequipment != null">
+        #{needequipment,jdbcType=VARCHAR},
+      </if>
+      <if test="otherinfo != null">
+        #{otherinfo,jdbcType=VARCHAR},
+      </if>
+      <if test="otherinfo1 != null">
+        #{otherinfo1,jdbcType=VARCHAR},
+      </if>
+      <if test="otherinfo2 != null">
+        #{otherinfo2,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="preFlag != null">
+        #{preFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="rjssPreFlag != null">
+        #{rjssPreFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="rjxh != null">
+        #{rjxh,jdbcType=VARCHAR},
+      </if>
+      <if test="opsLevel != null">
+        #{opsLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="moOrder != null">
+        #{moOrder,jdbcType=VARCHAR},
+      </if>
+      <if test="insertdate != null">
+        #{insertdate,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsApply">
+    <!--@mbg.generated-->
+    update LCHIS.MET_OPS_APPLY
+    <set>
+      <if test="clinicCode != null">
+        CLINIC_CODE = #{clinicCode,jdbcType=VARCHAR},
+      </if>
+      <if test="patientNo != null">
+        PATIENT_NO = #{patientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="pasource != null">
+        PASOURCE = #{pasource,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        "NAME" = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="sexCode != null">
+        SEX_CODE = #{sexCode,jdbcType=VARCHAR},
+      </if>
+      <if test="birthday != null">
+        BIRTHDAY = #{birthday,jdbcType=TIMESTAMP},
+      </if>
+      <if test="prepayCost != null">
+        PREPAY_COST = #{prepayCost,jdbcType=DECIMAL},
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="bedNo != null">
+        BED_NO = #{bedNo,jdbcType=VARCHAR},
+      </if>
+      <if test="bloodCode != null">
+        BLOOD_CODE = #{bloodCode,jdbcType=VARCHAR},
+      </if>
+      <if test="diagnose != null">
+        DIAGNOSE = #{diagnose,jdbcType=VARCHAR},
+      </if>
+      <if test="opsKind != null">
+        OPS_KIND = #{opsKind,jdbcType=VARCHAR},
+      </if>
+      <if test="opsDocd != null">
+        OPS_DOCD = #{opsDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="guiDocd != null">
+        GUI_DOCD = #{guiDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="sickRoom != null">
+        SICK_ROOM = #{sickRoom,jdbcType=VARCHAR},
+      </if>
+      <if test="preDate != null">
+        PRE_DATE = #{preDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="duration != null">
+        DURATION = #{duration,jdbcType=DECIMAL},
+      </if>
+      <if test="anesType != null">
+        ANES_TYPE = #{anesType,jdbcType=VARCHAR},
+      </if>
+      <if test="helperNum != null">
+        HELPER_NUM = #{helperNum,jdbcType=DECIMAL},
+      </if>
+      <if test="washNurse != null">
+        WASH_NURSE = #{washNurse,jdbcType=DECIMAL},
+      </if>
+      <if test="accoNurse != null">
+        ACCO_NURSE = #{accoNurse,jdbcType=DECIMAL},
+      </if>
+      <if test="prepNurse != null">
+        PREP_NURSE = #{prepNurse,jdbcType=DECIMAL},
+      </if>
+      <if test="execDept != null">
+        EXEC_DEPT = #{execDept,jdbcType=VARCHAR},
+      </if>
+      <if test="consoleType != null">
+        CONSOLE_TYPE = #{consoleType,jdbcType=VARCHAR},
+      </if>
+      <if test="applyDocd != null">
+        APPLY_DOCD = #{applyDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="applyDpcd != null">
+        APPLY_DPCD = #{applyDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="applyDate != null">
+        APPLY_DATE = #{applyDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="applyNote != null">
+        APPLY_NOTE = #{applyNote,jdbcType=VARCHAR},
+      </if>
+      <if test="apprDocd != null">
+        APPR_DOCD = #{apprDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="apprDate != null">
+        APPR_DATE = #{apprDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="apprNote != null">
+        APPR_NOTE = #{apprNote,jdbcType=VARCHAR},
+      </if>
+      <if test="anesDocd != null">
+        ANES_DOCD = #{anesDocd,jdbcType=VARCHAR},
+      </if>
+      <if test="degree != null">
+        "DEGREE" = #{degree,jdbcType=VARCHAR},
+      </if>
+      <if test="inciType != null">
+        INCI_TYPE = #{inciType,jdbcType=VARCHAR},
+      </if>
+      <if test="yngerm != null">
+        YNGERM = #{yngerm,jdbcType=VARCHAR},
+      </if>
+      <if test="screenup != null">
+        SCREENUP = #{screenup,jdbcType=VARCHAR},
+      </if>
+      <if test="consoleCode != null">
+        CONSOLE_CODE = #{consoleCode,jdbcType=VARCHAR},
+      </if>
+      <if test="receptDate != null">
+        RECEPT_DATE = #{receptDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bloodType != null">
+        BLOOD_TYPE = #{bloodType,jdbcType=VARCHAR},
+      </if>
+      <if test="bloodNum != null">
+        BLOOD_NUM = #{bloodNum,jdbcType=DECIMAL},
+      </if>
+      <if test="bloodUnit != null">
+        BLOOD_UNIT = #{bloodUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="opsNote != null">
+        OPS_NOTE = #{opsNote,jdbcType=VARCHAR},
+      </if>
+      <if test="aneNote != null">
+        ANE_NOTE = #{aneNote,jdbcType=VARCHAR},
+      </if>
+      <if test="execstatus != null">
+        EXECSTATUS = #{execstatus,jdbcType=VARCHAR},
+      </if>
+      <if test="ynfinished != null">
+        YNFINISHED = #{ynfinished,jdbcType=VARCHAR},
+      </if>
+      <if test="ynanesth != null">
+        YNANESTH = #{ynanesth,jdbcType=VARCHAR},
+      </if>
+      <if test="folk != null">
+        FOLK = #{folk,jdbcType=VARCHAR},
+      </if>
+      <if test="relaCode != null">
+        RELA_CODE = #{relaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="folkComment != null">
+        FOLK_COMMENT = #{folkComment,jdbcType=VARCHAR},
+      </if>
+      <if test="ynurgent != null">
+        YNURGENT = #{ynurgent,jdbcType=VARCHAR},
+      </if>
+      <if test="ynchange != null">
+        YNCHANGE = #{ynchange,jdbcType=VARCHAR},
+      </if>
+      <if test="ynheavy != null">
+        YNHEAVY = #{ynheavy,jdbcType=VARCHAR},
+      </if>
+      <if test="ynspecial != null">
+        YNSPECIAL = #{ynspecial,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="ynvalid != null">
+        YNVALID = #{ynvalid,jdbcType=VARCHAR},
+      </if>
+      <if test="ynunite != null">
+        YNUNITE = #{ynunite,jdbcType=VARCHAR},
+      </if>
+      <if test="uniteNo != null">
+        UNITE_NO = #{uniteNo,jdbcType=VARCHAR},
+      </if>
+      <if test="isneedacco != null">
+        ISNEEDACCO = #{isneedacco,jdbcType=VARCHAR},
+      </if>
+      <if test="isneedprep != null">
+        ISNEEDPREP = #{isneedprep,jdbcType=VARCHAR},
+      </if>
+      <if test="roomId != null">
+        ROOM_ID = #{roomId,jdbcType=VARCHAR},
+      </if>
+      <if test="docDpcd != null">
+        DOC_DPCD = #{docDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="needequipment != null">
+        NEEDEQUIPMENT = #{needequipment,jdbcType=VARCHAR},
+      </if>
+      <if test="otherinfo != null">
+        OTHERINFO = #{otherinfo,jdbcType=VARCHAR},
+      </if>
+      <if test="otherinfo1 != null">
+        OTHERINFO1 = #{otherinfo1,jdbcType=VARCHAR},
+      </if>
+      <if test="otherinfo2 != null">
+        OTHERINFO2 = #{otherinfo2,jdbcType=VARCHAR},
+      </if>
+      <if test="memo != null">
+        MEMO = #{memo,jdbcType=VARCHAR},
+      </if>
+      <if test="preFlag != null">
+        PRE_FLAG = #{preFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="rjssPreFlag != null">
+        RJSS_PRE_FLAG = #{rjssPreFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="rjxh != null">
+        RJXH = #{rjxh,jdbcType=VARCHAR},
+      </if>
+      <if test="opsLevel != null">
+        OPS_LEVEL = #{opsLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="moOrder != null">
+        MO_ORDER = #{moOrder,jdbcType=VARCHAR},
+      </if>
+      <if test="insertdate != null">
+        INSERTDATE = #{insertdate,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOpsApply">
+    <!--@mbg.generated-->
+    update LCHIS.MET_OPS_APPLY
+    set CLINIC_CODE = #{clinicCode,jdbcType=VARCHAR},
+      PATIENT_NO = #{patientNo,jdbcType=VARCHAR},
+      PASOURCE = #{pasource,jdbcType=VARCHAR},
+      "NAME" = #{name,jdbcType=VARCHAR},
+      SEX_CODE = #{sexCode,jdbcType=VARCHAR},
+      BIRTHDAY = #{birthday,jdbcType=TIMESTAMP},
+      PREPAY_COST = #{prepayCost,jdbcType=DECIMAL},
+      DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      BED_NO = #{bedNo,jdbcType=VARCHAR},
+      BLOOD_CODE = #{bloodCode,jdbcType=VARCHAR},
+      DIAGNOSE = #{diagnose,jdbcType=VARCHAR},
+      OPS_KIND = #{opsKind,jdbcType=VARCHAR},
+      OPS_DOCD = #{opsDocd,jdbcType=VARCHAR},
+      GUI_DOCD = #{guiDocd,jdbcType=VARCHAR},
+      SICK_ROOM = #{sickRoom,jdbcType=VARCHAR},
+      PRE_DATE = #{preDate,jdbcType=TIMESTAMP},
+      DURATION = #{duration,jdbcType=DECIMAL},
+      ANES_TYPE = #{anesType,jdbcType=VARCHAR},
+      HELPER_NUM = #{helperNum,jdbcType=DECIMAL},
+      WASH_NURSE = #{washNurse,jdbcType=DECIMAL},
+      ACCO_NURSE = #{accoNurse,jdbcType=DECIMAL},
+      PREP_NURSE = #{prepNurse,jdbcType=DECIMAL},
+      EXEC_DEPT = #{execDept,jdbcType=VARCHAR},
+      CONSOLE_TYPE = #{consoleType,jdbcType=VARCHAR},
+      APPLY_DOCD = #{applyDocd,jdbcType=VARCHAR},
+      APPLY_DPCD = #{applyDpcd,jdbcType=VARCHAR},
+      APPLY_DATE = #{applyDate,jdbcType=TIMESTAMP},
+      APPLY_NOTE = #{applyNote,jdbcType=VARCHAR},
+      APPR_DOCD = #{apprDocd,jdbcType=VARCHAR},
+      APPR_DATE = #{apprDate,jdbcType=TIMESTAMP},
+      APPR_NOTE = #{apprNote,jdbcType=VARCHAR},
+      ANES_DOCD = #{anesDocd,jdbcType=VARCHAR},
+      "DEGREE" = #{degree,jdbcType=VARCHAR},
+      INCI_TYPE = #{inciType,jdbcType=VARCHAR},
+      YNGERM = #{yngerm,jdbcType=VARCHAR},
+      SCREENUP = #{screenup,jdbcType=VARCHAR},
+      CONSOLE_CODE = #{consoleCode,jdbcType=VARCHAR},
+      RECEPT_DATE = #{receptDate,jdbcType=TIMESTAMP},
+      BLOOD_TYPE = #{bloodType,jdbcType=VARCHAR},
+      BLOOD_NUM = #{bloodNum,jdbcType=DECIMAL},
+      BLOOD_UNIT = #{bloodUnit,jdbcType=VARCHAR},
+      OPS_NOTE = #{opsNote,jdbcType=VARCHAR},
+      ANE_NOTE = #{aneNote,jdbcType=VARCHAR},
+      EXECSTATUS = #{execstatus,jdbcType=VARCHAR},
+      YNFINISHED = #{ynfinished,jdbcType=VARCHAR},
+      YNANESTH = #{ynanesth,jdbcType=VARCHAR},
+      FOLK = #{folk,jdbcType=VARCHAR},
+      RELA_CODE = #{relaCode,jdbcType=VARCHAR},
+      FOLK_COMMENT = #{folkComment,jdbcType=VARCHAR},
+      YNURGENT = #{ynurgent,jdbcType=VARCHAR},
+      YNCHANGE = #{ynchange,jdbcType=VARCHAR},
+      YNHEAVY = #{ynheavy,jdbcType=VARCHAR},
+      YNSPECIAL = #{ynspecial,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      YNVALID = #{ynvalid,jdbcType=VARCHAR},
+      YNUNITE = #{ynunite,jdbcType=VARCHAR},
+      UNITE_NO = #{uniteNo,jdbcType=VARCHAR},
+      ISNEEDACCO = #{isneedacco,jdbcType=VARCHAR},
+      ISNEEDPREP = #{isneedprep,jdbcType=VARCHAR},
+      ROOM_ID = #{roomId,jdbcType=VARCHAR},
+      DOC_DPCD = #{docDpcd,jdbcType=VARCHAR},
+      NEEDEQUIPMENT = #{needequipment,jdbcType=VARCHAR},
+      OTHERINFO = #{otherinfo,jdbcType=VARCHAR},
+      OTHERINFO1 = #{otherinfo1,jdbcType=VARCHAR},
+      OTHERINFO2 = #{otherinfo2,jdbcType=VARCHAR},
+      MEMO = #{memo,jdbcType=VARCHAR},
+      PRE_FLAG = #{preFlag,jdbcType=VARCHAR},
+      RJSS_PRE_FLAG = #{rjssPreFlag,jdbcType=VARCHAR},
+      RJXH = #{rjxh,jdbcType=VARCHAR},
+      OPS_LEVEL = #{opsLevel,jdbcType=VARCHAR},
+      MO_ORDER = #{moOrder,jdbcType=VARCHAR},
+      INSERTDATE = #{insertdate,jdbcType=TIMESTAMP}
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+  </update>
+</mapper>

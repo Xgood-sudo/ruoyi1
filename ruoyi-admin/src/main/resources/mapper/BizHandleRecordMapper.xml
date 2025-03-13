@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.BizHandleRecordMapper">
+    
+    <resultMap type="BizHandleRecord" id="BizHandleRecordResult">
+        <result property="handleId"    column="handle_id"    />
+        <result property="handleType"    column="handle_type"    />
+        <result property="handleDate"    column="handle_date"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="handleStatus"    column="handle_status"    />
+        <result property="handleMsg"    column="handle_msg"    />
+        <result property="ext1"    column="ext1"    />
+        <result property="ext2"    column="ext2"    />
+        <result property="ext3"    column="ext3"    />
+        <result property="ext4"    column="ext4"    />
+        <result property="ext5"    column="ext5"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectBizHandleRecordVo">
+        select handle_id, handle_type, handle_date, start_time, end_time, handle_status, handle_msg, ext1, ext2, ext3, ext4, ext5, create_time, update_time from biz_handle_record
+    </sql>
+
+    <select id="selectBizHandleRecordList" parameterType="BizHandleRecord" resultMap="BizHandleRecordResult">
+        <include refid="selectBizHandleRecordVo"/>
+        <where>  
+            <if test="handleType != null  and handleType != ''"> and handle_type = #{handleType}</if>
+            <if test="handleDate != null "> and handle_date = #{handleDate}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="handleStatus != null "> and handle_status = #{handleStatus}</if>
+            <if test="handleMsg != null  and handleMsg != ''"> and handle_msg = #{handleMsg}</if>
+            <if test="ext1 != null  and ext1 != ''"> and ext1 = #{ext1}</if>
+            <if test="ext2 != null  and ext2 != ''"> and ext2 = #{ext2}</if>
+            <if test="ext3 != null  and ext3 != ''"> and ext3 = #{ext3}</if>
+            <if test="ext4 != null  and ext4 != ''"> and ext4 = #{ext4}</if>
+            <if test="ext5 != null  and ext5 != ''"> and ext5 = #{ext5}</if>
+        </where>
+    </select>
+    
+    <select id="selectBizHandleRecordByHandleId" parameterType="Long" resultMap="BizHandleRecordResult">
+        <include refid="selectBizHandleRecordVo"/>
+        where handle_id = #{handleId}
+    </select>
+        
+    <insert id="insertBizHandleRecord" parameterType="BizHandleRecord" useGeneratedKeys="true" keyProperty="handleId">
+        insert into biz_handle_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="handleType != null">handle_type,</if>
+            <if test="handleDate != null">handle_date,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="handleStatus != null">handle_status,</if>
+            <if test="handleMsg != null">handle_msg,</if>
+            <if test="ext1 != null">ext1,</if>
+            <if test="ext2 != null">ext2,</if>
+            <if test="ext3 != null">ext3,</if>
+            <if test="ext4 != null">ext4,</if>
+            <if test="ext5 != null">ext5,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="handleType != null">#{handleType},</if>
+            <if test="handleDate != null">#{handleDate},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="handleStatus != null">#{handleStatus},</if>
+            <if test="handleMsg != null">#{handleMsg},</if>
+            <if test="ext1 != null">#{ext1},</if>
+            <if test="ext2 != null">#{ext2},</if>
+            <if test="ext3 != null">#{ext3},</if>
+            <if test="ext4 != null">#{ext4},</if>
+            <if test="ext5 != null">#{ext5},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBizHandleRecord" parameterType="BizHandleRecord">
+        update biz_handle_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="handleType != null">handle_type = #{handleType},</if>
+            <if test="handleDate != null">handle_date = #{handleDate},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="handleStatus != null">handle_status = #{handleStatus},</if>
+            <if test="handleMsg != null">handle_msg = #{handleMsg},</if>
+            <if test="ext1 != null">ext1 = #{ext1},</if>
+            <if test="ext2 != null">ext2 = #{ext2},</if>
+            <if test="ext3 != null">ext3 = #{ext3},</if>
+            <if test="ext4 != null">ext4 = #{ext4},</if>
+            <if test="ext5 != null">ext5 = #{ext5},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where handle_id = #{handleId}
+    </update>
+
+    <delete id="deleteBizHandleRecordByHandleId" parameterType="Long">
+        delete from biz_handle_record where handle_id = #{handleId}
+    </delete>
+
+    <delete id="deleteBizHandleRecordByHandleIds" parameterType="String">
+        delete from biz_handle_record where handle_id in 
+        <foreach item="handleId" collection="array" open="(" separator="," close=")">
+            #{handleId}
+        </foreach>
+    </delete>
+
+</mapper>

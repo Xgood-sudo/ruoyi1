@@ -1,0 +1,1437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.his.PhaComBaseinfoMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
+    <!--@mbg.generated-->
+    <!--@Table PHA_COM_BASEINFO-->
+    <id column="DRUG_CODE" jdbcType="VARCHAR" property="drugCode" />
+    <result column="TRADE_NAME" jdbcType="VARCHAR" property="tradeName" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="CUSTOM_CODE" jdbcType="VARCHAR" property="customCode" />
+    <result column="REGULAR_NAME" jdbcType="VARCHAR" property="regularName" />
+    <result column="REGULAR_SPELL" jdbcType="VARCHAR" property="regularSpell" />
+    <result column="REGULAR_WB" jdbcType="VARCHAR" property="regularWb" />
+    <result column="REGULAR_CUSTOM" jdbcType="VARCHAR" property="regularCustom" />
+    <result column="FORMAL_NAME" jdbcType="VARCHAR" property="formalName" />
+    <result column="FORMAL_SPELL" jdbcType="VARCHAR" property="formalSpell" />
+    <result column="FORMAL_WB" jdbcType="VARCHAR" property="formalWb" />
+    <result column="FORMAL_CUSTOM" jdbcType="VARCHAR" property="formalCustom" />
+    <result column="OTHER_NAME" jdbcType="VARCHAR" property="otherName" />
+    <result column="OTHER_SPELL" jdbcType="VARCHAR" property="otherSpell" />
+    <result column="OTHER_WB" jdbcType="VARCHAR" property="otherWb" />
+    <result column="OTHER_CUSTOM" jdbcType="VARCHAR" property="otherCustom" />
+    <result column="ENGLISH_REGULAR" jdbcType="VARCHAR" property="englishRegular" />
+    <result column="ENGLISH_OTHER" jdbcType="VARCHAR" property="englishOther" />
+    <result column="ENGLISH_NAME" jdbcType="VARCHAR" property="englishName" />
+    <result column="INTERNATIONAL_CODE" jdbcType="VARCHAR" property="internationalCode" />
+    <result column="GB_CODE" jdbcType="VARCHAR" property="gbCode" />
+    <result column="CLASS_CODE" jdbcType="VARCHAR" property="classCode" />
+    <result column="FEE_CODE" jdbcType="VARCHAR" property="feeCode" />
+    <result column="DRUG_TYPE" jdbcType="VARCHAR" property="drugType" />
+    <result column="DRUG_QUALITY" jdbcType="VARCHAR" property="drugQuality" />
+    <result column="ITEM_GRADE" jdbcType="VARCHAR" property="itemGrade" />
+    <result column="SPECS" jdbcType="VARCHAR" property="specs" />
+    <result column="RETAIL_PRICE" jdbcType="DECIMAL" property="retailPrice" />
+    <result column="WHOLESALE_PRICE" jdbcType="DECIMAL" property="wholesalePrice" />
+    <result column="PURCHASE_PRICE" jdbcType="DECIMAL" property="purchasePrice" />
+    <result column="TOP_RETAILPRICE" jdbcType="DECIMAL" property="topRetailprice" />
+    <result column="PACK_UNIT" jdbcType="VARCHAR" property="packUnit" />
+    <result column="PACK_QTY" jdbcType="DECIMAL" property="packQty" />
+    <result column="MIN_UNIT" jdbcType="VARCHAR" property="minUnit" />
+    <result column="DOSE_MODEL_CODE" jdbcType="VARCHAR" property="doseModelCode" />
+    <result column="BASE_DOSE" jdbcType="DECIMAL" property="baseDose" />
+    <result column="DOSE_UNIT" jdbcType="VARCHAR" property="doseUnit" />
+    <result column="USAGE_CODE" jdbcType="VARCHAR" property="usageCode" />
+    <result column="FREQUENCY_CODE" jdbcType="VARCHAR" property="frequencyCode" />
+    <result column="ONCE_DOSE" jdbcType="DECIMAL" property="onceDose" />
+    <result column="CAUTION" jdbcType="VARCHAR" property="caution" />
+    <result column="PHY_FUNCTION1" jdbcType="VARCHAR" property="phyFunction1" />
+    <result column="PHY_FUNCTION2" jdbcType="VARCHAR" property="phyFunction2" />
+    <result column="PHY_FUNCTION3" jdbcType="VARCHAR" property="phyFunction3" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="SELF_FLAG" jdbcType="VARCHAR" property="selfFlag" />
+    <result column="OCT_FLAG" jdbcType="VARCHAR" property="octFlag" />
+    <result column="GMP_FLAG" jdbcType="VARCHAR" property="gmpFlag" />
+    <result column="TEST_FLAG" jdbcType="VARCHAR" property="testFlag" />
+    <result column="NEW_FLAG" jdbcType="VARCHAR" property="newFlag" />
+    <result column="APPEND_FLAG" jdbcType="VARCHAR" property="appendFlag" />
+    <result column="LACK_FLAG" jdbcType="VARCHAR" property="lackFlag" />
+    <result column="SHOW_FLAG" jdbcType="VARCHAR" property="showFlag" />
+    <result column="TENDER_FLAG" jdbcType="VARCHAR" property="tenderFlag" />
+    <result column="TENDER_PRICE" jdbcType="DECIMAL" property="tenderPrice" />
+    <result column="TENDER_COMPANY" jdbcType="VARCHAR" property="tenderCompany" />
+    <result column="TENDER_BEGINDATE" jdbcType="TIMESTAMP" property="tenderBegindate" />
+    <result column="TENDER_ENDDATE" jdbcType="TIMESTAMP" property="tenderEnddate" />
+    <result column="COMPANY_CODE" jdbcType="VARCHAR" property="companyCode" />
+    <result column="PRICE_FORM" jdbcType="VARCHAR" property="priceForm" />
+    <result column="CONTRACT_CODE" jdbcType="VARCHAR" property="contractCode" />
+    <result column="PRODUCING_AREA" jdbcType="VARCHAR" property="producingArea" />
+    <result column="PRODUCER_CODE" jdbcType="VARCHAR" property="producerCode" />
+    <result column="APPROVE_INFO" jdbcType="VARCHAR" property="approveInfo" />
+    <result column="LABEL" jdbcType="VARCHAR" property="label" />
+    <result column="INGREDIENT" jdbcType="VARCHAR" property="ingredient" />
+    <result column="EXECUTE_STANDARD" jdbcType="VARCHAR" property="executeStandard" />
+    <result column="STORE_CONDITION" jdbcType="VARCHAR" property="storeCondition" />
+    <result column="BRIEF_INTRODUCTION" jdbcType="VARCHAR" property="briefIntroduction" />
+    <result column="MANUAL" jdbcType="VARCHAR" property="manual" />
+    <result column="BAR_CODE" jdbcType="VARCHAR" property="barCode" />
+    <result column="OLD_DRUG_CODE" jdbcType="VARCHAR" property="oldDrugCode" />
+    <result column="MARK" jdbcType="VARCHAR" property="mark" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="SPECIAL_FLAG" jdbcType="VARCHAR" property="specialFlag" />
+    <result column="SPECIAL_FLAG1" jdbcType="VARCHAR" property="specialFlag1" />
+    <result column="SPECIAL_FLAG2" jdbcType="VARCHAR" property="specialFlag2" />
+    <result column="SPECIAL_FLAG3" jdbcType="VARCHAR" property="specialFlag3" />
+    <result column="SPECIAL_FLAG4" jdbcType="VARCHAR" property="specialFlag4" />
+    <result column="SHIFT_TYPE" jdbcType="VARCHAR" property="shiftType" />
+    <result column="SHIFT_DATE" jdbcType="TIMESTAMP" property="shiftDate" />
+    <result column="SHIFT_MARK" jdbcType="VARCHAR" property="shiftMark" />
+    <result column="TRADE_PICTURE" jdbcType="VARCHAR" property="tradePicture" />
+    <result column="SPLIT_TYPE" jdbcType="VARCHAR" property="splitType" />
+    <result column="SI_TYPE" jdbcType="VARCHAR" property="siType" />
+    <result column="SI_DRUGTYPE" jdbcType="VARCHAR" property="siDrugtype" />
+    <result column="SI_LIMIT" jdbcType="DECIMAL" property="siLimit" />
+    <result column="SI_MARK" jdbcType="VARCHAR" property="siMark" />
+    <result column="DRUG_PICTURE" jdbcType="BLOB" property="drugPicture" />
+    <result column="DRUG_PICTURE1" jdbcType="BLOB" property="drugPicture1" />
+    <result column="LIMATEDAY" jdbcType="DECIMAL" property="limateday" />
+    <result column="PCCPACKQTY" jdbcType="DECIMAL" property="pccpackqty" />
+    <result column="PCCMIN_UNIT" jdbcType="VARCHAR" property="pccminUnit" />
+    <result column="DOCTCAUTION" jdbcType="VARCHAR" property="doctcaution" />
+    <result column="OTHER_REGULAR_NAME" jdbcType="VARCHAR" property="otherRegularName" />
+    <result column="DDD" jdbcType="VARCHAR" property="ddd" />
+    <result column="ALONE_FLAG" jdbcType="VARCHAR" property="aloneFlag" />
+    <result column="ZDJK" jdbcType="VARCHAR" property="zdjk" />
+    <result column="GTPZ" jdbcType="VARCHAR" property="gtpz" />
+    <result column="JZCG" jdbcType="VARCHAR" property="jzcg" />
+    <result column="YPID" jdbcType="VARCHAR" property="ypid" />
+    <result column="PZTYM" jdbcType="VARCHAR" property="pztym" />
+    <result column="YPTYM" jdbcType="VARCHAR" property="yptym" />
+    <result column="SCQY" jdbcType="VARCHAR" property="scqy" />
+    <result column="PZWH" jdbcType="VARCHAR" property="pzwh" />
+    <result column="SPTID" jdbcType="VARCHAR" property="sptid" />
+    <result column="UPLOAD_FLAG" jdbcType="VARCHAR" property="uploadFlag" />
+    <result column="GJSDRUG" jdbcType="VARCHAR" property="gjsdrug" />
+    <result column="KJYW" jdbcType="VARCHAR" property="kjyw" />
+    <result column="KZLYW" jdbcType="VARCHAR" property="kzlyw" />
+    <result column="JMYW" jdbcType="VARCHAR" property="jmyw" />
+    <result column="DTJJMSY" jdbcType="VARCHAR" property="dtjjmsy" />
+    <result column="ANTINEOPLASTIC_LEVEL" jdbcType="VARCHAR" property="antineoplasticLevel" />
+    <result column="CCFYY" jdbcType="VARCHAR" property="ccfyy" />
+    <result column="HJBYY" jdbcType="VARCHAR" property="hjbyy" />
+    <result column="ZDJK2" jdbcType="VARCHAR" property="zdjk2" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    DRUG_CODE, TRADE_NAME, SPELL_CODE, WB_CODE, CUSTOM_CODE, REGULAR_NAME, REGULAR_SPELL, 
+    REGULAR_WB, REGULAR_CUSTOM, FORMAL_NAME, FORMAL_SPELL, FORMAL_WB, FORMAL_CUSTOM, 
+    OTHER_NAME, OTHER_SPELL, OTHER_WB, OTHER_CUSTOM, ENGLISH_REGULAR, ENGLISH_OTHER, 
+    ENGLISH_NAME, INTERNATIONAL_CODE, GB_CODE, CLASS_CODE, FEE_CODE, DRUG_TYPE, DRUG_QUALITY, 
+    ITEM_GRADE, SPECS, RETAIL_PRICE, WHOLESALE_PRICE, PURCHASE_PRICE, TOP_RETAILPRICE, 
+    PACK_UNIT, PACK_QTY, MIN_UNIT, DOSE_MODEL_CODE, BASE_DOSE, DOSE_UNIT, USAGE_CODE, 
+    FREQUENCY_CODE, ONCE_DOSE, CAUTION, PHY_FUNCTION1, PHY_FUNCTION2, PHY_FUNCTION3, 
+    VALID_STATE, SELF_FLAG, OCT_FLAG, GMP_FLAG, TEST_FLAG, NEW_FLAG, APPEND_FLAG, LACK_FLAG, 
+    SHOW_FLAG, TENDER_FLAG, TENDER_PRICE, TENDER_COMPANY, TENDER_BEGINDATE, TENDER_ENDDATE, 
+    COMPANY_CODE, PRICE_FORM, CONTRACT_CODE, PRODUCING_AREA, PRODUCER_CODE, APPROVE_INFO, 
+    "LABEL", INGREDIENT, EXECUTE_STANDARD, STORE_CONDITION, BRIEF_INTRODUCTION, MANUAL, 
+    BAR_CODE, OLD_DRUG_CODE, MARK, OPER_CODE, OPER_DATE, SPECIAL_FLAG, SPECIAL_FLAG1, 
+    SPECIAL_FLAG2, SPECIAL_FLAG3, SPECIAL_FLAG4, SHIFT_TYPE, SHIFT_DATE, SHIFT_MARK, 
+    TRADE_PICTURE, SPLIT_TYPE, SI_TYPE, SI_DRUGTYPE, SI_LIMIT, SI_MARK, DRUG_PICTURE, 
+    DRUG_PICTURE1, LIMATEDAY, PCCPACKQTY, PCCMIN_UNIT, DOCTCAUTION, OTHER_REGULAR_NAME, 
+    DDD, ALONE_FLAG, ZDJK, GTPZ, JZCG, YPID, PZTYM, YPTYM, SCQY, PZWH, SPTID, UPLOAD_FLAG, 
+    GJSDRUG, KJYW, KZLYW, JMYW, DTJJMSY, ANTINEOPLASTIC_LEVEL, CCFYY, HJBYY, ZDJK2
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from lchis.PHA_COM_BASEINFO
+    where DRUG_CODE = #{drugCode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from lchis.PHA_COM_BASEINFO
+    where DRUG_CODE = #{drugCode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
+    <!--@mbg.generated-->
+    insert into lchis.PHA_COM_BASEINFO (DRUG_CODE, TRADE_NAME, SPELL_CODE,
+      WB_CODE, CUSTOM_CODE, REGULAR_NAME, 
+      REGULAR_SPELL, REGULAR_WB, REGULAR_CUSTOM, 
+      FORMAL_NAME, FORMAL_SPELL, FORMAL_WB, 
+      FORMAL_CUSTOM, OTHER_NAME, OTHER_SPELL, 
+      OTHER_WB, OTHER_CUSTOM, ENGLISH_REGULAR, 
+      ENGLISH_OTHER, ENGLISH_NAME, INTERNATIONAL_CODE, 
+      GB_CODE, CLASS_CODE, FEE_CODE, 
+      DRUG_TYPE, DRUG_QUALITY, ITEM_GRADE, 
+      SPECS, RETAIL_PRICE, WHOLESALE_PRICE, 
+      PURCHASE_PRICE, TOP_RETAILPRICE, PACK_UNIT, 
+      PACK_QTY, MIN_UNIT, DOSE_MODEL_CODE, 
+      BASE_DOSE, DOSE_UNIT, USAGE_CODE, 
+      FREQUENCY_CODE, ONCE_DOSE, CAUTION, 
+      PHY_FUNCTION1, PHY_FUNCTION2, PHY_FUNCTION3, 
+      VALID_STATE, SELF_FLAG, OCT_FLAG, 
+      GMP_FLAG, TEST_FLAG, NEW_FLAG, 
+      APPEND_FLAG, LACK_FLAG, SHOW_FLAG, 
+      TENDER_FLAG, TENDER_PRICE, TENDER_COMPANY, 
+      TENDER_BEGINDATE, TENDER_ENDDATE, COMPANY_CODE, 
+      PRICE_FORM, CONTRACT_CODE, PRODUCING_AREA, 
+      PRODUCER_CODE, APPROVE_INFO, "LABEL", 
+      INGREDIENT, EXECUTE_STANDARD, STORE_CONDITION, 
+      BRIEF_INTRODUCTION, MANUAL, BAR_CODE, 
+      OLD_DRUG_CODE, MARK, OPER_CODE, 
+      OPER_DATE, SPECIAL_FLAG, SPECIAL_FLAG1, 
+      SPECIAL_FLAG2, SPECIAL_FLAG3, SPECIAL_FLAG4, 
+      SHIFT_TYPE, SHIFT_DATE, SHIFT_MARK, 
+      TRADE_PICTURE, SPLIT_TYPE, SI_TYPE, 
+      SI_DRUGTYPE, SI_LIMIT, SI_MARK, 
+      DRUG_PICTURE, DRUG_PICTURE1, LIMATEDAY, 
+      PCCPACKQTY, PCCMIN_UNIT, DOCTCAUTION, 
+      OTHER_REGULAR_NAME, DDD, ALONE_FLAG, 
+      ZDJK, GTPZ, JZCG, YPID, 
+      PZTYM, YPTYM, SCQY, 
+      PZWH, SPTID, UPLOAD_FLAG, 
+      GJSDRUG, KJYW, KZLYW, 
+      JMYW, DTJJMSY, ANTINEOPLASTIC_LEVEL, 
+      CCFYY, HJBYY, ZDJK2
+      )
+    values (#{drugCode,jdbcType=VARCHAR}, #{tradeName,jdbcType=VARCHAR}, #{spellCode,jdbcType=VARCHAR}, 
+      #{wbCode,jdbcType=VARCHAR}, #{customCode,jdbcType=VARCHAR}, #{regularName,jdbcType=VARCHAR}, 
+      #{regularSpell,jdbcType=VARCHAR}, #{regularWb,jdbcType=VARCHAR}, #{regularCustom,jdbcType=VARCHAR}, 
+      #{formalName,jdbcType=VARCHAR}, #{formalSpell,jdbcType=VARCHAR}, #{formalWb,jdbcType=VARCHAR}, 
+      #{formalCustom,jdbcType=VARCHAR}, #{otherName,jdbcType=VARCHAR}, #{otherSpell,jdbcType=VARCHAR}, 
+      #{otherWb,jdbcType=VARCHAR}, #{otherCustom,jdbcType=VARCHAR}, #{englishRegular,jdbcType=VARCHAR}, 
+      #{englishOther,jdbcType=VARCHAR}, #{englishName,jdbcType=VARCHAR}, #{internationalCode,jdbcType=VARCHAR}, 
+      #{gbCode,jdbcType=VARCHAR}, #{classCode,jdbcType=VARCHAR}, #{feeCode,jdbcType=VARCHAR}, 
+      #{drugType,jdbcType=VARCHAR}, #{drugQuality,jdbcType=VARCHAR}, #{itemGrade,jdbcType=VARCHAR}, 
+      #{specs,jdbcType=VARCHAR}, #{retailPrice,jdbcType=DECIMAL}, #{wholesalePrice,jdbcType=DECIMAL}, 
+      #{purchasePrice,jdbcType=DECIMAL}, #{topRetailprice,jdbcType=DECIMAL}, #{packUnit,jdbcType=VARCHAR}, 
+      #{packQty,jdbcType=DECIMAL}, #{minUnit,jdbcType=VARCHAR}, #{doseModelCode,jdbcType=VARCHAR}, 
+      #{baseDose,jdbcType=DECIMAL}, #{doseUnit,jdbcType=VARCHAR}, #{usageCode,jdbcType=VARCHAR}, 
+      #{frequencyCode,jdbcType=VARCHAR}, #{onceDose,jdbcType=DECIMAL}, #{caution,jdbcType=VARCHAR}, 
+      #{phyFunction1,jdbcType=VARCHAR}, #{phyFunction2,jdbcType=VARCHAR}, #{phyFunction3,jdbcType=VARCHAR}, 
+      #{validState,jdbcType=VARCHAR}, #{selfFlag,jdbcType=VARCHAR}, #{octFlag,jdbcType=VARCHAR}, 
+      #{gmpFlag,jdbcType=VARCHAR}, #{testFlag,jdbcType=VARCHAR}, #{newFlag,jdbcType=VARCHAR}, 
+      #{appendFlag,jdbcType=VARCHAR}, #{lackFlag,jdbcType=VARCHAR}, #{showFlag,jdbcType=VARCHAR}, 
+      #{tenderFlag,jdbcType=VARCHAR}, #{tenderPrice,jdbcType=DECIMAL}, #{tenderCompany,jdbcType=VARCHAR}, 
+      #{tenderBegindate,jdbcType=TIMESTAMP}, #{tenderEnddate,jdbcType=TIMESTAMP}, #{companyCode,jdbcType=VARCHAR}, 
+      #{priceForm,jdbcType=VARCHAR}, #{contractCode,jdbcType=VARCHAR}, #{producingArea,jdbcType=VARCHAR}, 
+      #{producerCode,jdbcType=VARCHAR}, #{approveInfo,jdbcType=VARCHAR}, #{label,jdbcType=VARCHAR}, 
+      #{ingredient,jdbcType=VARCHAR}, #{executeStandard,jdbcType=VARCHAR}, #{storeCondition,jdbcType=VARCHAR}, 
+      #{briefIntroduction,jdbcType=VARCHAR}, #{manual,jdbcType=VARCHAR}, #{barCode,jdbcType=VARCHAR}, 
+      #{oldDrugCode,jdbcType=VARCHAR}, #{mark,jdbcType=VARCHAR}, #{operCode,jdbcType=VARCHAR}, 
+      #{operDate,jdbcType=TIMESTAMP}, #{specialFlag,jdbcType=VARCHAR}, #{specialFlag1,jdbcType=VARCHAR}, 
+      #{specialFlag2,jdbcType=VARCHAR}, #{specialFlag3,jdbcType=VARCHAR}, #{specialFlag4,jdbcType=VARCHAR}, 
+      #{shiftType,jdbcType=VARCHAR}, #{shiftDate,jdbcType=TIMESTAMP}, #{shiftMark,jdbcType=VARCHAR}, 
+      #{tradePicture,jdbcType=VARCHAR}, #{splitType,jdbcType=VARCHAR}, #{siType,jdbcType=VARCHAR}, 
+      #{siDrugtype,jdbcType=VARCHAR}, #{siLimit,jdbcType=DECIMAL}, #{siMark,jdbcType=VARCHAR}, 
+      #{drugPicture,jdbcType=BLOB}, #{drugPicture1,jdbcType=BLOB}, #{limateday,jdbcType=DECIMAL}, 
+      #{pccpackqty,jdbcType=DECIMAL}, #{pccminUnit,jdbcType=VARCHAR}, #{doctcaution,jdbcType=VARCHAR}, 
+      #{otherRegularName,jdbcType=VARCHAR}, #{ddd,jdbcType=VARCHAR}, #{aloneFlag,jdbcType=VARCHAR}, 
+      #{zdjk,jdbcType=VARCHAR}, #{gtpz,jdbcType=VARCHAR}, #{jzcg,jdbcType=VARCHAR}, #{ypid,jdbcType=VARCHAR}, 
+      #{pztym,jdbcType=VARCHAR}, #{yptym,jdbcType=VARCHAR}, #{scqy,jdbcType=VARCHAR}, 
+      #{pzwh,jdbcType=VARCHAR}, #{sptid,jdbcType=VARCHAR}, #{uploadFlag,jdbcType=VARCHAR}, 
+      #{gjsdrug,jdbcType=VARCHAR}, #{kjyw,jdbcType=VARCHAR}, #{kzlyw,jdbcType=VARCHAR}, 
+      #{jmyw,jdbcType=VARCHAR}, #{dtjjmsy,jdbcType=VARCHAR}, #{antineoplasticLevel,jdbcType=VARCHAR}, 
+      #{ccfyy,jdbcType=VARCHAR}, #{hjbyy,jdbcType=VARCHAR}, #{zdjk2,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
+    <!--@mbg.generated-->
+    insert into lchis.PHA_COM_BASEINFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="drugCode != null">
+        DRUG_CODE,
+      </if>
+      <if test="tradeName != null">
+        TRADE_NAME,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="customCode != null">
+        CUSTOM_CODE,
+      </if>
+      <if test="regularName != null">
+        REGULAR_NAME,
+      </if>
+      <if test="regularSpell != null">
+        REGULAR_SPELL,
+      </if>
+      <if test="regularWb != null">
+        REGULAR_WB,
+      </if>
+      <if test="regularCustom != null">
+        REGULAR_CUSTOM,
+      </if>
+      <if test="formalName != null">
+        FORMAL_NAME,
+      </if>
+      <if test="formalSpell != null">
+        FORMAL_SPELL,
+      </if>
+      <if test="formalWb != null">
+        FORMAL_WB,
+      </if>
+      <if test="formalCustom != null">
+        FORMAL_CUSTOM,
+      </if>
+      <if test="otherName != null">
+        OTHER_NAME,
+      </if>
+      <if test="otherSpell != null">
+        OTHER_SPELL,
+      </if>
+      <if test="otherWb != null">
+        OTHER_WB,
+      </if>
+      <if test="otherCustom != null">
+        OTHER_CUSTOM,
+      </if>
+      <if test="englishRegular != null">
+        ENGLISH_REGULAR,
+      </if>
+      <if test="englishOther != null">
+        ENGLISH_OTHER,
+      </if>
+      <if test="englishName != null">
+        ENGLISH_NAME,
+      </if>
+      <if test="internationalCode != null">
+        INTERNATIONAL_CODE,
+      </if>
+      <if test="gbCode != null">
+        GB_CODE,
+      </if>
+      <if test="classCode != null">
+        CLASS_CODE,
+      </if>
+      <if test="feeCode != null">
+        FEE_CODE,
+      </if>
+      <if test="drugType != null">
+        DRUG_TYPE,
+      </if>
+      <if test="drugQuality != null">
+        DRUG_QUALITY,
+      </if>
+      <if test="itemGrade != null">
+        ITEM_GRADE,
+      </if>
+      <if test="specs != null">
+        SPECS,
+      </if>
+      <if test="retailPrice != null">
+        RETAIL_PRICE,
+      </if>
+      <if test="wholesalePrice != null">
+        WHOLESALE_PRICE,
+      </if>
+      <if test="purchasePrice != null">
+        PURCHASE_PRICE,
+      </if>
+      <if test="topRetailprice != null">
+        TOP_RETAILPRICE,
+      </if>
+      <if test="packUnit != null">
+        PACK_UNIT,
+      </if>
+      <if test="packQty != null">
+        PACK_QTY,
+      </if>
+      <if test="minUnit != null">
+        MIN_UNIT,
+      </if>
+      <if test="doseModelCode != null">
+        DOSE_MODEL_CODE,
+      </if>
+      <if test="baseDose != null">
+        BASE_DOSE,
+      </if>
+      <if test="doseUnit != null">
+        DOSE_UNIT,
+      </if>
+      <if test="usageCode != null">
+        USAGE_CODE,
+      </if>
+      <if test="frequencyCode != null">
+        FREQUENCY_CODE,
+      </if>
+      <if test="onceDose != null">
+        ONCE_DOSE,
+      </if>
+      <if test="caution != null">
+        CAUTION,
+      </if>
+      <if test="phyFunction1 != null">
+        PHY_FUNCTION1,
+      </if>
+      <if test="phyFunction2 != null">
+        PHY_FUNCTION2,
+      </if>
+      <if test="phyFunction3 != null">
+        PHY_FUNCTION3,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="selfFlag != null">
+        SELF_FLAG,
+      </if>
+      <if test="octFlag != null">
+        OCT_FLAG,
+      </if>
+      <if test="gmpFlag != null">
+        GMP_FLAG,
+      </if>
+      <if test="testFlag != null">
+        TEST_FLAG,
+      </if>
+      <if test="newFlag != null">
+        NEW_FLAG,
+      </if>
+      <if test="appendFlag != null">
+        APPEND_FLAG,
+      </if>
+      <if test="lackFlag != null">
+        LACK_FLAG,
+      </if>
+      <if test="showFlag != null">
+        SHOW_FLAG,
+      </if>
+      <if test="tenderFlag != null">
+        TENDER_FLAG,
+      </if>
+      <if test="tenderPrice != null">
+        TENDER_PRICE,
+      </if>
+      <if test="tenderCompany != null">
+        TENDER_COMPANY,
+      </if>
+      <if test="tenderBegindate != null">
+        TENDER_BEGINDATE,
+      </if>
+      <if test="tenderEnddate != null">
+        TENDER_ENDDATE,
+      </if>
+      <if test="companyCode != null">
+        COMPANY_CODE,
+      </if>
+      <if test="priceForm != null">
+        PRICE_FORM,
+      </if>
+      <if test="contractCode != null">
+        CONTRACT_CODE,
+      </if>
+      <if test="producingArea != null">
+        PRODUCING_AREA,
+      </if>
+      <if test="producerCode != null">
+        PRODUCER_CODE,
+      </if>
+      <if test="approveInfo != null">
+        APPROVE_INFO,
+      </if>
+      <if test="label != null">
+        "LABEL",
+      </if>
+      <if test="ingredient != null">
+        INGREDIENT,
+      </if>
+      <if test="executeStandard != null">
+        EXECUTE_STANDARD,
+      </if>
+      <if test="storeCondition != null">
+        STORE_CONDITION,
+      </if>
+      <if test="briefIntroduction != null">
+        BRIEF_INTRODUCTION,
+      </if>
+      <if test="manual != null">
+        MANUAL,
+      </if>
+      <if test="barCode != null">
+        BAR_CODE,
+      </if>
+      <if test="oldDrugCode != null">
+        OLD_DRUG_CODE,
+      </if>
+      <if test="mark != null">
+        MARK,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="specialFlag != null">
+        SPECIAL_FLAG,
+      </if>
+      <if test="specialFlag1 != null">
+        SPECIAL_FLAG1,
+      </if>
+      <if test="specialFlag2 != null">
+        SPECIAL_FLAG2,
+      </if>
+      <if test="specialFlag3 != null">
+        SPECIAL_FLAG3,
+      </if>
+      <if test="specialFlag4 != null">
+        SPECIAL_FLAG4,
+      </if>
+      <if test="shiftType != null">
+        SHIFT_TYPE,
+      </if>
+      <if test="shiftDate != null">
+        SHIFT_DATE,
+      </if>
+      <if test="shiftMark != null">
+        SHIFT_MARK,
+      </if>
+      <if test="tradePicture != null">
+        TRADE_PICTURE,
+      </if>
+      <if test="splitType != null">
+        SPLIT_TYPE,
+      </if>
+      <if test="siType != null">
+        SI_TYPE,
+      </if>
+      <if test="siDrugtype != null">
+        SI_DRUGTYPE,
+      </if>
+      <if test="siLimit != null">
+        SI_LIMIT,
+      </if>
+      <if test="siMark != null">
+        SI_MARK,
+      </if>
+      <if test="drugPicture != null">
+        DRUG_PICTURE,
+      </if>
+      <if test="drugPicture1 != null">
+        DRUG_PICTURE1,
+      </if>
+      <if test="limateday != null">
+        LIMATEDAY,
+      </if>
+      <if test="pccpackqty != null">
+        PCCPACKQTY,
+      </if>
+      <if test="pccminUnit != null">
+        PCCMIN_UNIT,
+      </if>
+      <if test="doctcaution != null">
+        DOCTCAUTION,
+      </if>
+      <if test="otherRegularName != null">
+        OTHER_REGULAR_NAME,
+      </if>
+      <if test="ddd != null">
+        DDD,
+      </if>
+      <if test="aloneFlag != null">
+        ALONE_FLAG,
+      </if>
+      <if test="zdjk != null">
+        ZDJK,
+      </if>
+      <if test="gtpz != null">
+        GTPZ,
+      </if>
+      <if test="jzcg != null">
+        JZCG,
+      </if>
+      <if test="ypid != null">
+        YPID,
+      </if>
+      <if test="pztym != null">
+        PZTYM,
+      </if>
+      <if test="yptym != null">
+        YPTYM,
+      </if>
+      <if test="scqy != null">
+        SCQY,
+      </if>
+      <if test="pzwh != null">
+        PZWH,
+      </if>
+      <if test="sptid != null">
+        SPTID,
+      </if>
+      <if test="uploadFlag != null">
+        UPLOAD_FLAG,
+      </if>
+      <if test="gjsdrug != null">
+        GJSDRUG,
+      </if>
+      <if test="kjyw != null">
+        KJYW,
+      </if>
+      <if test="kzlyw != null">
+        KZLYW,
+      </if>
+      <if test="jmyw != null">
+        JMYW,
+      </if>
+      <if test="dtjjmsy != null">
+        DTJJMSY,
+      </if>
+      <if test="antineoplasticLevel != null">
+        ANTINEOPLASTIC_LEVEL,
+      </if>
+      <if test="ccfyy != null">
+        CCFYY,
+      </if>
+      <if test="hjbyy != null">
+        HJBYY,
+      </if>
+      <if test="zdjk2 != null">
+        ZDJK2,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="drugCode != null">
+        #{drugCode,jdbcType=VARCHAR},
+      </if>
+      <if test="tradeName != null">
+        #{tradeName,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="customCode != null">
+        #{customCode,jdbcType=VARCHAR},
+      </if>
+      <if test="regularName != null">
+        #{regularName,jdbcType=VARCHAR},
+      </if>
+      <if test="regularSpell != null">
+        #{regularSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="regularWb != null">
+        #{regularWb,jdbcType=VARCHAR},
+      </if>
+      <if test="regularCustom != null">
+        #{regularCustom,jdbcType=VARCHAR},
+      </if>
+      <if test="formalName != null">
+        #{formalName,jdbcType=VARCHAR},
+      </if>
+      <if test="formalSpell != null">
+        #{formalSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="formalWb != null">
+        #{formalWb,jdbcType=VARCHAR},
+      </if>
+      <if test="formalCustom != null">
+        #{formalCustom,jdbcType=VARCHAR},
+      </if>
+      <if test="otherName != null">
+        #{otherName,jdbcType=VARCHAR},
+      </if>
+      <if test="otherSpell != null">
+        #{otherSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="otherWb != null">
+        #{otherWb,jdbcType=VARCHAR},
+      </if>
+      <if test="otherCustom != null">
+        #{otherCustom,jdbcType=VARCHAR},
+      </if>
+      <if test="englishRegular != null">
+        #{englishRegular,jdbcType=VARCHAR},
+      </if>
+      <if test="englishOther != null">
+        #{englishOther,jdbcType=VARCHAR},
+      </if>
+      <if test="englishName != null">
+        #{englishName,jdbcType=VARCHAR},
+      </if>
+      <if test="internationalCode != null">
+        #{internationalCode,jdbcType=VARCHAR},
+      </if>
+      <if test="gbCode != null">
+        #{gbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="classCode != null">
+        #{classCode,jdbcType=VARCHAR},
+      </if>
+      <if test="feeCode != null">
+        #{feeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="drugType != null">
+        #{drugType,jdbcType=VARCHAR},
+      </if>
+      <if test="drugQuality != null">
+        #{drugQuality,jdbcType=VARCHAR},
+      </if>
+      <if test="itemGrade != null">
+        #{itemGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="retailPrice != null">
+        #{retailPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="wholesalePrice != null">
+        #{wholesalePrice,jdbcType=DECIMAL},
+      </if>
+      <if test="purchasePrice != null">
+        #{purchasePrice,jdbcType=DECIMAL},
+      </if>
+      <if test="topRetailprice != null">
+        #{topRetailprice,jdbcType=DECIMAL},
+      </if>
+      <if test="packUnit != null">
+        #{packUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="packQty != null">
+        #{packQty,jdbcType=DECIMAL},
+      </if>
+      <if test="minUnit != null">
+        #{minUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="doseModelCode != null">
+        #{doseModelCode,jdbcType=VARCHAR},
+      </if>
+      <if test="baseDose != null">
+        #{baseDose,jdbcType=DECIMAL},
+      </if>
+      <if test="doseUnit != null">
+        #{doseUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="usageCode != null">
+        #{usageCode,jdbcType=VARCHAR},
+      </if>
+      <if test="frequencyCode != null">
+        #{frequencyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="onceDose != null">
+        #{onceDose,jdbcType=DECIMAL},
+      </if>
+      <if test="caution != null">
+        #{caution,jdbcType=VARCHAR},
+      </if>
+      <if test="phyFunction1 != null">
+        #{phyFunction1,jdbcType=VARCHAR},
+      </if>
+      <if test="phyFunction2 != null">
+        #{phyFunction2,jdbcType=VARCHAR},
+      </if>
+      <if test="phyFunction3 != null">
+        #{phyFunction3,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="selfFlag != null">
+        #{selfFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="octFlag != null">
+        #{octFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="gmpFlag != null">
+        #{gmpFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="testFlag != null">
+        #{testFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="newFlag != null">
+        #{newFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="appendFlag != null">
+        #{appendFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="lackFlag != null">
+        #{lackFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="showFlag != null">
+        #{showFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="tenderFlag != null">
+        #{tenderFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="tenderPrice != null">
+        #{tenderPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="tenderCompany != null">
+        #{tenderCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="tenderBegindate != null">
+        #{tenderBegindate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="tenderEnddate != null">
+        #{tenderEnddate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="companyCode != null">
+        #{companyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="priceForm != null">
+        #{priceForm,jdbcType=VARCHAR},
+      </if>
+      <if test="contractCode != null">
+        #{contractCode,jdbcType=VARCHAR},
+      </if>
+      <if test="producingArea != null">
+        #{producingArea,jdbcType=VARCHAR},
+      </if>
+      <if test="producerCode != null">
+        #{producerCode,jdbcType=VARCHAR},
+      </if>
+      <if test="approveInfo != null">
+        #{approveInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="label != null">
+        #{label,jdbcType=VARCHAR},
+      </if>
+      <if test="ingredient != null">
+        #{ingredient,jdbcType=VARCHAR},
+      </if>
+      <if test="executeStandard != null">
+        #{executeStandard,jdbcType=VARCHAR},
+      </if>
+      <if test="storeCondition != null">
+        #{storeCondition,jdbcType=VARCHAR},
+      </if>
+      <if test="briefIntroduction != null">
+        #{briefIntroduction,jdbcType=VARCHAR},
+      </if>
+      <if test="manual != null">
+        #{manual,jdbcType=VARCHAR},
+      </if>
+      <if test="barCode != null">
+        #{barCode,jdbcType=VARCHAR},
+      </if>
+      <if test="oldDrugCode != null">
+        #{oldDrugCode,jdbcType=VARCHAR},
+      </if>
+      <if test="mark != null">
+        #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="specialFlag != null">
+        #{specialFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag1 != null">
+        #{specialFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag2 != null">
+        #{specialFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag3 != null">
+        #{specialFlag3,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag4 != null">
+        #{specialFlag4,jdbcType=VARCHAR},
+      </if>
+      <if test="shiftType != null">
+        #{shiftType,jdbcType=VARCHAR},
+      </if>
+      <if test="shiftDate != null">
+        #{shiftDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="shiftMark != null">
+        #{shiftMark,jdbcType=VARCHAR},
+      </if>
+      <if test="tradePicture != null">
+        #{tradePicture,jdbcType=VARCHAR},
+      </if>
+      <if test="splitType != null">
+        #{splitType,jdbcType=VARCHAR},
+      </if>
+      <if test="siType != null">
+        #{siType,jdbcType=VARCHAR},
+      </if>
+      <if test="siDrugtype != null">
+        #{siDrugtype,jdbcType=VARCHAR},
+      </if>
+      <if test="siLimit != null">
+        #{siLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="siMark != null">
+        #{siMark,jdbcType=VARCHAR},
+      </if>
+      <if test="drugPicture != null">
+        #{drugPicture,jdbcType=BLOB},
+      </if>
+      <if test="drugPicture1 != null">
+        #{drugPicture1,jdbcType=BLOB},
+      </if>
+      <if test="limateday != null">
+        #{limateday,jdbcType=DECIMAL},
+      </if>
+      <if test="pccpackqty != null">
+        #{pccpackqty,jdbcType=DECIMAL},
+      </if>
+      <if test="pccminUnit != null">
+        #{pccminUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="doctcaution != null">
+        #{doctcaution,jdbcType=VARCHAR},
+      </if>
+      <if test="otherRegularName != null">
+        #{otherRegularName,jdbcType=VARCHAR},
+      </if>
+      <if test="ddd != null">
+        #{ddd,jdbcType=VARCHAR},
+      </if>
+      <if test="aloneFlag != null">
+        #{aloneFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="zdjk != null">
+        #{zdjk,jdbcType=VARCHAR},
+      </if>
+      <if test="gtpz != null">
+        #{gtpz,jdbcType=VARCHAR},
+      </if>
+      <if test="jzcg != null">
+        #{jzcg,jdbcType=VARCHAR},
+      </if>
+      <if test="ypid != null">
+        #{ypid,jdbcType=VARCHAR},
+      </if>
+      <if test="pztym != null">
+        #{pztym,jdbcType=VARCHAR},
+      </if>
+      <if test="yptym != null">
+        #{yptym,jdbcType=VARCHAR},
+      </if>
+      <if test="scqy != null">
+        #{scqy,jdbcType=VARCHAR},
+      </if>
+      <if test="pzwh != null">
+        #{pzwh,jdbcType=VARCHAR},
+      </if>
+      <if test="sptid != null">
+        #{sptid,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadFlag != null">
+        #{uploadFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="gjsdrug != null">
+        #{gjsdrug,jdbcType=VARCHAR},
+      </if>
+      <if test="kjyw != null">
+        #{kjyw,jdbcType=VARCHAR},
+      </if>
+      <if test="kzlyw != null">
+        #{kzlyw,jdbcType=VARCHAR},
+      </if>
+      <if test="jmyw != null">
+        #{jmyw,jdbcType=VARCHAR},
+      </if>
+      <if test="dtjjmsy != null">
+        #{dtjjmsy,jdbcType=VARCHAR},
+      </if>
+      <if test="antineoplasticLevel != null">
+        #{antineoplasticLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="ccfyy != null">
+        #{ccfyy,jdbcType=VARCHAR},
+      </if>
+      <if test="hjbyy != null">
+        #{hjbyy,jdbcType=VARCHAR},
+      </if>
+      <if test="zdjk2 != null">
+        #{zdjk2,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
+    <!--@mbg.generated-->
+    update lchis.PHA_COM_BASEINFO
+    <set>
+      <if test="tradeName != null">
+        TRADE_NAME = #{tradeName,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="customCode != null">
+        CUSTOM_CODE = #{customCode,jdbcType=VARCHAR},
+      </if>
+      <if test="regularName != null">
+        REGULAR_NAME = #{regularName,jdbcType=VARCHAR},
+      </if>
+      <if test="regularSpell != null">
+        REGULAR_SPELL = #{regularSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="regularWb != null">
+        REGULAR_WB = #{regularWb,jdbcType=VARCHAR},
+      </if>
+      <if test="regularCustom != null">
+        REGULAR_CUSTOM = #{regularCustom,jdbcType=VARCHAR},
+      </if>
+      <if test="formalName != null">
+        FORMAL_NAME = #{formalName,jdbcType=VARCHAR},
+      </if>
+      <if test="formalSpell != null">
+        FORMAL_SPELL = #{formalSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="formalWb != null">
+        FORMAL_WB = #{formalWb,jdbcType=VARCHAR},
+      </if>
+      <if test="formalCustom != null">
+        FORMAL_CUSTOM = #{formalCustom,jdbcType=VARCHAR},
+      </if>
+      <if test="otherName != null">
+        OTHER_NAME = #{otherName,jdbcType=VARCHAR},
+      </if>
+      <if test="otherSpell != null">
+        OTHER_SPELL = #{otherSpell,jdbcType=VARCHAR},
+      </if>
+      <if test="otherWb != null">
+        OTHER_WB = #{otherWb,jdbcType=VARCHAR},
+      </if>
+      <if test="otherCustom != null">
+        OTHER_CUSTOM = #{otherCustom,jdbcType=VARCHAR},
+      </if>
+      <if test="englishRegular != null">
+        ENGLISH_REGULAR = #{englishRegular,jdbcType=VARCHAR},
+      </if>
+      <if test="englishOther != null">
+        ENGLISH_OTHER = #{englishOther,jdbcType=VARCHAR},
+      </if>
+      <if test="englishName != null">
+        ENGLISH_NAME = #{englishName,jdbcType=VARCHAR},
+      </if>
+      <if test="internationalCode != null">
+        INTERNATIONAL_CODE = #{internationalCode,jdbcType=VARCHAR},
+      </if>
+      <if test="gbCode != null">
+        GB_CODE = #{gbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="classCode != null">
+        CLASS_CODE = #{classCode,jdbcType=VARCHAR},
+      </if>
+      <if test="feeCode != null">
+        FEE_CODE = #{feeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="drugType != null">
+        DRUG_TYPE = #{drugType,jdbcType=VARCHAR},
+      </if>
+      <if test="drugQuality != null">
+        DRUG_QUALITY = #{drugQuality,jdbcType=VARCHAR},
+      </if>
+      <if test="itemGrade != null">
+        ITEM_GRADE = #{itemGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="specs != null">
+        SPECS = #{specs,jdbcType=VARCHAR},
+      </if>
+      <if test="retailPrice != null">
+        RETAIL_PRICE = #{retailPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="wholesalePrice != null">
+        WHOLESALE_PRICE = #{wholesalePrice,jdbcType=DECIMAL},
+      </if>
+      <if test="purchasePrice != null">
+        PURCHASE_PRICE = #{purchasePrice,jdbcType=DECIMAL},
+      </if>
+      <if test="topRetailprice != null">
+        TOP_RETAILPRICE = #{topRetailprice,jdbcType=DECIMAL},
+      </if>
+      <if test="packUnit != null">
+        PACK_UNIT = #{packUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="packQty != null">
+        PACK_QTY = #{packQty,jdbcType=DECIMAL},
+      </if>
+      <if test="minUnit != null">
+        MIN_UNIT = #{minUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="doseModelCode != null">
+        DOSE_MODEL_CODE = #{doseModelCode,jdbcType=VARCHAR},
+      </if>
+      <if test="baseDose != null">
+        BASE_DOSE = #{baseDose,jdbcType=DECIMAL},
+      </if>
+      <if test="doseUnit != null">
+        DOSE_UNIT = #{doseUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="usageCode != null">
+        USAGE_CODE = #{usageCode,jdbcType=VARCHAR},
+      </if>
+      <if test="frequencyCode != null">
+        FREQUENCY_CODE = #{frequencyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="onceDose != null">
+        ONCE_DOSE = #{onceDose,jdbcType=DECIMAL},
+      </if>
+      <if test="caution != null">
+        CAUTION = #{caution,jdbcType=VARCHAR},
+      </if>
+      <if test="phyFunction1 != null">
+        PHY_FUNCTION1 = #{phyFunction1,jdbcType=VARCHAR},
+      </if>
+      <if test="phyFunction2 != null">
+        PHY_FUNCTION2 = #{phyFunction2,jdbcType=VARCHAR},
+      </if>
+      <if test="phyFunction3 != null">
+        PHY_FUNCTION3 = #{phyFunction3,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        VALID_STATE = #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="selfFlag != null">
+        SELF_FLAG = #{selfFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="octFlag != null">
+        OCT_FLAG = #{octFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="gmpFlag != null">
+        GMP_FLAG = #{gmpFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="testFlag != null">
+        TEST_FLAG = #{testFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="newFlag != null">
+        NEW_FLAG = #{newFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="appendFlag != null">
+        APPEND_FLAG = #{appendFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="lackFlag != null">
+        LACK_FLAG = #{lackFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="showFlag != null">
+        SHOW_FLAG = #{showFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="tenderFlag != null">
+        TENDER_FLAG = #{tenderFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="tenderPrice != null">
+        TENDER_PRICE = #{tenderPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="tenderCompany != null">
+        TENDER_COMPANY = #{tenderCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="tenderBegindate != null">
+        TENDER_BEGINDATE = #{tenderBegindate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="tenderEnddate != null">
+        TENDER_ENDDATE = #{tenderEnddate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="companyCode != null">
+        COMPANY_CODE = #{companyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="priceForm != null">
+        PRICE_FORM = #{priceForm,jdbcType=VARCHAR},
+      </if>
+      <if test="contractCode != null">
+        CONTRACT_CODE = #{contractCode,jdbcType=VARCHAR},
+      </if>
+      <if test="producingArea != null">
+        PRODUCING_AREA = #{producingArea,jdbcType=VARCHAR},
+      </if>
+      <if test="producerCode != null">
+        PRODUCER_CODE = #{producerCode,jdbcType=VARCHAR},
+      </if>
+      <if test="approveInfo != null">
+        APPROVE_INFO = #{approveInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="label != null">
+        "LABEL" = #{label,jdbcType=VARCHAR},
+      </if>
+      <if test="ingredient != null">
+        INGREDIENT = #{ingredient,jdbcType=VARCHAR},
+      </if>
+      <if test="executeStandard != null">
+        EXECUTE_STANDARD = #{executeStandard,jdbcType=VARCHAR},
+      </if>
+      <if test="storeCondition != null">
+        STORE_CONDITION = #{storeCondition,jdbcType=VARCHAR},
+      </if>
+      <if test="briefIntroduction != null">
+        BRIEF_INTRODUCTION = #{briefIntroduction,jdbcType=VARCHAR},
+      </if>
+      <if test="manual != null">
+        MANUAL = #{manual,jdbcType=VARCHAR},
+      </if>
+      <if test="barCode != null">
+        BAR_CODE = #{barCode,jdbcType=VARCHAR},
+      </if>
+      <if test="oldDrugCode != null">
+        OLD_DRUG_CODE = #{oldDrugCode,jdbcType=VARCHAR},
+      </if>
+      <if test="mark != null">
+        MARK = #{mark,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="specialFlag != null">
+        SPECIAL_FLAG = #{specialFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag1 != null">
+        SPECIAL_FLAG1 = #{specialFlag1,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag2 != null">
+        SPECIAL_FLAG2 = #{specialFlag2,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag3 != null">
+        SPECIAL_FLAG3 = #{specialFlag3,jdbcType=VARCHAR},
+      </if>
+      <if test="specialFlag4 != null">
+        SPECIAL_FLAG4 = #{specialFlag4,jdbcType=VARCHAR},
+      </if>
+      <if test="shiftType != null">
+        SHIFT_TYPE = #{shiftType,jdbcType=VARCHAR},
+      </if>
+      <if test="shiftDate != null">
+        SHIFT_DATE = #{shiftDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="shiftMark != null">
+        SHIFT_MARK = #{shiftMark,jdbcType=VARCHAR},
+      </if>
+      <if test="tradePicture != null">
+        TRADE_PICTURE = #{tradePicture,jdbcType=VARCHAR},
+      </if>
+      <if test="splitType != null">
+        SPLIT_TYPE = #{splitType,jdbcType=VARCHAR},
+      </if>
+      <if test="siType != null">
+        SI_TYPE = #{siType,jdbcType=VARCHAR},
+      </if>
+      <if test="siDrugtype != null">
+        SI_DRUGTYPE = #{siDrugtype,jdbcType=VARCHAR},
+      </if>
+      <if test="siLimit != null">
+        SI_LIMIT = #{siLimit,jdbcType=DECIMAL},
+      </if>
+      <if test="siMark != null">
+        SI_MARK = #{siMark,jdbcType=VARCHAR},
+      </if>
+      <if test="drugPicture != null">
+        DRUG_PICTURE = #{drugPicture,jdbcType=BLOB},
+      </if>
+      <if test="drugPicture1 != null">
+        DRUG_PICTURE1 = #{drugPicture1,jdbcType=BLOB},
+      </if>
+      <if test="limateday != null">
+        LIMATEDAY = #{limateday,jdbcType=DECIMAL},
+      </if>
+      <if test="pccpackqty != null">
+        PCCPACKQTY = #{pccpackqty,jdbcType=DECIMAL},
+      </if>
+      <if test="pccminUnit != null">
+        PCCMIN_UNIT = #{pccminUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="doctcaution != null">
+        DOCTCAUTION = #{doctcaution,jdbcType=VARCHAR},
+      </if>
+      <if test="otherRegularName != null">
+        OTHER_REGULAR_NAME = #{otherRegularName,jdbcType=VARCHAR},
+      </if>
+      <if test="ddd != null">
+        DDD = #{ddd,jdbcType=VARCHAR},
+      </if>
+      <if test="aloneFlag != null">
+        ALONE_FLAG = #{aloneFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="zdjk != null">
+        ZDJK = #{zdjk,jdbcType=VARCHAR},
+      </if>
+      <if test="gtpz != null">
+        GTPZ = #{gtpz,jdbcType=VARCHAR},
+      </if>
+      <if test="jzcg != null">
+        JZCG = #{jzcg,jdbcType=VARCHAR},
+      </if>
+      <if test="ypid != null">
+        YPID = #{ypid,jdbcType=VARCHAR},
+      </if>
+      <if test="pztym != null">
+        PZTYM = #{pztym,jdbcType=VARCHAR},
+      </if>
+      <if test="yptym != null">
+        YPTYM = #{yptym,jdbcType=VARCHAR},
+      </if>
+      <if test="scqy != null">
+        SCQY = #{scqy,jdbcType=VARCHAR},
+      </if>
+      <if test="pzwh != null">
+        PZWH = #{pzwh,jdbcType=VARCHAR},
+      </if>
+      <if test="sptid != null">
+        SPTID = #{sptid,jdbcType=VARCHAR},
+      </if>
+      <if test="uploadFlag != null">
+        UPLOAD_FLAG = #{uploadFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="gjsdrug != null">
+        GJSDRUG = #{gjsdrug,jdbcType=VARCHAR},
+      </if>
+      <if test="kjyw != null">
+        KJYW = #{kjyw,jdbcType=VARCHAR},
+      </if>
+      <if test="kzlyw != null">
+        KZLYW = #{kzlyw,jdbcType=VARCHAR},
+      </if>
+      <if test="jmyw != null">
+        JMYW = #{jmyw,jdbcType=VARCHAR},
+      </if>
+      <if test="dtjjmsy != null">
+        DTJJMSY = #{dtjjmsy,jdbcType=VARCHAR},
+      </if>
+      <if test="antineoplasticLevel != null">
+        ANTINEOPLASTIC_LEVEL = #{antineoplasticLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="ccfyy != null">
+        CCFYY = #{ccfyy,jdbcType=VARCHAR},
+      </if>
+      <if test="hjbyy != null">
+        HJBYY = #{hjbyy,jdbcType=VARCHAR},
+      </if>
+      <if test="zdjk2 != null">
+        ZDJK2 = #{zdjk2,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where DRUG_CODE = #{drugCode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.PhaComBaseinfo">
+    <!--@mbg.generated-->
+    update lchis.PHA_COM_BASEINFO
+    set TRADE_NAME = #{tradeName,jdbcType=VARCHAR},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      CUSTOM_CODE = #{customCode,jdbcType=VARCHAR},
+      REGULAR_NAME = #{regularName,jdbcType=VARCHAR},
+      REGULAR_SPELL = #{regularSpell,jdbcType=VARCHAR},
+      REGULAR_WB = #{regularWb,jdbcType=VARCHAR},
+      REGULAR_CUSTOM = #{regularCustom,jdbcType=VARCHAR},
+      FORMAL_NAME = #{formalName,jdbcType=VARCHAR},
+      FORMAL_SPELL = #{formalSpell,jdbcType=VARCHAR},
+      FORMAL_WB = #{formalWb,jdbcType=VARCHAR},
+      FORMAL_CUSTOM = #{formalCustom,jdbcType=VARCHAR},
+      OTHER_NAME = #{otherName,jdbcType=VARCHAR},
+      OTHER_SPELL = #{otherSpell,jdbcType=VARCHAR},
+      OTHER_WB = #{otherWb,jdbcType=VARCHAR},
+      OTHER_CUSTOM = #{otherCustom,jdbcType=VARCHAR},
+      ENGLISH_REGULAR = #{englishRegular,jdbcType=VARCHAR},
+      ENGLISH_OTHER = #{englishOther,jdbcType=VARCHAR},
+      ENGLISH_NAME = #{englishName,jdbcType=VARCHAR},
+      INTERNATIONAL_CODE = #{internationalCode,jdbcType=VARCHAR},
+      GB_CODE = #{gbCode,jdbcType=VARCHAR},
+      CLASS_CODE = #{classCode,jdbcType=VARCHAR},
+      FEE_CODE = #{feeCode,jdbcType=VARCHAR},
+      DRUG_TYPE = #{drugType,jdbcType=VARCHAR},
+      DRUG_QUALITY = #{drugQuality,jdbcType=VARCHAR},
+      ITEM_GRADE = #{itemGrade,jdbcType=VARCHAR},
+      SPECS = #{specs,jdbcType=VARCHAR},
+      RETAIL_PRICE = #{retailPrice,jdbcType=DECIMAL},
+      WHOLESALE_PRICE = #{wholesalePrice,jdbcType=DECIMAL},
+      PURCHASE_PRICE = #{purchasePrice,jdbcType=DECIMAL},
+      TOP_RETAILPRICE = #{topRetailprice,jdbcType=DECIMAL},
+      PACK_UNIT = #{packUnit,jdbcType=VARCHAR},
+      PACK_QTY = #{packQty,jdbcType=DECIMAL},
+      MIN_UNIT = #{minUnit,jdbcType=VARCHAR},
+      DOSE_MODEL_CODE = #{doseModelCode,jdbcType=VARCHAR},
+      BASE_DOSE = #{baseDose,jdbcType=DECIMAL},
+      DOSE_UNIT = #{doseUnit,jdbcType=VARCHAR},
+      USAGE_CODE = #{usageCode,jdbcType=VARCHAR},
+      FREQUENCY_CODE = #{frequencyCode,jdbcType=VARCHAR},
+      ONCE_DOSE = #{onceDose,jdbcType=DECIMAL},
+      CAUTION = #{caution,jdbcType=VARCHAR},
+      PHY_FUNCTION1 = #{phyFunction1,jdbcType=VARCHAR},
+      PHY_FUNCTION2 = #{phyFunction2,jdbcType=VARCHAR},
+      PHY_FUNCTION3 = #{phyFunction3,jdbcType=VARCHAR},
+      VALID_STATE = #{validState,jdbcType=VARCHAR},
+      SELF_FLAG = #{selfFlag,jdbcType=VARCHAR},
+      OCT_FLAG = #{octFlag,jdbcType=VARCHAR},
+      GMP_FLAG = #{gmpFlag,jdbcType=VARCHAR},
+      TEST_FLAG = #{testFlag,jdbcType=VARCHAR},
+      NEW_FLAG = #{newFlag,jdbcType=VARCHAR},
+      APPEND_FLAG = #{appendFlag,jdbcType=VARCHAR},
+      LACK_FLAG = #{lackFlag,jdbcType=VARCHAR},
+      SHOW_FLAG = #{showFlag,jdbcType=VARCHAR},
+      TENDER_FLAG = #{tenderFlag,jdbcType=VARCHAR},
+      TENDER_PRICE = #{tenderPrice,jdbcType=DECIMAL},
+      TENDER_COMPANY = #{tenderCompany,jdbcType=VARCHAR},
+      TENDER_BEGINDATE = #{tenderBegindate,jdbcType=TIMESTAMP},
+      TENDER_ENDDATE = #{tenderEnddate,jdbcType=TIMESTAMP},
+      COMPANY_CODE = #{companyCode,jdbcType=VARCHAR},
+      PRICE_FORM = #{priceForm,jdbcType=VARCHAR},
+      CONTRACT_CODE = #{contractCode,jdbcType=VARCHAR},
+      PRODUCING_AREA = #{producingArea,jdbcType=VARCHAR},
+      PRODUCER_CODE = #{producerCode,jdbcType=VARCHAR},
+      APPROVE_INFO = #{approveInfo,jdbcType=VARCHAR},
+      "LABEL" = #{label,jdbcType=VARCHAR},
+      INGREDIENT = #{ingredient,jdbcType=VARCHAR},
+      EXECUTE_STANDARD = #{executeStandard,jdbcType=VARCHAR},
+      STORE_CONDITION = #{storeCondition,jdbcType=VARCHAR},
+      BRIEF_INTRODUCTION = #{briefIntroduction,jdbcType=VARCHAR},
+      MANUAL = #{manual,jdbcType=VARCHAR},
+      BAR_CODE = #{barCode,jdbcType=VARCHAR},
+      OLD_DRUG_CODE = #{oldDrugCode,jdbcType=VARCHAR},
+      MARK = #{mark,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      SPECIAL_FLAG = #{specialFlag,jdbcType=VARCHAR},
+      SPECIAL_FLAG1 = #{specialFlag1,jdbcType=VARCHAR},
+      SPECIAL_FLAG2 = #{specialFlag2,jdbcType=VARCHAR},
+      SPECIAL_FLAG3 = #{specialFlag3,jdbcType=VARCHAR},
+      SPECIAL_FLAG4 = #{specialFlag4,jdbcType=VARCHAR},
+      SHIFT_TYPE = #{shiftType,jdbcType=VARCHAR},
+      SHIFT_DATE = #{shiftDate,jdbcType=TIMESTAMP},
+      SHIFT_MARK = #{shiftMark,jdbcType=VARCHAR},
+      TRADE_PICTURE = #{tradePicture,jdbcType=VARCHAR},
+      SPLIT_TYPE = #{splitType,jdbcType=VARCHAR},
+      SI_TYPE = #{siType,jdbcType=VARCHAR},
+      SI_DRUGTYPE = #{siDrugtype,jdbcType=VARCHAR},
+      SI_LIMIT = #{siLimit,jdbcType=DECIMAL},
+      SI_MARK = #{siMark,jdbcType=VARCHAR},
+      DRUG_PICTURE = #{drugPicture,jdbcType=BLOB},
+      DRUG_PICTURE1 = #{drugPicture1,jdbcType=BLOB},
+      LIMATEDAY = #{limateday,jdbcType=DECIMAL},
+      PCCPACKQTY = #{pccpackqty,jdbcType=DECIMAL},
+      PCCMIN_UNIT = #{pccminUnit,jdbcType=VARCHAR},
+      DOCTCAUTION = #{doctcaution,jdbcType=VARCHAR},
+      OTHER_REGULAR_NAME = #{otherRegularName,jdbcType=VARCHAR},
+      DDD = #{ddd,jdbcType=VARCHAR},
+      ALONE_FLAG = #{aloneFlag,jdbcType=VARCHAR},
+      ZDJK = #{zdjk,jdbcType=VARCHAR},
+      GTPZ = #{gtpz,jdbcType=VARCHAR},
+      JZCG = #{jzcg,jdbcType=VARCHAR},
+      YPID = #{ypid,jdbcType=VARCHAR},
+      PZTYM = #{pztym,jdbcType=VARCHAR},
+      YPTYM = #{yptym,jdbcType=VARCHAR},
+      SCQY = #{scqy,jdbcType=VARCHAR},
+      PZWH = #{pzwh,jdbcType=VARCHAR},
+      SPTID = #{sptid,jdbcType=VARCHAR},
+      UPLOAD_FLAG = #{uploadFlag,jdbcType=VARCHAR},
+      GJSDRUG = #{gjsdrug,jdbcType=VARCHAR},
+      KJYW = #{kjyw,jdbcType=VARCHAR},
+      KZLYW = #{kzlyw,jdbcType=VARCHAR},
+      JMYW = #{jmyw,jdbcType=VARCHAR},
+      DTJJMSY = #{dtjjmsy,jdbcType=VARCHAR},
+      ANTINEOPLASTIC_LEVEL = #{antineoplasticLevel,jdbcType=VARCHAR},
+      CCFYY = #{ccfyy,jdbcType=VARCHAR},
+      HJBYY = #{hjbyy,jdbcType=VARCHAR},
+      ZDJK2 = #{zdjk2,jdbcType=VARCHAR}
+    where DRUG_CODE = #{drugCode,jdbcType=VARCHAR}
+  </update>
+</mapper>

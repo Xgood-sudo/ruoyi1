@@ -77,6 +77,7 @@ public class GenUtils
                 column.setJavaType(GenConstants.TYPE_LONG);
             }
         }
+        //如果是：Oralce BLOB类型、MySQL ，需要转成byte[], todo DAZER007
 
         // 插入字段（默认所有字段都需要插入）
         column.setIsInsert(GenConstants.REQUIRE);

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.LogHl7PushRecordMapper">
+    
+    <resultMap type="LogHl7PushRecord" id="LogHl7PushRecordResult">
+        <result property="id"    column="id"    />
+        <result property="pushType"    column="push_type"    />
+        <result property="pushRalationId"    column="push_ralation_id"    />
+        <result property="pushMsg"    column="push_msg"    />
+        <result property="pushStatus"    column="push_status"    />
+        <result property="returnMsg"    column="return_msg"    />
+        <result property="pushTime"    column="push_time"    />
+    </resultMap>
+
+    <sql id="selectLogHl7PushRecordVo">
+        select id, push_type, push_ralation_id, push_msg, push_status, return_msg, push_time from log_hl7_push_record
+    </sql>
+
+    <select id="selectLogHl7PushRecordList" parameterType="LogHl7PushRecord" resultMap="LogHl7PushRecordResult">
+        <include refid="selectLogHl7PushRecordVo"/>
+        <where>
+            <if test="pushType != null  and pushType != ''"> and push_type = #{pushType}</if>
+            <if test="pushRalationId != null  and pushRalationId != ''"> and push_ralation_id = #{pushRalationId}</if>
+            <if test="pushMsg != null  and pushMsg != ''"> and push_msg = #{pushMsg}</if>
+            <if test="pushStatus != null "> and push_status = #{pushStatus}</if>
+            <if test="returnMsg != null  and returnMsg != ''"> and return_msg = #{returnMsg}</if>
+            <if test="pushTime != null "> and push_time = #{pushTime}</if>
+            <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
+				AND push_time &gt;= #{params.beginTime}
+			</if>
+			<if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
+				AND push_time &lt;= #{params.endTime}
+			</if>
+        </where>
+    </select>
+
+    <select id="selectLogHl7PushRecordById" parameterType="Long" resultMap="LogHl7PushRecordResult">
+        <include refid="selectLogHl7PushRecordVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertLogHl7PushRecord" parameterType="LogHl7PushRecord" useGeneratedKeys="true" keyProperty="id">
+        insert into log_hl7_push_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="pushType != null">push_type,</if>
+            <if test="pushRalationId != null">push_ralation_id,</if>
+            <if test="pushMsg != null">push_msg,</if>
+            <if test="pushStatus != null">push_status,</if>
+            <if test="returnMsg != null">return_msg,</if>
+            <if test="pushTime != null">push_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="pushType != null">#{pushType},</if>
+            <if test="pushRalationId != null">#{pushRalationId},</if>
+            <if test="pushMsg != null">#{pushMsg},</if>
+            <if test="pushStatus != null">#{pushStatus},</if>
+            <if test="returnMsg != null">#{returnMsg},</if>
+            <if test="pushTime != null">#{pushTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLogHl7PushRecord" parameterType="LogHl7PushRecord">
+        update log_hl7_push_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="pushType != null">push_type = #{pushType},</if>
+            <if test="pushRalationId != null">push_ralation_id = #{pushRalationId},</if>
+            <if test="pushMsg != null">push_msg = #{pushMsg},</if>
+            <if test="pushStatus != null">push_status = #{pushStatus},</if>
+            <if test="returnMsg != null">return_msg = #{returnMsg},</if>
+            <if test="pushTime != null">push_time = #{pushTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLogHl7PushRecordById" parameterType="Long">
+        delete from log_hl7_push_record where id = #{id}
+    </delete>
+
+    <delete id="deleteLogHl7PushRecordByIds" parameterType="String">
+        delete from log_hl7_push_record where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <delete id="deleteLogHl7PushRecordHis">
+        delete a from log_hl7_push_record a where a.push_time <![CDATA[<]]> SUBDATE(NOW(),INTERVAL 7 DAY)
+    </delete>
+
+</mapper>

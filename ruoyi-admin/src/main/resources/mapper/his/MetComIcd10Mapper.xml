@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetComIcd10Mapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetComIcd10">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.MET_COM_ICD10-->
+    <id column="SEQUENCE_NO" jdbcType="VARCHAR" property="sequenceNo" />
+    <result column="ICD_CODE" jdbcType="VARCHAR" property="icdCode" />
+    <result column="SICD" jdbcType="VARCHAR" property="sicd" />
+    <result column="STAT_CODE" jdbcType="VARCHAR" property="statCode" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="ICD_NAME" jdbcType="VARCHAR" property="icdName" />
+    <result column="ICD_NAME1" jdbcType="VARCHAR" property="icdName1" />
+    <result column="ICD_NAME2" jdbcType="VARCHAR" property="icdName2" />
+    <result column="DIE_REASON" jdbcType="VARCHAR" property="dieReason" />
+    <result column="DISEASE_CODE" jdbcType="VARCHAR" property="diseaseCode" />
+    <result column="STANDARD_DATE" jdbcType="DECIMAL" property="standardDate" />
+    <result column="DISEASE30_FLAG" jdbcType="VARCHAR" property="disease30Flag" />
+    <result column="INFECT_FLAG" jdbcType="VARCHAR" property="infectFlag" />
+    <result column="CANCER_FLAG" jdbcType="VARCHAR" property="cancerFlag" />
+    <result column="INP_GRADE" jdbcType="VARCHAR" property="inpGrade" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="SORT_ID" jdbcType="VARCHAR" property="sortId" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="SICD_CODE" jdbcType="VARCHAR" property="sicdCode" />
+    <result column="SEXTYPE" jdbcType="VARCHAR" property="sextype" />
+    <result column="TRADITIONALFLAG" jdbcType="VARCHAR" property="traditionalflag" />
+    <result column="IS_STANDARD" jdbcType="VARCHAR" property="isStandard" />
+    <result column="STANDARD_ICD_CODE" jdbcType="VARCHAR" property="standardIcdCode" />
+    <result column="CURE_TYPE" jdbcType="VARCHAR" property="cureType" />
+    <result column="ICD_TYPE_NO" jdbcType="VARCHAR" property="icdTypeNo" />
+    <result column="AGE_TYPE" jdbcType="VARCHAR" property="ageType" />
+    <result column="AGE_RANGE" jdbcType="VARCHAR" property="ageRange" />
+    <result column="OPS_LEVEL" jdbcType="VARCHAR" property="opsLevel" />
+    <result column="IS_SPECIFIC" jdbcType="VARCHAR" property="isSpecific" />
+    <result column="ICDRANGE" jdbcType="VARCHAR" property="icdrange" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    SEQUENCE_NO, ICD_CODE, SICD, STAT_CODE, SPELL_CODE, WB_CODE, ICD_NAME, ICD_NAME1, 
+    ICD_NAME2, DIE_REASON, DISEASE_CODE, STANDARD_DATE, DISEASE30_FLAG, INFECT_FLAG, 
+    CANCER_FLAG, INP_GRADE, VALID_STATE, SORT_ID, OPER_CODE, OPER_DATE, SICD_CODE, SEXTYPE, 
+    TRADITIONALFLAG, IS_STANDARD, STANDARD_ICD_CODE, CURE_TYPE, ICD_TYPE_NO, AGE_TYPE, 
+    AGE_RANGE, OPS_LEVEL, IS_SPECIFIC, ICDRANGE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.MET_COM_ICD10
+    where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.MET_COM_ICD10
+    where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetComIcd10">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_COM_ICD10 (SEQUENCE_NO, ICD_CODE, SICD, 
+      STAT_CODE, SPELL_CODE, WB_CODE, 
+      ICD_NAME, ICD_NAME1, ICD_NAME2, 
+      DIE_REASON, DISEASE_CODE, STANDARD_DATE, 
+      DISEASE30_FLAG, INFECT_FLAG, CANCER_FLAG, 
+      INP_GRADE, VALID_STATE, SORT_ID, 
+      OPER_CODE, OPER_DATE, SICD_CODE, 
+      SEXTYPE, TRADITIONALFLAG, IS_STANDARD, 
+      STANDARD_ICD_CODE, CURE_TYPE, ICD_TYPE_NO, 
+      AGE_TYPE, AGE_RANGE, OPS_LEVEL, 
+      IS_SPECIFIC, ICDRANGE)
+    values (#{sequenceNo,jdbcType=VARCHAR}, #{icdCode,jdbcType=VARCHAR}, #{sicd,jdbcType=VARCHAR}, 
+      #{statCode,jdbcType=VARCHAR}, #{spellCode,jdbcType=VARCHAR}, #{wbCode,jdbcType=VARCHAR}, 
+      #{icdName,jdbcType=VARCHAR}, #{icdName1,jdbcType=VARCHAR}, #{icdName2,jdbcType=VARCHAR}, 
+      #{dieReason,jdbcType=VARCHAR}, #{diseaseCode,jdbcType=VARCHAR}, #{standardDate,jdbcType=DECIMAL}, 
+      #{disease30Flag,jdbcType=VARCHAR}, #{infectFlag,jdbcType=VARCHAR}, #{cancerFlag,jdbcType=VARCHAR}, 
+      #{inpGrade,jdbcType=VARCHAR}, #{validState,jdbcType=VARCHAR}, #{sortId,jdbcType=VARCHAR}, 
+      #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{sicdCode,jdbcType=VARCHAR}, 
+      #{sextype,jdbcType=VARCHAR}, #{traditionalflag,jdbcType=VARCHAR}, #{isStandard,jdbcType=VARCHAR}, 
+      #{standardIcdCode,jdbcType=VARCHAR}, #{cureType,jdbcType=VARCHAR}, #{icdTypeNo,jdbcType=VARCHAR}, 
+      #{ageType,jdbcType=VARCHAR}, #{ageRange,jdbcType=VARCHAR}, #{opsLevel,jdbcType=VARCHAR}, 
+      #{isSpecific,jdbcType=VARCHAR}, #{icdrange,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetComIcd10">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_COM_ICD10
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="sequenceNo != null">
+        SEQUENCE_NO,
+      </if>
+      <if test="icdCode != null">
+        ICD_CODE,
+      </if>
+      <if test="sicd != null">
+        SICD,
+      </if>
+      <if test="statCode != null">
+        STAT_CODE,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="icdName != null">
+        ICD_NAME,
+      </if>
+      <if test="icdName1 != null">
+        ICD_NAME1,
+      </if>
+      <if test="icdName2 != null">
+        ICD_NAME2,
+      </if>
+      <if test="dieReason != null">
+        DIE_REASON,
+      </if>
+      <if test="diseaseCode != null">
+        DISEASE_CODE,
+      </if>
+      <if test="standardDate != null">
+        STANDARD_DATE,
+      </if>
+      <if test="disease30Flag != null">
+        DISEASE30_FLAG,
+      </if>
+      <if test="infectFlag != null">
+        INFECT_FLAG,
+      </if>
+      <if test="cancerFlag != null">
+        CANCER_FLAG,
+      </if>
+      <if test="inpGrade != null">
+        INP_GRADE,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="sortId != null">
+        SORT_ID,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="sicdCode != null">
+        SICD_CODE,
+      </if>
+      <if test="sextype != null">
+        SEXTYPE,
+      </if>
+      <if test="traditionalflag != null">
+        TRADITIONALFLAG,
+      </if>
+      <if test="isStandard != null">
+        IS_STANDARD,
+      </if>
+      <if test="standardIcdCode != null">
+        STANDARD_ICD_CODE,
+      </if>
+      <if test="cureType != null">
+        CURE_TYPE,
+      </if>
+      <if test="icdTypeNo != null">
+        ICD_TYPE_NO,
+      </if>
+      <if test="ageType != null">
+        AGE_TYPE,
+      </if>
+      <if test="ageRange != null">
+        AGE_RANGE,
+      </if>
+      <if test="opsLevel != null">
+        OPS_LEVEL,
+      </if>
+      <if test="isSpecific != null">
+        IS_SPECIFIC,
+      </if>
+      <if test="icdrange != null">
+        ICDRANGE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="sequenceNo != null">
+        #{sequenceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="icdCode != null">
+        #{icdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sicd != null">
+        #{sicd,jdbcType=VARCHAR},
+      </if>
+      <if test="statCode != null">
+        #{statCode,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="icdName != null">
+        #{icdName,jdbcType=VARCHAR},
+      </if>
+      <if test="icdName1 != null">
+        #{icdName1,jdbcType=VARCHAR},
+      </if>
+      <if test="icdName2 != null">
+        #{icdName2,jdbcType=VARCHAR},
+      </if>
+      <if test="dieReason != null">
+        #{dieReason,jdbcType=VARCHAR},
+      </if>
+      <if test="diseaseCode != null">
+        #{diseaseCode,jdbcType=VARCHAR},
+      </if>
+      <if test="standardDate != null">
+        #{standardDate,jdbcType=DECIMAL},
+      </if>
+      <if test="disease30Flag != null">
+        #{disease30Flag,jdbcType=VARCHAR},
+      </if>
+      <if test="infectFlag != null">
+        #{infectFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="cancerFlag != null">
+        #{cancerFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="inpGrade != null">
+        #{inpGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="sortId != null">
+        #{sortId,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sicdCode != null">
+        #{sicdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sextype != null">
+        #{sextype,jdbcType=VARCHAR},
+      </if>
+      <if test="traditionalflag != null">
+        #{traditionalflag,jdbcType=VARCHAR},
+      </if>
+      <if test="isStandard != null">
+        #{isStandard,jdbcType=VARCHAR},
+      </if>
+      <if test="standardIcdCode != null">
+        #{standardIcdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cureType != null">
+        #{cureType,jdbcType=VARCHAR},
+      </if>
+      <if test="icdTypeNo != null">
+        #{icdTypeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ageType != null">
+        #{ageType,jdbcType=VARCHAR},
+      </if>
+      <if test="ageRange != null">
+        #{ageRange,jdbcType=VARCHAR},
+      </if>
+      <if test="opsLevel != null">
+        #{opsLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="isSpecific != null">
+        #{isSpecific,jdbcType=VARCHAR},
+      </if>
+      <if test="icdrange != null">
+        #{icdrange,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetComIcd10">
+    <!--@mbg.generated-->
+    update LCHIS.MET_COM_ICD10
+    <set>
+      <if test="icdCode != null">
+        ICD_CODE = #{icdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sicd != null">
+        SICD = #{sicd,jdbcType=VARCHAR},
+      </if>
+      <if test="statCode != null">
+        STAT_CODE = #{statCode,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="icdName != null">
+        ICD_NAME = #{icdName,jdbcType=VARCHAR},
+      </if>
+      <if test="icdName1 != null">
+        ICD_NAME1 = #{icdName1,jdbcType=VARCHAR},
+      </if>
+      <if test="icdName2 != null">
+        ICD_NAME2 = #{icdName2,jdbcType=VARCHAR},
+      </if>
+      <if test="dieReason != null">
+        DIE_REASON = #{dieReason,jdbcType=VARCHAR},
+      </if>
+      <if test="diseaseCode != null">
+        DISEASE_CODE = #{diseaseCode,jdbcType=VARCHAR},
+      </if>
+      <if test="standardDate != null">
+        STANDARD_DATE = #{standardDate,jdbcType=DECIMAL},
+      </if>
+      <if test="disease30Flag != null">
+        DISEASE30_FLAG = #{disease30Flag,jdbcType=VARCHAR},
+      </if>
+      <if test="infectFlag != null">
+        INFECT_FLAG = #{infectFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="cancerFlag != null">
+        CANCER_FLAG = #{cancerFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="inpGrade != null">
+        INP_GRADE = #{inpGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        VALID_STATE = #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="sortId != null">
+        SORT_ID = #{sortId,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="sicdCode != null">
+        SICD_CODE = #{sicdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sextype != null">
+        SEXTYPE = #{sextype,jdbcType=VARCHAR},
+      </if>
+      <if test="traditionalflag != null">
+        TRADITIONALFLAG = #{traditionalflag,jdbcType=VARCHAR},
+      </if>
+      <if test="isStandard != null">
+        IS_STANDARD = #{isStandard,jdbcType=VARCHAR},
+      </if>
+      <if test="standardIcdCode != null">
+        STANDARD_ICD_CODE = #{standardIcdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cureType != null">
+        CURE_TYPE = #{cureType,jdbcType=VARCHAR},
+      </if>
+      <if test="icdTypeNo != null">
+        ICD_TYPE_NO = #{icdTypeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="ageType != null">
+        AGE_TYPE = #{ageType,jdbcType=VARCHAR},
+      </if>
+      <if test="ageRange != null">
+        AGE_RANGE = #{ageRange,jdbcType=VARCHAR},
+      </if>
+      <if test="opsLevel != null">
+        OPS_LEVEL = #{opsLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="isSpecific != null">
+        IS_SPECIFIC = #{isSpecific,jdbcType=VARCHAR},
+      </if>
+      <if test="icdrange != null">
+        ICDRANGE = #{icdrange,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetComIcd10">
+    <!--@mbg.generated-->
+    update LCHIS.MET_COM_ICD10
+    set ICD_CODE = #{icdCode,jdbcType=VARCHAR},
+      SICD = #{sicd,jdbcType=VARCHAR},
+      STAT_CODE = #{statCode,jdbcType=VARCHAR},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      ICD_NAME = #{icdName,jdbcType=VARCHAR},
+      ICD_NAME1 = #{icdName1,jdbcType=VARCHAR},
+      ICD_NAME2 = #{icdName2,jdbcType=VARCHAR},
+      DIE_REASON = #{dieReason,jdbcType=VARCHAR},
+      DISEASE_CODE = #{diseaseCode,jdbcType=VARCHAR},
+      STANDARD_DATE = #{standardDate,jdbcType=DECIMAL},
+      DISEASE30_FLAG = #{disease30Flag,jdbcType=VARCHAR},
+      INFECT_FLAG = #{infectFlag,jdbcType=VARCHAR},
+      CANCER_FLAG = #{cancerFlag,jdbcType=VARCHAR},
+      INP_GRADE = #{inpGrade,jdbcType=VARCHAR},
+      VALID_STATE = #{validState,jdbcType=VARCHAR},
+      SORT_ID = #{sortId,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      SICD_CODE = #{sicdCode,jdbcType=VARCHAR},
+      SEXTYPE = #{sextype,jdbcType=VARCHAR},
+      TRADITIONALFLAG = #{traditionalflag,jdbcType=VARCHAR},
+      IS_STANDARD = #{isStandard,jdbcType=VARCHAR},
+      STANDARD_ICD_CODE = #{standardIcdCode,jdbcType=VARCHAR},
+      CURE_TYPE = #{cureType,jdbcType=VARCHAR},
+      ICD_TYPE_NO = #{icdTypeNo,jdbcType=VARCHAR},
+      AGE_TYPE = #{ageType,jdbcType=VARCHAR},
+      AGE_RANGE = #{ageRange,jdbcType=VARCHAR},
+      OPS_LEVEL = #{opsLevel,jdbcType=VARCHAR},
+      IS_SPECIFIC = #{isSpecific,jdbcType=VARCHAR},
+      ICDRANGE = #{icdrange,jdbcType=VARCHAR}
+    where SEQUENCE_NO = #{sequenceNo,jdbcType=VARCHAR}
+  </update>
+</mapper>

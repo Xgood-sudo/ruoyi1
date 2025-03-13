@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinComUndrugztinfoMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.FIN_COM_UNDRUGZTINFO-->
+    <id column="PACKAGE_CODE" jdbcType="VARCHAR" property="packageCode" />
+    <id column="ITEM_CODE" jdbcType="VARCHAR" property="itemCode" />
+    <result column="SORT_ID" jdbcType="DECIMAL" property="sortId" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="INPUT_CODE" jdbcType="VARCHAR" property="inputCode" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="QTY" jdbcType="DECIMAL" property="qty" />
+    <result column="PACKAGE_NAME" jdbcType="VARCHAR" property="packageName" />
+    <result column="ITEM_NAME" jdbcType="VARCHAR" property="itemName" />
+    <result column="INPUT_CODE_NEW" jdbcType="VARCHAR" property="inputCodeNew" />
+
+    <association property="finComUndruginfo" column="ITEM_CODE" javaType="com.neuhis.his.domain.entity.his.FinComUndruginfo"
+                 select="com.neuhis.his.mapper.his.FinComUndruginfoMapper.selectByPrimaryKey"/>
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    PACKAGE_CODE, ITEM_CODE, SORT_ID, OPER_CODE, OPER_DATE, SPELL_CODE, WB_CODE, INPUT_CODE, 
+    VALID_STATE, QTY, PACKAGE_NAME, ITEM_NAME, INPUT_CODE_NEW
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="map" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.FIN_COM_UNDRUGZTINFO
+    where PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR}
+      and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="map">
+    <!--@mbg.generated-->
+    delete from LCHIS.FIN_COM_UNDRUGZTINFO
+    where PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR}
+      and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_COM_UNDRUGZTINFO (PACKAGE_CODE, ITEM_CODE, SORT_ID, 
+      OPER_CODE, OPER_DATE, SPELL_CODE, 
+      WB_CODE, INPUT_CODE, VALID_STATE, 
+      QTY, PACKAGE_NAME, ITEM_NAME, 
+      INPUT_CODE_NEW)
+    values (#{packageCode,jdbcType=VARCHAR}, #{itemCode,jdbcType=VARCHAR}, #{sortId,jdbcType=DECIMAL}, 
+      #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{spellCode,jdbcType=VARCHAR}, 
+      #{wbCode,jdbcType=VARCHAR}, #{inputCode,jdbcType=VARCHAR}, #{validState,jdbcType=VARCHAR}, 
+      #{qty,jdbcType=DECIMAL}, #{packageName,jdbcType=VARCHAR}, #{itemName,jdbcType=VARCHAR}, 
+      #{inputCodeNew,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_COM_UNDRUGZTINFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="packageCode != null">
+        PACKAGE_CODE,
+      </if>
+      <if test="itemCode != null">
+        ITEM_CODE,
+      </if>
+      <if test="sortId != null">
+        SORT_ID,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="inputCode != null">
+        INPUT_CODE,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="qty != null">
+        QTY,
+      </if>
+      <if test="packageName != null">
+        PACKAGE_NAME,
+      </if>
+      <if test="itemName != null">
+        ITEM_NAME,
+      </if>
+      <if test="inputCodeNew != null">
+        INPUT_CODE_NEW,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="packageCode != null">
+        #{packageCode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemCode != null">
+        #{itemCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sortId != null">
+        #{sortId,jdbcType=DECIMAL},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inputCode != null">
+        #{inputCode,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="qty != null">
+        #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="packageName != null">
+        #{packageName,jdbcType=VARCHAR},
+      </if>
+      <if test="itemName != null">
+        #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="inputCodeNew != null">
+        #{inputCodeNew,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_COM_UNDRUGZTINFO
+    <set>
+      <if test="sortId != null">
+        SORT_ID = #{sortId,jdbcType=DECIMAL},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inputCode != null">
+        INPUT_CODE = #{inputCode,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        VALID_STATE = #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="qty != null">
+        QTY = #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="packageName != null">
+        PACKAGE_NAME = #{packageName,jdbcType=VARCHAR},
+      </if>
+      <if test="itemName != null">
+        ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="inputCodeNew != null">
+        INPUT_CODE_NEW = #{inputCodeNew,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR}
+      and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinComUndrugztinfo">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_COM_UNDRUGZTINFO
+    set SORT_ID = #{sortId,jdbcType=DECIMAL},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      INPUT_CODE = #{inputCode,jdbcType=VARCHAR},
+      VALID_STATE = #{validState,jdbcType=VARCHAR},
+      QTY = #{qty,jdbcType=DECIMAL},
+      PACKAGE_NAME = #{packageName,jdbcType=VARCHAR},
+      ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      INPUT_CODE_NEW = #{inputCodeNew,jdbcType=VARCHAR}
+    where PACKAGE_CODE = #{packageCode,jdbcType=VARCHAR}
+      and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </update>
+</mapper>

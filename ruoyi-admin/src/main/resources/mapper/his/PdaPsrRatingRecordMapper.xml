@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.his.PdaPsrRatingRecordMapper">
+    
+    <resultMap type="HisPdaPsrRatingRecord" id="HisPdaPsrRatingRecordResult">
+        <result property="ratingRecordId"    column="rating_record_id"    />
+        <result property="deptCode"    column="dept_code"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="nurseCellCode"    column="nurse_cell_code"    />
+        <result property="nurseCellName"    column="nurse_cell_name"    />
+        <result property="inpatientNo"    column="inpatient_no"    />
+        <result property="patientName"    column="patient_name"    />
+        <result property="ratingDate"    column="rating_date"    />
+        <result property="rating"    column="rating"    />
+        <result property="measure"    column="measure"    />
+        <result property="ratingType"    column="rating_type"    />
+        <result property="ratingResources"    column="rating_resources"    />
+        <result property="signPersonName"    column="sign_person_name"    />
+        <result property="minPointNoting"    column="min_point_noting"    />
+        <result property="operCode"    column="oper_code"    />
+        <result property="operName"    column="oper_name"    />
+        <result property="operTime"    column="oper_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="bedNo"    column="bed_no"    />
+        <result property="operNurseCellCode"    column="oper_nurse_cell_code"    />
+        <result property="operNurseCellName"    column="oper_nurse_cell_name"    />
+        <result property="operDeptCode"    column="oper_dept_code"    />
+        <result property="operDeptName"    column="oper_dept_name"    />
+        <result property="ratingTypeId"    column="rating_type_id"    />
+        <result property="recordId"    column="record_id"    />
+    </resultMap>
+
+    <sql id="selectHisPdaPsrRatingRecordVo">
+        select rating_record_id, dept_code, dept_name, nurse_cell_code, nurse_cell_name, inpatient_no, patient_name, rating_date, rating, measure, rating_type, rating_resources, sign_person_name, min_point_noting, oper_code, oper_name, oper_time, remark, bed_no, oper_nurse_cell_code, oper_nurse_cell_name, oper_dept_code, oper_dept_name, rating_type_id, record_id from PDA.pda_psr_rating_record
+    </sql>
+
+    <select id="selectHisPdaPsrRatingRecordList" parameterType="HisPdaPsrRatingRecord" resultMap="HisPdaPsrRatingRecordResult">
+        <include refid="selectHisPdaPsrRatingRecordVo"/>
+        <where>
+            rownum  <![CDATA[<]]> 10
+            <if test="inpatientNo != null  and inpatientNo != ''"> and inpatient_no = #{inpatientNo}</if>
+        </where>
+
+    </select>
+    
+    <select id="selectHisPdaPsrRatingRecordByRatingRecordId" parameterType="String" resultMap="HisPdaPsrRatingRecordResult">
+        <include refid="selectHisPdaPsrRatingRecordVo"/>
+        where rating_record_id = #{ratingRecordId}
+    </select>
+        
+    <insert id="insertHisPdaPsrRatingRecord" parameterType="HisPdaPsrRatingRecord">
+        insert into PDA.pda_psr_rating_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ratingRecordId != null">rating_record_id,</if>
+            <if test="deptCode != null">dept_code,</if>
+            <if test="deptName != null">dept_name,</if>
+            <if test="nurseCellCode != null">nurse_cell_code,</if>
+            <if test="nurseCellName != null">nurse_cell_name,</if>
+            <if test="inpatientNo != null">inpatient_no,</if>
+            <if test="patientName != null">patient_name,</if>
+            <if test="ratingDate != null">rating_date,</if>
+            <if test="rating != null">rating,</if>
+            <if test="measure != null">measure,</if>
+            <if test="ratingType != null">rating_type,</if>
+            <if test="ratingResources != null">rating_resources,</if>
+            <if test="signPersonName != null">sign_person_name,</if>
+            <if test="minPointNoting != null">min_point_noting,</if>
+            <if test="operCode != null">oper_code,</if>
+            <if test="operName != null">oper_name,</if>
+            <if test="operTime != null">oper_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="bedNo != null">bed_no,</if>
+            <if test="operNurseCellCode != null">oper_nurse_cell_code,</if>
+            <if test="operNurseCellName != null">oper_nurse_cell_name,</if>
+            <if test="operDeptCode != null">oper_dept_code,</if>
+            <if test="operDeptName != null">oper_dept_name,</if>
+            <if test="ratingTypeId != null">rating_type_id,</if>
+            <if test="recordId != null">record_id,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ratingRecordId != null">#{ratingRecordId},</if>
+            <if test="deptCode != null">#{deptCode},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="nurseCellCode != null">#{nurseCellCode},</if>
+            <if test="nurseCellName != null">#{nurseCellName},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="patientName != null">#{patientName},</if>
+            <if test="ratingDate != null">#{ratingDate},</if>
+            <if test="rating != null">#{rating},</if>
+            <if test="measure != null">#{measure},</if>
+            <if test="ratingType != null">#{ratingType},</if>
+            <if test="ratingResources != null">#{ratingResources},</if>
+            <if test="signPersonName != null">#{signPersonName},</if>
+            <if test="minPointNoting != null">#{minPointNoting},</if>
+            <if test="operCode != null">#{operCode},</if>
+            <if test="operName != null">#{operName},</if>
+            <if test="operTime != null">#{operTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="bedNo != null">#{bedNo},</if>
+            <if test="operNurseCellCode != null">#{operNurseCellCode},</if>
+            <if test="operNurseCellName != null">#{operNurseCellName},</if>
+            <if test="operDeptCode != null">#{operDeptCode},</if>
+            <if test="operDeptName != null">#{operDeptName},</if>
+            <if test="ratingTypeId != null">#{ratingTypeId},</if>
+            <if test="recordId != null">#{recordId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHisPdaPsrRatingRecord" parameterType="HisPdaPsrRatingRecord">
+        update PDA.pda_psr_rating_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="deptCode != null">dept_code = #{deptCode},</if>
+            <if test="deptName != null">dept_name = #{deptName},</if>
+            <if test="nurseCellCode != null">nurse_cell_code = #{nurseCellCode},</if>
+            <if test="nurseCellName != null">nurse_cell_name = #{nurseCellName},</if>
+            <if test="inpatientNo != null">inpatient_no = #{inpatientNo},</if>
+            <if test="patientName != null">patient_name = #{patientName},</if>
+            <if test="ratingDate != null">rating_date = #{ratingDate},</if>
+            <if test="rating != null">rating = #{rating},</if>
+            <if test="measure != null">measure = #{measure},</if>
+            <if test="ratingType != null">rating_type = #{ratingType},</if>
+            <if test="ratingResources != null">rating_resources = #{ratingResources},</if>
+            <if test="signPersonName != null">sign_person_name = #{signPersonName},</if>
+            <if test="minPointNoting != null">min_point_noting = #{minPointNoting},</if>
+            <if test="operCode != null">oper_code = #{operCode},</if>
+            <if test="operName != null">oper_name = #{operName},</if>
+            <if test="operTime != null">oper_time = #{operTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="bedNo != null">bed_no = #{bedNo},</if>
+            <if test="operNurseCellCode != null">oper_nurse_cell_code = #{operNurseCellCode},</if>
+            <if test="operNurseCellName != null">oper_nurse_cell_name = #{operNurseCellName},</if>
+            <if test="operDeptCode != null">oper_dept_code = #{operDeptCode},</if>
+            <if test="operDeptName != null">oper_dept_name = #{operDeptName},</if>
+            <if test="ratingTypeId != null">rating_type_id = #{ratingTypeId},</if>
+            <if test="recordId != null">record_id = #{recordId},</if>
+        </trim>
+        where rating_record_id = #{ratingRecordId}
+    </update>
+
+    <delete id="deleteHisPdaPsrRatingRecordByRatingRecordId" parameterType="String">
+        delete from PDA.pda_psr_rating_record where rating_record_id = #{ratingRecordId}
+    </delete>
+
+    <delete id="deleteHisPdaPsrRatingRecordByRatingRecordIds" parameterType="String">
+        delete from PDA.pda_psr_rating_record where rating_record_id in
+        <foreach item="ratingRecordId" collection="array" open="(" separator="," close=")">
+            #{ratingRecordId}
+        </foreach>
+    </delete>
+
+</mapper>

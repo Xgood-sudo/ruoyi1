@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.ComDepartmentMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.ComDepartment">
+    <!--@mbg.generated-->
+    <!--@Table COM_DEPARTMENT-->
+    <id column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="DEPT_NAME" jdbcType="VARCHAR" property="deptName" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="DEPT_ENAME" jdbcType="VARCHAR" property="deptEname" />
+    <result column="DEPT_TYPE" jdbcType="VARCHAR" property="deptType" />
+    <result column="MEDI_TIME" jdbcType="DECIMAL" property="mediTime" />
+    <result column="CYCLE_BEGIN" jdbcType="DECIMAL" property="cycleBegin" />
+    <result column="CYCLE_END" jdbcType="DECIMAL" property="cycleEnd" />
+    <result column="REGDEPT_FLAG" jdbcType="VARCHAR" property="regdeptFlag" />
+    <result column="TATDEPT_FLAG" jdbcType="VARCHAR" property="tatdeptFlag" />
+    <result column="DEPT_PRO" jdbcType="VARCHAR" property="deptPro" />
+    <result column="ALTER_MONEY" jdbcType="DECIMAL" property="alterMoney" />
+    <result column="EXT_FLAG" jdbcType="VARCHAR" property="extFlag" />
+    <result column="EXT1_FLAG" jdbcType="VARCHAR" property="ext1Flag" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="SORT_ID" jdbcType="DECIMAL" property="sortId" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="USER_CODE" jdbcType="VARCHAR" property="userCode" />
+    <result column="SIMPLE_NAME" jdbcType="VARCHAR" property="simpleName" />
+    <result column="IPB_SORT_ID" jdbcType="DECIMAL" property="ipbSortId" />
+    <result column="IS_PREINPATIENT" jdbcType="VARCHAR" property="isPreinpatient" />
+    <result column="MAIN_DEPTCODE" jdbcType="VARCHAR" property="mainDeptcode" />
+    <result column="MAIN_DEPTNAME" jdbcType="VARCHAR" property="mainDeptname" />
+    <result column="BED_NUM" jdbcType="DECIMAL" property="bedNum" />
+    <result column="BRACH_CODE" jdbcType="VARCHAR" property="brachCode" />
+    <result column="GB_CODE" jdbcType="VARCHAR" property="gbCode" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    DEPT_CODE, DEPT_NAME, SPELL_CODE, WB_CODE, DEPT_ENAME, DEPT_TYPE, MEDI_TIME, CYCLE_BEGIN, 
+    CYCLE_END, REGDEPT_FLAG, TATDEPT_FLAG, DEPT_PRO, ALTER_MONEY, EXT_FLAG, EXT1_FLAG, 
+    VALID_STATE, SORT_ID, OPER_CODE, OPER_DATE, USER_CODE, SIMPLE_NAME, IPB_SORT_ID, 
+    IS_PREINPATIENT, MAIN_DEPTCODE, MAIN_DEPTNAME, BED_NUM, BRACH_CODE, GB_CODE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from COM_DEPARTMENT
+    where DEPT_CODE = #{deptCode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from COM_DEPARTMENT
+    where DEPT_CODE = #{deptCode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.ComDepartment">
+    <!--@mbg.generated-->
+    insert into COM_DEPARTMENT (DEPT_CODE, DEPT_NAME, SPELL_CODE, 
+      WB_CODE, DEPT_ENAME, DEPT_TYPE, 
+      MEDI_TIME, CYCLE_BEGIN, CYCLE_END, 
+      REGDEPT_FLAG, TATDEPT_FLAG, DEPT_PRO, 
+      ALTER_MONEY, EXT_FLAG, EXT1_FLAG, 
+      VALID_STATE, SORT_ID, OPER_CODE, 
+      OPER_DATE, USER_CODE, SIMPLE_NAME, 
+      IPB_SORT_ID, IS_PREINPATIENT, MAIN_DEPTCODE, 
+      MAIN_DEPTNAME, BED_NUM, BRACH_CODE, 
+      GB_CODE)
+    values (#{deptCode,jdbcType=VARCHAR}, #{deptName,jdbcType=VARCHAR}, #{spellCode,jdbcType=VARCHAR}, 
+      #{wbCode,jdbcType=VARCHAR}, #{deptEname,jdbcType=VARCHAR}, #{deptType,jdbcType=VARCHAR}, 
+      #{mediTime,jdbcType=DECIMAL}, #{cycleBegin,jdbcType=DECIMAL}, #{cycleEnd,jdbcType=DECIMAL}, 
+      #{regdeptFlag,jdbcType=VARCHAR}, #{tatdeptFlag,jdbcType=VARCHAR}, #{deptPro,jdbcType=VARCHAR}, 
+      #{alterMoney,jdbcType=DECIMAL}, #{extFlag,jdbcType=VARCHAR}, #{ext1Flag,jdbcType=VARCHAR}, 
+      #{validState,jdbcType=VARCHAR}, #{sortId,jdbcType=DECIMAL}, #{operCode,jdbcType=VARCHAR}, 
+      #{operDate,jdbcType=TIMESTAMP}, #{userCode,jdbcType=VARCHAR}, #{simpleName,jdbcType=VARCHAR}, 
+      #{ipbSortId,jdbcType=DECIMAL}, #{isPreinpatient,jdbcType=VARCHAR}, #{mainDeptcode,jdbcType=VARCHAR}, 
+      #{mainDeptname,jdbcType=VARCHAR}, #{bedNum,jdbcType=DECIMAL}, #{brachCode,jdbcType=VARCHAR}, 
+      #{gbCode,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.ComDepartment">
+    <!--@mbg.generated-->
+    insert into COM_DEPARTMENT
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="deptName != null">
+        DEPT_NAME,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="deptEname != null">
+        DEPT_ENAME,
+      </if>
+      <if test="deptType != null">
+        DEPT_TYPE,
+      </if>
+      <if test="mediTime != null">
+        MEDI_TIME,
+      </if>
+      <if test="cycleBegin != null">
+        CYCLE_BEGIN,
+      </if>
+      <if test="cycleEnd != null">
+        CYCLE_END,
+      </if>
+      <if test="regdeptFlag != null">
+        REGDEPT_FLAG,
+      </if>
+      <if test="tatdeptFlag != null">
+        TATDEPT_FLAG,
+      </if>
+      <if test="deptPro != null">
+        DEPT_PRO,
+      </if>
+      <if test="alterMoney != null">
+        ALTER_MONEY,
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG,
+      </if>
+      <if test="ext1Flag != null">
+        EXT1_FLAG,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="sortId != null">
+        SORT_ID,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="userCode != null">
+        USER_CODE,
+      </if>
+      <if test="simpleName != null">
+        SIMPLE_NAME,
+      </if>
+      <if test="ipbSortId != null">
+        IPB_SORT_ID,
+      </if>
+      <if test="isPreinpatient != null">
+        IS_PREINPATIENT,
+      </if>
+      <if test="mainDeptcode != null">
+        MAIN_DEPTCODE,
+      </if>
+      <if test="mainDeptname != null">
+        MAIN_DEPTNAME,
+      </if>
+      <if test="bedNum != null">
+        BED_NUM,
+      </if>
+      <if test="brachCode != null">
+        BRACH_CODE,
+      </if>
+      <if test="gbCode != null">
+        GB_CODE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptName != null">
+        #{deptName,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptEname != null">
+        #{deptEname,jdbcType=VARCHAR},
+      </if>
+      <if test="deptType != null">
+        #{deptType,jdbcType=VARCHAR},
+      </if>
+      <if test="mediTime != null">
+        #{mediTime,jdbcType=DECIMAL},
+      </if>
+      <if test="cycleBegin != null">
+        #{cycleBegin,jdbcType=DECIMAL},
+      </if>
+      <if test="cycleEnd != null">
+        #{cycleEnd,jdbcType=DECIMAL},
+      </if>
+      <if test="regdeptFlag != null">
+        #{regdeptFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="tatdeptFlag != null">
+        #{tatdeptFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="deptPro != null">
+        #{deptPro,jdbcType=VARCHAR},
+      </if>
+      <if test="alterMoney != null">
+        #{alterMoney,jdbcType=DECIMAL},
+      </if>
+      <if test="extFlag != null">
+        #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="ext1Flag != null">
+        #{ext1Flag,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="sortId != null">
+        #{sortId,jdbcType=DECIMAL},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="userCode != null">
+        #{userCode,jdbcType=VARCHAR},
+      </if>
+      <if test="simpleName != null">
+        #{simpleName,jdbcType=VARCHAR},
+      </if>
+      <if test="ipbSortId != null">
+        #{ipbSortId,jdbcType=DECIMAL},
+      </if>
+      <if test="isPreinpatient != null">
+        #{isPreinpatient,jdbcType=VARCHAR},
+      </if>
+      <if test="mainDeptcode != null">
+        #{mainDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="mainDeptname != null">
+        #{mainDeptname,jdbcType=VARCHAR},
+      </if>
+      <if test="bedNum != null">
+        #{bedNum,jdbcType=DECIMAL},
+      </if>
+      <if test="brachCode != null">
+        #{brachCode,jdbcType=VARCHAR},
+      </if>
+      <if test="gbCode != null">
+        #{gbCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.ComDepartment">
+    <!--@mbg.generated-->
+    update COM_DEPARTMENT
+    <set>
+      <if test="deptName != null">
+        DEPT_NAME = #{deptName,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptEname != null">
+        DEPT_ENAME = #{deptEname,jdbcType=VARCHAR},
+      </if>
+      <if test="deptType != null">
+        DEPT_TYPE = #{deptType,jdbcType=VARCHAR},
+      </if>
+      <if test="mediTime != null">
+        MEDI_TIME = #{mediTime,jdbcType=DECIMAL},
+      </if>
+      <if test="cycleBegin != null">
+        CYCLE_BEGIN = #{cycleBegin,jdbcType=DECIMAL},
+      </if>
+      <if test="cycleEnd != null">
+        CYCLE_END = #{cycleEnd,jdbcType=DECIMAL},
+      </if>
+      <if test="regdeptFlag != null">
+        REGDEPT_FLAG = #{regdeptFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="tatdeptFlag != null">
+        TATDEPT_FLAG = #{tatdeptFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="deptPro != null">
+        DEPT_PRO = #{deptPro,jdbcType=VARCHAR},
+      </if>
+      <if test="alterMoney != null">
+        ALTER_MONEY = #{alterMoney,jdbcType=DECIMAL},
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="ext1Flag != null">
+        EXT1_FLAG = #{ext1Flag,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        VALID_STATE = #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="sortId != null">
+        SORT_ID = #{sortId,jdbcType=DECIMAL},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="userCode != null">
+        USER_CODE = #{userCode,jdbcType=VARCHAR},
+      </if>
+      <if test="simpleName != null">
+        SIMPLE_NAME = #{simpleName,jdbcType=VARCHAR},
+      </if>
+      <if test="ipbSortId != null">
+        IPB_SORT_ID = #{ipbSortId,jdbcType=DECIMAL},
+      </if>
+      <if test="isPreinpatient != null">
+        IS_PREINPATIENT = #{isPreinpatient,jdbcType=VARCHAR},
+      </if>
+      <if test="mainDeptcode != null">
+        MAIN_DEPTCODE = #{mainDeptcode,jdbcType=VARCHAR},
+      </if>
+      <if test="mainDeptname != null">
+        MAIN_DEPTNAME = #{mainDeptname,jdbcType=VARCHAR},
+      </if>
+      <if test="bedNum != null">
+        BED_NUM = #{bedNum,jdbcType=DECIMAL},
+      </if>
+      <if test="brachCode != null">
+        BRACH_CODE = #{brachCode,jdbcType=VARCHAR},
+      </if>
+      <if test="gbCode != null">
+        GB_CODE = #{gbCode,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where DEPT_CODE = #{deptCode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.ComDepartment">
+    <!--@mbg.generated-->
+    update COM_DEPARTMENT
+    set DEPT_NAME = #{deptName,jdbcType=VARCHAR},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      DEPT_ENAME = #{deptEname,jdbcType=VARCHAR},
+      DEPT_TYPE = #{deptType,jdbcType=VARCHAR},
+      MEDI_TIME = #{mediTime,jdbcType=DECIMAL},
+      CYCLE_BEGIN = #{cycleBegin,jdbcType=DECIMAL},
+      CYCLE_END = #{cycleEnd,jdbcType=DECIMAL},
+      REGDEPT_FLAG = #{regdeptFlag,jdbcType=VARCHAR},
+      TATDEPT_FLAG = #{tatdeptFlag,jdbcType=VARCHAR},
+      DEPT_PRO = #{deptPro,jdbcType=VARCHAR},
+      ALTER_MONEY = #{alterMoney,jdbcType=DECIMAL},
+      EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      EXT1_FLAG = #{ext1Flag,jdbcType=VARCHAR},
+      VALID_STATE = #{validState,jdbcType=VARCHAR},
+      SORT_ID = #{sortId,jdbcType=DECIMAL},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      USER_CODE = #{userCode,jdbcType=VARCHAR},
+      SIMPLE_NAME = #{simpleName,jdbcType=VARCHAR},
+      IPB_SORT_ID = #{ipbSortId,jdbcType=DECIMAL},
+      IS_PREINPATIENT = #{isPreinpatient,jdbcType=VARCHAR},
+      MAIN_DEPTCODE = #{mainDeptcode,jdbcType=VARCHAR},
+      MAIN_DEPTNAME = #{mainDeptname,jdbcType=VARCHAR},
+      BED_NUM = #{bedNum,jdbcType=DECIMAL},
+      BRACH_CODE = #{brachCode,jdbcType=VARCHAR},
+      GB_CODE = #{gbCode,jdbcType=VARCHAR}
+    where DEPT_CODE = #{deptCode,jdbcType=VARCHAR}
+  </update>
+</mapper>

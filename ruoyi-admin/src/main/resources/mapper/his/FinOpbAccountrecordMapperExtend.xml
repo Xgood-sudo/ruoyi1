@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinOpbAccountrecordMapper">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.ComEmployee" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from lchis.FIN_OPB_ACCOUNTRECORD
+    <where>
+        <if test="cardNo != null and cardNo != ''">
+          and CARD_NO = #{cardNo,jdbcType=VARCHAR}
+        </if>
+    </where>
+  </select>
+</mapper>

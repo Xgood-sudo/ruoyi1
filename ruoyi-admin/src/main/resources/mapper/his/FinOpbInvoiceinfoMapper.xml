@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinOpbInvoiceinfoMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.FIN_OPB_INVOICEINFO-->
+    <id column="INVOICE_NO" jdbcType="VARCHAR" property="invoiceNo" />
+    <id column="TRANS_TYPE" jdbcType="VARCHAR" property="transType" />
+    <id column="INVOICE_SEQ" jdbcType="VARCHAR" property="invoiceSeq" />
+    <result column="CARD_NO" jdbcType="VARCHAR" property="cardNo" />
+    <result column="REG_DATE" jdbcType="TIMESTAMP" property="regDate" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="PAYKIND_CODE" jdbcType="VARCHAR" property="paykindCode" />
+    <result column="PACT_CODE" jdbcType="VARCHAR" property="pactCode" />
+    <result column="PACT_NAME" jdbcType="VARCHAR" property="pactName" />
+    <result column="MCARD_NO" jdbcType="VARCHAR" property="mcardNo" />
+    <result column="MEDICAL_TYPE" jdbcType="VARCHAR" property="medicalType" />
+    <result column="TOT_COST" jdbcType="DECIMAL" property="totCost" />
+    <result column="PUB_COST" jdbcType="DECIMAL" property="pubCost" />
+    <result column="OWN_COST" jdbcType="DECIMAL" property="ownCost" />
+    <result column="PAY_COST" jdbcType="DECIMAL" property="payCost" />
+    <result column="BACK1" jdbcType="DECIMAL" property="back1" />
+    <result column="BACK2" jdbcType="DECIMAL" property="back2" />
+    <result column="BACK3" jdbcType="VARCHAR" property="back3" />
+    <result column="REAL_COST" jdbcType="DECIMAL" property="realCost" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="EXAMINE_FLAG" jdbcType="VARCHAR" property="examineFlag" />
+    <result column="CANCEL_FLAG" jdbcType="VARCHAR" property="cancelFlag" />
+    <result column="CANCEL_INVOICE" jdbcType="VARCHAR" property="cancelInvoice" />
+    <result column="CANCEL_CODE" jdbcType="VARCHAR" property="cancelCode" />
+    <result column="CANCEL_DATE" jdbcType="TIMESTAMP" property="cancelDate" />
+    <result column="CHECK_FLAG" jdbcType="VARCHAR" property="checkFlag" />
+    <result column="CHECK_OPCD" jdbcType="VARCHAR" property="checkOpcd" />
+    <result column="CHECK_DATE" jdbcType="TIMESTAMP" property="checkDate" />
+    <result column="BALANCE_FLAG" jdbcType="VARCHAR" property="balanceFlag" />
+    <result column="BALANCE_NO" jdbcType="VARCHAR" property="balanceNo" />
+    <result column="BALANCE_OPCD" jdbcType="VARCHAR" property="balanceOpcd" />
+    <result column="BALANCE_DATE" jdbcType="TIMESTAMP" property="balanceDate" />
+    <result column="EXT_FLAG" jdbcType="VARCHAR" property="extFlag" />
+    <result column="CLINIC_CODE" jdbcType="VARCHAR" property="clinicCode" />
+    <result column="PRINT_INVOICENO" jdbcType="VARCHAR" property="printInvoiceno" />
+    <result column="DRUG_WINDOW" jdbcType="VARCHAR" property="drugWindow" />
+    <result column="ACCOUNT_FLAG" jdbcType="VARCHAR" property="accountFlag" />
+    <result column="INVOICE_COMB" jdbcType="VARCHAR" property="invoiceComb" />
+    <result column="PRINT_OPCD" jdbcType="VARCHAR" property="printOpcd" />
+    <result column="PRINT_DATE" jdbcType="TIMESTAMP" property="printDate" />
+    <result column="ZF_CODE" jdbcType="VARCHAR" property="zfCode" />
+    <result column="IS_ELECTRONIC" jdbcType="VARCHAR" property="isElectronic" />
+    <result column="ELECT_STATUS" jdbcType="VARCHAR" property="electStatus" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    INVOICE_NO, TRANS_TYPE, INVOICE_SEQ, CARD_NO, REG_DATE, "NAME", PAYKIND_CODE, PACT_CODE, 
+    PACT_NAME, MCARD_NO, MEDICAL_TYPE, TOT_COST, PUB_COST, OWN_COST, PAY_COST, BACK1, 
+    BACK2, BACK3, REAL_COST, OPER_CODE, OPER_DATE, EXAMINE_FLAG, CANCEL_FLAG, CANCEL_INVOICE, 
+    CANCEL_CODE, CANCEL_DATE, CHECK_FLAG, CHECK_OPCD, CHECK_DATE, BALANCE_FLAG, BALANCE_NO, 
+    BALANCE_OPCD, BALANCE_DATE, EXT_FLAG, CLINIC_CODE, PRINT_INVOICENO, DRUG_WINDOW, 
+    ACCOUNT_FLAG, INVOICE_COMB, PRINT_OPCD, PRINT_DATE, ZF_CODE, IS_ELECTRONIC, ELECT_STATUS
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="map" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.FIN_OPB_INVOICEINFO
+    where INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR}
+      and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
+      and INVOICE_SEQ = #{invoiceSeq,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="map">
+    <!--@mbg.generated-->
+    delete from LCHIS.FIN_OPB_INVOICEINFO
+    where INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR}
+      and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
+      and INVOICE_SEQ = #{invoiceSeq,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_OPB_INVOICEINFO (INVOICE_NO, TRANS_TYPE, INVOICE_SEQ, 
+      CARD_NO, REG_DATE, "NAME", 
+      PAYKIND_CODE, PACT_CODE, PACT_NAME, 
+      MCARD_NO, MEDICAL_TYPE, TOT_COST, 
+      PUB_COST, OWN_COST, PAY_COST, 
+      BACK1, BACK2, BACK3, 
+      REAL_COST, OPER_CODE, OPER_DATE, 
+      EXAMINE_FLAG, CANCEL_FLAG, CANCEL_INVOICE, 
+      CANCEL_CODE, CANCEL_DATE, CHECK_FLAG, 
+      CHECK_OPCD, CHECK_DATE, BALANCE_FLAG, 
+      BALANCE_NO, BALANCE_OPCD, BALANCE_DATE, 
+      EXT_FLAG, CLINIC_CODE, PRINT_INVOICENO, 
+      DRUG_WINDOW, ACCOUNT_FLAG, INVOICE_COMB, 
+      PRINT_OPCD, PRINT_DATE, ZF_CODE, 
+      IS_ELECTRONIC, ELECT_STATUS)
+    values (#{invoiceNo,jdbcType=VARCHAR}, #{transType,jdbcType=VARCHAR}, #{invoiceSeq,jdbcType=VARCHAR}, 
+      #{cardNo,jdbcType=VARCHAR}, #{regDate,jdbcType=TIMESTAMP}, #{name,jdbcType=VARCHAR}, 
+      #{paykindCode,jdbcType=VARCHAR}, #{pactCode,jdbcType=VARCHAR}, #{pactName,jdbcType=VARCHAR}, 
+      #{mcardNo,jdbcType=VARCHAR}, #{medicalType,jdbcType=VARCHAR}, #{totCost,jdbcType=DECIMAL}, 
+      #{pubCost,jdbcType=DECIMAL}, #{ownCost,jdbcType=DECIMAL}, #{payCost,jdbcType=DECIMAL}, 
+      #{back1,jdbcType=DECIMAL}, #{back2,jdbcType=DECIMAL}, #{back3,jdbcType=VARCHAR}, 
+      #{realCost,jdbcType=DECIMAL}, #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, 
+      #{examineFlag,jdbcType=VARCHAR}, #{cancelFlag,jdbcType=VARCHAR}, #{cancelInvoice,jdbcType=VARCHAR}, 
+      #{cancelCode,jdbcType=VARCHAR}, #{cancelDate,jdbcType=TIMESTAMP}, #{checkFlag,jdbcType=VARCHAR}, 
+      #{checkOpcd,jdbcType=VARCHAR}, #{checkDate,jdbcType=TIMESTAMP}, #{balanceFlag,jdbcType=VARCHAR}, 
+      #{balanceNo,jdbcType=VARCHAR}, #{balanceOpcd,jdbcType=VARCHAR}, #{balanceDate,jdbcType=TIMESTAMP}, 
+      #{extFlag,jdbcType=VARCHAR}, #{clinicCode,jdbcType=VARCHAR}, #{printInvoiceno,jdbcType=VARCHAR}, 
+      #{drugWindow,jdbcType=VARCHAR}, #{accountFlag,jdbcType=VARCHAR}, #{invoiceComb,jdbcType=VARCHAR}, 
+      #{printOpcd,jdbcType=VARCHAR}, #{printDate,jdbcType=TIMESTAMP}, #{zfCode,jdbcType=VARCHAR}, 
+      #{isElectronic,jdbcType=VARCHAR}, #{electStatus,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_OPB_INVOICEINFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="invoiceNo != null">
+        INVOICE_NO,
+      </if>
+      <if test="transType != null">
+        TRANS_TYPE,
+      </if>
+      <if test="invoiceSeq != null">
+        INVOICE_SEQ,
+      </if>
+      <if test="cardNo != null">
+        CARD_NO,
+      </if>
+      <if test="regDate != null">
+        REG_DATE,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="paykindCode != null">
+        PAYKIND_CODE,
+      </if>
+      <if test="pactCode != null">
+        PACT_CODE,
+      </if>
+      <if test="pactName != null">
+        PACT_NAME,
+      </if>
+      <if test="mcardNo != null">
+        MCARD_NO,
+      </if>
+      <if test="medicalType != null">
+        MEDICAL_TYPE,
+      </if>
+      <if test="totCost != null">
+        TOT_COST,
+      </if>
+      <if test="pubCost != null">
+        PUB_COST,
+      </if>
+      <if test="ownCost != null">
+        OWN_COST,
+      </if>
+      <if test="payCost != null">
+        PAY_COST,
+      </if>
+      <if test="back1 != null">
+        BACK1,
+      </if>
+      <if test="back2 != null">
+        BACK2,
+      </if>
+      <if test="back3 != null">
+        BACK3,
+      </if>
+      <if test="realCost != null">
+        REAL_COST,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="examineFlag != null">
+        EXAMINE_FLAG,
+      </if>
+      <if test="cancelFlag != null">
+        CANCEL_FLAG,
+      </if>
+      <if test="cancelInvoice != null">
+        CANCEL_INVOICE,
+      </if>
+      <if test="cancelCode != null">
+        CANCEL_CODE,
+      </if>
+      <if test="cancelDate != null">
+        CANCEL_DATE,
+      </if>
+      <if test="checkFlag != null">
+        CHECK_FLAG,
+      </if>
+      <if test="checkOpcd != null">
+        CHECK_OPCD,
+      </if>
+      <if test="checkDate != null">
+        CHECK_DATE,
+      </if>
+      <if test="balanceFlag != null">
+        BALANCE_FLAG,
+      </if>
+      <if test="balanceNo != null">
+        BALANCE_NO,
+      </if>
+      <if test="balanceOpcd != null">
+        BALANCE_OPCD,
+      </if>
+      <if test="balanceDate != null">
+        BALANCE_DATE,
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG,
+      </if>
+      <if test="clinicCode != null">
+        CLINIC_CODE,
+      </if>
+      <if test="printInvoiceno != null">
+        PRINT_INVOICENO,
+      </if>
+      <if test="drugWindow != null">
+        DRUG_WINDOW,
+      </if>
+      <if test="accountFlag != null">
+        ACCOUNT_FLAG,
+      </if>
+      <if test="invoiceComb != null">
+        INVOICE_COMB,
+      </if>
+      <if test="printOpcd != null">
+        PRINT_OPCD,
+      </if>
+      <if test="printDate != null">
+        PRINT_DATE,
+      </if>
+      <if test="zfCode != null">
+        ZF_CODE,
+      </if>
+      <if test="isElectronic != null">
+        IS_ELECTRONIC,
+      </if>
+      <if test="electStatus != null">
+        ELECT_STATUS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="invoiceNo != null">
+        #{invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="transType != null">
+        #{transType,jdbcType=VARCHAR},
+      </if>
+      <if test="invoiceSeq != null">
+        #{invoiceSeq,jdbcType=VARCHAR},
+      </if>
+      <if test="cardNo != null">
+        #{cardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="regDate != null">
+        #{regDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="paykindCode != null">
+        #{paykindCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactCode != null">
+        #{pactCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactName != null">
+        #{pactName,jdbcType=VARCHAR},
+      </if>
+      <if test="mcardNo != null">
+        #{mcardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="medicalType != null">
+        #{medicalType,jdbcType=VARCHAR},
+      </if>
+      <if test="totCost != null">
+        #{totCost,jdbcType=DECIMAL},
+      </if>
+      <if test="pubCost != null">
+        #{pubCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ownCost != null">
+        #{ownCost,jdbcType=DECIMAL},
+      </if>
+      <if test="payCost != null">
+        #{payCost,jdbcType=DECIMAL},
+      </if>
+      <if test="back1 != null">
+        #{back1,jdbcType=DECIMAL},
+      </if>
+      <if test="back2 != null">
+        #{back2,jdbcType=DECIMAL},
+      </if>
+      <if test="back3 != null">
+        #{back3,jdbcType=VARCHAR},
+      </if>
+      <if test="realCost != null">
+        #{realCost,jdbcType=DECIMAL},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="examineFlag != null">
+        #{examineFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="cancelFlag != null">
+        #{cancelFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="cancelInvoice != null">
+        #{cancelInvoice,jdbcType=VARCHAR},
+      </if>
+      <if test="cancelCode != null">
+        #{cancelCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cancelDate != null">
+        #{cancelDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="checkFlag != null">
+        #{checkFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="checkOpcd != null">
+        #{checkOpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="checkDate != null">
+        #{checkDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="balanceFlag != null">
+        #{balanceFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="balanceNo != null">
+        #{balanceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="balanceOpcd != null">
+        #{balanceOpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="balanceDate != null">
+        #{balanceDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="extFlag != null">
+        #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="clinicCode != null">
+        #{clinicCode,jdbcType=VARCHAR},
+      </if>
+      <if test="printInvoiceno != null">
+        #{printInvoiceno,jdbcType=VARCHAR},
+      </if>
+      <if test="drugWindow != null">
+        #{drugWindow,jdbcType=VARCHAR},
+      </if>
+      <if test="accountFlag != null">
+        #{accountFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="invoiceComb != null">
+        #{invoiceComb,jdbcType=VARCHAR},
+      </if>
+      <if test="printOpcd != null">
+        #{printOpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="printDate != null">
+        #{printDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="zfCode != null">
+        #{zfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="isElectronic != null">
+        #{isElectronic,jdbcType=VARCHAR},
+      </if>
+      <if test="electStatus != null">
+        #{electStatus,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_OPB_INVOICEINFO
+    <set>
+      <if test="cardNo != null">
+        CARD_NO = #{cardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="regDate != null">
+        REG_DATE = #{regDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="name != null">
+        "NAME" = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="paykindCode != null">
+        PAYKIND_CODE = #{paykindCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactCode != null">
+        PACT_CODE = #{pactCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pactName != null">
+        PACT_NAME = #{pactName,jdbcType=VARCHAR},
+      </if>
+      <if test="mcardNo != null">
+        MCARD_NO = #{mcardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="medicalType != null">
+        MEDICAL_TYPE = #{medicalType,jdbcType=VARCHAR},
+      </if>
+      <if test="totCost != null">
+        TOT_COST = #{totCost,jdbcType=DECIMAL},
+      </if>
+      <if test="pubCost != null">
+        PUB_COST = #{pubCost,jdbcType=DECIMAL},
+      </if>
+      <if test="ownCost != null">
+        OWN_COST = #{ownCost,jdbcType=DECIMAL},
+      </if>
+      <if test="payCost != null">
+        PAY_COST = #{payCost,jdbcType=DECIMAL},
+      </if>
+      <if test="back1 != null">
+        BACK1 = #{back1,jdbcType=DECIMAL},
+      </if>
+      <if test="back2 != null">
+        BACK2 = #{back2,jdbcType=DECIMAL},
+      </if>
+      <if test="back3 != null">
+        BACK3 = #{back3,jdbcType=VARCHAR},
+      </if>
+      <if test="realCost != null">
+        REAL_COST = #{realCost,jdbcType=DECIMAL},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="examineFlag != null">
+        EXAMINE_FLAG = #{examineFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="cancelFlag != null">
+        CANCEL_FLAG = #{cancelFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="cancelInvoice != null">
+        CANCEL_INVOICE = #{cancelInvoice,jdbcType=VARCHAR},
+      </if>
+      <if test="cancelCode != null">
+        CANCEL_CODE = #{cancelCode,jdbcType=VARCHAR},
+      </if>
+      <if test="cancelDate != null">
+        CANCEL_DATE = #{cancelDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="checkFlag != null">
+        CHECK_FLAG = #{checkFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="checkOpcd != null">
+        CHECK_OPCD = #{checkOpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="checkDate != null">
+        CHECK_DATE = #{checkDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="balanceFlag != null">
+        BALANCE_FLAG = #{balanceFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="balanceNo != null">
+        BALANCE_NO = #{balanceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="balanceOpcd != null">
+        BALANCE_OPCD = #{balanceOpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="balanceDate != null">
+        BALANCE_DATE = #{balanceDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="clinicCode != null">
+        CLINIC_CODE = #{clinicCode,jdbcType=VARCHAR},
+      </if>
+      <if test="printInvoiceno != null">
+        PRINT_INVOICENO = #{printInvoiceno,jdbcType=VARCHAR},
+      </if>
+      <if test="drugWindow != null">
+        DRUG_WINDOW = #{drugWindow,jdbcType=VARCHAR},
+      </if>
+      <if test="accountFlag != null">
+        ACCOUNT_FLAG = #{accountFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="invoiceComb != null">
+        INVOICE_COMB = #{invoiceComb,jdbcType=VARCHAR},
+      </if>
+      <if test="printOpcd != null">
+        PRINT_OPCD = #{printOpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="printDate != null">
+        PRINT_DATE = #{printDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="zfCode != null">
+        ZF_CODE = #{zfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="isElectronic != null">
+        IS_ELECTRONIC = #{isElectronic,jdbcType=VARCHAR},
+      </if>
+      <if test="electStatus != null">
+        ELECT_STATUS = #{electStatus,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR}
+      and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
+      and INVOICE_SEQ = #{invoiceSeq,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinOpbInvoiceinfo">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_OPB_INVOICEINFO
+    set CARD_NO = #{cardNo,jdbcType=VARCHAR},
+      REG_DATE = #{regDate,jdbcType=TIMESTAMP},
+      "NAME" = #{name,jdbcType=VARCHAR},
+      PAYKIND_CODE = #{paykindCode,jdbcType=VARCHAR},
+      PACT_CODE = #{pactCode,jdbcType=VARCHAR},
+      PACT_NAME = #{pactName,jdbcType=VARCHAR},
+      MCARD_NO = #{mcardNo,jdbcType=VARCHAR},
+      MEDICAL_TYPE = #{medicalType,jdbcType=VARCHAR},
+      TOT_COST = #{totCost,jdbcType=DECIMAL},
+      PUB_COST = #{pubCost,jdbcType=DECIMAL},
+      OWN_COST = #{ownCost,jdbcType=DECIMAL},
+      PAY_COST = #{payCost,jdbcType=DECIMAL},
+      BACK1 = #{back1,jdbcType=DECIMAL},
+      BACK2 = #{back2,jdbcType=DECIMAL},
+      BACK3 = #{back3,jdbcType=VARCHAR},
+      REAL_COST = #{realCost,jdbcType=DECIMAL},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      EXAMINE_FLAG = #{examineFlag,jdbcType=VARCHAR},
+      CANCEL_FLAG = #{cancelFlag,jdbcType=VARCHAR},
+      CANCEL_INVOICE = #{cancelInvoice,jdbcType=VARCHAR},
+      CANCEL_CODE = #{cancelCode,jdbcType=VARCHAR},
+      CANCEL_DATE = #{cancelDate,jdbcType=TIMESTAMP},
+      CHECK_FLAG = #{checkFlag,jdbcType=VARCHAR},
+      CHECK_OPCD = #{checkOpcd,jdbcType=VARCHAR},
+      CHECK_DATE = #{checkDate,jdbcType=TIMESTAMP},
+      BALANCE_FLAG = #{balanceFlag,jdbcType=VARCHAR},
+      BALANCE_NO = #{balanceNo,jdbcType=VARCHAR},
+      BALANCE_OPCD = #{balanceOpcd,jdbcType=VARCHAR},
+      BALANCE_DATE = #{balanceDate,jdbcType=TIMESTAMP},
+      EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      CLINIC_CODE = #{clinicCode,jdbcType=VARCHAR},
+      PRINT_INVOICENO = #{printInvoiceno,jdbcType=VARCHAR},
+      DRUG_WINDOW = #{drugWindow,jdbcType=VARCHAR},
+      ACCOUNT_FLAG = #{accountFlag,jdbcType=VARCHAR},
+      INVOICE_COMB = #{invoiceComb,jdbcType=VARCHAR},
+      PRINT_OPCD = #{printOpcd,jdbcType=VARCHAR},
+      PRINT_DATE = #{printDate,jdbcType=TIMESTAMP},
+      ZF_CODE = #{zfCode,jdbcType=VARCHAR},
+      IS_ELECTRONIC = #{isElectronic,jdbcType=VARCHAR},
+      ELECT_STATUS = #{electStatus,jdbcType=VARCHAR}
+    where INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR}
+      and TRANS_TYPE = #{transType,jdbcType=VARCHAR}
+      and INVOICE_SEQ = #{invoiceSeq,jdbcType=VARCHAR}
+  </update>
+</mapper>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOrdeApplyTypeMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
+    <!--@mbg.generated-->
+    <!--@Table HIS_FSHV1.MET_ORDE_APPLY_TYPE-->
+    <id column="APPLY_TYPE_ID" jdbcType="VARCHAR" property="applyTypeId" />
+    <result column="APPLY_TYPE_NAME" jdbcType="VARCHAR" property="applyTypeName" />
+    <result column="FLOW_CLASS" jdbcType="VARCHAR" property="flowClass" />
+    <result column="PRINT_FLAG" jdbcType="VARCHAR" property="printFlag" />
+    <result column="SHEET_TYPE_CLASS" jdbcType="VARCHAR" property="sheetTypeClass" />
+    <result column="OP_MODEL_TYPE" jdbcType="VARCHAR" property="opModelType" />
+    <result column="IP_MODEL_TYPE" jdbcType="VARCHAR" property="ipModelType" />
+    <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    APPLY_TYPE_ID, FLOW_CLASS, PRINT_FLAG, SHEET_TYPE_CLASS, OP_MODEL_TYPE, IP_MODEL_TYPE, 
+    CREATE_DATE, OPER_CODE, OPER_DATE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from HIS_FSHV1.MET_ORDE_APPLY_TYPE
+    where APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from HIS_FSHV1.MET_ORDE_APPLY_TYPE
+    where APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
+    <!--@mbg.generated-->
+    insert into HIS_FSHV1.MET_ORDE_APPLY_TYPE (APPLY_TYPE_ID, FLOW_CLASS, PRINT_FLAG, 
+      SHEET_TYPE_CLASS, OP_MODEL_TYPE, IP_MODEL_TYPE, 
+      CREATE_DATE, OPER_CODE, OPER_DATE
+      )
+    values (#{applyTypeId,jdbcType=VARCHAR}, #{flowClass,jdbcType=VARCHAR}, #{printFlag,jdbcType=VARCHAR}, 
+      #{sheetTypeClass,jdbcType=VARCHAR}, #{opModelType,jdbcType=VARCHAR}, #{ipModelType,jdbcType=VARCHAR}, 
+      #{createDate,jdbcType=TIMESTAMP}, #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
+    <!--@mbg.generated-->
+    insert into HIS_FSHV1.MET_ORDE_APPLY_TYPE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="applyTypeId != null">
+        APPLY_TYPE_ID,
+      </if>
+      <if test="flowClass != null">
+        FLOW_CLASS,
+      </if>
+      <if test="printFlag != null">
+        PRINT_FLAG,
+      </if>
+      <if test="sheetTypeClass != null">
+        SHEET_TYPE_CLASS,
+      </if>
+      <if test="opModelType != null">
+        OP_MODEL_TYPE,
+      </if>
+      <if test="ipModelType != null">
+        IP_MODEL_TYPE,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="applyTypeId != null">
+        #{applyTypeId,jdbcType=VARCHAR},
+      </if>
+      <if test="flowClass != null">
+        #{flowClass,jdbcType=VARCHAR},
+      </if>
+      <if test="printFlag != null">
+        #{printFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="sheetTypeClass != null">
+        #{sheetTypeClass,jdbcType=VARCHAR},
+      </if>
+      <if test="opModelType != null">
+        #{opModelType,jdbcType=VARCHAR},
+      </if>
+      <if test="ipModelType != null">
+        #{ipModelType,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
+    <!--@mbg.generated-->
+    update HIS_FSHV1.MET_ORDE_APPLY_TYPE
+    <set>
+      <if test="flowClass != null">
+        FLOW_CLASS = #{flowClass,jdbcType=VARCHAR},
+      </if>
+      <if test="printFlag != null">
+        PRINT_FLAG = #{printFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="sheetTypeClass != null">
+        SHEET_TYPE_CLASS = #{sheetTypeClass,jdbcType=VARCHAR},
+      </if>
+      <if test="opModelType != null">
+        OP_MODEL_TYPE = #{opModelType,jdbcType=VARCHAR},
+      </if>
+      <if test="ipModelType != null">
+        IP_MODEL_TYPE = #{ipModelType,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOrdeApplyType">
+    <!--@mbg.generated-->
+    update HIS_FSHV1.MET_ORDE_APPLY_TYPE
+    set FLOW_CLASS = #{flowClass,jdbcType=VARCHAR},
+      PRINT_FLAG = #{printFlag,jdbcType=VARCHAR},
+      SHEET_TYPE_CLASS = #{sheetTypeClass,jdbcType=VARCHAR},
+      OP_MODEL_TYPE = #{opModelType,jdbcType=VARCHAR},
+      IP_MODEL_TYPE = #{ipModelType,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP}
+    where APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR}
+  </update>
+</mapper>

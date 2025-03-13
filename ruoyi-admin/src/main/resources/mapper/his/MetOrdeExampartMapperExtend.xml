@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOrdeExampartMapper">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.MetOrdeExampart" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from HIS_FSHV1.MET_ORDE_EXAMPART
+    <where>
+      <if test="applyTypeId != null and applyTypeId != ''">
+        and APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR}
+      </if>
+      <if test="bigExamPartId != null and bigExamPartId != ''">
+        and BIG_EXAM_PART_ID = #{bigExamPartId,jdbcType=VARCHAR}
+      </if>
+      <if test="examPartName != null and examPartName != ''">
+        and EXAM_PART_NAME = #{examPartName,jdbcType=VARCHAR}
+      </if>
+    </where>
+  </select>
+  <select id="selectSeq" resultType="java.lang.String">
+    select HIS_FSHV1.Seq_Met_Orde_Exampart.nextval as seq from dual
+  </select>
+</mapper>

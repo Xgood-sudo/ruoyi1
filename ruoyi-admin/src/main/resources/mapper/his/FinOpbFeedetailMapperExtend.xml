@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinOpbFeedetailMapper">
+    <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from LCHIS.FIN_OPB_FEEDETAIL
+        <where>
+            <if test="recipeNo != null and recipeNo != ''">
+                and RECIPE_NO = #{recipeNo,jdbcType=VARCHAR}
+            </if>
+            <if test="cardNo != null and cardNo != ''">
+                and CARD_NO = #{cardNo,jdbcType=VARCHAR}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectListNeedPush" parameterType="com.neuhis.his.domain.entity.his.FinOpbFeedetail" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from lchis.FIN_OPB_FEEDETAIL a
+        where rownum <![CDATA[<=]]> 10000
+          and a.FEE_DATE <![CDATA[>=]]> to_date(TO_CHAR(#{feeDate},'yyyy-MM-dd hh24:mi:ss'),'yyyy-MM-dd hh24:mi:ss')
+        order by FEE_DATE asc
+    </select>
+    <select id="selectNeedGenerVoinceList" parameterType="com.neuhis.his.domain.entity.his.FinOpbFeedetail" resultMap="BaseResultMap">
+        select a.card_no, a.recipe_no
+        from lchis.fin_opb_feedetail a
+        where a.fee_date <![CDATA[>]]> sysdate - 1
+          and a.fee_date <![CDATA[<]]> sysdate - 1/24/60*2
+          and a.trans_type=1
+          and a.pay_flag = 1
+          and a.cancel_flag = '1'
+          and a.invoice_no is null
+          and a.own_cost <![CDATA[>]]> 0
+          and rownum <![CDATA[<=]]> 50
+          --and a.recipe_no='197942429'
+        group by a.card_no, a.recipe_no
+    </select>
+</mapper>

@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOpsOperationitemMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.MET_OPS_OPERATIONITEM-->
+    <id column="OPERATIONNO" jdbcType="VARCHAR" property="operationno" />
+    <id column="ITEM_CODE" jdbcType="VARCHAR" property="itemCode" />
+    <result column="CLINIC_CODE" jdbcType="VARCHAR" property="clinicCode" />
+    <result column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="ITEM_NAME" jdbcType="VARCHAR" property="itemName" />
+    <result column="UNIT_PRICE" jdbcType="DECIMAL" property="unitPrice" />
+    <result column="FEE_RATE" jdbcType="DECIMAL" property="feeRate" />
+    <result column="QTY" jdbcType="DECIMAL" property="qty" />
+    <result column="STOCK_UNIT" jdbcType="VARCHAR" property="stockUnit" />
+    <result column="DEGREE" jdbcType="VARCHAR" property="degree" />
+    <result column="ICNI_TYPE" jdbcType="VARCHAR" property="icniType" />
+    <result column="SCREENUP" jdbcType="VARCHAR" property="screenup" />
+    <result column="YNGERM" jdbcType="VARCHAR" property="yngerm" />
+    <result column="OPE_POS" jdbcType="VARCHAR" property="opePos" />
+    <result column="YNURGENT" jdbcType="VARCHAR" property="ynurgent" />
+    <result column="YNCHANGE" jdbcType="VARCHAR" property="ynchange" />
+    <result column="YNHEAVY" jdbcType="VARCHAR" property="ynheavy" />
+    <result column="YNSPECIAL" jdbcType="VARCHAR" property="ynspecial" />
+    <result column="MAIN_FLAG" jdbcType="VARCHAR" property="mainFlag" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="YNVALID" jdbcType="VARCHAR" property="ynvalid" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="OPS_LEVEL" jdbcType="VARCHAR" property="opsLevel" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    OPERATIONNO, ITEM_CODE, CLINIC_CODE, DEPT_CODE, ITEM_NAME, UNIT_PRICE, FEE_RATE, 
+    QTY, STOCK_UNIT, "DEGREE", ICNI_TYPE, SCREENUP, YNGERM, OPE_POS, YNURGENT, YNCHANGE, 
+    YNHEAVY, YNSPECIAL, MAIN_FLAG, REMARK, YNVALID, OPER_CODE, OPER_DATE, OPS_LEVEL
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="map" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.MET_OPS_OPERATIONITEM
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+      and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="map">
+    <!--@mbg.generated-->
+    delete from LCHIS.MET_OPS_OPERATIONITEM
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+      and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_OPS_OPERATIONITEM (OPERATIONNO, ITEM_CODE, CLINIC_CODE, 
+      DEPT_CODE, ITEM_NAME, UNIT_PRICE, 
+      FEE_RATE, QTY, STOCK_UNIT, 
+      "DEGREE", ICNI_TYPE, SCREENUP, 
+      YNGERM, OPE_POS, YNURGENT, 
+      YNCHANGE, YNHEAVY, YNSPECIAL, 
+      MAIN_FLAG, REMARK, YNVALID, 
+      OPER_CODE, OPER_DATE, OPS_LEVEL
+      )
+    values (#{operationno,jdbcType=VARCHAR}, #{itemCode,jdbcType=VARCHAR}, #{clinicCode,jdbcType=VARCHAR}, 
+      #{deptCode,jdbcType=VARCHAR}, #{itemName,jdbcType=VARCHAR}, #{unitPrice,jdbcType=DECIMAL}, 
+      #{feeRate,jdbcType=DECIMAL}, #{qty,jdbcType=DECIMAL}, #{stockUnit,jdbcType=VARCHAR}, 
+      #{degree,jdbcType=VARCHAR}, #{icniType,jdbcType=VARCHAR}, #{screenup,jdbcType=VARCHAR}, 
+      #{yngerm,jdbcType=VARCHAR}, #{opePos,jdbcType=VARCHAR}, #{ynurgent,jdbcType=VARCHAR}, 
+      #{ynchange,jdbcType=VARCHAR}, #{ynheavy,jdbcType=VARCHAR}, #{ynspecial,jdbcType=VARCHAR}, 
+      #{mainFlag,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{ynvalid,jdbcType=VARCHAR}, 
+      #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{opsLevel,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_OPS_OPERATIONITEM
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="operationno != null">
+        OPERATIONNO,
+      </if>
+      <if test="itemCode != null">
+        ITEM_CODE,
+      </if>
+      <if test="clinicCode != null">
+        CLINIC_CODE,
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="itemName != null">
+        ITEM_NAME,
+      </if>
+      <if test="unitPrice != null">
+        UNIT_PRICE,
+      </if>
+      <if test="feeRate != null">
+        FEE_RATE,
+      </if>
+      <if test="qty != null">
+        QTY,
+      </if>
+      <if test="stockUnit != null">
+        STOCK_UNIT,
+      </if>
+      <if test="degree != null">
+        "DEGREE",
+      </if>
+      <if test="icniType != null">
+        ICNI_TYPE,
+      </if>
+      <if test="screenup != null">
+        SCREENUP,
+      </if>
+      <if test="yngerm != null">
+        YNGERM,
+      </if>
+      <if test="opePos != null">
+        OPE_POS,
+      </if>
+      <if test="ynurgent != null">
+        YNURGENT,
+      </if>
+      <if test="ynchange != null">
+        YNCHANGE,
+      </if>
+      <if test="ynheavy != null">
+        YNHEAVY,
+      </if>
+      <if test="ynspecial != null">
+        YNSPECIAL,
+      </if>
+      <if test="mainFlag != null">
+        MAIN_FLAG,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="ynvalid != null">
+        YNVALID,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="opsLevel != null">
+        OPS_LEVEL,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="operationno != null">
+        #{operationno,jdbcType=VARCHAR},
+      </if>
+      <if test="itemCode != null">
+        #{itemCode,jdbcType=VARCHAR},
+      </if>
+      <if test="clinicCode != null">
+        #{clinicCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemName != null">
+        #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="unitPrice != null">
+        #{unitPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="feeRate != null">
+        #{feeRate,jdbcType=DECIMAL},
+      </if>
+      <if test="qty != null">
+        #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="stockUnit != null">
+        #{stockUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="degree != null">
+        #{degree,jdbcType=VARCHAR},
+      </if>
+      <if test="icniType != null">
+        #{icniType,jdbcType=VARCHAR},
+      </if>
+      <if test="screenup != null">
+        #{screenup,jdbcType=VARCHAR},
+      </if>
+      <if test="yngerm != null">
+        #{yngerm,jdbcType=VARCHAR},
+      </if>
+      <if test="opePos != null">
+        #{opePos,jdbcType=VARCHAR},
+      </if>
+      <if test="ynurgent != null">
+        #{ynurgent,jdbcType=VARCHAR},
+      </if>
+      <if test="ynchange != null">
+        #{ynchange,jdbcType=VARCHAR},
+      </if>
+      <if test="ynheavy != null">
+        #{ynheavy,jdbcType=VARCHAR},
+      </if>
+      <if test="ynspecial != null">
+        #{ynspecial,jdbcType=VARCHAR},
+      </if>
+      <if test="mainFlag != null">
+        #{mainFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="ynvalid != null">
+        #{ynvalid,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="opsLevel != null">
+        #{opsLevel,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
+    <!--@mbg.generated-->
+    update LCHIS.MET_OPS_OPERATIONITEM
+    <set>
+      <if test="clinicCode != null">
+        CLINIC_CODE = #{clinicCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="itemName != null">
+        ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      </if>
+      <if test="unitPrice != null">
+        UNIT_PRICE = #{unitPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="feeRate != null">
+        FEE_RATE = #{feeRate,jdbcType=DECIMAL},
+      </if>
+      <if test="qty != null">
+        QTY = #{qty,jdbcType=DECIMAL},
+      </if>
+      <if test="stockUnit != null">
+        STOCK_UNIT = #{stockUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="degree != null">
+        "DEGREE" = #{degree,jdbcType=VARCHAR},
+      </if>
+      <if test="icniType != null">
+        ICNI_TYPE = #{icniType,jdbcType=VARCHAR},
+      </if>
+      <if test="screenup != null">
+        SCREENUP = #{screenup,jdbcType=VARCHAR},
+      </if>
+      <if test="yngerm != null">
+        YNGERM = #{yngerm,jdbcType=VARCHAR},
+      </if>
+      <if test="opePos != null">
+        OPE_POS = #{opePos,jdbcType=VARCHAR},
+      </if>
+      <if test="ynurgent != null">
+        YNURGENT = #{ynurgent,jdbcType=VARCHAR},
+      </if>
+      <if test="ynchange != null">
+        YNCHANGE = #{ynchange,jdbcType=VARCHAR},
+      </if>
+      <if test="ynheavy != null">
+        YNHEAVY = #{ynheavy,jdbcType=VARCHAR},
+      </if>
+      <if test="ynspecial != null">
+        YNSPECIAL = #{ynspecial,jdbcType=VARCHAR},
+      </if>
+      <if test="mainFlag != null">
+        MAIN_FLAG = #{mainFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="ynvalid != null">
+        YNVALID = #{ynvalid,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="opsLevel != null">
+        OPS_LEVEL = #{opsLevel,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+      and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOpsOperationitem">
+    <!--@mbg.generated-->
+    update LCHIS.MET_OPS_OPERATIONITEM
+    set CLINIC_CODE = #{clinicCode,jdbcType=VARCHAR},
+      DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      ITEM_NAME = #{itemName,jdbcType=VARCHAR},
+      UNIT_PRICE = #{unitPrice,jdbcType=DECIMAL},
+      FEE_RATE = #{feeRate,jdbcType=DECIMAL},
+      QTY = #{qty,jdbcType=DECIMAL},
+      STOCK_UNIT = #{stockUnit,jdbcType=VARCHAR},
+      "DEGREE" = #{degree,jdbcType=VARCHAR},
+      ICNI_TYPE = #{icniType,jdbcType=VARCHAR},
+      SCREENUP = #{screenup,jdbcType=VARCHAR},
+      YNGERM = #{yngerm,jdbcType=VARCHAR},
+      OPE_POS = #{opePos,jdbcType=VARCHAR},
+      YNURGENT = #{ynurgent,jdbcType=VARCHAR},
+      YNCHANGE = #{ynchange,jdbcType=VARCHAR},
+      YNHEAVY = #{ynheavy,jdbcType=VARCHAR},
+      YNSPECIAL = #{ynspecial,jdbcType=VARCHAR},
+      MAIN_FLAG = #{mainFlag,jdbcType=VARCHAR},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      YNVALID = #{ynvalid,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      OPS_LEVEL = #{opsLevel,jdbcType=VARCHAR}
+    where OPERATIONNO = #{operationno,jdbcType=VARCHAR}
+      and ITEM_CODE = #{itemCode,jdbcType=VARCHAR}
+  </update>
+</mapper>

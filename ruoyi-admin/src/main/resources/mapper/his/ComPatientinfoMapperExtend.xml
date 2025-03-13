@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.ComPatientinfoMapper">
+    <select id="getSysDateTime" resultType="java.util.Date">
+        select sysdate from dual
+    </select>
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from LCHIS.COM_PATIENTINFO
+    <where>
+        <if test="cardNo != null and cardNo != ''">
+            and CARD_NO= #{cardNo,jdbcType=VARCHAR}
+        </if>
+        <if test="idenno != null and idenno != ''">
+            and IDENNO= #{idenno,jdbcType=VARCHAR}
+        </if>
+        <if test="name != null and name != ''">
+            and "NAME"= #{name,jdbcType=VARCHAR}
+        </if>
+        <if test="operDate != null and searchEntity.startTime != null and searchEntity.endTime != null">
+            and (OPER_DATE &gt;= #{searchEntity.startTime,jdbcType=TIMESTAMP} and OPER_DATE &lt;= #{searchEntity.endTime,jdbcType=TIMESTAMP})
+        </if>
+    </where>
+  </select>
+
+  <select id="selectListLimit10" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from LCHIS.COM_PATIENTINFO
+    <where>
+        rownum &lt;= 10
+        <if test="cardNo != null and cardNo != ''">
+            and CARD_NO= #{cardNo,jdbcType=VARCHAR}
+        </if>
+        <if test="idenno != null and idenno != ''">
+            and IDENNO= #{idenno,jdbcType=VARCHAR}
+        </if>
+        <if test="name != null and name != ''">
+            and "NAME"= #{name,jdbcType=VARCHAR}
+        </if>
+    </where>
+  </select>
+  <select id="selectInHospitalList" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
+    select
+    a.CARD_NO, a.IC_CARDNO, a.NAME, a.SPELL_CODE, a.WB_CODE, a.BIRTHDAY, a.SEX_CODE, a.IDENNO, a.BLOOD_CODE,a.PROF_CODE, a.WORK_HOME, a.WORK_TEL, a.WORK_ZIP, a.HOME, a.HOME_TEL,
+    a.HOME_ZIP, a.DISTRICT, a.NATION_CODE, a.LINKMAN_NAME, a.LINKMAN_TEL, a.LINKMAN_ADD, a.RELA_CODE, a.MARI, a.COUN_CODE, a.PAYKIND_CODE, a.PAYKIND_NAME, a.PACT_CODE, a.PACT_NAME,
+    a.MCARD_NO, a.AREA_CODE, a.FRAMT, a.ANAPHY_FLAG, a.HEPATITIS_FLAG, a.ACT_CODE, a.ACT_AMT, a.LACT_SUM, a.LBANK_SUM, a.ARREAR_TIMES, a.ARREAR_SUM, a.INHOS_SOURCE, a.LIHOS_DATE,
+    a.INHOS_TIMES, a.LOUTHOS_DATE, a.FIR_SEE_DATE, a.LREG_DATE, a.DISOBY_CNT, a.END_DATE, a.MARK, a.OPER_CODE, a.OPER_DATE, a.IS_VALID, a.FEE_KIND, a.OLD_CARDNO, a.IS_ENCRYPTNAME,
+    a.NORMALNAME, a.IDCARDTYPE, a.VIP_FLAG, a.MONTHER_NAME, a.IS_TREATMENT, a.CASE_NO, a.INSURANCE_ID, a.INSURANCE_NAME, a.HOME_DOOR_NO, a.LINKMAN_DOOR_NO, a.EMAIL, a.HELIAO, a.SHOUXING,
+    a.STAFF, a.ISBANKCARD, a.NOWHOME, a.NOWHOME_ZIP, a.LINK_IDENO, a.CONTYCODE, a.MPI, a.HIS_GUID, a.TEMPCARD
+    from LCHIS.COM_PATIENTINFO a
+    left join lchis.fin_ipr_inmaininfo b on b.card_no=a.card_no
+    <where>
+        a.mpi is null and b.in_state='I'
+        <if test="cardNo != null and cardNo != ''">
+            and CARD_NO= #{cardNo,jdbcType=VARCHAR}
+        </if>
+        <if test="idenno != null and idenno != ''">
+            and IDENNO= #{idenno,jdbcType=VARCHAR}
+        </if>
+        <if test="name != null and name != ''">
+            and "NAME"= #{name,jdbcType=VARCHAR}
+        </if>
+    </where>
+  </select>
+  <select id="selectListNeedPush" parameterType="com.neuhis.his.domain.entity.his.ComPatientinfo" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from lchis.COM_PATIENTINFO a
+        where rownum <![CDATA[<=]]> 1000
+          and a.OPER_DATE <![CDATA[>=]]> to_date(TO_CHAR(#{operDate},'yyyy-MM-dd hh24:mi:ss'),'yyyy-MM-dd hh24:mi:ss')
+        order by OPER_DATE asc
+    </select>
+    <select id="selectUpdateLog" resultMap="com.neuhis.his.mapper.his.HisSqlLogHisMapper.HisSqlLogHisResult">
+        select a.SQL_ID,a.SQL_TEXT,
+               a.LAST_ACTIVE_TIME,
+               a.PARSING_SCHEMA_NAME,
+               a.MODULE,
+               s.MACHINE,s.TERMINAL,
+               s.PROGRAM
+        from v$sql a
+        left JOIN v$session s on s.sql_hash_value = a.hash_value
+        where 1=1
+          and a.LAST_ACTIVE_TIME>sysdate-10/1440
+          and upper(sql_text) like '%COM_PATIENTINFO%'
+          and upper(sql_text) like '%UPDATE%'
+          and upper(sql_text) like '%SEX_CODE%'
+    </select>
+</mapper>

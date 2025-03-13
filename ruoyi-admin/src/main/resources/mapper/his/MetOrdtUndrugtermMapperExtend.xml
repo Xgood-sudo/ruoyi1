@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOrdtUndrugtermMapper">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.MetOrdtUndrugterm" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from HIS_FSHV1.MET_ORDT_UNDRUGTERM
+    <where>
+      <if test="termId != null and termId != ''">
+        and TERM_ID = #{termId,jdbcType=VARCHAR}
+      </if>
+      <if test="termName != null and termName != ''">
+        and TERM_NAME = #{termName,jdbcType=VARCHAR}
+      </if>
+    </where>
+  </select>
+  <select id="selectSeq" resultType="java.lang.String">
+    select HIS_FSHV1.Seq_Met_Ordt_Undrugterm.nextval as seq from dual
+  </select>
+</mapper>

@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.his.PdaPsrRecordMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.PdaPsrRecord">
+    <!--@mbg.generated-->
+    <!--@Table PDA.PDA_PSR_RECORD-->
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="OCUR_DATE" jdbcType="TIMESTAMP" property="ocurDate" />
+    <result column="WRITE_DATE" jdbcType="TIMESTAMP" property="writeDate" />
+    <result column="PRESSURE_RESOURCE" jdbcType="VARCHAR" property="pressureResource" />
+    <result column="RATING_TYPE" jdbcType="VARCHAR" property="ratingType" />
+    <result column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <result column="PATIENT_NAME" jdbcType="VARCHAR" property="patientName" />
+    <result column="BED_NO" jdbcType="VARCHAR" property="bedNo" />
+    <result column="AGE" jdbcType="VARCHAR" property="age" />
+    <result column="SEX" jdbcType="VARCHAR" property="sex" />
+    <result column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="DEPT_NAME" jdbcType="VARCHAR" property="deptName" />
+    <result column="NURSE_CELL_CODE" jdbcType="VARCHAR" property="nurseCellCode" />
+    <result column="NURSE_CELL_NAME" jdbcType="VARCHAR" property="nurseCellName" />
+    <result column="HEIGHT" jdbcType="VARCHAR" property="height" />
+    <result column="WEIGHT" jdbcType="VARCHAR" property="weight" />
+    <result column="ALBUMIN" jdbcType="VARCHAR" property="albumin" />
+    <result column="HEMOGLOBIN" jdbcType="VARCHAR" property="hemoglobin" />
+    <result column="TEND" jdbcType="VARCHAR" property="tend" />
+    <result column="IN_DATE" jdbcType="TIMESTAMP" property="inDate" />
+    <result column="OUT_DATE" jdbcType="TIMESTAMP" property="outDate" />
+    <result column="LAPSE_TO" jdbcType="VARCHAR" property="lapseTo" />
+    <result column="SIGN_NURSE" jdbcType="VARCHAR" property="signNurse" />
+    <result column="SIGN_HEAD_NURSE" jdbcType="VARCHAR" property="signHeadNurse" />
+    <result column="SIGN_DATE" jdbcType="TIMESTAMP" property="signDate" />
+    <result column="AUDIT_OPTION" jdbcType="VARCHAR" property="auditOption" />
+    <result column="AUDIT_PERSON" jdbcType="VARCHAR" property="auditPerson" />
+    <result column="AUDIT_DATE" jdbcType="TIMESTAMP" property="auditDate" />
+    <result column="IS_SUBMIT" jdbcType="VARCHAR" property="isSubmit" />
+    <result column="VALID_FLAG" jdbcType="VARCHAR" property="validFlag" />
+    <result column="RATING_RECORD_ID_LIST" jdbcType="VARCHAR" property="ratingRecordIdList" />
+    <result column="DIAGNOSE" jdbcType="VARCHAR" property="diagnose" />
+    <result column="DISEASE_HISTORY" jdbcType="VARCHAR" property="diseaseHistory" />
+    <result column="IS_DEPTREPORT" jdbcType="VARCHAR" property="isDeptreport" />
+    <result column="DAMAGETYPE" jdbcType="VARCHAR" property="damagetype" />
+    <result column="DAMAGEDEGREE" jdbcType="VARCHAR" property="damagedegree" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    ID, OCUR_DATE, WRITE_DATE, PRESSURE_RESOURCE, RATING_TYPE, INPATIENT_NO, PATIENT_NAME, 
+    BED_NO, AGE, SEX, DEPT_CODE, DEPT_NAME, NURSE_CELL_CODE, NURSE_CELL_NAME, HEIGHT, 
+    WEIGHT, ALBUMIN, HEMOGLOBIN, TEND, IN_DATE, OUT_DATE, LAPSE_TO, SIGN_NURSE, SIGN_HEAD_NURSE, 
+    SIGN_DATE, AUDIT_OPTION, AUDIT_PERSON, AUDIT_DATE, IS_SUBMIT, VALID_FLAG, RATING_RECORD_ID_LIST, 
+    DIAGNOSE, DISEASE_HISTORY, IS_DEPTREPORT, DAMAGETYPE, DAMAGEDEGREE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from PDA.PDA_PSR_RECORD
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from PDA.PDA_PSR_RECORD
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.PdaPsrRecord">
+    <!--@mbg.generated-->
+    insert into PDA.PDA_PSR_RECORD (ID, OCUR_DATE, WRITE_DATE, 
+      PRESSURE_RESOURCE, RATING_TYPE, INPATIENT_NO, 
+      PATIENT_NAME, BED_NO, AGE, 
+      SEX, DEPT_CODE, DEPT_NAME, 
+      NURSE_CELL_CODE, NURSE_CELL_NAME, HEIGHT, 
+      WEIGHT, ALBUMIN, HEMOGLOBIN, 
+      TEND, IN_DATE, OUT_DATE, 
+      LAPSE_TO, SIGN_NURSE, SIGN_HEAD_NURSE, 
+      SIGN_DATE, AUDIT_OPTION, AUDIT_PERSON, 
+      AUDIT_DATE, IS_SUBMIT, VALID_FLAG, 
+      RATING_RECORD_ID_LIST, DIAGNOSE, DISEASE_HISTORY, 
+      IS_DEPTREPORT, DAMAGETYPE, DAMAGEDEGREE
+      )
+    values (#{id,jdbcType=VARCHAR}, #{ocurDate,jdbcType=TIMESTAMP}, #{writeDate,jdbcType=TIMESTAMP}, 
+      #{pressureResource,jdbcType=VARCHAR}, #{ratingType,jdbcType=VARCHAR}, #{inpatientNo,jdbcType=VARCHAR}, 
+      #{patientName,jdbcType=VARCHAR}, #{bedNo,jdbcType=VARCHAR}, #{age,jdbcType=VARCHAR}, 
+      #{sex,jdbcType=VARCHAR}, #{deptCode,jdbcType=VARCHAR}, #{deptName,jdbcType=VARCHAR}, 
+      #{nurseCellCode,jdbcType=VARCHAR}, #{nurseCellName,jdbcType=VARCHAR}, #{height,jdbcType=VARCHAR}, 
+      #{weight,jdbcType=VARCHAR}, #{albumin,jdbcType=VARCHAR}, #{hemoglobin,jdbcType=VARCHAR}, 
+      #{tend,jdbcType=VARCHAR}, #{inDate,jdbcType=TIMESTAMP}, #{outDate,jdbcType=TIMESTAMP}, 
+      #{lapseTo,jdbcType=VARCHAR}, #{signNurse,jdbcType=VARCHAR}, #{signHeadNurse,jdbcType=VARCHAR}, 
+      #{signDate,jdbcType=TIMESTAMP}, #{auditOption,jdbcType=VARCHAR}, #{auditPerson,jdbcType=VARCHAR}, 
+      #{auditDate,jdbcType=TIMESTAMP}, #{isSubmit,jdbcType=VARCHAR}, #{validFlag,jdbcType=VARCHAR}, 
+      #{ratingRecordIdList,jdbcType=VARCHAR}, #{diagnose,jdbcType=VARCHAR}, #{diseaseHistory,jdbcType=VARCHAR}, 
+      #{isDeptreport,jdbcType=VARCHAR}, #{damagetype,jdbcType=VARCHAR}, #{damagedegree,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.PdaPsrRecord">
+    <!--@mbg.generated-->
+    insert into PDA.PDA_PSR_RECORD
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="ocurDate != null">
+        OCUR_DATE,
+      </if>
+      <if test="writeDate != null">
+        WRITE_DATE,
+      </if>
+      <if test="pressureResource != null">
+        PRESSURE_RESOURCE,
+      </if>
+      <if test="ratingType != null">
+        RATING_TYPE,
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="patientName != null">
+        PATIENT_NAME,
+      </if>
+      <if test="bedNo != null">
+        BED_NO,
+      </if>
+      <if test="age != null">
+        AGE,
+      </if>
+      <if test="sex != null">
+        SEX,
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="deptName != null">
+        DEPT_NAME,
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE,
+      </if>
+      <if test="nurseCellName != null">
+        NURSE_CELL_NAME,
+      </if>
+      <if test="height != null">
+        HEIGHT,
+      </if>
+      <if test="weight != null">
+        WEIGHT,
+      </if>
+      <if test="albumin != null">
+        ALBUMIN,
+      </if>
+      <if test="hemoglobin != null">
+        HEMOGLOBIN,
+      </if>
+      <if test="tend != null">
+        TEND,
+      </if>
+      <if test="inDate != null">
+        IN_DATE,
+      </if>
+      <if test="outDate != null">
+        OUT_DATE,
+      </if>
+      <if test="lapseTo != null">
+        LAPSE_TO,
+      </if>
+      <if test="signNurse != null">
+        SIGN_NURSE,
+      </if>
+      <if test="signHeadNurse != null">
+        SIGN_HEAD_NURSE,
+      </if>
+      <if test="signDate != null">
+        SIGN_DATE,
+      </if>
+      <if test="auditOption != null">
+        AUDIT_OPTION,
+      </if>
+      <if test="auditPerson != null">
+        AUDIT_PERSON,
+      </if>
+      <if test="auditDate != null">
+        AUDIT_DATE,
+      </if>
+      <if test="isSubmit != null">
+        IS_SUBMIT,
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG,
+      </if>
+      <if test="ratingRecordIdList != null">
+        RATING_RECORD_ID_LIST,
+      </if>
+      <if test="diagnose != null">
+        DIAGNOSE,
+      </if>
+      <if test="diseaseHistory != null">
+        DISEASE_HISTORY,
+      </if>
+      <if test="isDeptreport != null">
+        IS_DEPTREPORT,
+      </if>
+      <if test="damagetype != null">
+        DAMAGETYPE,
+      </if>
+      <if test="damagedegree != null">
+        DAMAGEDEGREE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="ocurDate != null">
+        #{ocurDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="writeDate != null">
+        #{writeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="pressureResource != null">
+        #{pressureResource,jdbcType=VARCHAR},
+      </if>
+      <if test="ratingType != null">
+        #{ratingType,jdbcType=VARCHAR},
+      </if>
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="patientName != null">
+        #{patientName,jdbcType=VARCHAR},
+      </if>
+      <if test="bedNo != null">
+        #{bedNo,jdbcType=VARCHAR},
+      </if>
+      <if test="age != null">
+        #{age,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null">
+        #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptName != null">
+        #{deptName,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellName != null">
+        #{nurseCellName,jdbcType=VARCHAR},
+      </if>
+      <if test="height != null">
+        #{height,jdbcType=VARCHAR},
+      </if>
+      <if test="weight != null">
+        #{weight,jdbcType=VARCHAR},
+      </if>
+      <if test="albumin != null">
+        #{albumin,jdbcType=VARCHAR},
+      </if>
+      <if test="hemoglobin != null">
+        #{hemoglobin,jdbcType=VARCHAR},
+      </if>
+      <if test="tend != null">
+        #{tend,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        #{inDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outDate != null">
+        #{outDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lapseTo != null">
+        #{lapseTo,jdbcType=VARCHAR},
+      </if>
+      <if test="signNurse != null">
+        #{signNurse,jdbcType=VARCHAR},
+      </if>
+      <if test="signHeadNurse != null">
+        #{signHeadNurse,jdbcType=VARCHAR},
+      </if>
+      <if test="signDate != null">
+        #{signDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="auditOption != null">
+        #{auditOption,jdbcType=VARCHAR},
+      </if>
+      <if test="auditPerson != null">
+        #{auditPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate != null">
+        #{auditDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isSubmit != null">
+        #{isSubmit,jdbcType=VARCHAR},
+      </if>
+      <if test="validFlag != null">
+        #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="ratingRecordIdList != null">
+        #{ratingRecordIdList,jdbcType=VARCHAR},
+      </if>
+      <if test="diagnose != null">
+        #{diagnose,jdbcType=VARCHAR},
+      </if>
+      <if test="diseaseHistory != null">
+        #{diseaseHistory,jdbcType=VARCHAR},
+      </if>
+      <if test="isDeptreport != null">
+        #{isDeptreport,jdbcType=VARCHAR},
+      </if>
+      <if test="damagetype != null">
+        #{damagetype,jdbcType=VARCHAR},
+      </if>
+      <if test="damagedegree != null">
+        #{damagedegree,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.PdaPsrRecord">
+    <!--@mbg.generated-->
+    update PDA.PDA_PSR_RECORD
+    <set>
+      <if test="ocurDate != null">
+        OCUR_DATE = #{ocurDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="writeDate != null">
+        WRITE_DATE = #{writeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="pressureResource != null">
+        PRESSURE_RESOURCE = #{pressureResource,jdbcType=VARCHAR},
+      </if>
+      <if test="ratingType != null">
+        RATING_TYPE = #{ratingType,jdbcType=VARCHAR},
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="patientName != null">
+        PATIENT_NAME = #{patientName,jdbcType=VARCHAR},
+      </if>
+      <if test="bedNo != null">
+        BED_NO = #{bedNo,jdbcType=VARCHAR},
+      </if>
+      <if test="age != null">
+        AGE = #{age,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null">
+        SEX = #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptName != null">
+        DEPT_NAME = #{deptName,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellName != null">
+        NURSE_CELL_NAME = #{nurseCellName,jdbcType=VARCHAR},
+      </if>
+      <if test="height != null">
+        HEIGHT = #{height,jdbcType=VARCHAR},
+      </if>
+      <if test="weight != null">
+        WEIGHT = #{weight,jdbcType=VARCHAR},
+      </if>
+      <if test="albumin != null">
+        ALBUMIN = #{albumin,jdbcType=VARCHAR},
+      </if>
+      <if test="hemoglobin != null">
+        HEMOGLOBIN = #{hemoglobin,jdbcType=VARCHAR},
+      </if>
+      <if test="tend != null">
+        TEND = #{tend,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        IN_DATE = #{inDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outDate != null">
+        OUT_DATE = #{outDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="lapseTo != null">
+        LAPSE_TO = #{lapseTo,jdbcType=VARCHAR},
+      </if>
+      <if test="signNurse != null">
+        SIGN_NURSE = #{signNurse,jdbcType=VARCHAR},
+      </if>
+      <if test="signHeadNurse != null">
+        SIGN_HEAD_NURSE = #{signHeadNurse,jdbcType=VARCHAR},
+      </if>
+      <if test="signDate != null">
+        SIGN_DATE = #{signDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="auditOption != null">
+        AUDIT_OPTION = #{auditOption,jdbcType=VARCHAR},
+      </if>
+      <if test="auditPerson != null">
+        AUDIT_PERSON = #{auditPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="auditDate != null">
+        AUDIT_DATE = #{auditDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isSubmit != null">
+        IS_SUBMIT = #{isSubmit,jdbcType=VARCHAR},
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="ratingRecordIdList != null">
+        RATING_RECORD_ID_LIST = #{ratingRecordIdList,jdbcType=VARCHAR},
+      </if>
+      <if test="diagnose != null">
+        DIAGNOSE = #{diagnose,jdbcType=VARCHAR},
+      </if>
+      <if test="diseaseHistory != null">
+        DISEASE_HISTORY = #{diseaseHistory,jdbcType=VARCHAR},
+      </if>
+      <if test="isDeptreport != null">
+        IS_DEPTREPORT = #{isDeptreport,jdbcType=VARCHAR},
+      </if>
+      <if test="damagetype != null">
+        DAMAGETYPE = #{damagetype,jdbcType=VARCHAR},
+      </if>
+      <if test="damagedegree != null">
+        DAMAGEDEGREE = #{damagedegree,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.PdaPsrRecord">
+    <!--@mbg.generated-->
+    update PDA.PDA_PSR_RECORD
+    set OCUR_DATE = #{ocurDate,jdbcType=TIMESTAMP},
+      WRITE_DATE = #{writeDate,jdbcType=TIMESTAMP},
+      PRESSURE_RESOURCE = #{pressureResource,jdbcType=VARCHAR},
+      RATING_TYPE = #{ratingType,jdbcType=VARCHAR},
+      INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      PATIENT_NAME = #{patientName,jdbcType=VARCHAR},
+      BED_NO = #{bedNo,jdbcType=VARCHAR},
+      AGE = #{age,jdbcType=VARCHAR},
+      SEX = #{sex,jdbcType=VARCHAR},
+      DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      DEPT_NAME = #{deptName,jdbcType=VARCHAR},
+      NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      NURSE_CELL_NAME = #{nurseCellName,jdbcType=VARCHAR},
+      HEIGHT = #{height,jdbcType=VARCHAR},
+      WEIGHT = #{weight,jdbcType=VARCHAR},
+      ALBUMIN = #{albumin,jdbcType=VARCHAR},
+      HEMOGLOBIN = #{hemoglobin,jdbcType=VARCHAR},
+      TEND = #{tend,jdbcType=VARCHAR},
+      IN_DATE = #{inDate,jdbcType=TIMESTAMP},
+      OUT_DATE = #{outDate,jdbcType=TIMESTAMP},
+      LAPSE_TO = #{lapseTo,jdbcType=VARCHAR},
+      SIGN_NURSE = #{signNurse,jdbcType=VARCHAR},
+      SIGN_HEAD_NURSE = #{signHeadNurse,jdbcType=VARCHAR},
+      SIGN_DATE = #{signDate,jdbcType=TIMESTAMP},
+      AUDIT_OPTION = #{auditOption,jdbcType=VARCHAR},
+      AUDIT_PERSON = #{auditPerson,jdbcType=VARCHAR},
+      AUDIT_DATE = #{auditDate,jdbcType=TIMESTAMP},
+      IS_SUBMIT = #{isSubmit,jdbcType=VARCHAR},
+      VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      RATING_RECORD_ID_LIST = #{ratingRecordIdList,jdbcType=VARCHAR},
+      DIAGNOSE = #{diagnose,jdbcType=VARCHAR},
+      DISEASE_HISTORY = #{diseaseHistory,jdbcType=VARCHAR},
+      IS_DEPTREPORT = #{isDeptreport,jdbcType=VARCHAR},
+      DAMAGETYPE = #{damagetype,jdbcType=VARCHAR},
+      DAMAGEDEGREE = #{damagedegree,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+</mapper>

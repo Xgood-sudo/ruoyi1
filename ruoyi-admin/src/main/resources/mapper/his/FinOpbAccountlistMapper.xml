@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinOpbAccountlistMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinOpbAccountlist">
+    <!--@mbg.generated-->
+    <!--@Table FIN_OPB_ACCOUNTLIST-->
+    <result column="IDENNO" jdbcType="VARCHAR" property="idenno" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="SHUL" jdbcType="DECIMAL" property="shul" />
+    <result column="MAINCARDNO" jdbcType="VARCHAR" property="maincardno" />
+    <result column="FLAG" jdbcType="VARCHAR" property="flag" />
+    <result column="MERGE_OPER" jdbcType="VARCHAR" property="mergeOper" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    IDENNO, "NAME", SHUL, MAINCARDNO, FLAG, MERGE_OPER
+  </sql>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountlist">
+    <!--@mbg.generated-->
+    insert into FIN_OPB_ACCOUNTLIST (IDENNO, "NAME", SHUL, 
+      MAINCARDNO, FLAG, MERGE_OPER
+      )
+    values (#{idenno,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{shul,jdbcType=DECIMAL}, 
+      #{maincardno,jdbcType=VARCHAR}, #{flag,jdbcType=VARCHAR}, #{mergeOper,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinOpbAccountlist">
+    <!--@mbg.generated-->
+    insert into FIN_OPB_ACCOUNTLIST
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="idenno != null">
+        IDENNO,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="shul != null">
+        SHUL,
+      </if>
+      <if test="maincardno != null">
+        MAINCARDNO,
+      </if>
+      <if test="flag != null">
+        FLAG,
+      </if>
+      <if test="mergeOper != null">
+        MERGE_OPER,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="idenno != null">
+        #{idenno,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="shul != null">
+        #{shul,jdbcType=DECIMAL},
+      </if>
+      <if test="maincardno != null">
+        #{maincardno,jdbcType=VARCHAR},
+      </if>
+      <if test="flag != null">
+        #{flag,jdbcType=VARCHAR},
+      </if>
+      <if test="mergeOper != null">
+        #{mergeOper,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

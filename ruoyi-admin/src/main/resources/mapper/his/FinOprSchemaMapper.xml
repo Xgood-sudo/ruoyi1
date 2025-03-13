@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinOprSchemaMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinOprSchema">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.FIN_OPR_SCHEMA-->
+    <id column="ID" jdbcType="VARCHAR" property="id" />
+    <result column="SCHEMA_TYPE" jdbcType="VARCHAR" property="schemaType" />
+    <result column="SEE_DATE" jdbcType="TIMESTAMP" property="seeDate" />
+    <result column="WEEK" jdbcType="VARCHAR" property="week" />
+    <result column="NOON_CODE" jdbcType="VARCHAR" property="noonCode" />
+    <result column="BEGIN_TIME" jdbcType="TIMESTAMP" property="beginTime" />
+    <result column="END_TIME" jdbcType="TIMESTAMP" property="endTime" />
+    <result column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="DEPT_NAME" jdbcType="VARCHAR" property="deptName" />
+    <result column="DOCT_CODE" jdbcType="VARCHAR" property="doctCode" />
+    <result column="DOCT_NAME" jdbcType="VARCHAR" property="doctName" />
+    <result column="DOCT_TYPE" jdbcType="VARCHAR" property="doctType" />
+    <result column="REG_LMT" jdbcType="DECIMAL" property="regLmt" />
+    <result column="REGED" jdbcType="DECIMAL" property="reged" />
+    <result column="TEL_LMT" jdbcType="DECIMAL" property="telLmt" />
+    <result column="TEL_REGED" jdbcType="DECIMAL" property="telReged" />
+    <result column="TEL_REGING" jdbcType="DECIMAL" property="telReging" />
+    <result column="SPE_LMT" jdbcType="DECIMAL" property="speLmt" />
+    <result column="SPE_REGED" jdbcType="DECIMAL" property="speReged" />
+    <result column="VALID_FLAG" jdbcType="VARCHAR" property="validFlag" />
+    <result column="APPEND_FLAG" jdbcType="VARCHAR" property="appendFlag" />
+    <result column="REASON_NO" jdbcType="VARCHAR" property="reasonNo" />
+    <result column="REASON_NAME" jdbcType="VARCHAR" property="reasonName" />
+    <result column="STOP_OPCD" jdbcType="VARCHAR" property="stopOpcd" />
+    <result column="STOP_DATE" jdbcType="TIMESTAMP" property="stopDate" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="ORDER_NO" jdbcType="DECIMAL" property="orderNo" />
+    <result column="REGLEVL_CODE" jdbcType="VARCHAR" property="reglevlCode" />
+    <result column="REGLEVL_NAME" jdbcType="VARCHAR" property="reglevlName" />
+    <result column="SPECIAL_PATIENT_NAME" jdbcType="VARCHAR" property="specialPatientName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    ID, SCHEMA_TYPE, SEE_DATE, WEEK, NOON_CODE, BEGIN_TIME, END_TIME, DEPT_CODE, DEPT_NAME, 
+    DOCT_CODE, DOCT_NAME, DOCT_TYPE, REG_LMT, REGED, TEL_LMT, TEL_REGED, TEL_REGING, 
+    SPE_LMT, SPE_REGED, VALID_FLAG, APPEND_FLAG, REASON_NO, REASON_NAME, STOP_OPCD, STOP_DATE, 
+    REMARK, OPER_CODE, OPER_DATE, ORDER_NO, REGLEVL_CODE, REGLEVL_NAME, SPECIAL_PATIENT_NAME
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.FIN_OPR_SCHEMA
+    where ID = #{id,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.FIN_OPR_SCHEMA
+    where ID = #{id,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinOprSchema">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_OPR_SCHEMA (ID, SCHEMA_TYPE, SEE_DATE, 
+      WEEK, NOON_CODE, BEGIN_TIME, 
+      END_TIME, DEPT_CODE, DEPT_NAME, 
+      DOCT_CODE, DOCT_NAME, DOCT_TYPE, 
+      REG_LMT, REGED, TEL_LMT, 
+      TEL_REGED, TEL_REGING, SPE_LMT, 
+      SPE_REGED, VALID_FLAG, APPEND_FLAG, 
+      REASON_NO, REASON_NAME, STOP_OPCD, 
+      STOP_DATE, REMARK, OPER_CODE, 
+      OPER_DATE, ORDER_NO, REGLEVL_CODE, 
+      REGLEVL_NAME, SPECIAL_PATIENT_NAME)
+    values (#{id,jdbcType=VARCHAR}, #{schemaType,jdbcType=VARCHAR}, #{seeDate,jdbcType=TIMESTAMP}, 
+      #{week,jdbcType=VARCHAR}, #{noonCode,jdbcType=VARCHAR}, #{beginTime,jdbcType=TIMESTAMP}, 
+      #{endTime,jdbcType=TIMESTAMP}, #{deptCode,jdbcType=VARCHAR}, #{deptName,jdbcType=VARCHAR}, 
+      #{doctCode,jdbcType=VARCHAR}, #{doctName,jdbcType=VARCHAR}, #{doctType,jdbcType=VARCHAR}, 
+      #{regLmt,jdbcType=DECIMAL}, #{reged,jdbcType=DECIMAL}, #{telLmt,jdbcType=DECIMAL}, 
+      #{telReged,jdbcType=DECIMAL}, #{telReging,jdbcType=DECIMAL}, #{speLmt,jdbcType=DECIMAL}, 
+      #{speReged,jdbcType=DECIMAL}, #{validFlag,jdbcType=VARCHAR}, #{appendFlag,jdbcType=VARCHAR}, 
+      #{reasonNo,jdbcType=VARCHAR}, #{reasonName,jdbcType=VARCHAR}, #{stopOpcd,jdbcType=VARCHAR}, 
+      #{stopDate,jdbcType=TIMESTAMP}, #{remark,jdbcType=VARCHAR}, #{operCode,jdbcType=VARCHAR}, 
+      #{operDate,jdbcType=TIMESTAMP}, #{orderNo,jdbcType=DECIMAL}, #{reglevlCode,jdbcType=VARCHAR}, 
+      #{reglevlName,jdbcType=VARCHAR}, #{specialPatientName,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinOprSchema">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_OPR_SCHEMA
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="schemaType != null">
+        SCHEMA_TYPE,
+      </if>
+      <if test="seeDate != null">
+        SEE_DATE,
+      </if>
+      <if test="week != null">
+        WEEK,
+      </if>
+      <if test="noonCode != null">
+        NOON_CODE,
+      </if>
+      <if test="beginTime != null">
+        BEGIN_TIME,
+      </if>
+      <if test="endTime != null">
+        END_TIME,
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="deptName != null">
+        DEPT_NAME,
+      </if>
+      <if test="doctCode != null">
+        DOCT_CODE,
+      </if>
+      <if test="doctName != null">
+        DOCT_NAME,
+      </if>
+      <if test="doctType != null">
+        DOCT_TYPE,
+      </if>
+      <if test="regLmt != null">
+        REG_LMT,
+      </if>
+      <if test="reged != null">
+        REGED,
+      </if>
+      <if test="telLmt != null">
+        TEL_LMT,
+      </if>
+      <if test="telReged != null">
+        TEL_REGED,
+      </if>
+      <if test="telReging != null">
+        TEL_REGING,
+      </if>
+      <if test="speLmt != null">
+        SPE_LMT,
+      </if>
+      <if test="speReged != null">
+        SPE_REGED,
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG,
+      </if>
+      <if test="appendFlag != null">
+        APPEND_FLAG,
+      </if>
+      <if test="reasonNo != null">
+        REASON_NO,
+      </if>
+      <if test="reasonName != null">
+        REASON_NAME,
+      </if>
+      <if test="stopOpcd != null">
+        STOP_OPCD,
+      </if>
+      <if test="stopDate != null">
+        STOP_DATE,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="orderNo != null">
+        ORDER_NO,
+      </if>
+      <if test="reglevlCode != null">
+        REGLEVL_CODE,
+      </if>
+      <if test="reglevlName != null">
+        REGLEVL_NAME,
+      </if>
+      <if test="specialPatientName != null">
+        SPECIAL_PATIENT_NAME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=VARCHAR},
+      </if>
+      <if test="schemaType != null">
+        #{schemaType,jdbcType=VARCHAR},
+      </if>
+      <if test="seeDate != null">
+        #{seeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="week != null">
+        #{week,jdbcType=VARCHAR},
+      </if>
+      <if test="noonCode != null">
+        #{noonCode,jdbcType=VARCHAR},
+      </if>
+      <if test="beginTime != null">
+        #{beginTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endTime != null">
+        #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptName != null">
+        #{deptName,jdbcType=VARCHAR},
+      </if>
+      <if test="doctCode != null">
+        #{doctCode,jdbcType=VARCHAR},
+      </if>
+      <if test="doctName != null">
+        #{doctName,jdbcType=VARCHAR},
+      </if>
+      <if test="doctType != null">
+        #{doctType,jdbcType=VARCHAR},
+      </if>
+      <if test="regLmt != null">
+        #{regLmt,jdbcType=DECIMAL},
+      </if>
+      <if test="reged != null">
+        #{reged,jdbcType=DECIMAL},
+      </if>
+      <if test="telLmt != null">
+        #{telLmt,jdbcType=DECIMAL},
+      </if>
+      <if test="telReged != null">
+        #{telReged,jdbcType=DECIMAL},
+      </if>
+      <if test="telReging != null">
+        #{telReging,jdbcType=DECIMAL},
+      </if>
+      <if test="speLmt != null">
+        #{speLmt,jdbcType=DECIMAL},
+      </if>
+      <if test="speReged != null">
+        #{speReged,jdbcType=DECIMAL},
+      </if>
+      <if test="validFlag != null">
+        #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="appendFlag != null">
+        #{appendFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="reasonNo != null">
+        #{reasonNo,jdbcType=VARCHAR},
+      </if>
+      <if test="reasonName != null">
+        #{reasonName,jdbcType=VARCHAR},
+      </if>
+      <if test="stopOpcd != null">
+        #{stopOpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="stopDate != null">
+        #{stopDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="orderNo != null">
+        #{orderNo,jdbcType=DECIMAL},
+      </if>
+      <if test="reglevlCode != null">
+        #{reglevlCode,jdbcType=VARCHAR},
+      </if>
+      <if test="reglevlName != null">
+        #{reglevlName,jdbcType=VARCHAR},
+      </if>
+      <if test="specialPatientName != null">
+        #{specialPatientName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinOprSchema">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_OPR_SCHEMA
+    <set>
+      <if test="schemaType != null">
+        SCHEMA_TYPE = #{schemaType,jdbcType=VARCHAR},
+      </if>
+      <if test="seeDate != null">
+        SEE_DATE = #{seeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="week != null">
+        WEEK = #{week,jdbcType=VARCHAR},
+      </if>
+      <if test="noonCode != null">
+        NOON_CODE = #{noonCode,jdbcType=VARCHAR},
+      </if>
+      <if test="beginTime != null">
+        BEGIN_TIME = #{beginTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endTime != null">
+        END_TIME = #{endTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="deptName != null">
+        DEPT_NAME = #{deptName,jdbcType=VARCHAR},
+      </if>
+      <if test="doctCode != null">
+        DOCT_CODE = #{doctCode,jdbcType=VARCHAR},
+      </if>
+      <if test="doctName != null">
+        DOCT_NAME = #{doctName,jdbcType=VARCHAR},
+      </if>
+      <if test="doctType != null">
+        DOCT_TYPE = #{doctType,jdbcType=VARCHAR},
+      </if>
+      <if test="regLmt != null">
+        REG_LMT = #{regLmt,jdbcType=DECIMAL},
+      </if>
+      <if test="reged != null">
+        REGED = #{reged,jdbcType=DECIMAL},
+      </if>
+      <if test="telLmt != null">
+        TEL_LMT = #{telLmt,jdbcType=DECIMAL},
+      </if>
+      <if test="telReged != null">
+        TEL_REGED = #{telReged,jdbcType=DECIMAL},
+      </if>
+      <if test="telReging != null">
+        TEL_REGING = #{telReging,jdbcType=DECIMAL},
+      </if>
+      <if test="speLmt != null">
+        SPE_LMT = #{speLmt,jdbcType=DECIMAL},
+      </if>
+      <if test="speReged != null">
+        SPE_REGED = #{speReged,jdbcType=DECIMAL},
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="appendFlag != null">
+        APPEND_FLAG = #{appendFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="reasonNo != null">
+        REASON_NO = #{reasonNo,jdbcType=VARCHAR},
+      </if>
+      <if test="reasonName != null">
+        REASON_NAME = #{reasonName,jdbcType=VARCHAR},
+      </if>
+      <if test="stopOpcd != null">
+        STOP_OPCD = #{stopOpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="stopDate != null">
+        STOP_DATE = #{stopDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="orderNo != null">
+        ORDER_NO = #{orderNo,jdbcType=DECIMAL},
+      </if>
+      <if test="reglevlCode != null">
+        REGLEVL_CODE = #{reglevlCode,jdbcType=VARCHAR},
+      </if>
+      <if test="reglevlName != null">
+        REGLEVL_NAME = #{reglevlName,jdbcType=VARCHAR},
+      </if>
+      <if test="specialPatientName != null">
+        SPECIAL_PATIENT_NAME = #{specialPatientName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinOprSchema">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_OPR_SCHEMA
+    set SCHEMA_TYPE = #{schemaType,jdbcType=VARCHAR},
+      SEE_DATE = #{seeDate,jdbcType=TIMESTAMP},
+      WEEK = #{week,jdbcType=VARCHAR},
+      NOON_CODE = #{noonCode,jdbcType=VARCHAR},
+      BEGIN_TIME = #{beginTime,jdbcType=TIMESTAMP},
+      END_TIME = #{endTime,jdbcType=TIMESTAMP},
+      DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      DEPT_NAME = #{deptName,jdbcType=VARCHAR},
+      DOCT_CODE = #{doctCode,jdbcType=VARCHAR},
+      DOCT_NAME = #{doctName,jdbcType=VARCHAR},
+      DOCT_TYPE = #{doctType,jdbcType=VARCHAR},
+      REG_LMT = #{regLmt,jdbcType=DECIMAL},
+      REGED = #{reged,jdbcType=DECIMAL},
+      TEL_LMT = #{telLmt,jdbcType=DECIMAL},
+      TEL_REGED = #{telReged,jdbcType=DECIMAL},
+      TEL_REGING = #{telReging,jdbcType=DECIMAL},
+      SPE_LMT = #{speLmt,jdbcType=DECIMAL},
+      SPE_REGED = #{speReged,jdbcType=DECIMAL},
+      VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      APPEND_FLAG = #{appendFlag,jdbcType=VARCHAR},
+      REASON_NO = #{reasonNo,jdbcType=VARCHAR},
+      REASON_NAME = #{reasonName,jdbcType=VARCHAR},
+      STOP_OPCD = #{stopOpcd,jdbcType=VARCHAR},
+      STOP_DATE = #{stopDate,jdbcType=TIMESTAMP},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      ORDER_NO = #{orderNo,jdbcType=DECIMAL},
+      REGLEVL_CODE = #{reglevlCode,jdbcType=VARCHAR},
+      REGLEVL_NAME = #{reglevlName,jdbcType=VARCHAR},
+      SPECIAL_PATIENT_NAME = #{specialPatientName,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=VARCHAR}
+  </update>
+</mapper>

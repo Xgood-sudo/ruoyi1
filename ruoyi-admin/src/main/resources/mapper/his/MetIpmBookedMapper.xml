@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetIpmBookedMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetIpmBooked">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.MET_IPM_BOOKED-->
+    <id column="BOOKED_SQN" jdbcType="VARCHAR" property="bookedSqn" />
+    <result column="EXEC_SQN" jdbcType="VARCHAR" property="execSqn" />
+    <result column="MO_ORDER" jdbcType="VARCHAR" property="moOrder" />
+    <result column="ORDER_SQN" jdbcType="VARCHAR" property="orderSqn" />
+    <result column="NURSE_CELL_CODE" jdbcType="VARCHAR" property="nurseCellCode" />
+    <result column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <result column="ILLNESSSTATE" jdbcType="VARCHAR" property="illnessstate" />
+    <result column="MEDICALHISTORY" jdbcType="VARCHAR" property="medicalhistory" />
+    <result column="DISEASE" jdbcType="VARCHAR" property="disease" />
+    <result column="EXAMFUNCTION" jdbcType="VARCHAR" property="examfunction" />
+    <result column="EXAMPURPOSE" jdbcType="VARCHAR" property="exampurpose" />
+    <result column="ORDERSTATE" jdbcType="VARCHAR" property="orderstate" />
+    <result column="ORDERATTENTION" jdbcType="VARCHAR" property="orderattention" />
+    <result column="BOOKING_DATE" jdbcType="TIMESTAMP" property="bookingDate" />
+    <result column="BOOKING_USERCD" jdbcType="VARCHAR" property="bookingUsercd" />
+    <result column="EXAMDATE" jdbcType="VARCHAR" property="examdate" />
+    <result column="EXAMROOM" jdbcType="VARCHAR" property="examroom" />
+    <result column="ATTENTION" jdbcType="VARCHAR" property="attention" />
+    <result column="PRINT_FLAG" jdbcType="VARCHAR" property="printFlag" />
+    <result column="PRINT_DATE" jdbcType="TIMESTAMP" property="printDate" />
+    <result column="PRINT_USERCD" jdbcType="VARCHAR" property="printUsercd" />
+    <result column="EXAMSORTNO" jdbcType="VARCHAR" property="examsortno" />
+    <result column="EXAMPACSNO" jdbcType="VARCHAR" property="exampacsno" />
+    <result column="NEEDPRINTFLAG" jdbcType="VARCHAR" property="needprintflag" />
+    <result column="EMEC_TYPE" jdbcType="VARCHAR" property="emecType" />
+    <result column="READ_FLAG" jdbcType="VARCHAR" property="readFlag" />
+    <result column="PATIENT_NO" jdbcType="VARCHAR" property="patientNo" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    BOOKED_SQN, EXEC_SQN, MO_ORDER, ORDER_SQN, NURSE_CELL_CODE, INPATIENT_NO, ILLNESSSTATE, 
+    MEDICALHISTORY, DISEASE, EXAMFUNCTION, EXAMPURPOSE, ORDERSTATE, ORDERATTENTION, BOOKING_DATE, 
+    BOOKING_USERCD, EXAMDATE, EXAMROOM, ATTENTION, PRINT_FLAG, PRINT_DATE, PRINT_USERCD, 
+    EXAMSORTNO, EXAMPACSNO, NEEDPRINTFLAG, EMEC_TYPE, READ_FLAG, PATIENT_NO
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.MET_IPM_BOOKED
+    where BOOKED_SQN = #{bookedSqn,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.MET_IPM_BOOKED
+    where BOOKED_SQN = #{bookedSqn,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetIpmBooked">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_IPM_BOOKED (BOOKED_SQN, EXEC_SQN, MO_ORDER, 
+      ORDER_SQN, NURSE_CELL_CODE, INPATIENT_NO, 
+      ILLNESSSTATE, MEDICALHISTORY, DISEASE, 
+      EXAMFUNCTION, EXAMPURPOSE, ORDERSTATE, 
+      ORDERATTENTION, BOOKING_DATE, BOOKING_USERCD, 
+      EXAMDATE, EXAMROOM, ATTENTION, 
+      PRINT_FLAG, PRINT_DATE, PRINT_USERCD, 
+      EXAMSORTNO, EXAMPACSNO, NEEDPRINTFLAG, 
+      EMEC_TYPE, READ_FLAG, PATIENT_NO
+      )
+    values (#{bookedSqn,jdbcType=VARCHAR}, #{execSqn,jdbcType=VARCHAR}, #{moOrder,jdbcType=VARCHAR}, 
+      #{orderSqn,jdbcType=VARCHAR}, #{nurseCellCode,jdbcType=VARCHAR}, #{inpatientNo,jdbcType=VARCHAR}, 
+      #{illnessstate,jdbcType=VARCHAR}, #{medicalhistory,jdbcType=VARCHAR}, #{disease,jdbcType=VARCHAR}, 
+      #{examfunction,jdbcType=VARCHAR}, #{exampurpose,jdbcType=VARCHAR}, #{orderstate,jdbcType=VARCHAR}, 
+      #{orderattention,jdbcType=VARCHAR}, #{bookingDate,jdbcType=TIMESTAMP}, #{bookingUsercd,jdbcType=VARCHAR}, 
+      #{examdate,jdbcType=VARCHAR}, #{examroom,jdbcType=VARCHAR}, #{attention,jdbcType=VARCHAR}, 
+      #{printFlag,jdbcType=VARCHAR}, #{printDate,jdbcType=TIMESTAMP}, #{printUsercd,jdbcType=VARCHAR}, 
+      #{examsortno,jdbcType=VARCHAR}, #{exampacsno,jdbcType=VARCHAR}, #{needprintflag,jdbcType=VARCHAR}, 
+      #{emecType,jdbcType=VARCHAR}, #{readFlag,jdbcType=VARCHAR}, #{patientNo,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetIpmBooked">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_IPM_BOOKED
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="bookedSqn != null">
+        BOOKED_SQN,
+      </if>
+      <if test="execSqn != null">
+        EXEC_SQN,
+      </if>
+      <if test="moOrder != null">
+        MO_ORDER,
+      </if>
+      <if test="orderSqn != null">
+        ORDER_SQN,
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE,
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="illnessstate != null">
+        ILLNESSSTATE,
+      </if>
+      <if test="medicalhistory != null">
+        MEDICALHISTORY,
+      </if>
+      <if test="disease != null">
+        DISEASE,
+      </if>
+      <if test="examfunction != null">
+        EXAMFUNCTION,
+      </if>
+      <if test="exampurpose != null">
+        EXAMPURPOSE,
+      </if>
+      <if test="orderstate != null">
+        ORDERSTATE,
+      </if>
+      <if test="orderattention != null">
+        ORDERATTENTION,
+      </if>
+      <if test="bookingDate != null">
+        BOOKING_DATE,
+      </if>
+      <if test="bookingUsercd != null">
+        BOOKING_USERCD,
+      </if>
+      <if test="examdate != null">
+        EXAMDATE,
+      </if>
+      <if test="examroom != null">
+        EXAMROOM,
+      </if>
+      <if test="attention != null">
+        ATTENTION,
+      </if>
+      <if test="printFlag != null">
+        PRINT_FLAG,
+      </if>
+      <if test="printDate != null">
+        PRINT_DATE,
+      </if>
+      <if test="printUsercd != null">
+        PRINT_USERCD,
+      </if>
+      <if test="examsortno != null">
+        EXAMSORTNO,
+      </if>
+      <if test="exampacsno != null">
+        EXAMPACSNO,
+      </if>
+      <if test="needprintflag != null">
+        NEEDPRINTFLAG,
+      </if>
+      <if test="emecType != null">
+        EMEC_TYPE,
+      </if>
+      <if test="readFlag != null">
+        READ_FLAG,
+      </if>
+      <if test="patientNo != null">
+        PATIENT_NO,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="bookedSqn != null">
+        #{bookedSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="execSqn != null">
+        #{execSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="moOrder != null">
+        #{moOrder,jdbcType=VARCHAR},
+      </if>
+      <if test="orderSqn != null">
+        #{orderSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="illnessstate != null">
+        #{illnessstate,jdbcType=VARCHAR},
+      </if>
+      <if test="medicalhistory != null">
+        #{medicalhistory,jdbcType=VARCHAR},
+      </if>
+      <if test="disease != null">
+        #{disease,jdbcType=VARCHAR},
+      </if>
+      <if test="examfunction != null">
+        #{examfunction,jdbcType=VARCHAR},
+      </if>
+      <if test="exampurpose != null">
+        #{exampurpose,jdbcType=VARCHAR},
+      </if>
+      <if test="orderstate != null">
+        #{orderstate,jdbcType=VARCHAR},
+      </if>
+      <if test="orderattention != null">
+        #{orderattention,jdbcType=VARCHAR},
+      </if>
+      <if test="bookingDate != null">
+        #{bookingDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bookingUsercd != null">
+        #{bookingUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="examdate != null">
+        #{examdate,jdbcType=VARCHAR},
+      </if>
+      <if test="examroom != null">
+        #{examroom,jdbcType=VARCHAR},
+      </if>
+      <if test="attention != null">
+        #{attention,jdbcType=VARCHAR},
+      </if>
+      <if test="printFlag != null">
+        #{printFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="printDate != null">
+        #{printDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="printUsercd != null">
+        #{printUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="examsortno != null">
+        #{examsortno,jdbcType=VARCHAR},
+      </if>
+      <if test="exampacsno != null">
+        #{exampacsno,jdbcType=VARCHAR},
+      </if>
+      <if test="needprintflag != null">
+        #{needprintflag,jdbcType=VARCHAR},
+      </if>
+      <if test="emecType != null">
+        #{emecType,jdbcType=VARCHAR},
+      </if>
+      <if test="readFlag != null">
+        #{readFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="patientNo != null">
+        #{patientNo,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetIpmBooked">
+    <!--@mbg.generated-->
+    update LCHIS.MET_IPM_BOOKED
+    <set>
+      <if test="execSqn != null">
+        EXEC_SQN = #{execSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="moOrder != null">
+        MO_ORDER = #{moOrder,jdbcType=VARCHAR},
+      </if>
+      <if test="orderSqn != null">
+        ORDER_SQN = #{orderSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="illnessstate != null">
+        ILLNESSSTATE = #{illnessstate,jdbcType=VARCHAR},
+      </if>
+      <if test="medicalhistory != null">
+        MEDICALHISTORY = #{medicalhistory,jdbcType=VARCHAR},
+      </if>
+      <if test="disease != null">
+        DISEASE = #{disease,jdbcType=VARCHAR},
+      </if>
+      <if test="examfunction != null">
+        EXAMFUNCTION = #{examfunction,jdbcType=VARCHAR},
+      </if>
+      <if test="exampurpose != null">
+        EXAMPURPOSE = #{exampurpose,jdbcType=VARCHAR},
+      </if>
+      <if test="orderstate != null">
+        ORDERSTATE = #{orderstate,jdbcType=VARCHAR},
+      </if>
+      <if test="orderattention != null">
+        ORDERATTENTION = #{orderattention,jdbcType=VARCHAR},
+      </if>
+      <if test="bookingDate != null">
+        BOOKING_DATE = #{bookingDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="bookingUsercd != null">
+        BOOKING_USERCD = #{bookingUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="examdate != null">
+        EXAMDATE = #{examdate,jdbcType=VARCHAR},
+      </if>
+      <if test="examroom != null">
+        EXAMROOM = #{examroom,jdbcType=VARCHAR},
+      </if>
+      <if test="attention != null">
+        ATTENTION = #{attention,jdbcType=VARCHAR},
+      </if>
+      <if test="printFlag != null">
+        PRINT_FLAG = #{printFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="printDate != null">
+        PRINT_DATE = #{printDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="printUsercd != null">
+        PRINT_USERCD = #{printUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="examsortno != null">
+        EXAMSORTNO = #{examsortno,jdbcType=VARCHAR},
+      </if>
+      <if test="exampacsno != null">
+        EXAMPACSNO = #{exampacsno,jdbcType=VARCHAR},
+      </if>
+      <if test="needprintflag != null">
+        NEEDPRINTFLAG = #{needprintflag,jdbcType=VARCHAR},
+      </if>
+      <if test="emecType != null">
+        EMEC_TYPE = #{emecType,jdbcType=VARCHAR},
+      </if>
+      <if test="readFlag != null">
+        READ_FLAG = #{readFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="patientNo != null">
+        PATIENT_NO = #{patientNo,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where BOOKED_SQN = #{bookedSqn,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetIpmBooked">
+    <!--@mbg.generated-->
+    update LCHIS.MET_IPM_BOOKED
+    set EXEC_SQN = #{execSqn,jdbcType=VARCHAR},
+      MO_ORDER = #{moOrder,jdbcType=VARCHAR},
+      ORDER_SQN = #{orderSqn,jdbcType=VARCHAR},
+      NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      ILLNESSSTATE = #{illnessstate,jdbcType=VARCHAR},
+      MEDICALHISTORY = #{medicalhistory,jdbcType=VARCHAR},
+      DISEASE = #{disease,jdbcType=VARCHAR},
+      EXAMFUNCTION = #{examfunction,jdbcType=VARCHAR},
+      EXAMPURPOSE = #{exampurpose,jdbcType=VARCHAR},
+      ORDERSTATE = #{orderstate,jdbcType=VARCHAR},
+      ORDERATTENTION = #{orderattention,jdbcType=VARCHAR},
+      BOOKING_DATE = #{bookingDate,jdbcType=TIMESTAMP},
+      BOOKING_USERCD = #{bookingUsercd,jdbcType=VARCHAR},
+      EXAMDATE = #{examdate,jdbcType=VARCHAR},
+      EXAMROOM = #{examroom,jdbcType=VARCHAR},
+      ATTENTION = #{attention,jdbcType=VARCHAR},
+      PRINT_FLAG = #{printFlag,jdbcType=VARCHAR},
+      PRINT_DATE = #{printDate,jdbcType=TIMESTAMP},
+      PRINT_USERCD = #{printUsercd,jdbcType=VARCHAR},
+      EXAMSORTNO = #{examsortno,jdbcType=VARCHAR},
+      EXAMPACSNO = #{exampacsno,jdbcType=VARCHAR},
+      NEEDPRINTFLAG = #{needprintflag,jdbcType=VARCHAR},
+      EMEC_TYPE = #{emecType,jdbcType=VARCHAR},
+      READ_FLAG = #{readFlag,jdbcType=VARCHAR},
+      PATIENT_NO = #{patientNo,jdbcType=VARCHAR}
+    where BOOKED_SQN = #{bookedSqn,jdbcType=VARCHAR}
+  </update>
+</mapper>

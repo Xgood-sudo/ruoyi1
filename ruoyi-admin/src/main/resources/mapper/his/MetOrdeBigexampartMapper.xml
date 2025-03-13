@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOrdeBigexampartMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetOrdeBigexampart">
+    <!--@mbg.generated-->
+    <!--@Table HIS_FSHV1.MET_ORDE_BIGEXAMPART-->
+    <id column="BIG_EXAM_PART_ID" jdbcType="VARCHAR" property="bigExamPartId" />
+    <result column="BIG_EXAM_PART_NAME" jdbcType="VARCHAR" property="bigExamPartName" />
+    <result column="SORT_NO" jdbcType="DECIMAL" property="sortNo" />
+    <result column="APPLY_TYPE_ID" jdbcType="VARCHAR" property="applyTypeId" />
+    <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="ENGLISH_NAME" jdbcType="VARCHAR" property="englishName" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    BIG_EXAM_PART_ID, BIG_EXAM_PART_NAME, SORT_NO, APPLY_TYPE_ID, CREATE_DATE, OPER_CODE, 
+    OPER_DATE, VALID_STATE, ENGLISH_NAME
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from HIS_FSHV1.MET_ORDE_BIGEXAMPART
+    where BIG_EXAM_PART_ID = #{bigExamPartId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from HIS_FSHV1.MET_ORDE_BIGEXAMPART
+    where BIG_EXAM_PART_ID = #{bigExamPartId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetOrdeBigexampart">
+    <!--@mbg.generated-->
+    insert into HIS_FSHV1.MET_ORDE_BIGEXAMPART (BIG_EXAM_PART_ID, BIG_EXAM_PART_NAME, SORT_NO, 
+      APPLY_TYPE_ID, CREATE_DATE, OPER_CODE, 
+      OPER_DATE, VALID_STATE, ENGLISH_NAME
+      )
+    values (#{bigExamPartId,jdbcType=VARCHAR}, #{bigExamPartName,jdbcType=VARCHAR}, #{sortNo,jdbcType=DECIMAL}, 
+      #{applyTypeId,jdbcType=VARCHAR}, #{createDate,jdbcType=TIMESTAMP}, #{operCode,jdbcType=VARCHAR}, 
+      #{operDate,jdbcType=TIMESTAMP}, #{validState,jdbcType=VARCHAR}, #{englishName,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeBigexampart">
+    <!--@mbg.generated-->
+    insert into HIS_FSHV1.MET_ORDE_BIGEXAMPART
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="bigExamPartId != null">
+        BIG_EXAM_PART_ID,
+      </if>
+      <if test="bigExamPartName != null">
+        BIG_EXAM_PART_NAME,
+      </if>
+      <if test="sortNo != null">
+        SORT_NO,
+      </if>
+      <if test="applyTypeId != null">
+        APPLY_TYPE_ID,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="englishName != null">
+        ENGLISH_NAME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="bigExamPartId != null">
+        #{bigExamPartId,jdbcType=VARCHAR},
+      </if>
+      <if test="bigExamPartName != null">
+        #{bigExamPartName,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNo != null">
+        #{sortNo,jdbcType=DECIMAL},
+      </if>
+      <if test="applyTypeId != null">
+        #{applyTypeId,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="englishName != null">
+        #{englishName,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetOrdeBigexampart">
+    <!--@mbg.generated-->
+    update HIS_FSHV1.MET_ORDE_BIGEXAMPART
+    <set>
+      <if test="bigExamPartName != null">
+        BIG_EXAM_PART_NAME = #{bigExamPartName,jdbcType=VARCHAR},
+      </if>
+      <if test="sortNo != null">
+        SORT_NO = #{sortNo,jdbcType=DECIMAL},
+      </if>
+      <if test="applyTypeId != null">
+        APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="validState != null">
+        VALID_STATE = #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="englishName != null">
+        ENGLISH_NAME = #{englishName,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where BIG_EXAM_PART_ID = #{bigExamPartId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetOrdeBigexampart">
+    <!--@mbg.generated-->
+    update HIS_FSHV1.MET_ORDE_BIGEXAMPART
+    set BIG_EXAM_PART_NAME = #{bigExamPartName,jdbcType=VARCHAR},
+      SORT_NO = #{sortNo,jdbcType=DECIMAL},
+      APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      VALID_STATE = #{validState,jdbcType=VARCHAR},
+      ENGLISH_NAME = #{englishName,jdbcType=VARCHAR}
+    where BIG_EXAM_PART_ID = #{bigExamPartId,jdbcType=VARCHAR}
+  </update>
+</mapper>

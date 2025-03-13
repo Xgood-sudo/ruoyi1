@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.FinIprBabyinfoMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
+    <!--@mbg.generated-->
+    <!--@Table LCHIS.FIN_IPR_BABYINFO-->
+    <id column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <id column="HAPPEN_NO" jdbcType="DECIMAL" property="happenNo" />
+    <result column="NAME" jdbcType="VARCHAR" property="name" />
+    <result column="SEX_CODE" jdbcType="VARCHAR" property="sexCode" />
+    <result column="BIRTHDAY" jdbcType="TIMESTAMP" property="birthday" />
+    <result column="HEIGHT" jdbcType="DECIMAL" property="height" />
+    <result column="WEIGHT" jdbcType="DECIMAL" property="weight" />
+    <result column="BLOOD_CODE" jdbcType="VARCHAR" property="bloodCode" />
+    <result column="IN_DATE" jdbcType="TIMESTAMP" property="inDate" />
+    <result column="PREPAY_OUTDATE" jdbcType="TIMESTAMP" property="prepayOutdate" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="CANCEL_FLAG" jdbcType="VARCHAR" property="cancelFlag" />
+    <result column="BABY_INPATIENT_NO" jdbcType="VARCHAR" property="babyInpatientNo" />
+    <result column="MOTHER_INPATIENT_NO" jdbcType="VARCHAR" property="motherInpatientNo" />
+    <result column="BIRTH_CERTIFICATE_NO" jdbcType="VARCHAR" property="birthCertificateNo" />
+    <result column="HEALTH_STATUS" jdbcType="VARCHAR" property="healthStatus" />
+    <result column="PLACE_TYPE" jdbcType="VARCHAR" property="placeType" />
+    <result column="ISSUE_DATE" jdbcType="TIMESTAMP" property="issueDate" />
+    <result column="FACILITY" jdbcType="VARCHAR" property="facility" />
+    <result column="HOME" jdbcType="VARCHAR" property="home" />
+    <result column="FATHER_NAME" jdbcType="VARCHAR" property="fatherName" />
+    <result column="FATHER_AGE" jdbcType="VARCHAR" property="fatherAge" />
+    <result column="FATHER_NATION" jdbcType="VARCHAR" property="fatherNation" />
+    <result column="FATHER_NATIONALITY" jdbcType="VARCHAR" property="fatherNationality" />
+    <result column="FATHER_CARDN_NO" jdbcType="VARCHAR" property="fatherCardnNo" />
+    <result column="MOTHER_NAME" jdbcType="VARCHAR" property="motherName" />
+    <result column="MOTHER_AGE" jdbcType="VARCHAR" property="motherAge" />
+    <result column="MOTHER_NATION" jdbcType="VARCHAR" property="motherNation" />
+    <result column="MOTHER_NATIONALITY" jdbcType="VARCHAR" property="motherNationality" />
+    <result column="MOTHER_CARD_NO" jdbcType="VARCHAR" property="motherCardNo" />
+    <result column="GESTATION" jdbcType="VARCHAR" property="gestation" />
+    <result column="BIRT_PLACE" jdbcType="VARCHAR" property="birtPlace" />
+    <result column="STATUS" jdbcType="VARCHAR" property="status" />
+    <result column="RECEIVER" jdbcType="VARCHAR" property="receiver" />
+    <result column="BIRTH_ADDRESS" jdbcType="VARCHAR" property="birthAddress" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    INPATIENT_NO, HAPPEN_NO, "NAME", SEX_CODE, BIRTHDAY, HEIGHT, WEIGHT, BLOOD_CODE, 
+    IN_DATE, PREPAY_OUTDATE, OPER_CODE, OPER_DATE, CANCEL_FLAG, BABY_INPATIENT_NO, MOTHER_INPATIENT_NO, 
+    BIRTH_CERTIFICATE_NO, HEALTH_STATUS, PLACE_TYPE, ISSUE_DATE, FACILITY, HOME, FATHER_NAME, 
+    FATHER_AGE, FATHER_NATION, FATHER_NATIONALITY, FATHER_CARDN_NO, MOTHER_NAME, MOTHER_AGE, 
+    MOTHER_NATION, MOTHER_NATIONALITY, MOTHER_CARD_NO, GESTATION, BIRT_PLACE, "STATUS", 
+    RECEIVER, BIRTH_ADDRESS
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="map" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.FIN_IPR_BABYINFO
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+      and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="map">
+    <!--@mbg.generated-->
+    delete from LCHIS.FIN_IPR_BABYINFO
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+      and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_IPR_BABYINFO (INPATIENT_NO, HAPPEN_NO, "NAME", 
+      SEX_CODE, BIRTHDAY, HEIGHT, 
+      WEIGHT, BLOOD_CODE, IN_DATE, 
+      PREPAY_OUTDATE, OPER_CODE, OPER_DATE, 
+      CANCEL_FLAG, BABY_INPATIENT_NO, MOTHER_INPATIENT_NO, 
+      BIRTH_CERTIFICATE_NO, HEALTH_STATUS, PLACE_TYPE, 
+      ISSUE_DATE, FACILITY, HOME, 
+      FATHER_NAME, FATHER_AGE, FATHER_NATION, 
+      FATHER_NATIONALITY, FATHER_CARDN_NO, MOTHER_NAME, 
+      MOTHER_AGE, MOTHER_NATION, MOTHER_NATIONALITY, 
+      MOTHER_CARD_NO, GESTATION, BIRT_PLACE, 
+      "STATUS", RECEIVER, BIRTH_ADDRESS
+      )
+    values (#{inpatientNo,jdbcType=VARCHAR}, #{happenNo,jdbcType=DECIMAL}, #{name,jdbcType=VARCHAR}, 
+      #{sexCode,jdbcType=VARCHAR}, #{birthday,jdbcType=TIMESTAMP}, #{height,jdbcType=DECIMAL}, 
+      #{weight,jdbcType=DECIMAL}, #{bloodCode,jdbcType=VARCHAR}, #{inDate,jdbcType=TIMESTAMP}, 
+      #{prepayOutdate,jdbcType=TIMESTAMP}, #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, 
+      #{cancelFlag,jdbcType=VARCHAR}, #{babyInpatientNo,jdbcType=VARCHAR}, #{motherInpatientNo,jdbcType=VARCHAR}, 
+      #{birthCertificateNo,jdbcType=VARCHAR}, #{healthStatus,jdbcType=VARCHAR}, #{placeType,jdbcType=VARCHAR}, 
+      #{issueDate,jdbcType=TIMESTAMP}, #{facility,jdbcType=VARCHAR}, #{home,jdbcType=VARCHAR}, 
+      #{fatherName,jdbcType=VARCHAR}, #{fatherAge,jdbcType=VARCHAR}, #{fatherNation,jdbcType=VARCHAR}, 
+      #{fatherNationality,jdbcType=VARCHAR}, #{fatherCardnNo,jdbcType=VARCHAR}, #{motherName,jdbcType=VARCHAR}, 
+      #{motherAge,jdbcType=VARCHAR}, #{motherNation,jdbcType=VARCHAR}, #{motherNationality,jdbcType=VARCHAR}, 
+      #{motherCardNo,jdbcType=VARCHAR}, #{gestation,jdbcType=VARCHAR}, #{birtPlace,jdbcType=VARCHAR}, 
+      #{status,jdbcType=VARCHAR}, #{receiver,jdbcType=VARCHAR}, #{birthAddress,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
+    <!--@mbg.generated-->
+    insert into LCHIS.FIN_IPR_BABYINFO
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="happenNo != null">
+        HAPPEN_NO,
+      </if>
+      <if test="name != null">
+        "NAME",
+      </if>
+      <if test="sexCode != null">
+        SEX_CODE,
+      </if>
+      <if test="birthday != null">
+        BIRTHDAY,
+      </if>
+      <if test="height != null">
+        HEIGHT,
+      </if>
+      <if test="weight != null">
+        WEIGHT,
+      </if>
+      <if test="bloodCode != null">
+        BLOOD_CODE,
+      </if>
+      <if test="inDate != null">
+        IN_DATE,
+      </if>
+      <if test="prepayOutdate != null">
+        PREPAY_OUTDATE,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="cancelFlag != null">
+        CANCEL_FLAG,
+      </if>
+      <if test="babyInpatientNo != null">
+        BABY_INPATIENT_NO,
+      </if>
+      <if test="motherInpatientNo != null">
+        MOTHER_INPATIENT_NO,
+      </if>
+      <if test="birthCertificateNo != null">
+        BIRTH_CERTIFICATE_NO,
+      </if>
+      <if test="healthStatus != null">
+        HEALTH_STATUS,
+      </if>
+      <if test="placeType != null">
+        PLACE_TYPE,
+      </if>
+      <if test="issueDate != null">
+        ISSUE_DATE,
+      </if>
+      <if test="facility != null">
+        FACILITY,
+      </if>
+      <if test="home != null">
+        HOME,
+      </if>
+      <if test="fatherName != null">
+        FATHER_NAME,
+      </if>
+      <if test="fatherAge != null">
+        FATHER_AGE,
+      </if>
+      <if test="fatherNation != null">
+        FATHER_NATION,
+      </if>
+      <if test="fatherNationality != null">
+        FATHER_NATIONALITY,
+      </if>
+      <if test="fatherCardnNo != null">
+        FATHER_CARDN_NO,
+      </if>
+      <if test="motherName != null">
+        MOTHER_NAME,
+      </if>
+      <if test="motherAge != null">
+        MOTHER_AGE,
+      </if>
+      <if test="motherNation != null">
+        MOTHER_NATION,
+      </if>
+      <if test="motherNationality != null">
+        MOTHER_NATIONALITY,
+      </if>
+      <if test="motherCardNo != null">
+        MOTHER_CARD_NO,
+      </if>
+      <if test="gestation != null">
+        GESTATION,
+      </if>
+      <if test="birtPlace != null">
+        BIRT_PLACE,
+      </if>
+      <if test="status != null">
+        "STATUS",
+      </if>
+      <if test="receiver != null">
+        RECEIVER,
+      </if>
+      <if test="birthAddress != null">
+        BIRTH_ADDRESS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="happenNo != null">
+        #{happenNo,jdbcType=DECIMAL},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="sexCode != null">
+        #{sexCode,jdbcType=VARCHAR},
+      </if>
+      <if test="birthday != null">
+        #{birthday,jdbcType=TIMESTAMP},
+      </if>
+      <if test="height != null">
+        #{height,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="bloodCode != null">
+        #{bloodCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        #{inDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="prepayOutdate != null">
+        #{prepayOutdate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cancelFlag != null">
+        #{cancelFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="babyInpatientNo != null">
+        #{babyInpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="motherInpatientNo != null">
+        #{motherInpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="birthCertificateNo != null">
+        #{birthCertificateNo,jdbcType=VARCHAR},
+      </if>
+      <if test="healthStatus != null">
+        #{healthStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="placeType != null">
+        #{placeType,jdbcType=VARCHAR},
+      </if>
+      <if test="issueDate != null">
+        #{issueDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="facility != null">
+        #{facility,jdbcType=VARCHAR},
+      </if>
+      <if test="home != null">
+        #{home,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherName != null">
+        #{fatherName,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherAge != null">
+        #{fatherAge,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherNation != null">
+        #{fatherNation,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherNationality != null">
+        #{fatherNationality,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherCardnNo != null">
+        #{fatherCardnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="motherName != null">
+        #{motherName,jdbcType=VARCHAR},
+      </if>
+      <if test="motherAge != null">
+        #{motherAge,jdbcType=VARCHAR},
+      </if>
+      <if test="motherNation != null">
+        #{motherNation,jdbcType=VARCHAR},
+      </if>
+      <if test="motherNationality != null">
+        #{motherNationality,jdbcType=VARCHAR},
+      </if>
+      <if test="motherCardNo != null">
+        #{motherCardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="gestation != null">
+        #{gestation,jdbcType=VARCHAR},
+      </if>
+      <if test="birtPlace != null">
+        #{birtPlace,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="receiver != null">
+        #{receiver,jdbcType=VARCHAR},
+      </if>
+      <if test="birthAddress != null">
+        #{birthAddress,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_IPR_BABYINFO
+    <set>
+      <if test="name != null">
+        "NAME" = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="sexCode != null">
+        SEX_CODE = #{sexCode,jdbcType=VARCHAR},
+      </if>
+      <if test="birthday != null">
+        BIRTHDAY = #{birthday,jdbcType=TIMESTAMP},
+      </if>
+      <if test="height != null">
+        HEIGHT = #{height,jdbcType=DECIMAL},
+      </if>
+      <if test="weight != null">
+        WEIGHT = #{weight,jdbcType=DECIMAL},
+      </if>
+      <if test="bloodCode != null">
+        BLOOD_CODE = #{bloodCode,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        IN_DATE = #{inDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="prepayOutdate != null">
+        PREPAY_OUTDATE = #{prepayOutdate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="cancelFlag != null">
+        CANCEL_FLAG = #{cancelFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="babyInpatientNo != null">
+        BABY_INPATIENT_NO = #{babyInpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="motherInpatientNo != null">
+        MOTHER_INPATIENT_NO = #{motherInpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="birthCertificateNo != null">
+        BIRTH_CERTIFICATE_NO = #{birthCertificateNo,jdbcType=VARCHAR},
+      </if>
+      <if test="healthStatus != null">
+        HEALTH_STATUS = #{healthStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="placeType != null">
+        PLACE_TYPE = #{placeType,jdbcType=VARCHAR},
+      </if>
+      <if test="issueDate != null">
+        ISSUE_DATE = #{issueDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="facility != null">
+        FACILITY = #{facility,jdbcType=VARCHAR},
+      </if>
+      <if test="home != null">
+        HOME = #{home,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherName != null">
+        FATHER_NAME = #{fatherName,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherAge != null">
+        FATHER_AGE = #{fatherAge,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherNation != null">
+        FATHER_NATION = #{fatherNation,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherNationality != null">
+        FATHER_NATIONALITY = #{fatherNationality,jdbcType=VARCHAR},
+      </if>
+      <if test="fatherCardnNo != null">
+        FATHER_CARDN_NO = #{fatherCardnNo,jdbcType=VARCHAR},
+      </if>
+      <if test="motherName != null">
+        MOTHER_NAME = #{motherName,jdbcType=VARCHAR},
+      </if>
+      <if test="motherAge != null">
+        MOTHER_AGE = #{motherAge,jdbcType=VARCHAR},
+      </if>
+      <if test="motherNation != null">
+        MOTHER_NATION = #{motherNation,jdbcType=VARCHAR},
+      </if>
+      <if test="motherNationality != null">
+        MOTHER_NATIONALITY = #{motherNationality,jdbcType=VARCHAR},
+      </if>
+      <if test="motherCardNo != null">
+        MOTHER_CARD_NO = #{motherCardNo,jdbcType=VARCHAR},
+      </if>
+      <if test="gestation != null">
+        GESTATION = #{gestation,jdbcType=VARCHAR},
+      </if>
+      <if test="birtPlace != null">
+        BIRT_PLACE = #{birtPlace,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        "STATUS" = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="receiver != null">
+        RECEIVER = #{receiver,jdbcType=VARCHAR},
+      </if>
+      <if test="birthAddress != null">
+        BIRTH_ADDRESS = #{birthAddress,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+      and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.FinIprBabyinfo">
+    <!--@mbg.generated-->
+    update LCHIS.FIN_IPR_BABYINFO
+    set "NAME" = #{name,jdbcType=VARCHAR},
+      SEX_CODE = #{sexCode,jdbcType=VARCHAR},
+      BIRTHDAY = #{birthday,jdbcType=TIMESTAMP},
+      HEIGHT = #{height,jdbcType=DECIMAL},
+      WEIGHT = #{weight,jdbcType=DECIMAL},
+      BLOOD_CODE = #{bloodCode,jdbcType=VARCHAR},
+      IN_DATE = #{inDate,jdbcType=TIMESTAMP},
+      PREPAY_OUTDATE = #{prepayOutdate,jdbcType=TIMESTAMP},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      CANCEL_FLAG = #{cancelFlag,jdbcType=VARCHAR},
+      BABY_INPATIENT_NO = #{babyInpatientNo,jdbcType=VARCHAR},
+      MOTHER_INPATIENT_NO = #{motherInpatientNo,jdbcType=VARCHAR},
+      BIRTH_CERTIFICATE_NO = #{birthCertificateNo,jdbcType=VARCHAR},
+      HEALTH_STATUS = #{healthStatus,jdbcType=VARCHAR},
+      PLACE_TYPE = #{placeType,jdbcType=VARCHAR},
+      ISSUE_DATE = #{issueDate,jdbcType=TIMESTAMP},
+      FACILITY = #{facility,jdbcType=VARCHAR},
+      HOME = #{home,jdbcType=VARCHAR},
+      FATHER_NAME = #{fatherName,jdbcType=VARCHAR},
+      FATHER_AGE = #{fatherAge,jdbcType=VARCHAR},
+      FATHER_NATION = #{fatherNation,jdbcType=VARCHAR},
+      FATHER_NATIONALITY = #{fatherNationality,jdbcType=VARCHAR},
+      FATHER_CARDN_NO = #{fatherCardnNo,jdbcType=VARCHAR},
+      MOTHER_NAME = #{motherName,jdbcType=VARCHAR},
+      MOTHER_AGE = #{motherAge,jdbcType=VARCHAR},
+      MOTHER_NATION = #{motherNation,jdbcType=VARCHAR},
+      MOTHER_NATIONALITY = #{motherNationality,jdbcType=VARCHAR},
+      MOTHER_CARD_NO = #{motherCardNo,jdbcType=VARCHAR},
+      GESTATION = #{gestation,jdbcType=VARCHAR},
+      BIRT_PLACE = #{birtPlace,jdbcType=VARCHAR},
+      "STATUS" = #{status,jdbcType=VARCHAR},
+      RECEIVER = #{receiver,jdbcType=VARCHAR},
+      BIRTH_ADDRESS = #{birthAddress,jdbcType=VARCHAR}
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+      and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
+  </update>
+</mapper>

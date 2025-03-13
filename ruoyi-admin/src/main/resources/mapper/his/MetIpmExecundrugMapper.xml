@@ -1,0 +1,846 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetIpmExecundrugMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetIpmExecundrug">
+    <!--@mbg.generated-->
+    <!--@Table MET_IPM_EXECUNDRUG-->
+    <id column="EXEC_SQN" jdbcType="VARCHAR" property="execSqn" />
+    <result column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="NURSE_CELL_CODE" jdbcType="VARCHAR" property="nurseCellCode" />
+    <result column="LIST_DPCD" jdbcType="VARCHAR" property="listDpcd" />
+    <result column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <result column="PATIENT_NO" jdbcType="VARCHAR" property="patientNo" />
+    <result column="MO_ORDER" jdbcType="VARCHAR" property="moOrder" />
+    <result column="DOC_CODE" jdbcType="VARCHAR" property="docCode" />
+    <result column="DOC_NAME" jdbcType="VARCHAR" property="docName" />
+    <result column="MO_DATE" jdbcType="TIMESTAMP" property="moDate" />
+    <result column="BABY_FLAG" jdbcType="VARCHAR" property="babyFlag" />
+    <result column="HAPPEN_NO" jdbcType="DECIMAL" property="happenNo" />
+    <result column="SET_ITMATTR" jdbcType="VARCHAR" property="setItmattr" />
+    <result column="SET_SUBTBL" jdbcType="VARCHAR" property="setSubtbl" />
+    <result column="TYPE_CODE" jdbcType="VARCHAR" property="typeCode" />
+    <result column="DECMPS_STATE" jdbcType="VARCHAR" property="decmpsState" />
+    <result column="CHARGE_STATE" jdbcType="VARCHAR" property="chargeState" />
+    <result column="PRN_EXELIST" jdbcType="VARCHAR" property="prnExelist" />
+    <result column="PRN_MORLIST" jdbcType="VARCHAR" property="prnMorlist" />
+    <result column="NEED_CONFIRM" jdbcType="VARCHAR" property="needConfirm" />
+    <result column="UNDRUG_CODE" jdbcType="VARCHAR" property="undrugCode" />
+    <result column="UNDRUG_NAME" jdbcType="VARCHAR" property="undrugName" />
+    <result column="CLASS_CODE" jdbcType="VARCHAR" property="classCode" />
+    <result column="CLASS_NAME" jdbcType="VARCHAR" property="className" />
+    <result column="EXEC_DPCD" jdbcType="VARCHAR" property="execDpcd" />
+    <result column="EXEC_DPNM" jdbcType="VARCHAR" property="execDpnm" />
+    <result column="COMB_NO" jdbcType="VARCHAR" property="combNo" />
+    <result column="MAIN_DRUG" jdbcType="VARCHAR" property="mainDrug" />
+    <result column="DFQ_FREQ" jdbcType="VARCHAR" property="dfqFreq" />
+    <result column="DFQ_CEXP" jdbcType="VARCHAR" property="dfqCexp" />
+    <result column="QTY_TOT" jdbcType="DECIMAL" property="qtyTot" />
+    <result column="STOCK_UNIT" jdbcType="VARCHAR" property="stockUnit" />
+    <result column="UNIT_PRICE" jdbcType="DECIMAL" property="unitPrice" />
+    <result column="USE_TIME" jdbcType="TIMESTAMP" property="useTime" />
+    <result column="EMC_FLAG" jdbcType="VARCHAR" property="emcFlag" />
+    <result column="VALID_FLAG" jdbcType="VARCHAR" property="validFlag" />
+    <result column="VALID_DATE" jdbcType="TIMESTAMP" property="validDate" />
+    <result column="VALID_USERCD" jdbcType="VARCHAR" property="validUsercd" />
+    <result column="CONFIRM_FLAG" jdbcType="VARCHAR" property="confirmFlag" />
+    <result column="CONFIRM_DATE" jdbcType="TIMESTAMP" property="confirmDate" />
+    <result column="CONFIRM_USERCD" jdbcType="VARCHAR" property="confirmUsercd" />
+    <result column="CONFIRM_DEPTCD" jdbcType="VARCHAR" property="confirmDeptcd" />
+    <result column="EXEC_FLAG" jdbcType="VARCHAR" property="execFlag" />
+    <result column="EXEC_DATE" jdbcType="TIMESTAMP" property="execDate" />
+    <result column="EXEC_USERCD" jdbcType="VARCHAR" property="execUsercd" />
+    <result column="EXEC_DEPTCD" jdbcType="VARCHAR" property="execDeptcd" />
+    <result column="CHARGE_FLAG" jdbcType="VARCHAR" property="chargeFlag" />
+    <result column="CHARGE_DATE" jdbcType="TIMESTAMP" property="chargeDate" />
+    <result column="CHARGE_USERCD" jdbcType="VARCHAR" property="chargeUsercd" />
+    <result column="CHARGE_DEPTCD" jdbcType="VARCHAR" property="chargeDeptcd" />
+    <result column="ITEM_NOTE" jdbcType="VARCHAR" property="itemNote" />
+    <result column="APPLY_NO" jdbcType="VARCHAR" property="applyNo" />
+    <result column="MO_NOTE1" jdbcType="VARCHAR" property="moNote1" />
+    <result column="MO_NOTE2" jdbcType="VARCHAR" property="moNote2" />
+    <result column="DECO_DATE" jdbcType="TIMESTAMP" property="decoDate" />
+    <result column="FIRST_DAY" jdbcType="VARCHAR" property="firstDay" />
+    <result column="EXEC_PRNFLAG" jdbcType="VARCHAR" property="execPrnflag" />
+    <result column="EXEC_PRNDATE" jdbcType="TIMESTAMP" property="execPrndate" />
+    <result column="EXEC_PRNUSERCD" jdbcType="VARCHAR" property="execPrnusercd" />
+    <result column="RECIPE_NO" jdbcType="VARCHAR" property="recipeNo" />
+    <result column="SEQUENCE_NO" jdbcType="DECIMAL" property="sequenceNo" />
+    <result column="SUBTBL_FLAG" jdbcType="VARCHAR" property="subtblFlag" />
+    <result column="LAB_CODE" jdbcType="VARCHAR" property="labCode" />
+    <result column="LAB_BARCODE" jdbcType="VARCHAR" property="labBarcode" />
+    <result column="CHARGE_PRNFLAG" jdbcType="VARCHAR" property="chargePrnflag" />
+    <result column="CHARGE_PRNDATE" jdbcType="TIMESTAMP" property="chargePrndate" />
+    <result column="CHARGE_PRNUSERCD" jdbcType="VARCHAR" property="chargePrnusercd" />
+    <result column="CIRCULT_PRNFLAG" jdbcType="VARCHAR" property="circultPrnflag" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    EXEC_SQN, DEPT_CODE, NURSE_CELL_CODE, LIST_DPCD, INPATIENT_NO, PATIENT_NO, MO_ORDER, 
+    DOC_CODE, DOC_NAME, MO_DATE, BABY_FLAG, HAPPEN_NO, SET_ITMATTR, SET_SUBTBL, TYPE_CODE, 
+    DECMPS_STATE, CHARGE_STATE, PRN_EXELIST, PRN_MORLIST, NEED_CONFIRM, UNDRUG_CODE, 
+    UNDRUG_NAME, CLASS_CODE, CLASS_NAME, EXEC_DPCD, EXEC_DPNM, COMB_NO, MAIN_DRUG, DFQ_FREQ, 
+    DFQ_CEXP, QTY_TOT, STOCK_UNIT, UNIT_PRICE, USE_TIME, EMC_FLAG, VALID_FLAG, VALID_DATE, 
+    VALID_USERCD, CONFIRM_FLAG, CONFIRM_DATE, CONFIRM_USERCD, CONFIRM_DEPTCD, EXEC_FLAG, 
+    EXEC_DATE, EXEC_USERCD, EXEC_DEPTCD, CHARGE_FLAG, CHARGE_DATE, CHARGE_USERCD, CHARGE_DEPTCD, 
+    ITEM_NOTE, APPLY_NO, MO_NOTE1, MO_NOTE2, DECO_DATE, FIRST_DAY, EXEC_PRNFLAG, EXEC_PRNDATE, 
+    EXEC_PRNUSERCD, RECIPE_NO, SEQUENCE_NO, SUBTBL_FLAG, LAB_CODE, LAB_BARCODE, CHARGE_PRNFLAG, 
+    CHARGE_PRNDATE, CHARGE_PRNUSERCD, CIRCULT_PRNFLAG
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from LCHIS.MET_IPM_EXECUNDRUG
+    where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from LCHIS.MET_IPM_EXECUNDRUG
+    where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetIpmExecundrug">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_IPM_EXECUNDRUG (EXEC_SQN, DEPT_CODE, NURSE_CELL_CODE,
+      LIST_DPCD, INPATIENT_NO, PATIENT_NO, 
+      MO_ORDER, DOC_CODE, DOC_NAME, 
+      MO_DATE, BABY_FLAG, HAPPEN_NO, 
+      SET_ITMATTR, SET_SUBTBL, TYPE_CODE, 
+      DECMPS_STATE, CHARGE_STATE, PRN_EXELIST, 
+      PRN_MORLIST, NEED_CONFIRM, UNDRUG_CODE, 
+      UNDRUG_NAME, CLASS_CODE, CLASS_NAME, 
+      EXEC_DPCD, EXEC_DPNM, COMB_NO, 
+      MAIN_DRUG, DFQ_FREQ, DFQ_CEXP, 
+      QTY_TOT, STOCK_UNIT, UNIT_PRICE, 
+      USE_TIME, EMC_FLAG, VALID_FLAG, 
+      VALID_DATE, VALID_USERCD, CONFIRM_FLAG, 
+      CONFIRM_DATE, CONFIRM_USERCD, CONFIRM_DEPTCD, 
+      EXEC_FLAG, EXEC_DATE, EXEC_USERCD, 
+      EXEC_DEPTCD, CHARGE_FLAG, CHARGE_DATE, 
+      CHARGE_USERCD, CHARGE_DEPTCD, ITEM_NOTE, 
+      APPLY_NO, MO_NOTE1, MO_NOTE2, 
+      DECO_DATE, FIRST_DAY, EXEC_PRNFLAG, 
+      EXEC_PRNDATE, EXEC_PRNUSERCD, RECIPE_NO, 
+      SEQUENCE_NO, SUBTBL_FLAG, LAB_CODE, 
+      LAB_BARCODE, CHARGE_PRNFLAG, CHARGE_PRNDATE, 
+      CHARGE_PRNUSERCD, CIRCULT_PRNFLAG)
+    values (#{execSqn,jdbcType=VARCHAR}, #{deptCode,jdbcType=VARCHAR}, #{nurseCellCode,jdbcType=VARCHAR}, 
+      #{listDpcd,jdbcType=VARCHAR}, #{inpatientNo,jdbcType=VARCHAR}, #{patientNo,jdbcType=VARCHAR}, 
+      #{moOrder,jdbcType=VARCHAR}, #{docCode,jdbcType=VARCHAR}, #{docName,jdbcType=VARCHAR}, 
+      #{moDate,jdbcType=TIMESTAMP}, #{babyFlag,jdbcType=VARCHAR}, #{happenNo,jdbcType=DECIMAL}, 
+      #{setItmattr,jdbcType=VARCHAR}, #{setSubtbl,jdbcType=VARCHAR}, #{typeCode,jdbcType=VARCHAR}, 
+      #{decmpsState,jdbcType=VARCHAR}, #{chargeState,jdbcType=VARCHAR}, #{prnExelist,jdbcType=VARCHAR}, 
+      #{prnMorlist,jdbcType=VARCHAR}, #{needConfirm,jdbcType=VARCHAR}, #{undrugCode,jdbcType=VARCHAR}, 
+      #{undrugName,jdbcType=VARCHAR}, #{classCode,jdbcType=VARCHAR}, #{className,jdbcType=VARCHAR}, 
+      #{execDpcd,jdbcType=VARCHAR}, #{execDpnm,jdbcType=VARCHAR}, #{combNo,jdbcType=VARCHAR}, 
+      #{mainDrug,jdbcType=VARCHAR}, #{dfqFreq,jdbcType=VARCHAR}, #{dfqCexp,jdbcType=VARCHAR}, 
+      #{qtyTot,jdbcType=DECIMAL}, #{stockUnit,jdbcType=VARCHAR}, #{unitPrice,jdbcType=DECIMAL}, 
+      #{useTime,jdbcType=TIMESTAMP}, #{emcFlag,jdbcType=VARCHAR}, #{validFlag,jdbcType=VARCHAR}, 
+      #{validDate,jdbcType=TIMESTAMP}, #{validUsercd,jdbcType=VARCHAR}, #{confirmFlag,jdbcType=VARCHAR}, 
+      #{confirmDate,jdbcType=TIMESTAMP}, #{confirmUsercd,jdbcType=VARCHAR}, #{confirmDeptcd,jdbcType=VARCHAR}, 
+      #{execFlag,jdbcType=VARCHAR}, #{execDate,jdbcType=TIMESTAMP}, #{execUsercd,jdbcType=VARCHAR}, 
+      #{execDeptcd,jdbcType=VARCHAR}, #{chargeFlag,jdbcType=VARCHAR}, #{chargeDate,jdbcType=TIMESTAMP}, 
+      #{chargeUsercd,jdbcType=VARCHAR}, #{chargeDeptcd,jdbcType=VARCHAR}, #{itemNote,jdbcType=VARCHAR}, 
+      #{applyNo,jdbcType=VARCHAR}, #{moNote1,jdbcType=VARCHAR}, #{moNote2,jdbcType=VARCHAR}, 
+      #{decoDate,jdbcType=TIMESTAMP}, #{firstDay,jdbcType=VARCHAR}, #{execPrnflag,jdbcType=VARCHAR}, 
+      #{execPrndate,jdbcType=TIMESTAMP}, #{execPrnusercd,jdbcType=VARCHAR}, #{recipeNo,jdbcType=VARCHAR}, 
+      #{sequenceNo,jdbcType=DECIMAL}, #{subtblFlag,jdbcType=VARCHAR}, #{labCode,jdbcType=VARCHAR}, 
+      #{labBarcode,jdbcType=VARCHAR}, #{chargePrnflag,jdbcType=VARCHAR}, #{chargePrndate,jdbcType=TIMESTAMP}, 
+      #{chargePrnusercd,jdbcType=VARCHAR}, #{circultPrnflag,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetIpmExecundrug">
+    <!--@mbg.generated-->
+    insert into LCHIS.MET_IPM_EXECUNDRUG
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="execSqn != null">
+        EXEC_SQN,
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE,
+      </if>
+      <if test="listDpcd != null">
+        LIST_DPCD,
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="patientNo != null">
+        PATIENT_NO,
+      </if>
+      <if test="moOrder != null">
+        MO_ORDER,
+      </if>
+      <if test="docCode != null">
+        DOC_CODE,
+      </if>
+      <if test="docName != null">
+        DOC_NAME,
+      </if>
+      <if test="moDate != null">
+        MO_DATE,
+      </if>
+      <if test="babyFlag != null">
+        BABY_FLAG,
+      </if>
+      <if test="happenNo != null">
+        HAPPEN_NO,
+      </if>
+      <if test="setItmattr != null">
+        SET_ITMATTR,
+      </if>
+      <if test="setSubtbl != null">
+        SET_SUBTBL,
+      </if>
+      <if test="typeCode != null">
+        TYPE_CODE,
+      </if>
+      <if test="decmpsState != null">
+        DECMPS_STATE,
+      </if>
+      <if test="chargeState != null">
+        CHARGE_STATE,
+      </if>
+      <if test="prnExelist != null">
+        PRN_EXELIST,
+      </if>
+      <if test="prnMorlist != null">
+        PRN_MORLIST,
+      </if>
+      <if test="needConfirm != null">
+        NEED_CONFIRM,
+      </if>
+      <if test="undrugCode != null">
+        UNDRUG_CODE,
+      </if>
+      <if test="undrugName != null">
+        UNDRUG_NAME,
+      </if>
+      <if test="classCode != null">
+        CLASS_CODE,
+      </if>
+      <if test="className != null">
+        CLASS_NAME,
+      </if>
+      <if test="execDpcd != null">
+        EXEC_DPCD,
+      </if>
+      <if test="execDpnm != null">
+        EXEC_DPNM,
+      </if>
+      <if test="combNo != null">
+        COMB_NO,
+      </if>
+      <if test="mainDrug != null">
+        MAIN_DRUG,
+      </if>
+      <if test="dfqFreq != null">
+        DFQ_FREQ,
+      </if>
+      <if test="dfqCexp != null">
+        DFQ_CEXP,
+      </if>
+      <if test="qtyTot != null">
+        QTY_TOT,
+      </if>
+      <if test="stockUnit != null">
+        STOCK_UNIT,
+      </if>
+      <if test="unitPrice != null">
+        UNIT_PRICE,
+      </if>
+      <if test="useTime != null">
+        USE_TIME,
+      </if>
+      <if test="emcFlag != null">
+        EMC_FLAG,
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG,
+      </if>
+      <if test="validDate != null">
+        VALID_DATE,
+      </if>
+      <if test="validUsercd != null">
+        VALID_USERCD,
+      </if>
+      <if test="confirmFlag != null">
+        CONFIRM_FLAG,
+      </if>
+      <if test="confirmDate != null">
+        CONFIRM_DATE,
+      </if>
+      <if test="confirmUsercd != null">
+        CONFIRM_USERCD,
+      </if>
+      <if test="confirmDeptcd != null">
+        CONFIRM_DEPTCD,
+      </if>
+      <if test="execFlag != null">
+        EXEC_FLAG,
+      </if>
+      <if test="execDate != null">
+        EXEC_DATE,
+      </if>
+      <if test="execUsercd != null">
+        EXEC_USERCD,
+      </if>
+      <if test="execDeptcd != null">
+        EXEC_DEPTCD,
+      </if>
+      <if test="chargeFlag != null">
+        CHARGE_FLAG,
+      </if>
+      <if test="chargeDate != null">
+        CHARGE_DATE,
+      </if>
+      <if test="chargeUsercd != null">
+        CHARGE_USERCD,
+      </if>
+      <if test="chargeDeptcd != null">
+        CHARGE_DEPTCD,
+      </if>
+      <if test="itemNote != null">
+        ITEM_NOTE,
+      </if>
+      <if test="applyNo != null">
+        APPLY_NO,
+      </if>
+      <if test="moNote1 != null">
+        MO_NOTE1,
+      </if>
+      <if test="moNote2 != null">
+        MO_NOTE2,
+      </if>
+      <if test="decoDate != null">
+        DECO_DATE,
+      </if>
+      <if test="firstDay != null">
+        FIRST_DAY,
+      </if>
+      <if test="execPrnflag != null">
+        EXEC_PRNFLAG,
+      </if>
+      <if test="execPrndate != null">
+        EXEC_PRNDATE,
+      </if>
+      <if test="execPrnusercd != null">
+        EXEC_PRNUSERCD,
+      </if>
+      <if test="recipeNo != null">
+        RECIPE_NO,
+      </if>
+      <if test="sequenceNo != null">
+        SEQUENCE_NO,
+      </if>
+      <if test="subtblFlag != null">
+        SUBTBL_FLAG,
+      </if>
+      <if test="labCode != null">
+        LAB_CODE,
+      </if>
+      <if test="labBarcode != null">
+        LAB_BARCODE,
+      </if>
+      <if test="chargePrnflag != null">
+        CHARGE_PRNFLAG,
+      </if>
+      <if test="chargePrndate != null">
+        CHARGE_PRNDATE,
+      </if>
+      <if test="chargePrnusercd != null">
+        CHARGE_PRNUSERCD,
+      </if>
+      <if test="circultPrnflag != null">
+        CIRCULT_PRNFLAG,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="execSqn != null">
+        #{execSqn,jdbcType=VARCHAR},
+      </if>
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="listDpcd != null">
+        #{listDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="patientNo != null">
+        #{patientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="moOrder != null">
+        #{moOrder,jdbcType=VARCHAR},
+      </if>
+      <if test="docCode != null">
+        #{docCode,jdbcType=VARCHAR},
+      </if>
+      <if test="docName != null">
+        #{docName,jdbcType=VARCHAR},
+      </if>
+      <if test="moDate != null">
+        #{moDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="babyFlag != null">
+        #{babyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="happenNo != null">
+        #{happenNo,jdbcType=DECIMAL},
+      </if>
+      <if test="setItmattr != null">
+        #{setItmattr,jdbcType=VARCHAR},
+      </if>
+      <if test="setSubtbl != null">
+        #{setSubtbl,jdbcType=VARCHAR},
+      </if>
+      <if test="typeCode != null">
+        #{typeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="decmpsState != null">
+        #{decmpsState,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeState != null">
+        #{chargeState,jdbcType=VARCHAR},
+      </if>
+      <if test="prnExelist != null">
+        #{prnExelist,jdbcType=VARCHAR},
+      </if>
+      <if test="prnMorlist != null">
+        #{prnMorlist,jdbcType=VARCHAR},
+      </if>
+      <if test="needConfirm != null">
+        #{needConfirm,jdbcType=VARCHAR},
+      </if>
+      <if test="undrugCode != null">
+        #{undrugCode,jdbcType=VARCHAR},
+      </if>
+      <if test="undrugName != null">
+        #{undrugName,jdbcType=VARCHAR},
+      </if>
+      <if test="classCode != null">
+        #{classCode,jdbcType=VARCHAR},
+      </if>
+      <if test="className != null">
+        #{className,jdbcType=VARCHAR},
+      </if>
+      <if test="execDpcd != null">
+        #{execDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="execDpnm != null">
+        #{execDpnm,jdbcType=VARCHAR},
+      </if>
+      <if test="combNo != null">
+        #{combNo,jdbcType=VARCHAR},
+      </if>
+      <if test="mainDrug != null">
+        #{mainDrug,jdbcType=VARCHAR},
+      </if>
+      <if test="dfqFreq != null">
+        #{dfqFreq,jdbcType=VARCHAR},
+      </if>
+      <if test="dfqCexp != null">
+        #{dfqCexp,jdbcType=VARCHAR},
+      </if>
+      <if test="qtyTot != null">
+        #{qtyTot,jdbcType=DECIMAL},
+      </if>
+      <if test="stockUnit != null">
+        #{stockUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="unitPrice != null">
+        #{unitPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="useTime != null">
+        #{useTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="emcFlag != null">
+        #{emcFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="validFlag != null">
+        #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="validDate != null">
+        #{validDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="validUsercd != null">
+        #{validUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmFlag != null">
+        #{confirmFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDate != null">
+        #{confirmDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="confirmUsercd != null">
+        #{confirmUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDeptcd != null">
+        #{confirmDeptcd,jdbcType=VARCHAR},
+      </if>
+      <if test="execFlag != null">
+        #{execFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="execDate != null">
+        #{execDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="execUsercd != null">
+        #{execUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="execDeptcd != null">
+        #{execDeptcd,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeFlag != null">
+        #{chargeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDate != null">
+        #{chargeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="chargeUsercd != null">
+        #{chargeUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDeptcd != null">
+        #{chargeDeptcd,jdbcType=VARCHAR},
+      </if>
+      <if test="itemNote != null">
+        #{itemNote,jdbcType=VARCHAR},
+      </if>
+      <if test="applyNo != null">
+        #{applyNo,jdbcType=VARCHAR},
+      </if>
+      <if test="moNote1 != null">
+        #{moNote1,jdbcType=VARCHAR},
+      </if>
+      <if test="moNote2 != null">
+        #{moNote2,jdbcType=VARCHAR},
+      </if>
+      <if test="decoDate != null">
+        #{decoDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="firstDay != null">
+        #{firstDay,jdbcType=VARCHAR},
+      </if>
+      <if test="execPrnflag != null">
+        #{execPrnflag,jdbcType=VARCHAR},
+      </if>
+      <if test="execPrndate != null">
+        #{execPrndate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="execPrnusercd != null">
+        #{execPrnusercd,jdbcType=VARCHAR},
+      </if>
+      <if test="recipeNo != null">
+        #{recipeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sequenceNo != null">
+        #{sequenceNo,jdbcType=DECIMAL},
+      </if>
+      <if test="subtblFlag != null">
+        #{subtblFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="labCode != null">
+        #{labCode,jdbcType=VARCHAR},
+      </if>
+      <if test="labBarcode != null">
+        #{labBarcode,jdbcType=VARCHAR},
+      </if>
+      <if test="chargePrnflag != null">
+        #{chargePrnflag,jdbcType=VARCHAR},
+      </if>
+      <if test="chargePrndate != null">
+        #{chargePrndate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="chargePrnusercd != null">
+        #{chargePrnusercd,jdbcType=VARCHAR},
+      </if>
+      <if test="circultPrnflag != null">
+        #{circultPrnflag,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetIpmExecundrug">
+    <!--@mbg.generated-->
+    update LCHIS.MET_IPM_EXECUNDRUG
+    <set>
+      <if test="deptCode != null">
+        DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="listDpcd != null">
+        LIST_DPCD = #{listDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="inpatientNo != null">
+        INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="patientNo != null">
+        PATIENT_NO = #{patientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="moOrder != null">
+        MO_ORDER = #{moOrder,jdbcType=VARCHAR},
+      </if>
+      <if test="docCode != null">
+        DOC_CODE = #{docCode,jdbcType=VARCHAR},
+      </if>
+      <if test="docName != null">
+        DOC_NAME = #{docName,jdbcType=VARCHAR},
+      </if>
+      <if test="moDate != null">
+        MO_DATE = #{moDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="babyFlag != null">
+        BABY_FLAG = #{babyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="happenNo != null">
+        HAPPEN_NO = #{happenNo,jdbcType=DECIMAL},
+      </if>
+      <if test="setItmattr != null">
+        SET_ITMATTR = #{setItmattr,jdbcType=VARCHAR},
+      </if>
+      <if test="setSubtbl != null">
+        SET_SUBTBL = #{setSubtbl,jdbcType=VARCHAR},
+      </if>
+      <if test="typeCode != null">
+        TYPE_CODE = #{typeCode,jdbcType=VARCHAR},
+      </if>
+      <if test="decmpsState != null">
+        DECMPS_STATE = #{decmpsState,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeState != null">
+        CHARGE_STATE = #{chargeState,jdbcType=VARCHAR},
+      </if>
+      <if test="prnExelist != null">
+        PRN_EXELIST = #{prnExelist,jdbcType=VARCHAR},
+      </if>
+      <if test="prnMorlist != null">
+        PRN_MORLIST = #{prnMorlist,jdbcType=VARCHAR},
+      </if>
+      <if test="needConfirm != null">
+        NEED_CONFIRM = #{needConfirm,jdbcType=VARCHAR},
+      </if>
+      <if test="undrugCode != null">
+        UNDRUG_CODE = #{undrugCode,jdbcType=VARCHAR},
+      </if>
+      <if test="undrugName != null">
+        UNDRUG_NAME = #{undrugName,jdbcType=VARCHAR},
+      </if>
+      <if test="classCode != null">
+        CLASS_CODE = #{classCode,jdbcType=VARCHAR},
+      </if>
+      <if test="className != null">
+        CLASS_NAME = #{className,jdbcType=VARCHAR},
+      </if>
+      <if test="execDpcd != null">
+        EXEC_DPCD = #{execDpcd,jdbcType=VARCHAR},
+      </if>
+      <if test="execDpnm != null">
+        EXEC_DPNM = #{execDpnm,jdbcType=VARCHAR},
+      </if>
+      <if test="combNo != null">
+        COMB_NO = #{combNo,jdbcType=VARCHAR},
+      </if>
+      <if test="mainDrug != null">
+        MAIN_DRUG = #{mainDrug,jdbcType=VARCHAR},
+      </if>
+      <if test="dfqFreq != null">
+        DFQ_FREQ = #{dfqFreq,jdbcType=VARCHAR},
+      </if>
+      <if test="dfqCexp != null">
+        DFQ_CEXP = #{dfqCexp,jdbcType=VARCHAR},
+      </if>
+      <if test="qtyTot != null">
+        QTY_TOT = #{qtyTot,jdbcType=DECIMAL},
+      </if>
+      <if test="stockUnit != null">
+        STOCK_UNIT = #{stockUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="unitPrice != null">
+        UNIT_PRICE = #{unitPrice,jdbcType=DECIMAL},
+      </if>
+      <if test="useTime != null">
+        USE_TIME = #{useTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="emcFlag != null">
+        EMC_FLAG = #{emcFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="validFlag != null">
+        VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="validDate != null">
+        VALID_DATE = #{validDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="validUsercd != null">
+        VALID_USERCD = #{validUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmFlag != null">
+        CONFIRM_FLAG = #{confirmFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDate != null">
+        CONFIRM_DATE = #{confirmDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="confirmUsercd != null">
+        CONFIRM_USERCD = #{confirmUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDeptcd != null">
+        CONFIRM_DEPTCD = #{confirmDeptcd,jdbcType=VARCHAR},
+      </if>
+      <if test="execFlag != null">
+        EXEC_FLAG = #{execFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="execDate != null">
+        EXEC_DATE = #{execDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="execUsercd != null">
+        EXEC_USERCD = #{execUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="execDeptcd != null">
+        EXEC_DEPTCD = #{execDeptcd,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeFlag != null">
+        CHARGE_FLAG = #{chargeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDate != null">
+        CHARGE_DATE = #{chargeDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="chargeUsercd != null">
+        CHARGE_USERCD = #{chargeUsercd,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeDeptcd != null">
+        CHARGE_DEPTCD = #{chargeDeptcd,jdbcType=VARCHAR},
+      </if>
+      <if test="itemNote != null">
+        ITEM_NOTE = #{itemNote,jdbcType=VARCHAR},
+      </if>
+      <if test="applyNo != null">
+        APPLY_NO = #{applyNo,jdbcType=VARCHAR},
+      </if>
+      <if test="moNote1 != null">
+        MO_NOTE1 = #{moNote1,jdbcType=VARCHAR},
+      </if>
+      <if test="moNote2 != null">
+        MO_NOTE2 = #{moNote2,jdbcType=VARCHAR},
+      </if>
+      <if test="decoDate != null">
+        DECO_DATE = #{decoDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="firstDay != null">
+        FIRST_DAY = #{firstDay,jdbcType=VARCHAR},
+      </if>
+      <if test="execPrnflag != null">
+        EXEC_PRNFLAG = #{execPrnflag,jdbcType=VARCHAR},
+      </if>
+      <if test="execPrndate != null">
+        EXEC_PRNDATE = #{execPrndate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="execPrnusercd != null">
+        EXEC_PRNUSERCD = #{execPrnusercd,jdbcType=VARCHAR},
+      </if>
+      <if test="recipeNo != null">
+        RECIPE_NO = #{recipeNo,jdbcType=VARCHAR},
+      </if>
+      <if test="sequenceNo != null">
+        SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL},
+      </if>
+      <if test="subtblFlag != null">
+        SUBTBL_FLAG = #{subtblFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="labCode != null">
+        LAB_CODE = #{labCode,jdbcType=VARCHAR},
+      </if>
+      <if test="labBarcode != null">
+        LAB_BARCODE = #{labBarcode,jdbcType=VARCHAR},
+      </if>
+      <if test="chargePrnflag != null">
+        CHARGE_PRNFLAG = #{chargePrnflag,jdbcType=VARCHAR},
+      </if>
+      <if test="chargePrndate != null">
+        CHARGE_PRNDATE = #{chargePrndate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="chargePrnusercd != null">
+        CHARGE_PRNUSERCD = #{chargePrnusercd,jdbcType=VARCHAR},
+      </if>
+      <if test="circultPrnflag != null">
+        CIRCULT_PRNFLAG = #{circultPrnflag,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetIpmExecundrug">
+    <!--@mbg.generated-->
+    update LCHIS.MET_IPM_EXECUNDRUG
+    set DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      LIST_DPCD = #{listDpcd,jdbcType=VARCHAR},
+      INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR},
+      PATIENT_NO = #{patientNo,jdbcType=VARCHAR},
+      MO_ORDER = #{moOrder,jdbcType=VARCHAR},
+      DOC_CODE = #{docCode,jdbcType=VARCHAR},
+      DOC_NAME = #{docName,jdbcType=VARCHAR},
+      MO_DATE = #{moDate,jdbcType=TIMESTAMP},
+      BABY_FLAG = #{babyFlag,jdbcType=VARCHAR},
+      HAPPEN_NO = #{happenNo,jdbcType=DECIMAL},
+      SET_ITMATTR = #{setItmattr,jdbcType=VARCHAR},
+      SET_SUBTBL = #{setSubtbl,jdbcType=VARCHAR},
+      TYPE_CODE = #{typeCode,jdbcType=VARCHAR},
+      DECMPS_STATE = #{decmpsState,jdbcType=VARCHAR},
+      CHARGE_STATE = #{chargeState,jdbcType=VARCHAR},
+      PRN_EXELIST = #{prnExelist,jdbcType=VARCHAR},
+      PRN_MORLIST = #{prnMorlist,jdbcType=VARCHAR},
+      NEED_CONFIRM = #{needConfirm,jdbcType=VARCHAR},
+      UNDRUG_CODE = #{undrugCode,jdbcType=VARCHAR},
+      UNDRUG_NAME = #{undrugName,jdbcType=VARCHAR},
+      CLASS_CODE = #{classCode,jdbcType=VARCHAR},
+      CLASS_NAME = #{className,jdbcType=VARCHAR},
+      EXEC_DPCD = #{execDpcd,jdbcType=VARCHAR},
+      EXEC_DPNM = #{execDpnm,jdbcType=VARCHAR},
+      COMB_NO = #{combNo,jdbcType=VARCHAR},
+      MAIN_DRUG = #{mainDrug,jdbcType=VARCHAR},
+      DFQ_FREQ = #{dfqFreq,jdbcType=VARCHAR},
+      DFQ_CEXP = #{dfqCexp,jdbcType=VARCHAR},
+      QTY_TOT = #{qtyTot,jdbcType=DECIMAL},
+      STOCK_UNIT = #{stockUnit,jdbcType=VARCHAR},
+      UNIT_PRICE = #{unitPrice,jdbcType=DECIMAL},
+      USE_TIME = #{useTime,jdbcType=TIMESTAMP},
+      EMC_FLAG = #{emcFlag,jdbcType=VARCHAR},
+      VALID_FLAG = #{validFlag,jdbcType=VARCHAR},
+      VALID_DATE = #{validDate,jdbcType=TIMESTAMP},
+      VALID_USERCD = #{validUsercd,jdbcType=VARCHAR},
+      CONFIRM_FLAG = #{confirmFlag,jdbcType=VARCHAR},
+      CONFIRM_DATE = #{confirmDate,jdbcType=TIMESTAMP},
+      CONFIRM_USERCD = #{confirmUsercd,jdbcType=VARCHAR},
+      CONFIRM_DEPTCD = #{confirmDeptcd,jdbcType=VARCHAR},
+      EXEC_FLAG = #{execFlag,jdbcType=VARCHAR},
+      EXEC_DATE = #{execDate,jdbcType=TIMESTAMP},
+      EXEC_USERCD = #{execUsercd,jdbcType=VARCHAR},
+      EXEC_DEPTCD = #{execDeptcd,jdbcType=VARCHAR},
+      CHARGE_FLAG = #{chargeFlag,jdbcType=VARCHAR},
+      CHARGE_DATE = #{chargeDate,jdbcType=TIMESTAMP},
+      CHARGE_USERCD = #{chargeUsercd,jdbcType=VARCHAR},
+      CHARGE_DEPTCD = #{chargeDeptcd,jdbcType=VARCHAR},
+      ITEM_NOTE = #{itemNote,jdbcType=VARCHAR},
+      APPLY_NO = #{applyNo,jdbcType=VARCHAR},
+      MO_NOTE1 = #{moNote1,jdbcType=VARCHAR},
+      MO_NOTE2 = #{moNote2,jdbcType=VARCHAR},
+      DECO_DATE = #{decoDate,jdbcType=TIMESTAMP},
+      FIRST_DAY = #{firstDay,jdbcType=VARCHAR},
+      EXEC_PRNFLAG = #{execPrnflag,jdbcType=VARCHAR},
+      EXEC_PRNDATE = #{execPrndate,jdbcType=TIMESTAMP},
+      EXEC_PRNUSERCD = #{execPrnusercd,jdbcType=VARCHAR},
+      RECIPE_NO = #{recipeNo,jdbcType=VARCHAR},
+      SEQUENCE_NO = #{sequenceNo,jdbcType=DECIMAL},
+      SUBTBL_FLAG = #{subtblFlag,jdbcType=VARCHAR},
+      LAB_CODE = #{labCode,jdbcType=VARCHAR},
+      LAB_BARCODE = #{labBarcode,jdbcType=VARCHAR},
+      CHARGE_PRNFLAG = #{chargePrnflag,jdbcType=VARCHAR},
+      CHARGE_PRNDATE = #{chargePrndate,jdbcType=TIMESTAMP},
+      CHARGE_PRNUSERCD = #{chargePrnusercd,jdbcType=VARCHAR},
+      CIRCULT_PRNFLAG = #{circultPrnflag,jdbcType=VARCHAR}
+    where EXEC_SQN = #{execSqn,jdbcType=VARCHAR}
+  </update>
+</mapper>

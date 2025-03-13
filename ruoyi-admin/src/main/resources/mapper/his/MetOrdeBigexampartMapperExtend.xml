@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetOrdeBigexampartMapper">
+  <select id="selectList" parameterType="com.neuhis.his.domain.entity.his.MetOrdeBigexampart" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from HIS_FSHV1.MET_ORDE_BIGEXAMPART
+    <where>
+      <if test="applyTypeId != null and applyTypeId != ''">
+        and APPLY_TYPE_ID = #{applyTypeId,jdbcType=VARCHAR}
+      </if>
+      <if test="bigExamPartName != null and bigExamPartName != ''">
+        and BIG_EXAM_PART_NAME = #{bigExamPartName,jdbcType=VARCHAR}
+      </if>
+    </where>
+  </select>
+  <select id="selectSeq" resultType="java.lang.String">
+    select max(to_number(BIG_EXAM_PART_ID))+1 as seq from HIS_FSHV1.MET_ORDE_BIGEXAMPART
+  </select>
+</mapper>

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.NsrStandardCodeMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.NsrStandardCode">
+    <!--@mbg.generated-->
+    <!--@Table REALONENIS.NSR_STANDARD_CODE-->
+    <id column="NCODE" jdbcType="VARCHAR" property="ncode" />
+    <result column="ID" jdbcType="DECIMAL" property="id" />
+    <result column="NCODE_NAME" jdbcType="VARCHAR" property="ncodeName" />
+    <result column="DATA_TYPE" jdbcType="DECIMAL" property="dataType" />
+    <result column="PARENT_NCODE_ID" jdbcType="DECIMAL" property="parentNcodeId" />
+    <result column="NCODE_DESCRIPTION" jdbcType="VARCHAR" property="ncodeDescription" />
+    <result column="MIN_VALUE" jdbcType="VARCHAR" property="minValue" />
+    <result column="MAX_VALUE" jdbcType="VARCHAR" property="maxValue" />
+    <result column="NCODE_SCOPE" jdbcType="DECIMAL" property="ncodeScope" />
+    <result column="IS_VALID" jdbcType="DECIMAL" property="isValid" />
+    <result column="ASSESSMENT_ITEM_ID" jdbcType="VARCHAR" property="assessmentItemId" />
+    <result column="WARNING_MIN_VALUE" jdbcType="VARCHAR" property="warningMinValue" />
+    <result column="WARNING_MAX_VALUE" jdbcType="VARCHAR" property="warningMaxValue" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    NCODE, ID, NCODE_NAME, DATA_TYPE, PARENT_NCODE_ID, NCODE_DESCRIPTION, MIN_VALUE, 
+    MAX_VALUE, NCODE_SCOPE, IS_VALID, ASSESSMENT_ITEM_ID, WARNING_MIN_VALUE, WARNING_MAX_VALUE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from REALONENIS.NSR_STANDARD_CODE
+    where NCODE = #{ncode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from REALONENIS.NSR_STANDARD_CODE
+    where NCODE = #{ncode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.NsrStandardCode">
+    <!--@mbg.generated-->
+    insert into REALONENIS.NSR_STANDARD_CODE (NCODE, ID, NCODE_NAME, 
+      DATA_TYPE, PARENT_NCODE_ID, NCODE_DESCRIPTION, 
+      MIN_VALUE, MAX_VALUE, NCODE_SCOPE, 
+      IS_VALID, ASSESSMENT_ITEM_ID, WARNING_MIN_VALUE, 
+      WARNING_MAX_VALUE)
+    values (#{ncode,jdbcType=VARCHAR}, #{id,jdbcType=DECIMAL}, #{ncodeName,jdbcType=VARCHAR}, 
+      #{dataType,jdbcType=DECIMAL}, #{parentNcodeId,jdbcType=DECIMAL}, #{ncodeDescription,jdbcType=VARCHAR}, 
+      #{minValue,jdbcType=VARCHAR}, #{maxValue,jdbcType=VARCHAR}, #{ncodeScope,jdbcType=DECIMAL}, 
+      #{isValid,jdbcType=DECIMAL}, #{assessmentItemId,jdbcType=VARCHAR}, #{warningMinValue,jdbcType=VARCHAR}, 
+      #{warningMaxValue,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.NsrStandardCode">
+    <!--@mbg.generated-->
+    insert into REALONENIS.NSR_STANDARD_CODE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="ncode != null">
+        NCODE,
+      </if>
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="ncodeName != null">
+        NCODE_NAME,
+      </if>
+      <if test="dataType != null">
+        DATA_TYPE,
+      </if>
+      <if test="parentNcodeId != null">
+        PARENT_NCODE_ID,
+      </if>
+      <if test="ncodeDescription != null">
+        NCODE_DESCRIPTION,
+      </if>
+      <if test="minValue != null">
+        MIN_VALUE,
+      </if>
+      <if test="maxValue != null">
+        MAX_VALUE,
+      </if>
+      <if test="ncodeScope != null">
+        NCODE_SCOPE,
+      </if>
+      <if test="isValid != null">
+        IS_VALID,
+      </if>
+      <if test="assessmentItemId != null">
+        ASSESSMENT_ITEM_ID,
+      </if>
+      <if test="warningMinValue != null">
+        WARNING_MIN_VALUE,
+      </if>
+      <if test="warningMaxValue != null">
+        WARNING_MAX_VALUE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="ncode != null">
+        #{ncode,jdbcType=VARCHAR},
+      </if>
+      <if test="id != null">
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="ncodeName != null">
+        #{ncodeName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataType != null">
+        #{dataType,jdbcType=DECIMAL},
+      </if>
+      <if test="parentNcodeId != null">
+        #{parentNcodeId,jdbcType=DECIMAL},
+      </if>
+      <if test="ncodeDescription != null">
+        #{ncodeDescription,jdbcType=VARCHAR},
+      </if>
+      <if test="minValue != null">
+        #{minValue,jdbcType=VARCHAR},
+      </if>
+      <if test="maxValue != null">
+        #{maxValue,jdbcType=VARCHAR},
+      </if>
+      <if test="ncodeScope != null">
+        #{ncodeScope,jdbcType=DECIMAL},
+      </if>
+      <if test="isValid != null">
+        #{isValid,jdbcType=DECIMAL},
+      </if>
+      <if test="assessmentItemId != null">
+        #{assessmentItemId,jdbcType=VARCHAR},
+      </if>
+      <if test="warningMinValue != null">
+        #{warningMinValue,jdbcType=VARCHAR},
+      </if>
+      <if test="warningMaxValue != null">
+        #{warningMaxValue,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.NsrStandardCode">
+    <!--@mbg.generated-->
+    update REALONENIS.NSR_STANDARD_CODE
+    <set>
+      <if test="id != null">
+        ID = #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="ncodeName != null">
+        NCODE_NAME = #{ncodeName,jdbcType=VARCHAR},
+      </if>
+      <if test="dataType != null">
+        DATA_TYPE = #{dataType,jdbcType=DECIMAL},
+      </if>
+      <if test="parentNcodeId != null">
+        PARENT_NCODE_ID = #{parentNcodeId,jdbcType=DECIMAL},
+      </if>
+      <if test="ncodeDescription != null">
+        NCODE_DESCRIPTION = #{ncodeDescription,jdbcType=VARCHAR},
+      </if>
+      <if test="minValue != null">
+        MIN_VALUE = #{minValue,jdbcType=VARCHAR},
+      </if>
+      <if test="maxValue != null">
+        MAX_VALUE = #{maxValue,jdbcType=VARCHAR},
+      </if>
+      <if test="ncodeScope != null">
+        NCODE_SCOPE = #{ncodeScope,jdbcType=DECIMAL},
+      </if>
+      <if test="isValid != null">
+        IS_VALID = #{isValid,jdbcType=DECIMAL},
+      </if>
+      <if test="assessmentItemId != null">
+        ASSESSMENT_ITEM_ID = #{assessmentItemId,jdbcType=VARCHAR},
+      </if>
+      <if test="warningMinValue != null">
+        WARNING_MIN_VALUE = #{warningMinValue,jdbcType=VARCHAR},
+      </if>
+      <if test="warningMaxValue != null">
+        WARNING_MAX_VALUE = #{warningMaxValue,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where NCODE = #{ncode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.NsrStandardCode">
+    <!--@mbg.generated-->
+    update REALONENIS.NSR_STANDARD_CODE
+    set ID = #{id,jdbcType=DECIMAL},
+      NCODE_NAME = #{ncodeName,jdbcType=VARCHAR},
+      DATA_TYPE = #{dataType,jdbcType=DECIMAL},
+      PARENT_NCODE_ID = #{parentNcodeId,jdbcType=DECIMAL},
+      NCODE_DESCRIPTION = #{ncodeDescription,jdbcType=VARCHAR},
+      MIN_VALUE = #{minValue,jdbcType=VARCHAR},
+      MAX_VALUE = #{maxValue,jdbcType=VARCHAR},
+      NCODE_SCOPE = #{ncodeScope,jdbcType=DECIMAL},
+      IS_VALID = #{isValid,jdbcType=DECIMAL},
+      ASSESSMENT_ITEM_ID = #{assessmentItemId,jdbcType=VARCHAR},
+      WARNING_MIN_VALUE = #{warningMinValue,jdbcType=VARCHAR},
+      WARNING_MAX_VALUE = #{warningMaxValue,jdbcType=VARCHAR}
+    where NCODE = #{ncode,jdbcType=VARCHAR}
+  </update>
+</mapper>

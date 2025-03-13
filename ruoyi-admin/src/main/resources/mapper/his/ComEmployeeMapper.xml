@@ -1,0 +1,1013 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.ComEmployeeMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.ComEmployee">
+    <!--@mbg.generated-->
+    <!--@Table COM_EMPLOYEE-->
+    <id column="EMPL_CODE" jdbcType="VARCHAR" property="emplCode" />
+    <result column="SALARY_ID" jdbcType="VARCHAR" property="salaryId" />
+    <result column="EMPL_NAME" jdbcType="VARCHAR" property="emplName" />
+    <result column="SPELL_CODE" jdbcType="VARCHAR" property="spellCode" />
+    <result column="WB_CODE" jdbcType="VARCHAR" property="wbCode" />
+    <result column="SEX_CODE" jdbcType="VARCHAR" property="sexCode" />
+    <result column="BIRTHDAY" jdbcType="TIMESTAMP" property="birthday" />
+    <result column="POSI_CODE" jdbcType="VARCHAR" property="posiCode" />
+    <result column="LEVL_CODE" jdbcType="VARCHAR" property="levlCode" />
+    <result column="EDUCATION_CODE" jdbcType="VARCHAR" property="educationCode" />
+    <result column="IDENNO" jdbcType="VARCHAR" property="idenno" />
+    <result column="DEPT_CODE" jdbcType="VARCHAR" property="deptCode" />
+    <result column="NURSE_CELL_CODE" jdbcType="VARCHAR" property="nurseCellCode" />
+    <result column="EMPL_TYPE" jdbcType="VARCHAR" property="emplType" />
+    <result column="EXPERT_FLAG" jdbcType="VARCHAR" property="expertFlag" />
+    <result column="MODIFY_FLAG" jdbcType="VARCHAR" property="modifyFlag" />
+    <result column="NOREGFEE_FLAG" jdbcType="VARCHAR" property="noregfeeFlag" />
+    <result column="VALID_STATE" jdbcType="VARCHAR" property="validState" />
+    <result column="SORT_ID" jdbcType="DECIMAL" property="sortId" />
+    <result column="EXT_FLAG" jdbcType="VARCHAR" property="extFlag" />
+    <result column="EXT1_FLAG" jdbcType="VARCHAR" property="ext1Flag" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="USER_CODE" jdbcType="VARCHAR" property="userCode" />
+    <result column="NATION_CODE" jdbcType="VARCHAR" property="nationCode" />
+    <result column="POLITY_VISAGE" jdbcType="VARCHAR" property="polityVisage" />
+    <result column="HEALTH_STATUS" jdbcType="VARCHAR" property="healthStatus" />
+    <result column="MARREID_STATUS" jdbcType="VARCHAR" property="marreidStatus" />
+    <result column="WORK_TYPE" jdbcType="VARCHAR" property="workType" />
+    <result column="EMPL_STATUS" jdbcType="VARCHAR" property="emplStatus" />
+    <result column="STARTWORK_DATE" jdbcType="TIMESTAMP" property="startworkDate" />
+    <result column="QUIT_DATE" jdbcType="TIMESTAMP" property="quitDate" />
+    <result column="HOME_ADDRESS" jdbcType="VARCHAR" property="homeAddress" />
+    <result column="DISTRICT" jdbcType="VARCHAR" property="district" />
+    <result column="NATIONALITY" jdbcType="VARCHAR" property="nationality" />
+    <result column="RELATION_TEL" jdbcType="VARCHAR" property="relationTel" />
+    <result column="DOCTOR_BADGE" jdbcType="VARCHAR" property="doctorBadge" />
+    <result column="GRADUATE_DATE" jdbcType="TIMESTAMP" property="graduateDate" />
+    <result column="GRADUATE_SCHOOL" jdbcType="VARCHAR" property="graduateSchool" />
+    <result column="SPECIALITY" jdbcType="VARCHAR" property="speciality" />
+    <result column="SCHOOL_TYPE" jdbcType="VARCHAR" property="schoolType" />
+    <result column="FIR_FOREIGN_LANG" jdbcType="VARCHAR" property="firForeignLang" />
+    <result column="FIR_FOREIGN_LANG_LEVEL" jdbcType="VARCHAR" property="firForeignLangLevel" />
+    <result column="SEC_FOREIGN_LANG" jdbcType="VARCHAR" property="secForeignLang" />
+    <result column="SEC_FOREIGN_LANG_LEVEL" jdbcType="VARCHAR" property="secForeignLangLevel" />
+    <result column="SATRT_BRAG_DATE" jdbcType="TIMESTAMP" property="satrtBragDate" />
+    <result column="END_BRAG_DATE" jdbcType="TIMESTAMP" property="endBragDate" />
+    <result column="LOCAL_WORK_DATE" jdbcType="TIMESTAMP" property="localWorkDate" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="PICTURE" jdbcType="BLOB" property="picture" />
+    <result column="BARGAIN_TYPE" jdbcType="VARCHAR" property="bargainType" />
+    <result column="POSITION_BEGINTIME" jdbcType="TIMESTAMP" property="positionBegintime" />
+    <result column="LEVEL_BEGINTIME" jdbcType="TIMESTAMP" property="levelBegintime" />
+    <result column="VALID_DATE" jdbcType="TIMESTAMP" property="validDate" />
+    <result column="DOCT_TYPE" jdbcType="VARCHAR" property="doctType" />
+    <result column="EMAIL" jdbcType="VARCHAR" property="email" />
+    <result column="WORD_INTRODUCE" jdbcType="VARCHAR" property="wordIntroduce" />
+    <result column="SPECIAL_SKILL" jdbcType="VARCHAR" property="specialSkill" />
+    <result column="SEE_TIME" jdbcType="VARCHAR" property="seeTime" />
+    <result column="EMPL_LB" jdbcType="VARCHAR" property="emplLb" />
+    <result column="CREATE_DATE" jdbcType="TIMESTAMP" property="createDate" />
+    <result column="PERSONNEL_TYPE" jdbcType="VARCHAR" property="personnelType" />
+    <result column="PERSONNEL_IDENTITY" jdbcType="VARCHAR" property="personnelIdentity" />
+    <result column="LICENSE_CODE" jdbcType="VARCHAR" property="licenseCode" />
+    <result column="GRADE" jdbcType="VARCHAR" property="grade" />
+    <result column="PREFESSIONAL" jdbcType="VARCHAR" property="prefessional" />
+    <result column="PROQUALITY" jdbcType="VARCHAR" property="proquality" />
+    <result column="JOB_TYPE" jdbcType="VARCHAR" property="jobType" />
+    <result column="GROUP_ID" jdbcType="VARCHAR" property="groupId" />
+    <result column="QUALIFICATECERTIFICATEID" jdbcType="VARCHAR" property="qualificatecertificateid" />
+    <result column="SPECIALABILITY" jdbcType="VARCHAR" property="specialability" />
+    <result column="EMPL_ENAME" jdbcType="VARCHAR" property="emplEname" />
+    <result column="FOREGIN_EMPL_FLAG" jdbcType="VARCHAR" property="foreginEmplFlag" />
+    <result column="GB_CODE" jdbcType="VARCHAR" property="gbCode" />
+    <result column="WEBCHAT_ID" jdbcType="VARCHAR" property="webchatId" />
+    <result column="GRAD_NAME" jdbcType="VARCHAR" property="gradName" />
+    <result column="HOME_ADDR" jdbcType="VARCHAR" property="homeAddr" />
+    <result column="JOBTITLE_TIME" jdbcType="VARCHAR" property="jobtitleTime" />
+    <result column="EMPL_DESC" jdbcType="VARCHAR" property="emplDesc" />
+    <result column="SUBSPECIALTY_CODE" jdbcType="VARCHAR" property="subspecialtyCode" />
+    <result column="SUBSPECIALTY_NAME" jdbcType="VARCHAR" property="subspecialtyName" />
+    <result column="ISVIRTUAL" jdbcType="VARCHAR" property="isvirtual" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    rownum,EMPL_CODE, SALARY_ID, EMPL_NAME, SPELL_CODE, WB_CODE, SEX_CODE, BIRTHDAY, POSI_CODE,
+    LEVL_CODE, EDUCATION_CODE, IDENNO, DEPT_CODE, NURSE_CELL_CODE, EMPL_TYPE, EXPERT_FLAG, 
+    MODIFY_FLAG, NOREGFEE_FLAG, VALID_STATE, SORT_ID, EXT_FLAG, EXT1_FLAG, OPER_CODE, 
+    OPER_DATE, USER_CODE, NATION_CODE, POLITY_VISAGE, HEALTH_STATUS, MARREID_STATUS, 
+    WORK_TYPE, EMPL_STATUS, STARTWORK_DATE, QUIT_DATE, HOME_ADDRESS, DISTRICT, NATIONALITY, 
+    RELATION_TEL, DOCTOR_BADGE, GRADUATE_DATE, GRADUATE_SCHOOL, SPECIALITY, SCHOOL_TYPE, 
+    FIR_FOREIGN_LANG, FIR_FOREIGN_LANG_LEVEL, SEC_FOREIGN_LANG, SEC_FOREIGN_LANG_LEVEL, 
+    SATRT_BRAG_DATE, END_BRAG_DATE, LOCAL_WORK_DATE, REMARK, PICTURE, BARGAIN_TYPE, POSITION_BEGINTIME, 
+    LEVEL_BEGINTIME, VALID_DATE, DOCT_TYPE, EMAIL, WORD_INTRODUCE, SPECIAL_SKILL, SEE_TIME, 
+    EMPL_LB, CREATE_DATE, PERSONNEL_TYPE, PERSONNEL_IDENTITY, LICENSE_CODE, GRADE, PREFESSIONAL, 
+    PROQUALITY, JOB_TYPE, GROUP_ID, QUALIFICATECERTIFICATEID, SPECIALABILITY, EMPL_ENAME, 
+    FOREGIN_EMPL_FLAG, GB_CODE, WEBCHAT_ID, GRAD_NAME, HOME_ADDR, JOBTITLE_TIME, EMPL_DESC, 
+    SUBSPECIALTY_CODE, SUBSPECIALTY_NAME, ISVIRTUAL
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from COM_EMPLOYEE
+    where EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String">
+    <!--@mbg.generated-->
+    delete from COM_EMPLOYEE
+    where EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.ComEmployee">
+    <!--@mbg.generated-->
+    insert into COM_EMPLOYEE (EMPL_CODE, SALARY_ID, EMPL_NAME, 
+      SPELL_CODE, WB_CODE, SEX_CODE, 
+      BIRTHDAY, POSI_CODE, LEVL_CODE, 
+      EDUCATION_CODE, IDENNO, DEPT_CODE, 
+      NURSE_CELL_CODE, EMPL_TYPE, EXPERT_FLAG, 
+      MODIFY_FLAG, NOREGFEE_FLAG, VALID_STATE, 
+      SORT_ID, EXT_FLAG, EXT1_FLAG, 
+      OPER_CODE, OPER_DATE, USER_CODE, 
+      NATION_CODE, POLITY_VISAGE, HEALTH_STATUS, 
+      MARREID_STATUS, WORK_TYPE, EMPL_STATUS, 
+      STARTWORK_DATE, QUIT_DATE, HOME_ADDRESS, 
+      DISTRICT, NATIONALITY, RELATION_TEL, 
+      DOCTOR_BADGE, GRADUATE_DATE, GRADUATE_SCHOOL, 
+      SPECIALITY, SCHOOL_TYPE, FIR_FOREIGN_LANG, 
+      FIR_FOREIGN_LANG_LEVEL, SEC_FOREIGN_LANG, SEC_FOREIGN_LANG_LEVEL, 
+      SATRT_BRAG_DATE, END_BRAG_DATE, LOCAL_WORK_DATE, 
+      REMARK, PICTURE, BARGAIN_TYPE, 
+      POSITION_BEGINTIME, LEVEL_BEGINTIME, 
+      VALID_DATE, DOCT_TYPE, EMAIL, 
+      WORD_INTRODUCE, SPECIAL_SKILL, SEE_TIME, 
+      EMPL_LB, CREATE_DATE, PERSONNEL_TYPE, 
+      PERSONNEL_IDENTITY, LICENSE_CODE, GRADE, 
+      PREFESSIONAL, PROQUALITY, JOB_TYPE, 
+      GROUP_ID, QUALIFICATECERTIFICATEID, SPECIALABILITY, 
+      EMPL_ENAME, FOREGIN_EMPL_FLAG, GB_CODE, 
+      WEBCHAT_ID, GRAD_NAME, HOME_ADDR, 
+      JOBTITLE_TIME, EMPL_DESC, SUBSPECIALTY_CODE, 
+      SUBSPECIALTY_NAME, ISVIRTUAL)
+    values (#{emplCode,jdbcType=VARCHAR}, #{salaryId,jdbcType=VARCHAR}, #{emplName,jdbcType=VARCHAR}, 
+      #{spellCode,jdbcType=VARCHAR}, #{wbCode,jdbcType=VARCHAR}, #{sexCode,jdbcType=VARCHAR}, 
+      #{birthday,jdbcType=TIMESTAMP}, #{posiCode,jdbcType=VARCHAR}, #{levlCode,jdbcType=VARCHAR}, 
+      #{educationCode,jdbcType=VARCHAR}, #{idenno,jdbcType=VARCHAR}, #{deptCode,jdbcType=VARCHAR}, 
+      #{nurseCellCode,jdbcType=VARCHAR}, #{emplType,jdbcType=VARCHAR}, #{expertFlag,jdbcType=VARCHAR}, 
+      #{modifyFlag,jdbcType=VARCHAR}, #{noregfeeFlag,jdbcType=VARCHAR}, #{validState,jdbcType=VARCHAR}, 
+      #{sortId,jdbcType=DECIMAL}, #{extFlag,jdbcType=VARCHAR}, #{ext1Flag,jdbcType=VARCHAR}, 
+      #{operCode,jdbcType=VARCHAR}, #{operDate,jdbcType=TIMESTAMP}, #{userCode,jdbcType=VARCHAR}, 
+      #{nationCode,jdbcType=VARCHAR}, #{polityVisage,jdbcType=VARCHAR}, #{healthStatus,jdbcType=VARCHAR}, 
+      #{marreidStatus,jdbcType=VARCHAR}, #{workType,jdbcType=VARCHAR}, #{emplStatus,jdbcType=VARCHAR}, 
+      #{startworkDate,jdbcType=TIMESTAMP}, #{quitDate,jdbcType=TIMESTAMP}, #{homeAddress,jdbcType=VARCHAR}, 
+      #{district,jdbcType=VARCHAR}, #{nationality,jdbcType=VARCHAR}, #{relationTel,jdbcType=VARCHAR}, 
+      #{doctorBadge,jdbcType=VARCHAR}, #{graduateDate,jdbcType=TIMESTAMP}, #{graduateSchool,jdbcType=VARCHAR}, 
+      #{speciality,jdbcType=VARCHAR}, #{schoolType,jdbcType=VARCHAR}, #{firForeignLang,jdbcType=VARCHAR}, 
+      #{firForeignLangLevel,jdbcType=VARCHAR}, #{secForeignLang,jdbcType=VARCHAR}, #{secForeignLangLevel,jdbcType=VARCHAR}, 
+      #{satrtBragDate,jdbcType=TIMESTAMP}, #{endBragDate,jdbcType=TIMESTAMP}, #{localWorkDate,jdbcType=TIMESTAMP}, 
+      #{remark,jdbcType=VARCHAR}, #{picture,jdbcType=BLOB}, #{bargainType,jdbcType=VARCHAR}, 
+      #{positionBegintime,jdbcType=TIMESTAMP}, #{levelBegintime,jdbcType=TIMESTAMP}, 
+      #{validDate,jdbcType=TIMESTAMP}, #{doctType,jdbcType=VARCHAR}, #{email,jdbcType=VARCHAR}, 
+      #{wordIntroduce,jdbcType=VARCHAR}, #{specialSkill,jdbcType=VARCHAR}, #{seeTime,jdbcType=VARCHAR}, 
+      #{emplLb,jdbcType=VARCHAR}, #{createDate,jdbcType=TIMESTAMP}, #{personnelType,jdbcType=VARCHAR}, 
+      #{personnelIdentity,jdbcType=VARCHAR}, #{licenseCode,jdbcType=VARCHAR}, #{grade,jdbcType=VARCHAR}, 
+      #{prefessional,jdbcType=VARCHAR}, #{proquality,jdbcType=VARCHAR}, #{jobType,jdbcType=VARCHAR}, 
+      #{groupId,jdbcType=VARCHAR}, #{qualificatecertificateid,jdbcType=VARCHAR}, #{specialability,jdbcType=VARCHAR}, 
+      #{emplEname,jdbcType=VARCHAR}, #{foreginEmplFlag,jdbcType=VARCHAR}, #{gbCode,jdbcType=VARCHAR}, 
+      #{webchatId,jdbcType=VARCHAR}, #{gradName,jdbcType=VARCHAR}, #{homeAddr,jdbcType=VARCHAR}, 
+      #{jobtitleTime,jdbcType=VARCHAR}, #{emplDesc,jdbcType=VARCHAR}, #{subspecialtyCode,jdbcType=VARCHAR}, 
+      #{subspecialtyName,jdbcType=VARCHAR}, #{isvirtual,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.ComEmployee">
+    <!--@mbg.generated-->
+    insert into COM_EMPLOYEE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="emplCode != null">
+        EMPL_CODE,
+      </if>
+      <if test="salaryId != null">
+        SALARY_ID,
+      </if>
+      <if test="emplName != null">
+        EMPL_NAME,
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE,
+      </if>
+      <if test="wbCode != null">
+        WB_CODE,
+      </if>
+      <if test="sexCode != null">
+        SEX_CODE,
+      </if>
+      <if test="birthday != null">
+        BIRTHDAY,
+      </if>
+      <if test="posiCode != null">
+        POSI_CODE,
+      </if>
+      <if test="levlCode != null">
+        LEVL_CODE,
+      </if>
+      <if test="educationCode != null">
+        EDUCATION_CODE,
+      </if>
+      <if test="idenno != null">
+        IDENNO,
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE,
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE,
+      </if>
+      <if test="emplType != null">
+        EMPL_TYPE,
+      </if>
+      <if test="expertFlag != null">
+        EXPERT_FLAG,
+      </if>
+      <if test="modifyFlag != null">
+        MODIFY_FLAG,
+      </if>
+      <if test="noregfeeFlag != null">
+        NOREGFEE_FLAG,
+      </if>
+      <if test="validState != null">
+        VALID_STATE,
+      </if>
+      <if test="sortId != null">
+        SORT_ID,
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG,
+      </if>
+      <if test="ext1Flag != null">
+        EXT1_FLAG,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="userCode != null">
+        USER_CODE,
+      </if>
+      <if test="nationCode != null">
+        NATION_CODE,
+      </if>
+      <if test="polityVisage != null">
+        POLITY_VISAGE,
+      </if>
+      <if test="healthStatus != null">
+        HEALTH_STATUS,
+      </if>
+      <if test="marreidStatus != null">
+        MARREID_STATUS,
+      </if>
+      <if test="workType != null">
+        WORK_TYPE,
+      </if>
+      <if test="emplStatus != null">
+        EMPL_STATUS,
+      </if>
+      <if test="startworkDate != null">
+        STARTWORK_DATE,
+      </if>
+      <if test="quitDate != null">
+        QUIT_DATE,
+      </if>
+      <if test="homeAddress != null">
+        HOME_ADDRESS,
+      </if>
+      <if test="district != null">
+        DISTRICT,
+      </if>
+      <if test="nationality != null">
+        NATIONALITY,
+      </if>
+      <if test="relationTel != null">
+        RELATION_TEL,
+      </if>
+      <if test="doctorBadge != null">
+        DOCTOR_BADGE,
+      </if>
+      <if test="graduateDate != null">
+        GRADUATE_DATE,
+      </if>
+      <if test="graduateSchool != null">
+        GRADUATE_SCHOOL,
+      </if>
+      <if test="speciality != null">
+        SPECIALITY,
+      </if>
+      <if test="schoolType != null">
+        SCHOOL_TYPE,
+      </if>
+      <if test="firForeignLang != null">
+        FIR_FOREIGN_LANG,
+      </if>
+      <if test="firForeignLangLevel != null">
+        FIR_FOREIGN_LANG_LEVEL,
+      </if>
+      <if test="secForeignLang != null">
+        SEC_FOREIGN_LANG,
+      </if>
+      <if test="secForeignLangLevel != null">
+        SEC_FOREIGN_LANG_LEVEL,
+      </if>
+      <if test="satrtBragDate != null">
+        SATRT_BRAG_DATE,
+      </if>
+      <if test="endBragDate != null">
+        END_BRAG_DATE,
+      </if>
+      <if test="localWorkDate != null">
+        LOCAL_WORK_DATE,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="picture != null">
+        PICTURE,
+      </if>
+      <if test="bargainType != null">
+        BARGAIN_TYPE,
+      </if>
+      <if test="positionBegintime != null">
+        POSITION_BEGINTIME,
+      </if>
+      <if test="levelBegintime != null">
+        LEVEL_BEGINTIME,
+      </if>
+      <if test="validDate != null">
+        VALID_DATE,
+      </if>
+      <if test="doctType != null">
+        DOCT_TYPE,
+      </if>
+      <if test="email != null">
+        EMAIL,
+      </if>
+      <if test="wordIntroduce != null">
+        WORD_INTRODUCE,
+      </if>
+      <if test="specialSkill != null">
+        SPECIAL_SKILL,
+      </if>
+      <if test="seeTime != null">
+        SEE_TIME,
+      </if>
+      <if test="emplLb != null">
+        EMPL_LB,
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE,
+      </if>
+      <if test="personnelType != null">
+        PERSONNEL_TYPE,
+      </if>
+      <if test="personnelIdentity != null">
+        PERSONNEL_IDENTITY,
+      </if>
+      <if test="licenseCode != null">
+        LICENSE_CODE,
+      </if>
+      <if test="grade != null">
+        GRADE,
+      </if>
+      <if test="prefessional != null">
+        PREFESSIONAL,
+      </if>
+      <if test="proquality != null">
+        PROQUALITY,
+      </if>
+      <if test="jobType != null">
+        JOB_TYPE,
+      </if>
+      <if test="groupId != null">
+        GROUP_ID,
+      </if>
+      <if test="qualificatecertificateid != null">
+        QUALIFICATECERTIFICATEID,
+      </if>
+      <if test="specialability != null">
+        SPECIALABILITY,
+      </if>
+      <if test="emplEname != null">
+        EMPL_ENAME,
+      </if>
+      <if test="foreginEmplFlag != null">
+        FOREGIN_EMPL_FLAG,
+      </if>
+      <if test="gbCode != null">
+        GB_CODE,
+      </if>
+      <if test="webchatId != null">
+        WEBCHAT_ID,
+      </if>
+      <if test="gradName != null">
+        GRAD_NAME,
+      </if>
+      <if test="homeAddr != null">
+        HOME_ADDR,
+      </if>
+      <if test="jobtitleTime != null">
+        JOBTITLE_TIME,
+      </if>
+      <if test="emplDesc != null">
+        EMPL_DESC,
+      </if>
+      <if test="subspecialtyCode != null">
+        SUBSPECIALTY_CODE,
+      </if>
+      <if test="subspecialtyName != null">
+        SUBSPECIALTY_NAME,
+      </if>
+      <if test="isvirtual != null">
+        ISVIRTUAL,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="emplCode != null">
+        #{emplCode,jdbcType=VARCHAR},
+      </if>
+      <if test="salaryId != null">
+        #{salaryId,jdbcType=VARCHAR},
+      </if>
+      <if test="emplName != null">
+        #{emplName,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sexCode != null">
+        #{sexCode,jdbcType=VARCHAR},
+      </if>
+      <if test="birthday != null">
+        #{birthday,jdbcType=TIMESTAMP},
+      </if>
+      <if test="posiCode != null">
+        #{posiCode,jdbcType=VARCHAR},
+      </if>
+      <if test="levlCode != null">
+        #{levlCode,jdbcType=VARCHAR},
+      </if>
+      <if test="educationCode != null">
+        #{educationCode,jdbcType=VARCHAR},
+      </if>
+      <if test="idenno != null">
+        #{idenno,jdbcType=VARCHAR},
+      </if>
+      <if test="deptCode != null">
+        #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="emplType != null">
+        #{emplType,jdbcType=VARCHAR},
+      </if>
+      <if test="expertFlag != null">
+        #{expertFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="modifyFlag != null">
+        #{modifyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="noregfeeFlag != null">
+        #{noregfeeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="sortId != null">
+        #{sortId,jdbcType=DECIMAL},
+      </if>
+      <if test="extFlag != null">
+        #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="ext1Flag != null">
+        #{ext1Flag,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="userCode != null">
+        #{userCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nationCode != null">
+        #{nationCode,jdbcType=VARCHAR},
+      </if>
+      <if test="polityVisage != null">
+        #{polityVisage,jdbcType=VARCHAR},
+      </if>
+      <if test="healthStatus != null">
+        #{healthStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="marreidStatus != null">
+        #{marreidStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="workType != null">
+        #{workType,jdbcType=VARCHAR},
+      </if>
+      <if test="emplStatus != null">
+        #{emplStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="startworkDate != null">
+        #{startworkDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="quitDate != null">
+        #{quitDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="homeAddress != null">
+        #{homeAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="district != null">
+        #{district,jdbcType=VARCHAR},
+      </if>
+      <if test="nationality != null">
+        #{nationality,jdbcType=VARCHAR},
+      </if>
+      <if test="relationTel != null">
+        #{relationTel,jdbcType=VARCHAR},
+      </if>
+      <if test="doctorBadge != null">
+        #{doctorBadge,jdbcType=VARCHAR},
+      </if>
+      <if test="graduateDate != null">
+        #{graduateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="graduateSchool != null">
+        #{graduateSchool,jdbcType=VARCHAR},
+      </if>
+      <if test="speciality != null">
+        #{speciality,jdbcType=VARCHAR},
+      </if>
+      <if test="schoolType != null">
+        #{schoolType,jdbcType=VARCHAR},
+      </if>
+      <if test="firForeignLang != null">
+        #{firForeignLang,jdbcType=VARCHAR},
+      </if>
+      <if test="firForeignLangLevel != null">
+        #{firForeignLangLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="secForeignLang != null">
+        #{secForeignLang,jdbcType=VARCHAR},
+      </if>
+      <if test="secForeignLangLevel != null">
+        #{secForeignLangLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="satrtBragDate != null">
+        #{satrtBragDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endBragDate != null">
+        #{endBragDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="localWorkDate != null">
+        #{localWorkDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="picture != null">
+        #{picture,jdbcType=BLOB},
+      </if>
+      <if test="bargainType != null">
+        #{bargainType,jdbcType=VARCHAR},
+      </if>
+      <if test="positionBegintime != null">
+        #{positionBegintime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="levelBegintime != null">
+        #{levelBegintime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="validDate != null">
+        #{validDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="doctType != null">
+        #{doctType,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="wordIntroduce != null">
+        #{wordIntroduce,jdbcType=VARCHAR},
+      </if>
+      <if test="specialSkill != null">
+        #{specialSkill,jdbcType=VARCHAR},
+      </if>
+      <if test="seeTime != null">
+        #{seeTime,jdbcType=VARCHAR},
+      </if>
+      <if test="emplLb != null">
+        #{emplLb,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="personnelType != null">
+        #{personnelType,jdbcType=VARCHAR},
+      </if>
+      <if test="personnelIdentity != null">
+        #{personnelIdentity,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseCode != null">
+        #{licenseCode,jdbcType=VARCHAR},
+      </if>
+      <if test="grade != null">
+        #{grade,jdbcType=VARCHAR},
+      </if>
+      <if test="prefessional != null">
+        #{prefessional,jdbcType=VARCHAR},
+      </if>
+      <if test="proquality != null">
+        #{proquality,jdbcType=VARCHAR},
+      </if>
+      <if test="jobType != null">
+        #{jobType,jdbcType=VARCHAR},
+      </if>
+      <if test="groupId != null">
+        #{groupId,jdbcType=VARCHAR},
+      </if>
+      <if test="qualificatecertificateid != null">
+        #{qualificatecertificateid,jdbcType=VARCHAR},
+      </if>
+      <if test="specialability != null">
+        #{specialability,jdbcType=VARCHAR},
+      </if>
+      <if test="emplEname != null">
+        #{emplEname,jdbcType=VARCHAR},
+      </if>
+      <if test="foreginEmplFlag != null">
+        #{foreginEmplFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="gbCode != null">
+        #{gbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="webchatId != null">
+        #{webchatId,jdbcType=VARCHAR},
+      </if>
+      <if test="gradName != null">
+        #{gradName,jdbcType=VARCHAR},
+      </if>
+      <if test="homeAddr != null">
+        #{homeAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="jobtitleTime != null">
+        #{jobtitleTime,jdbcType=VARCHAR},
+      </if>
+      <if test="emplDesc != null">
+        #{emplDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyCode != null">
+        #{subspecialtyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyName != null">
+        #{subspecialtyName,jdbcType=VARCHAR},
+      </if>
+      <if test="isvirtual != null">
+        #{isvirtual,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.ComEmployee">
+    <!--@mbg.generated-->
+    update COM_EMPLOYEE
+    <set>
+      <if test="salaryId != null">
+        SALARY_ID = #{salaryId,jdbcType=VARCHAR},
+      </if>
+      <if test="emplName != null">
+        EMPL_NAME = #{emplName,jdbcType=VARCHAR},
+      </if>
+      <if test="spellCode != null">
+        SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="wbCode != null">
+        WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="sexCode != null">
+        SEX_CODE = #{sexCode,jdbcType=VARCHAR},
+      </if>
+      <if test="birthday != null">
+        BIRTHDAY = #{birthday,jdbcType=TIMESTAMP},
+      </if>
+      <if test="posiCode != null">
+        POSI_CODE = #{posiCode,jdbcType=VARCHAR},
+      </if>
+      <if test="levlCode != null">
+        LEVL_CODE = #{levlCode,jdbcType=VARCHAR},
+      </if>
+      <if test="educationCode != null">
+        EDUCATION_CODE = #{educationCode,jdbcType=VARCHAR},
+      </if>
+      <if test="idenno != null">
+        IDENNO = #{idenno,jdbcType=VARCHAR},
+      </if>
+      <if test="deptCode != null">
+        DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nurseCellCode != null">
+        NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      </if>
+      <if test="emplType != null">
+        EMPL_TYPE = #{emplType,jdbcType=VARCHAR},
+      </if>
+      <if test="expertFlag != null">
+        EXPERT_FLAG = #{expertFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="modifyFlag != null">
+        MODIFY_FLAG = #{modifyFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="noregfeeFlag != null">
+        NOREGFEE_FLAG = #{noregfeeFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="validState != null">
+        VALID_STATE = #{validState,jdbcType=VARCHAR},
+      </if>
+      <if test="sortId != null">
+        SORT_ID = #{sortId,jdbcType=DECIMAL},
+      </if>
+      <if test="extFlag != null">
+        EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="ext1Flag != null">
+        EXT1_FLAG = #{ext1Flag,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="userCode != null">
+        USER_CODE = #{userCode,jdbcType=VARCHAR},
+      </if>
+      <if test="nationCode != null">
+        NATION_CODE = #{nationCode,jdbcType=VARCHAR},
+      </if>
+      <if test="polityVisage != null">
+        POLITY_VISAGE = #{polityVisage,jdbcType=VARCHAR},
+      </if>
+      <if test="healthStatus != null">
+        HEALTH_STATUS = #{healthStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="marreidStatus != null">
+        MARREID_STATUS = #{marreidStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="workType != null">
+        WORK_TYPE = #{workType,jdbcType=VARCHAR},
+      </if>
+      <if test="emplStatus != null">
+        EMPL_STATUS = #{emplStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="startworkDate != null">
+        STARTWORK_DATE = #{startworkDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="quitDate != null">
+        QUIT_DATE = #{quitDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="homeAddress != null">
+        HOME_ADDRESS = #{homeAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="district != null">
+        DISTRICT = #{district,jdbcType=VARCHAR},
+      </if>
+      <if test="nationality != null">
+        NATIONALITY = #{nationality,jdbcType=VARCHAR},
+      </if>
+      <if test="relationTel != null">
+        RELATION_TEL = #{relationTel,jdbcType=VARCHAR},
+      </if>
+      <if test="doctorBadge != null">
+        DOCTOR_BADGE = #{doctorBadge,jdbcType=VARCHAR},
+      </if>
+      <if test="graduateDate != null">
+        GRADUATE_DATE = #{graduateDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="graduateSchool != null">
+        GRADUATE_SCHOOL = #{graduateSchool,jdbcType=VARCHAR},
+      </if>
+      <if test="speciality != null">
+        SPECIALITY = #{speciality,jdbcType=VARCHAR},
+      </if>
+      <if test="schoolType != null">
+        SCHOOL_TYPE = #{schoolType,jdbcType=VARCHAR},
+      </if>
+      <if test="firForeignLang != null">
+        FIR_FOREIGN_LANG = #{firForeignLang,jdbcType=VARCHAR},
+      </if>
+      <if test="firForeignLangLevel != null">
+        FIR_FOREIGN_LANG_LEVEL = #{firForeignLangLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="secForeignLang != null">
+        SEC_FOREIGN_LANG = #{secForeignLang,jdbcType=VARCHAR},
+      </if>
+      <if test="secForeignLangLevel != null">
+        SEC_FOREIGN_LANG_LEVEL = #{secForeignLangLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="satrtBragDate != null">
+        SATRT_BRAG_DATE = #{satrtBragDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="endBragDate != null">
+        END_BRAG_DATE = #{endBragDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="localWorkDate != null">
+        LOCAL_WORK_DATE = #{localWorkDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="remark != null">
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="picture != null">
+        PICTURE = #{picture,jdbcType=BLOB},
+      </if>
+      <if test="bargainType != null">
+        BARGAIN_TYPE = #{bargainType,jdbcType=VARCHAR},
+      </if>
+      <if test="positionBegintime != null">
+        POSITION_BEGINTIME = #{positionBegintime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="levelBegintime != null">
+        LEVEL_BEGINTIME = #{levelBegintime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="validDate != null">
+        VALID_DATE = #{validDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="doctType != null">
+        DOCT_TYPE = #{doctType,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        EMAIL = #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="wordIntroduce != null">
+        WORD_INTRODUCE = #{wordIntroduce,jdbcType=VARCHAR},
+      </if>
+      <if test="specialSkill != null">
+        SPECIAL_SKILL = #{specialSkill,jdbcType=VARCHAR},
+      </if>
+      <if test="seeTime != null">
+        SEE_TIME = #{seeTime,jdbcType=VARCHAR},
+      </if>
+      <if test="emplLb != null">
+        EMPL_LB = #{emplLb,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null">
+        CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="personnelType != null">
+        PERSONNEL_TYPE = #{personnelType,jdbcType=VARCHAR},
+      </if>
+      <if test="personnelIdentity != null">
+        PERSONNEL_IDENTITY = #{personnelIdentity,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseCode != null">
+        LICENSE_CODE = #{licenseCode,jdbcType=VARCHAR},
+      </if>
+      <if test="grade != null">
+        GRADE = #{grade,jdbcType=VARCHAR},
+      </if>
+      <if test="prefessional != null">
+        PREFESSIONAL = #{prefessional,jdbcType=VARCHAR},
+      </if>
+      <if test="proquality != null">
+        PROQUALITY = #{proquality,jdbcType=VARCHAR},
+      </if>
+      <if test="jobType != null">
+        JOB_TYPE = #{jobType,jdbcType=VARCHAR},
+      </if>
+      <if test="groupId != null">
+        GROUP_ID = #{groupId,jdbcType=VARCHAR},
+      </if>
+      <if test="qualificatecertificateid != null">
+        QUALIFICATECERTIFICATEID = #{qualificatecertificateid,jdbcType=VARCHAR},
+      </if>
+      <if test="specialability != null">
+        SPECIALABILITY = #{specialability,jdbcType=VARCHAR},
+      </if>
+      <if test="emplEname != null">
+        EMPL_ENAME = #{emplEname,jdbcType=VARCHAR},
+      </if>
+      <if test="foreginEmplFlag != null">
+        FOREGIN_EMPL_FLAG = #{foreginEmplFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="gbCode != null">
+        GB_CODE = #{gbCode,jdbcType=VARCHAR},
+      </if>
+      <if test="webchatId != null">
+        WEBCHAT_ID = #{webchatId,jdbcType=VARCHAR},
+      </if>
+      <if test="gradName != null">
+        GRAD_NAME = #{gradName,jdbcType=VARCHAR},
+      </if>
+      <if test="homeAddr != null">
+        HOME_ADDR = #{homeAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="jobtitleTime != null">
+        JOBTITLE_TIME = #{jobtitleTime,jdbcType=VARCHAR},
+      </if>
+      <if test="emplDesc != null">
+        EMPL_DESC = #{emplDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyCode != null">
+        SUBSPECIALTY_CODE = #{subspecialtyCode,jdbcType=VARCHAR},
+      </if>
+      <if test="subspecialtyName != null">
+        SUBSPECIALTY_NAME = #{subspecialtyName,jdbcType=VARCHAR},
+      </if>
+      <if test="isvirtual != null">
+        ISVIRTUAL = #{isvirtual,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.ComEmployee">
+    <!--@mbg.generated-->
+    update COM_EMPLOYEE
+    set SALARY_ID = #{salaryId,jdbcType=VARCHAR},
+      EMPL_NAME = #{emplName,jdbcType=VARCHAR},
+      SPELL_CODE = #{spellCode,jdbcType=VARCHAR},
+      WB_CODE = #{wbCode,jdbcType=VARCHAR},
+      SEX_CODE = #{sexCode,jdbcType=VARCHAR},
+      BIRTHDAY = #{birthday,jdbcType=TIMESTAMP},
+      POSI_CODE = #{posiCode,jdbcType=VARCHAR},
+      LEVL_CODE = #{levlCode,jdbcType=VARCHAR},
+      EDUCATION_CODE = #{educationCode,jdbcType=VARCHAR},
+      IDENNO = #{idenno,jdbcType=VARCHAR},
+      DEPT_CODE = #{deptCode,jdbcType=VARCHAR},
+      NURSE_CELL_CODE = #{nurseCellCode,jdbcType=VARCHAR},
+      EMPL_TYPE = #{emplType,jdbcType=VARCHAR},
+      EXPERT_FLAG = #{expertFlag,jdbcType=VARCHAR},
+      MODIFY_FLAG = #{modifyFlag,jdbcType=VARCHAR},
+      NOREGFEE_FLAG = #{noregfeeFlag,jdbcType=VARCHAR},
+      VALID_STATE = #{validState,jdbcType=VARCHAR},
+      SORT_ID = #{sortId,jdbcType=DECIMAL},
+      EXT_FLAG = #{extFlag,jdbcType=VARCHAR},
+      EXT1_FLAG = #{ext1Flag,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      USER_CODE = #{userCode,jdbcType=VARCHAR},
+      NATION_CODE = #{nationCode,jdbcType=VARCHAR},
+      POLITY_VISAGE = #{polityVisage,jdbcType=VARCHAR},
+      HEALTH_STATUS = #{healthStatus,jdbcType=VARCHAR},
+      MARREID_STATUS = #{marreidStatus,jdbcType=VARCHAR},
+      WORK_TYPE = #{workType,jdbcType=VARCHAR},
+      EMPL_STATUS = #{emplStatus,jdbcType=VARCHAR},
+      STARTWORK_DATE = #{startworkDate,jdbcType=TIMESTAMP},
+      QUIT_DATE = #{quitDate,jdbcType=TIMESTAMP},
+      HOME_ADDRESS = #{homeAddress,jdbcType=VARCHAR},
+      DISTRICT = #{district,jdbcType=VARCHAR},
+      NATIONALITY = #{nationality,jdbcType=VARCHAR},
+      RELATION_TEL = #{relationTel,jdbcType=VARCHAR},
+      DOCTOR_BADGE = #{doctorBadge,jdbcType=VARCHAR},
+      GRADUATE_DATE = #{graduateDate,jdbcType=TIMESTAMP},
+      GRADUATE_SCHOOL = #{graduateSchool,jdbcType=VARCHAR},
+      SPECIALITY = #{speciality,jdbcType=VARCHAR},
+      SCHOOL_TYPE = #{schoolType,jdbcType=VARCHAR},
+      FIR_FOREIGN_LANG = #{firForeignLang,jdbcType=VARCHAR},
+      FIR_FOREIGN_LANG_LEVEL = #{firForeignLangLevel,jdbcType=VARCHAR},
+      SEC_FOREIGN_LANG = #{secForeignLang,jdbcType=VARCHAR},
+      SEC_FOREIGN_LANG_LEVEL = #{secForeignLangLevel,jdbcType=VARCHAR},
+      SATRT_BRAG_DATE = #{satrtBragDate,jdbcType=TIMESTAMP},
+      END_BRAG_DATE = #{endBragDate,jdbcType=TIMESTAMP},
+      LOCAL_WORK_DATE = #{localWorkDate,jdbcType=TIMESTAMP},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      PICTURE = #{picture,jdbcType=BLOB},
+      BARGAIN_TYPE = #{bargainType,jdbcType=VARCHAR},
+      POSITION_BEGINTIME = #{positionBegintime,jdbcType=TIMESTAMP},
+      LEVEL_BEGINTIME = #{levelBegintime,jdbcType=TIMESTAMP},
+      VALID_DATE = #{validDate,jdbcType=TIMESTAMP},
+      DOCT_TYPE = #{doctType,jdbcType=VARCHAR},
+      EMAIL = #{email,jdbcType=VARCHAR},
+      WORD_INTRODUCE = #{wordIntroduce,jdbcType=VARCHAR},
+      SPECIAL_SKILL = #{specialSkill,jdbcType=VARCHAR},
+      SEE_TIME = #{seeTime,jdbcType=VARCHAR},
+      EMPL_LB = #{emplLb,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=TIMESTAMP},
+      PERSONNEL_TYPE = #{personnelType,jdbcType=VARCHAR},
+      PERSONNEL_IDENTITY = #{personnelIdentity,jdbcType=VARCHAR},
+      LICENSE_CODE = #{licenseCode,jdbcType=VARCHAR},
+      GRADE = #{grade,jdbcType=VARCHAR},
+      PREFESSIONAL = #{prefessional,jdbcType=VARCHAR},
+      PROQUALITY = #{proquality,jdbcType=VARCHAR},
+      JOB_TYPE = #{jobType,jdbcType=VARCHAR},
+      GROUP_ID = #{groupId,jdbcType=VARCHAR},
+      QUALIFICATECERTIFICATEID = #{qualificatecertificateid,jdbcType=VARCHAR},
+      SPECIALABILITY = #{specialability,jdbcType=VARCHAR},
+      EMPL_ENAME = #{emplEname,jdbcType=VARCHAR},
+      FOREGIN_EMPL_FLAG = #{foreginEmplFlag,jdbcType=VARCHAR},
+      GB_CODE = #{gbCode,jdbcType=VARCHAR},
+      WEBCHAT_ID = #{webchatId,jdbcType=VARCHAR},
+      GRAD_NAME = #{gradName,jdbcType=VARCHAR},
+      HOME_ADDR = #{homeAddr,jdbcType=VARCHAR},
+      JOBTITLE_TIME = #{jobtitleTime,jdbcType=VARCHAR},
+      EMPL_DESC = #{emplDesc,jdbcType=VARCHAR},
+      SUBSPECIALTY_CODE = #{subspecialtyCode,jdbcType=VARCHAR},
+      SUBSPECIALTY_NAME = #{subspecialtyName,jdbcType=VARCHAR},
+      ISVIRTUAL = #{isvirtual,jdbcType=VARCHAR}
+    where EMPL_CODE = #{emplCode,jdbcType=VARCHAR}
+  </update>
+</mapper>

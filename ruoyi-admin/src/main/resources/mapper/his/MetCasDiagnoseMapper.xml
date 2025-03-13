@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuhis.his.mapper.lis.MetCasDiagnoseMapper">
+  <resultMap id="BaseResultMap" type="com.neuhis.his.domain.entity.his.MetCasDiagnose">
+    <!--@mbg.generated-->
+    <!--@Table MET_CAS_DIAGNOSE-->
+    <id column="INPATIENT_NO" jdbcType="VARCHAR" property="inpatientNo" />
+    <id column="HAPPEN_NO" jdbcType="DECIMAL" property="happenNo" />
+    <id column="OPER_TYPE" jdbcType="VARCHAR" property="operType" />
+    <result column="DIAG_KIND" jdbcType="VARCHAR" property="diagKind" />
+    <result column="LEVEL_CODE" jdbcType="VARCHAR" property="levelCode" />
+    <result column="PERIOR_CODE" jdbcType="VARCHAR" property="periorCode" />
+    <result column="ICD_CODE" jdbcType="VARCHAR" property="icdCode" />
+    <result column="DIAG_NAME" jdbcType="VARCHAR" property="diagName" />
+    <result column="DIAG_DATE" jdbcType="TIMESTAMP" property="diagDate" />
+    <result column="DOCT_CODE" jdbcType="VARCHAR" property="doctCode" />
+    <result column="DOCT_NAME" jdbcType="VARCHAR" property="doctName" />
+    <result column="IN_DATE" jdbcType="TIMESTAMP" property="inDate" />
+    <result column="OUT_DATE" jdbcType="TIMESTAMP" property="outDate" />
+    <result column="DIAG_OUTSTATE" jdbcType="VARCHAR" property="diagOutstate" />
+    <result column="SECOND_ICD" jdbcType="VARCHAR" property="secondIcd" />
+    <result column="SYNDROME_ID" jdbcType="VARCHAR" property="syndromeId" />
+    <result column="CL_PA" jdbcType="VARCHAR" property="clPa" />
+    <result column="DUBDIAG_FLAG" jdbcType="VARCHAR" property="dubdiagFlag" />
+    <result column="MAIN_FLAG" jdbcType="VARCHAR" property="mainFlag" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="OPER_CODE" jdbcType="VARCHAR" property="operCode" />
+    <result column="OPER_DATE" jdbcType="TIMESTAMP" property="operDate" />
+    <result column="OPERATION_FLAG" jdbcType="VARCHAR" property="operationFlag" />
+    <result column="IS30DISEASE" jdbcType="VARCHAR" property="is30disease" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    INPATIENT_NO, HAPPEN_NO, OPER_TYPE, DIAG_KIND, LEVEL_CODE, PERIOR_CODE, ICD_CODE, 
+    DIAG_NAME, DIAG_DATE, DOCT_CODE, DOCT_NAME, IN_DATE, OUT_DATE, DIAG_OUTSTATE, SECOND_ICD, 
+    SYNDROME_ID, CL_PA, DUBDIAG_FLAG, MAIN_FLAG, REMARK, OPER_CODE, OPER_DATE, OPERATION_FLAG, 
+    IS30DISEASE
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="map" resultMap="BaseResultMap">
+    <!--@mbg.generated-->
+    select 
+    <include refid="Base_Column_List" />
+    from MET_CAS_DIAGNOSE
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+      and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
+      and OPER_TYPE = #{operType,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="map">
+    <!--@mbg.generated-->
+    delete from MET_CAS_DIAGNOSE
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+      and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
+      and OPER_TYPE = #{operType,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.neuhis.his.domain.entity.his.MetCasDiagnose">
+    <!--@mbg.generated-->
+    insert into MET_CAS_DIAGNOSE (INPATIENT_NO, HAPPEN_NO, OPER_TYPE, 
+      DIAG_KIND, LEVEL_CODE, PERIOR_CODE, 
+      ICD_CODE, DIAG_NAME, DIAG_DATE, 
+      DOCT_CODE, DOCT_NAME, IN_DATE, 
+      OUT_DATE, DIAG_OUTSTATE, SECOND_ICD, 
+      SYNDROME_ID, CL_PA, DUBDIAG_FLAG, 
+      MAIN_FLAG, REMARK, OPER_CODE, 
+      OPER_DATE, OPERATION_FLAG, IS30DISEASE
+      )
+    values (#{inpatientNo,jdbcType=VARCHAR}, #{happenNo,jdbcType=DECIMAL}, #{operType,jdbcType=VARCHAR}, 
+      #{diagKind,jdbcType=VARCHAR}, #{levelCode,jdbcType=VARCHAR}, #{periorCode,jdbcType=VARCHAR}, 
+      #{icdCode,jdbcType=VARCHAR}, #{diagName,jdbcType=VARCHAR}, #{diagDate,jdbcType=TIMESTAMP}, 
+      #{doctCode,jdbcType=VARCHAR}, #{doctName,jdbcType=VARCHAR}, #{inDate,jdbcType=TIMESTAMP}, 
+      #{outDate,jdbcType=TIMESTAMP}, #{diagOutstate,jdbcType=VARCHAR}, #{secondIcd,jdbcType=VARCHAR}, 
+      #{syndromeId,jdbcType=VARCHAR}, #{clPa,jdbcType=VARCHAR}, #{dubdiagFlag,jdbcType=VARCHAR}, 
+      #{mainFlag,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{operCode,jdbcType=VARCHAR}, 
+      #{operDate,jdbcType=TIMESTAMP}, #{operationFlag,jdbcType=VARCHAR}, #{is30disease,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.neuhis.his.domain.entity.his.MetCasDiagnose">
+    <!--@mbg.generated-->
+    insert into MET_CAS_DIAGNOSE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="inpatientNo != null">
+        INPATIENT_NO,
+      </if>
+      <if test="happenNo != null">
+        HAPPEN_NO,
+      </if>
+      <if test="operType != null">
+        OPER_TYPE,
+      </if>
+      <if test="diagKind != null">
+        DIAG_KIND,
+      </if>
+      <if test="levelCode != null">
+        LEVEL_CODE,
+      </if>
+      <if test="periorCode != null">
+        PERIOR_CODE,
+      </if>
+      <if test="icdCode != null">
+        ICD_CODE,
+      </if>
+      <if test="diagName != null">
+        DIAG_NAME,
+      </if>
+      <if test="diagDate != null">
+        DIAG_DATE,
+      </if>
+      <if test="doctCode != null">
+        DOCT_CODE,
+      </if>
+      <if test="doctName != null">
+        DOCT_NAME,
+      </if>
+      <if test="inDate != null">
+        IN_DATE,
+      </if>
+      <if test="outDate != null">
+        OUT_DATE,
+      </if>
+      <if test="diagOutstate != null">
+        DIAG_OUTSTATE,
+      </if>
+      <if test="secondIcd != null">
+        SECOND_ICD,
+      </if>
+      <if test="syndromeId != null">
+        SYNDROME_ID,
+      </if>
+      <if test="clPa != null">
+        CL_PA,
+      </if>
+      <if test="dubdiagFlag != null">
+        DUBDIAG_FLAG,
+      </if>
+      <if test="mainFlag != null">
+        MAIN_FLAG,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="operCode != null">
+        OPER_CODE,
+      </if>
+      <if test="operDate != null">
+        OPER_DATE,
+      </if>
+      <if test="operationFlag != null">
+        OPERATION_FLAG,
+      </if>
+      <if test="is30disease != null">
+        IS30DISEASE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="inpatientNo != null">
+        #{inpatientNo,jdbcType=VARCHAR},
+      </if>
+      <if test="happenNo != null">
+        #{happenNo,jdbcType=DECIMAL},
+      </if>
+      <if test="operType != null">
+        #{operType,jdbcType=VARCHAR},
+      </if>
+      <if test="diagKind != null">
+        #{diagKind,jdbcType=VARCHAR},
+      </if>
+      <if test="levelCode != null">
+        #{levelCode,jdbcType=VARCHAR},
+      </if>
+      <if test="periorCode != null">
+        #{periorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="icdCode != null">
+        #{icdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="diagName != null">
+        #{diagName,jdbcType=VARCHAR},
+      </if>
+      <if test="diagDate != null">
+        #{diagDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="doctCode != null">
+        #{doctCode,jdbcType=VARCHAR},
+      </if>
+      <if test="doctName != null">
+        #{doctName,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        #{inDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outDate != null">
+        #{outDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="diagOutstate != null">
+        #{diagOutstate,jdbcType=VARCHAR},
+      </if>
+      <if test="secondIcd != null">
+        #{secondIcd,jdbcType=VARCHAR},
+      </if>
+      <if test="syndromeId != null">
+        #{syndromeId,jdbcType=VARCHAR},
+      </if>
+      <if test="clPa != null">
+        #{clPa,jdbcType=VARCHAR},
+      </if>
+      <if test="dubdiagFlag != null">
+        #{dubdiagFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mainFlag != null">
+        #{mainFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operationFlag != null">
+        #{operationFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="is30disease != null">
+        #{is30disease,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.neuhis.his.domain.entity.his.MetCasDiagnose">
+    <!--@mbg.generated-->
+    update MET_CAS_DIAGNOSE
+    <set>
+      <if test="diagKind != null">
+        DIAG_KIND = #{diagKind,jdbcType=VARCHAR},
+      </if>
+      <if test="levelCode != null">
+        LEVEL_CODE = #{levelCode,jdbcType=VARCHAR},
+      </if>
+      <if test="periorCode != null">
+        PERIOR_CODE = #{periorCode,jdbcType=VARCHAR},
+      </if>
+      <if test="icdCode != null">
+        ICD_CODE = #{icdCode,jdbcType=VARCHAR},
+      </if>
+      <if test="diagName != null">
+        DIAG_NAME = #{diagName,jdbcType=VARCHAR},
+      </if>
+      <if test="diagDate != null">
+        DIAG_DATE = #{diagDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="doctCode != null">
+        DOCT_CODE = #{doctCode,jdbcType=VARCHAR},
+      </if>
+      <if test="doctName != null">
+        DOCT_NAME = #{doctName,jdbcType=VARCHAR},
+      </if>
+      <if test="inDate != null">
+        IN_DATE = #{inDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="outDate != null">
+        OUT_DATE = #{outDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="diagOutstate != null">
+        DIAG_OUTSTATE = #{diagOutstate,jdbcType=VARCHAR},
+      </if>
+      <if test="secondIcd != null">
+        SECOND_ICD = #{secondIcd,jdbcType=VARCHAR},
+      </if>
+      <if test="syndromeId != null">
+        SYNDROME_ID = #{syndromeId,jdbcType=VARCHAR},
+      </if>
+      <if test="clPa != null">
+        CL_PA = #{clPa,jdbcType=VARCHAR},
+      </if>
+      <if test="dubdiagFlag != null">
+        DUBDIAG_FLAG = #{dubdiagFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="mainFlag != null">
+        MAIN_FLAG = #{mainFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="operCode != null">
+        OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      </if>
+      <if test="operDate != null">
+        OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="operationFlag != null">
+        OPERATION_FLAG = #{operationFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="is30disease != null">
+        IS30DISEASE = #{is30disease,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+      and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
+      and OPER_TYPE = #{operType,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.neuhis.his.domain.entity.his.MetCasDiagnose">
+    <!--@mbg.generated-->
+    update MET_CAS_DIAGNOSE
+    set DIAG_KIND = #{diagKind,jdbcType=VARCHAR},
+      LEVEL_CODE = #{levelCode,jdbcType=VARCHAR},
+      PERIOR_CODE = #{periorCode,jdbcType=VARCHAR},
+      ICD_CODE = #{icdCode,jdbcType=VARCHAR},
+      DIAG_NAME = #{diagName,jdbcType=VARCHAR},
+      DIAG_DATE = #{diagDate,jdbcType=TIMESTAMP},
+      DOCT_CODE = #{doctCode,jdbcType=VARCHAR},
+      DOCT_NAME = #{doctName,jdbcType=VARCHAR},
+      IN_DATE = #{inDate,jdbcType=TIMESTAMP},
+      OUT_DATE = #{outDate,jdbcType=TIMESTAMP},
+      DIAG_OUTSTATE = #{diagOutstate,jdbcType=VARCHAR},
+      SECOND_ICD = #{secondIcd,jdbcType=VARCHAR},
+      SYNDROME_ID = #{syndromeId,jdbcType=VARCHAR},
+      CL_PA = #{clPa,jdbcType=VARCHAR},
+      DUBDIAG_FLAG = #{dubdiagFlag,jdbcType=VARCHAR},
+      MAIN_FLAG = #{mainFlag,jdbcType=VARCHAR},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      OPER_CODE = #{operCode,jdbcType=VARCHAR},
+      OPER_DATE = #{operDate,jdbcType=TIMESTAMP},
+      OPERATION_FLAG = #{operationFlag,jdbcType=VARCHAR},
+      IS30DISEASE = #{is30disease,jdbcType=VARCHAR}
+    where INPATIENT_NO = #{inpatientNo,jdbcType=VARCHAR}
+      and HAPPEN_NO = #{happenNo,jdbcType=DECIMAL}
+      and OPER_TYPE = #{operType,jdbcType=VARCHAR}
+  </update>
+</mapper>
