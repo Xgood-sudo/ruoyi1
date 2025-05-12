@@ -208,6 +208,9 @@ public class ReflectUtils
                     {
                         args[i] = Convert.toBool(args[i]);
                     }
+                    else if (cs[i] == BigDecimal.class) {
+                        args[i] = Convert.toBigDecimal(args[i]);
+                    }
                 }
             }
             return (E) method.invoke(obj, args);
