@@ -39,7 +39,11 @@ public class SysShiroService
     public Session getSession(Serializable sessionId)
     {
         SysUserOnline userOnline = onlineService.selectOnlineById(String.valueOf(sessionId));
-        return StringUtils.isNull(userOnline) ? null : createSession(userOnline);
+        if (StringUtils.isNull(userOnline))
+        {
+            return null;
+        }
+        return createSession(userOnline);
     }
 
     public Session createSession(SysUserOnline userOnline)
