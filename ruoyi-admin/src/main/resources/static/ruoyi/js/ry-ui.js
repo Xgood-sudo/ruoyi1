@@ -655,7 +655,7 @@ var table = {
             search: function(formId) {
                 var currentId = $.common.isEmpty(formId) ? $('form').attr('id') : formId;
                 var params = $.common.formToJSON(currentId);
-                $.bttTable.bootstrapTreeTable('refresh', $.extend(params, table.options.ajaxParams));
+                $.bttTable.bootstrapTreeTable('refresh', $.extend(table.options.ajaxParams, params));
             },
             // 刷新
             refresh: function() {
