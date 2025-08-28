@@ -17,13 +17,20 @@
 #set($parentheseIndex=$column.columnComment.indexOf("（"))
 #if($parentheseIndex != -1)
 #set($comment=$column.columnComment.substring(0, $parentheseIndex))
-#else  
+#else
 #set($comment=$column.columnComment)
-#end  
-#if($column.htmlType == "input")
+#end
+#if($column.htmlType == "input" && $column.queryType != "BETWEEN")
                             <li>
                                 <label>${comment}：</label>
                                 <input type="text" name="${column.javaField}"/>
+                            </li>
+#elseif($column.htmlType == "input" && $column.queryType == "BETWEEN")
+                            <li class="select-time">
+                                <label>${comment}：</label>
+                                <input type="text" id="begin${AttrName}" placeholder="开始${comment}" name="params[begin${AttrName}]"/>
+                                <span>-</span>
+                                <input type="text" id="end${AttrName}" placeholder="结束${comment}" name="params[end${AttrName}]"/>
                             </li>
 #elseif(($column.htmlType == "select" || $column.htmlType == "radio") && "" != $dictType)
                             <li>
@@ -134,7 +141,7 @@
                     field: '${javaField}',
                     title: '${comment}'
                 },
-#end                
+#end
 #end
                 {
                     title: '操作',
