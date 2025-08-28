@@ -531,7 +531,9 @@ public class SysUserServiceImpl implements ISysUserService
                     BeanValidators.validateWithException(validator, user);
                     deptService.checkDeptDataScope(user.getDeptId());
                     String password = configService.selectConfigByKey("sys.user.initPassword");
-                    user.setPassword(Md5Utils.hash(user.getLoginName() + password));
+                    // 设置salt，并添加进加密规则中
+                    user.setSalt(ShiroUtils.randomSalt());
+                    user.setPassword(Md5Utils.hash(user.getLoginName() + password + user.getSalt()));
                     user.setCreateBy(operName);
                     userMapper.insertUser(user);
                     successNum++;
